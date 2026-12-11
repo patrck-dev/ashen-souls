@@ -1,0 +1,130 @@
+[gd_scene format=3]
+
+[node name="RunOverlay" type="Control" ]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+visible = false
+
+[node name="Recruitment" type="CenterContainer" parent="."]
+anchor_right = 1.0
+anchor_top = 0.54
+anchor_bottom = 0.98
+mouse_filter = 2
+
+[node name="Panel" type="PanelContainer" parent="Recruitment"]
+theme_type_variation = &"FramedPanel"
+
+[node name="Surface" type="Panel" parent="Recruitment/Panel"]
+show_behind_parent = true
+mouse_filter = 2
+theme_type_variation = &"OverlaySurface"
+
+[node name="Layout" type="VBoxContainer" parent="Recruitment/Panel"]
+theme_override_constants/separation = 8
+
+[node name="Header" type="HBoxContainer" parent="Recruitment/Panel/Layout"]
+
+
+[node name="Title" type="Label" parent="Recruitment/Panel/Layout/Header"]
+text = "Recrutamento"
+theme_type_variation = &"Heading"
+theme_override_font_sizes/font_size = 23
+size_flags_horizontal = 3
+
+[node name="Count" type="Label" parent="Recruitment/Panel/Layout/Header"]
+unique_name_in_owner = true
+theme_type_variation = &"Muted"
+
+[node name="Scroll" type="ScrollContainer" parent="Recruitment/Panel/Layout"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(415, 151)
+horizontal_scroll_mode = 0
+follow_focus = true
+
+[node name="Flow" type="HFlowContainer" parent="Recruitment/Panel/Layout/Scroll"]
+unique_name_in_owner = true
+size_flags_horizontal = 3
+alignment = 1
+theme_override_constants/h_separation = 6
+theme_override_constants/v_separation = 6
+
+[node name="Notice" type="Label" parent="Recruitment/Panel/Layout"]
+unique_name_in_owner = true
+visible = false
+autowrap_mode = 3
+theme_type_variation = &"Muted"
+
+[node name="Actions" type="HBoxContainer" parent="Recruitment/Panel/Layout"]
+theme_override_constants/separation = 8
+
+[node name="Return" type="Button" parent="Recruitment/Panel/Layout/Actions"]
+unique_name_in_owner = true
+text = "Santuário"
+mouse_default_cursor_shape = 2
+
+[node name="Spacer" type="Control" parent="Recruitment/Panel/Layout/Actions"]
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="OpenAll" type="Button" parent="Recruitment/Panel/Layout/Actions"]
+unique_name_in_owner = true
+text = "Abrir todos"
+mouse_default_cursor_shape = 2
+
+[node name="Fight" type="Button" parent="Recruitment/Panel/Layout/Actions"]
+unique_name_in_owner = true
+text = "Batalhar"
+theme_type_variation = &"PrimaryButton"
+mouse_default_cursor_shape = 2
+
+[node name="Results" type="CenterContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+visible = false
+
+[node name="Panel" type="PanelContainer" parent="Results"]
+custom_minimum_size = Vector2(548, 0)
+theme_type_variation = &"FramedPanel"
+
+[node name="Surface" type="Panel" parent="Results/Panel"]
+show_behind_parent = true
+mouse_filter = 2
+theme_type_variation = &"OverlaySurface"
+
+[node name="Layout" type="VBoxContainer" parent="Results/Panel"]
+theme_override_constants/separation = 12
+
+[node name="Headline" type="Label" parent="Results/Panel/Layout"]
+unique_name_in_owner = true
+theme_type_variation = &"Heading"
+theme_override_font_sizes/font_size = 32
+
+[node name="Summary" type="Label" parent="Results/Panel/Layout"]
+unique_name_in_owner = true
+theme_override_font_sizes/font_size = 23
+
+[node name="Details" type="PanelContainer" parent="Results/Panel/Layout"]
+theme_type_variation = &"InsetPanel"
+
+[node name="Column" type="VBoxContainer" parent="Results/Panel/Layout/Details"]
+
+
+[node name="Discoveries" type="Label" parent="Results/Panel/Layout/Details/Column"]
+unique_name_in_owner = true
+autowrap_mode = 3
+
+[node name="Stats" type="Label" parent="Results/Panel/Layout/Details/Column"]
+unique_name_in_owner = true
+theme_type_variation = &"Muted"
+autowrap_mode = 3
+
+[node name="Back" type="Button" parent="Results/Panel/Layout"]
+unique_name_in_owner = true
+size_flags_horizontal = 8
+theme_type_variation = &"PrimaryButton"
+text = "Voltar ao Santuário"
+mouse_default_cursor_shape = 2

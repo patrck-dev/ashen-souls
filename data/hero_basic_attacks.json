@@ -1,0 +1,122 @@
+{
+  "knight": {
+    "id": "sword_strike",
+    "title": "Sword Strike",
+    "action": "single",
+    "damage": 1,
+    "color": "#e6ecfd"
+  },
+  "archer": {
+    "id": "arrow_shot",
+    "title": "Arrow Shot",
+    "action": "missile",
+    "damage": 1,
+    "color": "#ffe2a0"
+  },
+  "mage": {
+    "id": "magic_orb",
+    "title": "Magic Orb",
+    "action": "missile",
+    "damage": 1,
+    "color": "#a392ff"
+  },
+  "assassin": {
+    "id": "dagger_strike",
+    "title": "Dagger Strike",
+    "action": "single",
+    "damage": 1,
+    "color": "#f3a9e0"
+  },
+  "guardian": {
+    "id": "heavy_swing",
+    "title": "Heavy Swing",
+    "action": "cone",
+    "damage": 0.7,
+    "color": "#81cfff",
+    "reach": 40,
+    "angle": 80,
+    "limit": 3
+  },
+  "barbarian": {
+    "id": "axe_sweep",
+    "title": "Axe Sweep",
+    "action": "circle",
+    "damage": 0.65,
+    "color": "#ffb765",
+    "radius": 40,
+    "limit": 3
+  },
+  "cleric": {
+    "id": "holy_bolt",
+    "title": "Holy Bolt",
+    "action": "missile",
+    "damage": 1,
+    "color": "#efd291"
+  },
+  "firemage": {
+    "id": "ember_shot",
+    "title": "Ember Shot",
+    "action": "missile",
+    "damage": 0.85,
+    "color": "#ff743f",
+    "radius": 32,
+    "secondary": 0.35,
+    "limit": 2
+  },
+  "bard": {
+    "id": "sound_wave",
+    "title": "Sound Wave",
+    "action": "cone",
+    "damage": 0.65,
+    "color": "#77e4e2",
+    "reach": 90,
+    "angle": 70,
+    "limit": 2
+  },
+  "paladin": {
+    "id": "holy_cleave",
+    "title": "Holy Cleave",
+    "action": "cone",
+    "damage": 0.85,
+    "color": "#ffd35c",
+    "reach": 40,
+    "angle": 85,
+    "limit": 2
+  },
+  "lancer": {
+    "id": "spear_thrust",
+    "title": "Spear Thrust",
+    "action": "line",
+    "damage": 1,
+    "color": "#aae6ff",
+    "reach": 64,
+    "width": 16,
+    "secondary": 0.6,
+    "limit": 2
+  },
+  "druid": {
+    "id": "thorn_burst",
+    "title": "Thorn Burst",
+    "action": "target_area",
+    "damage": 0.7,
+    "color": "#a5df65",
+    "radius": 32,
+    "limit": 3
+  },
+  "necromancer": {
+    "id": "shadow_bolt",
+    "title": "Shadow Bolt",
+    "action": "missile",
+    "damage": 1,
+    "color": "#dc9fff"
+  },
+  "alchemist": {
+    "id": "volatile_flask",
+    "title": "Volatile Flask",
+    "action": "flask",
+    "damage": 0.65,
+    "color": "#c9ee6a",
+    "radius": 38,
+    "limit": 3
+  }
+}

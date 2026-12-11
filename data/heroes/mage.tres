@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="HeroConfig" format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/hero_config.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/runtime/heroes/mage.png" id="2"]
+[ext_resource type="Texture2D" path="res://assets/runtime/heroes/mage-attack.png" id="3"]
+[ext_resource type="Script" path="res://scripts/combat/hero_animation.gd" id="4"]
+[ext_resource type="Texture2D" path="res://data/heroes/mage_portrait.tres" id="5"]
+
+[sub_resource type="Resource" id="Animation"]
+script = ExtResource("4")
+sheet = ExtResource("2")
+attack_sheet = ExtResource("3")
+basic_frame = 4
+skill_apply_frame = 4
+main_pivots = PackedVector2Array(32, 62, 32, 62, 32, 62, 32, 62, 32, 62, 32, 62, 32, 62, 32, 62, 30, 63, 32, 64)
+attack_pivots = PackedVector2Array(63, 94, 63, 94, 63, 94, 63, 94)
+
+[resource]
+script = ExtResource("1")
+id = &"mage"
+texture = ExtResource("5")
+animation = SubResource("Animation")
+sprite_offset_y = -30
+tier = 1
+attack_points = 1
+attack = 1
+attack_interval = 2.0
+attack_reach = 140.0
+move_speed = 60.0
+projectile_speed = 240.0

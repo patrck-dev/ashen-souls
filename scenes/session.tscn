@@ -1,0 +1,72 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/session/game_session.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/session/session_screen.gd" id="2"]
+[ext_resource type="Resource" path="res://data/packs/tier_pool.tres" id="3"]
+[ext_resource type="Theme" path="res://data/ui/b01_iron.tres" id="12"]
+[ext_resource type="PackedScene" path="res://scenes/ui/iron_shop.tscn" id="18"]
+[ext_resource type="Script" path="res://scripts/ui/run_pause.gd" id="20"]
+
+[node name="GameSession" type="Node"]
+script = ExtResource("1")
+pack_pool = ExtResource("3")
+
+[node name="SessionUI" type="CanvasLayer" parent="."]
+layer = 5
+
+[node name="Menu" parent="SessionUI" instance=ExtResource("18")]
+
+[node name="Screen" type="Control" parent="SessionUI"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+texture_filter = 1
+theme = ExtResource("12")
+script = ExtResource("2")
+
+[node name="Pause" type="ColorRect" parent="SessionUI"]
+process_mode = 3
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.04, 0.04, 0.06, 0.8)
+theme = ExtResource("12")
+script = ExtResource("20")
+
+[node name="Center" type="CenterContainer" parent="SessionUI/Pause"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="Panel" type="PanelContainer" parent="SessionUI/Pause/Center"]
+custom_minimum_size = Vector2(260, 0)
+layout_mode = 2
+theme_type_variation = &"FramedPanel"
+
+[node name="Actions" type="VBoxContainer" parent="SessionUI/Pause/Center/Panel"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Title" type="Label" parent="SessionUI/Pause/Center/Panel/Actions"]
+layout_mode = 2
+theme_type_variation = &"Heading"
+text = "Pausa"
+horizontal_alignment = 1
+
+[node name="Resume" type="Button" parent="SessionUI/Pause/Center/Panel/Actions"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 46)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+text = "Resume"
+
+[node name="Leave" type="Button" parent="SessionUI/Pause/Center/Panel/Actions"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 46)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+text = "Sair"

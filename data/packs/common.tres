@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="PackDefinition" format=3]
+
+[ext_resource type="Script" path="res://scripts/session/pack_definition.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/runtime/ui/roguelike-rpg-pack/common.png" id="2"]
+
+[resource]
+script = ExtResource("1")
+type = 0
+display_name = "Common"
+price = 3
+initial_offers = 2
+texture = ExtResource("2")
+color = Color(0.918, 0.835, 0.675, 1)
+tier_weights = PackedFloat32Array(85, 15, 0)
+eligibility = Dictionary[StringName, int]({&"knight": 7, &"archer": 7, &"mage": 7, &"assassin": 7, &"guardian": 3, &"barbarian": 3})

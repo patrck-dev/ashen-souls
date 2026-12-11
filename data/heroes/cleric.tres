@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="HeroConfig" format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/hero_config.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/runtime/heroes/cleric.png" id="2"]
+[ext_resource type="Texture2D" path="res://assets/runtime/heroes/cleric-attack.png" id="3"]
+[ext_resource type="Script" path="res://scripts/combat/hero_animation.gd" id="4"]
+
+[sub_resource type="AtlasTexture" id="Portrait"]
+atlas = ExtResource("2")
+region = Rect2(0, 0, 64, 64)
+filter_clip = true
+
+[sub_resource type="Resource" id="Animation"]
+script = ExtResource("4")
+sheet = ExtResource("2")
+attack_sheet = ExtResource("3")
+basic_frame = 2
+main_pivots = PackedVector2Array(29, 62, 29, 62, 29, 62, 29, 62, 30, 62, 30, 62, 30, 61, 30, 61, 31, 62, 31, 64)
+attack_pivots = PackedVector2Array(62, 94, 62, 94, 62, 94, 62, 96)
+
+[resource]
+script = ExtResource("1")
+id = &"cleric"
+texture = SubResource("Portrait")
+animation = SubResource("Animation")
+sprite_offset_y = -30
+tier = 2
+reach_points = 1
+attack = 1
+attack_interval = 2.0
+attack_reach = 140.0
+move_speed = 60.0
+projectile_speed = 240.0

@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="EnemyConfig" format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/enemy_config.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/runtime/enemies/skeleton/sprite.png" id="2"]
+[ext_resource type="Script" path="res://scripts/combat/enemy_stats.gd" id="3"]
+
+[sub_resource type="Resource" id="BossStats"]
+script = ExtResource("3")
+max_hp = 20
+attack_damage = 2
+attack_reach = 48.0
+move_speed = 35.0
+
+[resource]
+script = ExtResource("1")
+knockback_scale = 0.0
+root_immune = true
+texture = ExtResource("2")
+sprite_offset_y = -28
+tint = Color(1, 0.48, 0.56, 1)
+stats = SubResource("BossStats")
+detection_radius = 180.0

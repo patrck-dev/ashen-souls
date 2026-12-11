@@ -1,0 +1,173 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/arena.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/tower.tscn" id="2"]
+[ext_resource type="Script" path="res://scripts/arena_inspection.gd" id="3"]
+[ext_resource type="Script" path="res://scripts/combat/arena_combat.gd" id="4"]
+[ext_resource type="Script" path="res://scripts/combat/enemy_config.gd" id="5"]
+[ext_resource type="Resource" path="res://data/enemies/goblin.tres" id="6"]
+[ext_resource type="Resource" path="res://data/enemies/skeleton.tres" id="7"]
+[ext_resource type="Resource" path="res://data/enemies/zombie.tres" id="8"]
+[ext_resource type="Script" path="res://scripts/combat/combat_feedback.gd" id="9"]
+[ext_resource type="Script" path="res://scripts/combat/hero_loadout.gd" id="10"]
+[ext_resource type="Resource" path="res://data/heroes/knight.tres" id="11"]
+[ext_resource type="Resource" path="res://data/heroes/mage.tres" id="12"]
+[ext_resource type="Resource" path="res://data/heroes/archer.tres" id="13"]
+[ext_resource type="Script" path="res://scripts/combat/hero_drag.gd" id="17"]
+[ext_resource type="Script" path="res://scripts/combat/run_progress.gd" id="18"]
+[ext_resource type="Script" path="res://scripts/combat/crystal_collection.gd" id="19"]
+[ext_resource type="Resource" path="res://data/crystals/drop.tres" id="25"]
+[ext_resource type="Resource" path="res://data/enemies/level_two.tres" id="20"]
+[ext_resource type="Resource" path="res://data/enemies/boss.tres" id="21"]
+[ext_resource type="Theme" path="res://data/ui/b01_iron.tres" id="22"]
+[ext_resource type="Script" path="res://scripts/ui/run_speed_button.gd" id="23"]
+[ext_resource type="Script" path="res://scripts/arena_ground.gd" id="24"]
+[ext_resource type="Script" path="res://scripts/combat/death_effects.gd" id="26"]
+
+[sub_resource type="Resource" id="Knight"]
+script = ExtResource("10")
+hero_class = ExtResource("11")
+
+[sub_resource type="Resource" id="Mage"]
+script = ExtResource("10")
+hero_class = ExtResource("12")
+
+[sub_resource type="Resource" id="Archer"]
+script = ExtResource("10")
+hero_class = ExtResource("13")
+
+[node name="Arena" type="Node2D"]
+y_sort_enabled = true
+script = ExtResource("1")
+world_bounds = Rect2(-432, -292, 1504, 944)
+hero_spawn_radii = Vector2(64, 110)
+enemy_spawn_gap = 12.0
+enemy_zone_depth = 48.0
+
+[node name="Ground" type="Node2D" parent="."]
+z_index = -1
+script = ExtResource("24")
+
+[node name="Floor" type="Polygon2D" parent="Ground"]
+color = Color(0.135, 0.14, 0.155, 1)
+polygon = PackedVector2Array(-432, -292, 1072, -292, 1072, 652, -432, 652)
+
+[node name="AshWest" type="Polygon2D" parent="Ground"]
+color = Color(0.153, 0.147, 0.155, 1)
+polygon = PackedVector2Array(-432, -225, 101, -225, 142, 12, 120, 48, 81, 51, 98, 107, 53, 155, 15, 163, 47, 207, -12, 260, -432, 242)
+
+[node name="AshEast" type="Polygon2D" parent="Ground"]
+color = Color(0.125, 0.133, 0.148, 1)
+polygon = PackedVector2Array(505, -225, 1072, -225, 1072, 435, 526, 410, 471, 281, 494, 242, 463, 212, 517, 159, 479, 117, 523, 65)
+
+[node name="AshSouth" type="Polygon2D" parent="Ground"]
+color = Color(0.149, 0.144, 0.151, 1)
+polygon = PackedVector2Array(-83, 428, 126, 329, 188, 312, 245, 340, 315, 312, 387, 335, 435, 325, 650, 562, -140, 562)
+
+[node name="FixedCamera" type="Camera2D" parent="."]
+position = Vector2(320, 180)
+
+[node name="Tower" parent="." instance=ExtResource("2")]
+position = Vector2(320, 180)
+
+[node name="Enemies" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="Heroes" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="DeathEffects" type="Node2D" parent="."]
+y_sort_enabled = true
+script = ExtResource("26")
+
+[node name="Projectiles" type="Node2D" parent="."]
+z_index = 1
+
+[node name="Progress" type="Node" parent="."]
+script = ExtResource("18")
+
+[node name="CrystalCollection" type="Node2D" parent="."]
+z_index = 2
+script = ExtResource("19")
+config = ExtResource("25")
+
+[node name="Combat" type="Node" parent="."]
+script = ExtResource("4")
+enemy_configs = Array[ExtResource("5")]([ExtResource("6"), ExtResource("7"), ExtResource("8")])
+level_two_stats = ExtResource("20")
+boss_config = ExtResource("21")
+spawn_interval = 2.1
+level_two_interval = 1.45
+starting_team = Array[ExtResource("10")]([SubResource("Knight"), SubResource("Mage"), SubResource("Archer")])
+
+[node name="HeroSpawns" type="Node2D" parent="."]
+
+[node name="NorthWest" type="Marker2D" parent="HeroSpawns"]
+position = Vector2(224, 135)
+
+[node name="SouthWest" type="Marker2D" parent="HeroSpawns"]
+position = Vector2(224, 225)
+
+[node name="NorthEast" type="Marker2D" parent="HeroSpawns"]
+position = Vector2(416, 135)
+
+[node name="SouthEast" type="Marker2D" parent="HeroSpawns"]
+position = Vector2(416, 225)
+
+[node name="South" type="Marker2D" parent="HeroSpawns"]
+position = Vector2(320, 272)
+
+[node name="HeroDrag" type="Node2D" parent="."]
+script = ExtResource("17")
+
+[node name="Preview" type="Sprite2D" parent="HeroDrag"]
+visible = false
+z_index = 2
+
+[node name="Outline" type="Line2D" parent="HeroDrag/Preview"]
+width = 1.0
+closed = true
+
+[node name="Status" type="CanvasLayer" parent="HeroDrag"]
+
+[node name="Hint" type="Label" parent="HeroDrag/Status"]
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 16.0
+offset_top = -54.0
+offset_bottom = -12.0
+mouse_filter = 2
+theme = ExtResource("22")
+theme_type_variation = &"ArenaHint"
+theme_override_font_sizes/font_size = 17
+
+[node name="Inspection" type="CanvasLayer" parent="."]
+layer = 4
+script = ExtResource("3")
+
+[node name="EnemyAIOverlay" type="Node2D" parent="."]
+visible = false
+z_index = 10
+
+[node name="CombatFeedback" type="CanvasLayer" parent="."]
+
+[node name="RunProgress" type="Control" parent="CombatFeedback"]
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -244.0
+offset_top = 12.0
+offset_right = -16.0
+offset_bottom = 88.0
+mouse_filter = 2
+theme = ExtResource("22")
+script = ExtResource("9")
+
+[node name="RunSpeed" type="HBoxContainer" parent="CombatFeedback"]
+visible = false
+offset_left = 16.0
+offset_top = 12.0
+offset_right = 204.0
+offset_bottom = 54.0
+theme = ExtResource("22")
+theme_override_constants/separation = 5
+script = ExtResource("23")

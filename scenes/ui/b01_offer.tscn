@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/b01_offer.gd" id="1"]
+
+[node name="Offer" type="PanelContainer"]
+mouse_filter = 2
+script = ExtResource("1")

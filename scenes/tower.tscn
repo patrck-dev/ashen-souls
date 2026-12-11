@@ -1,0 +1,39 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/runtime/tower/sprite.png" id="1"]
+[ext_resource type="Script" path="res://scripts/combat/tower.gd" id="2"]
+[ext_resource type="Script" path="res://scripts/combat/health.gd" id="3"]
+[ext_resource type="Script" path="res://scripts/ui/tower_health_bar.gd" id="4"]
+
+[sub_resource type="RectangleShape2D" id="Footprint"]
+size = Vector2(102, 30)
+
+[node name="Tower" type="StaticBody2D"]
+collision_mask = 0
+script = ExtResource("2")
+
+[node name="Footprint" type="CollisionShape2D" parent="."]
+shape = SubResource("Footprint")
+
+[node name="Shadow" type="Polygon2D" parent="."]
+color = Color(0.06, 0.065, 0.078, 0.55)
+polygon = PackedVector2Array(-67, 7, -52, -9, 47, -9, 66, 5, 62, 13, 48, 21, -44, 21, -64, 16)
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1")
+offset = Vector2(0, -75)
+
+[node name="ArrowOrigin" type="Marker2D" parent="."]
+position = Vector2(0, -99)
+
+[node name="CrystalCollectPoint" type="Marker2D" parent="."]
+position = Vector2(0, -5)
+
+[node name="Health" type="Node" parent="."]
+script = ExtResource("3")
+maximum = 30
+
+[node name="HealthBar" type="Node2D" parent="."]
+position = Vector2(0, -177)
+z_index = 11
+script = ExtResource("4")

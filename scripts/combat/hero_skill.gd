@@ -1,0 +1,74 @@
+class_name HeroSkill
+extends RefCounted
+
+enum Action { SINGLE, MISSILE, TWIN, CONE, CIRCLE, HEAL, ANTHEM, JUDGMENT,
+	LINE, GRASP, SUMMON, FLASK, TARGET_AREA }
+
+const CATALOG := preload("res://data/hero_skills.json")
+const BASIC_CATALOG := preload("res://data/hero_basic_attacks.json")
+static var _basics: Dictionary[StringName, HeroSkill] = {}
+static var _skills: Dictionary[StringName, HeroSkill] = {}
+
+var id: StringName
+var title: String
+var description: String
+var action: Action
+var damage := 1.0
+var cooldown := 0.0
+var radius := 0.0
+var reach := 0.0
+var width := 0.0
+var limit := 1
+var duration := 0.0
+var magnitude := 0.0
+var blessing_power := 0.15
+var secondary := 0.0
+var interval := 0.0
+var hits := 1
+var angle := 0.0
+var knockback := 0.0
+var vulnerability := 0.0
+var tick_interval := 1.0
+var color: Color
+
+
+static func for_class(class_id: StringName) -> HeroSkill:
+	return _find(class_id, CATALOG, _skills)
+
+
+static func basic_for_class(class_id: StringName) -> HeroSkill:
+	return _find(class_id, BASIC_CATALOG, _basics)
+
+
+static func _find(class_id: StringName, catalog: JSON, entries: Dictionary[StringName, HeroSkill]) -> HeroSkill:
+	if entries.is_empty():
+		for key: String in catalog.data:
+			var row: Dictionary = catalog.data[key]
+			var skill := HeroSkill.new()
+			for field: String in row:
+				if field != "color" and field != "action":
+					skill.set(field, row[field])
+			skill.action = Action[String(row.action).to_upper()]
+			skill.color = Color(row.color)
+			entries[StringName(key)] = skill
+	return entries.get(class_id)
+
+
+func type_label() -> String:
+	return "Habilidade periódica" if cooldown > 0.0 else "Ataque básico"
+
+
+func attack_reach(setup: HeroLoadout) -> float:
+	if action == Action.CIRCLE:
+		return radius
+	return setup.attack_reach * reach / setup.hero_class.attack_reach if reach > 0.0 else setup.attack_reach
+
+
+
+
+func copy() -> HeroSkill:
+	var result := HeroSkill.new()
+	for property in get_property_list():
+		if property.usage & PROPERTY_USAGE_SCRIPT_VARIABLE:
+			result.set(property.name, get(property.name))
+	return result

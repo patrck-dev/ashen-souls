@@ -1,0 +1,203 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/iron_shop.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/ui/mastery_tree.tscn" id="2"]
+[ext_resource type="Theme" path="res://data/ui/b01_iron.tres" id="3"]
+[ext_resource type="Texture2D" path="res://assets/runtime/ui/roguelike-rpg-pack/coin.png" id="4"]
+[ext_resource type="Texture2D" path="res://assets/runtime/crystal/blue.png" id="5"]
+[ext_resource type="Script" path="res://scripts/ui/hero_codex.gd" id="6"]
+
+[node name="Sanctuary" type="Control" ]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+texture_filter = 1
+theme = ExtResource("3")
+script = ExtResource("1")
+
+[node name="Ground" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0.068, 0.064, 0.062, 1)
+
+[node name="Margins" type="MarginContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="Layout" type="VBoxContainer" parent="Margins"]
+theme_override_constants/separation = 10
+
+
+[node name="Header" type="PanelContainer" parent="Margins/Layout"]
+theme_type_variation = &"InsetPanel"
+
+[node name="Bar" type="HBoxContainer" parent="Margins/Layout/Header"]
+theme_override_constants/separation = 12
+
+
+[node name="Wordmark" type="Label" parent="Margins/Layout/Header/Bar"]
+size_flags_horizontal = 3
+theme_type_variation = &"Heading"
+theme_override_font_sizes/font_size = 26
+text = "Ashen Souls"
+
+[node name="Best" type="Label" parent="Margins/Layout/Header/Bar"]
+unique_name_in_owner = true
+
+
+[node name="Options" type="MenuButton" parent="Margins/Layout/Header/Bar"]
+unique_name_in_owner = true
+text = "Opções"
+mouse_default_cursor_shape = 2
+
+[node name="Split" type="HBoxContainer" parent="Margins/Layout"]
+size_flags_vertical = 3
+theme_override_constants/separation = 12
+
+
+[node name="Shop" type="PanelContainer" parent="Margins/Layout/Split"]
+custom_minimum_size = Vector2(326, 0)
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.3
+theme_type_variation = &"FramedPanel"
+
+[node name="Body" type="VBoxContainer" parent="Margins/Layout/Split/Shop"]
+theme_override_constants/separation = 8
+
+
+[node name="Title" type="HBoxContainer" parent="Margins/Layout/Split/Shop/Body"]
+theme_override_constants/separation = 5
+
+
+[node name="Caption" type="Label" parent="Margins/Layout/Split/Shop/Body/Title"]
+size_flags_horizontal = 3
+theme_type_variation = &"Heading"
+theme_override_font_sizes/font_size = 19
+text = "Arsenal de Ferro"
+
+[node name="CoinIcon" type="TextureRect" parent="Margins/Layout/Split/Shop/Body/Title"]
+custom_minimum_size = Vector2(20, 20)
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+texture = ExtResource("4")
+
+[node name="Coins" type="Label" parent="Margins/Layout/Split/Shop/Body/Title"]
+unique_name_in_owner = true
+
+
+[node name="OfferCaption" type="Label" parent="Margins/Layout/Split/Shop/Body"]
+text = "Pacotes à venda"
+theme_type_variation = &"Muted"
+
+[node name="Market" type="ScrollContainer" parent="Margins/Layout/Split/Shop/Body"]
+horizontal_scroll_mode = 0
+
+[node name="Offers" type="GridContainer" parent="Margins/Layout/Split/Shop/Body/Market"]
+unique_name_in_owner = true
+columns = 2
+theme_override_constants/h_separation = 6
+theme_override_constants/v_separation = 6
+
+[node name="Divider" type="HSeparator" parent="Margins/Layout/Split/Shop/Body"]
+
+
+[node name="InventoryTitle" type="Label" parent="Margins/Layout/Split/Shop/Body"]
+theme_type_variation = &"Heading"
+theme_override_font_sizes/font_size = 17
+text = "Próxima batalha"
+
+[node name="InventoryCount" type="Label" parent="Margins/Layout/Split/Shop/Body"]
+unique_name_in_owner = true
+theme_type_variation = &"Muted"
+
+[node name="Satchel" type="ScrollContainer" parent="Margins/Layout/Split/Shop/Body"]
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="Inventory" type="GridContainer" parent="Margins/Layout/Split/Shop/Body/Satchel"]
+unique_name_in_owner = true
+columns = 2
+theme_override_constants/h_separation = 6
+theme_override_constants/v_separation = 6
+
+[node name="Progress" type="VBoxContainer" parent="Margins/Layout/Split"]
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.7
+theme_override_constants/separation = 8
+
+
+[node name="Tabs" type="HBoxContainer" parent="Margins/Layout/Split/Progress"]
+theme_override_constants/separation = 7
+
+
+[node name="Tree" type="Button" parent="Margins/Layout/Split/Progress/Tabs"]
+unique_name_in_owner = true
+toggle_mode = true
+text = "Maestrias"
+mouse_default_cursor_shape = 2
+
+[node name="CollectionTab" type="Button" parent="Margins/Layout/Split/Progress/Tabs"]
+unique_name_in_owner = true
+toggle_mode = true
+text = "Coleção"
+mouse_default_cursor_shape = 2
+
+[node name="Spacer" type="Control" parent="Margins/Layout/Split/Progress/Tabs"]
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="Crystal" type="TextureRect" parent="Margins/Layout/Split/Progress/Tabs"]
+custom_minimum_size = Vector2(20, 20)
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+texture = ExtResource("5")
+
+[node name="Mastery" type="Label" parent="Margins/Layout/Split/Progress/Tabs"]
+unique_name_in_owner = true
+tooltip_text = "Pontos de maestria"
+
+[node name="MasteryPage" instance=ExtResource("2") parent="Margins/Layout/Split/Progress"]
+unique_name_in_owner = true
+size_flags_vertical = 3
+
+[node name="Codex" type="PanelContainer" parent="Margins/Layout/Split/Progress"]
+unique_name_in_owner = true
+visible = false
+size_flags_vertical = 3
+theme_type_variation = &"FramedPanel"
+script = ExtResource("6")
+
+[node name="Footer" type="HBoxContainer" parent="Margins/Layout"]
+theme_override_constants/separation = 10
+
+
+[node name="SaveNotice" type="Label" parent="Margins/Layout/Footer"]
+unique_name_in_owner = true
+size_flags_horizontal = 3
+theme_type_variation = &"Muted"
+autowrap_mode = 3
+
+[node name="Begin" type="Button" parent="Margins/Layout/Footer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(192, 38)
+theme_type_variation = &"PrimaryButton"
+mouse_default_cursor_shape = 2
+text = "Ir para a arena"
+
+[node name="RestartDialog" type="ConfirmationDialog" parent="."]
+unique_name_in_owner = true
+title = "Recomeçar progresso"
+ok_button_text = "Recomeçar"
+cancel_button_text = "Cancelar"
+dialog_text = "Recomeçar apaga a coleção, as maestrias, os recordes e a reserva do perfil ativo."

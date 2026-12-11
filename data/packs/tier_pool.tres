@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="PackPool" format=3]
+
+[ext_resource type="Script" path="res://scripts/session/pack_pool.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/combat/hero_config.gd" id="2"]
+[ext_resource type="Resource" path="res://data/heroes/knight.tres" id="knight"]
+[ext_resource type="Resource" path="res://data/heroes/archer.tres" id="archer"]
+[ext_resource type="Resource" path="res://data/heroes/mage.tres" id="mage"]
+[ext_resource type="Resource" path="res://data/heroes/assassin.tres" id="assassin"]
+[ext_resource type="Resource" path="res://data/heroes/guardian.tres" id="guardian"]
+[ext_resource type="Resource" path="res://data/heroes/barbarian.tres" id="barbarian"]
+[ext_resource type="Resource" path="res://data/heroes/cleric.tres" id="cleric"]
+[ext_resource type="Resource" path="res://data/heroes/firemage.tres" id="firemage"]
+[ext_resource type="Resource" path="res://data/heroes/bard.tres" id="bard"]
+[ext_resource type="Resource" path="res://data/heroes/paladin.tres" id="paladin"]
+[ext_resource type="Resource" path="res://data/heroes/lancer.tres" id="lancer"]
+[ext_resource type="Resource" path="res://data/heroes/druid.tres" id="druid"]
+[ext_resource type="Resource" path="res://data/heroes/necromancer.tres" id="necromancer"]
+[ext_resource type="Resource" path="res://data/heroes/alchemist.tres" id="alchemist"]
+
+[resource]
+script = ExtResource("1")
+classes = Array[ExtResource("2")]([ExtResource("knight"), ExtResource("archer"), ExtResource("mage"), ExtResource("assassin"), ExtResource("guardian"), ExtResource("barbarian"), ExtResource("cleric"), ExtResource("firemage"), ExtResource("bard"), ExtResource("paladin"), ExtResource("lancer"), ExtResource("druid"), ExtResource("necromancer"), ExtResource("alchemist")])

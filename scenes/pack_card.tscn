@@ -1,0 +1,45 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/session/pack_card.gd" id="1"]
+
+[node name="PackCard" type="Button"]
+custom_minimum_size = Vector2(124, 144)
+theme_type_variation = &"PackCard"
+script = ExtResource("1")
+
+[node name="Portrait" type="TextureRect" parent="."]
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -32.0
+offset_right = 32.0
+offset_top = 7.0
+offset_bottom = 71.0
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+[node name="Heading" type="Label" parent="."]
+anchor_right = 1.0
+offset_top = 71.0
+offset_bottom = 98.0
+mouse_filter = 2
+horizontal_alignment = 1
+theme_type_variation = &"Heading"
+theme_override_font_sizes/font_size = 13
+
+[node name="Rank" type="Label" parent="."]
+anchor_right = 1.0
+offset_top = 94.0
+offset_bottom = 119.0
+mouse_filter = 2
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 15
+
+[node name="Stats" type="Label" parent="."]
+anchor_right = 1.0
+offset_top = 115.0
+offset_bottom = 139.0
+mouse_filter = 2
+horizontal_alignment = 1
+theme_type_variation = &"Muted"
+theme_override_font_sizes/font_size = 16

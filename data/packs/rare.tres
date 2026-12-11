@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="PackDefinition" format=3]
+
+[ext_resource type="Script" path="res://scripts/session/pack_definition.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/runtime/ui/roguelike-rpg-pack/rare.png" id="2"]
+
+[resource]
+script = ExtResource("1")
+type = 1
+display_name = "Rare"
+price = 5
+initial_offers = 0
+texture = ExtResource("2")
+color = Color(0.643, 0.792, 0.894, 1)
+tier_weights = PackedFloat32Array(30, 60, 10)
+eligibility = Dictionary[StringName, int]({&"knight": 6, &"archer": 6, &"mage": 6, &"assassin": 6, &"guardian": 7, &"barbarian": 7, &"cleric": 7, &"firemage": 7, &"bard": 7, &"paladin": 3, &"druid": 3})

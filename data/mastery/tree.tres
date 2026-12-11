@@ -1,0 +1,1534 @@
+[gd_resource type="Resource" script_class="MasteryCatalog" format=3]
+
+[ext_resource type="Script" path="res://scripts/session/mastery_catalog.gd" id="catalog"]
+[ext_resource type="Script" path="res://scripts/session/mastery_upgrade.gd" id="upgrade"]
+[ext_resource type="AtlasTexture" path="res://data/mastery/icons/capacity_1.tres" id="art_capacity_1"]
+[ext_resource type="AtlasTexture" path="res://data/mastery/icons/capacity_2.tres" id="art_capacity_2"]
+[ext_resource type="AtlasTexture" path="res://data/mastery/icons/capacity_3.tres" id="art_capacity_3"]
+[ext_resource type="AtlasTexture" path="res://data/mastery/icons/capacity_4.tres" id="art_capacity_4"]
+[ext_resource type="AtlasTexture" path="res://data/mastery/icons/capacity_5.tres" id="art_capacity_5"]
+[ext_resource type="AtlasTexture" path="res://data/mastery/icons/capacity_6.tres" id="art_capacity_6"]
+[ext_resource type="AtlasTexture" path="res://data/mastery/icons/capacity_7.tres" id="art_capacity_7"]
+[ext_resource type="AtlasTexture" path="res://data/mastery/icons/offer_1.tres" id="art_offer_1"]
+[ext_resource type="AtlasTexture" path="res://data/mastery/icons/offer_2.tres" id="art_offer_2"]
+[ext_resource type="AtlasTexture" path="res://data/mastery/icons/offer_3.tres" id="art_offer_3"]
+[ext_resource type="AtlasTexture" path="res://data/mastery/icons/offer_4.tres" id="art_offer_4"]
+[ext_resource type="AtlasTexture" path="res://data/mastery/icons/offer_5.tres" id="art_offer_5"]
+[ext_resource type="AtlasTexture" path="res://data/mastery/icons/offer_6.tres" id="art_offer_6"]
+[ext_resource type="AtlasTexture" path="res://data/mastery/icons/offer_7.tres" id="art_offer_7"]
+[ext_resource type="AtlasTexture" path="res://data/mastery/icons/offer_8.tres" id="art_offer_8"]
+[ext_resource type="AtlasTexture" path="res://data/mastery/icons/tower_atk.tres" id="art_tower_atk"]
+[ext_resource type="AtlasTexture" path="res://data/mastery/icons/tower_atk_spd.tres" id="art_tower_atk_spd"]
+[ext_resource type="AtlasTexture" path="res://data/mastery/icons/tower_hp.tres" id="art_tower_hp"]
+[ext_resource type="AtlasTexture" path="res://data/mastery/icons/heroes_reach.tres" id="art_heroes_reach"]
+[ext_resource type="AtlasTexture" path="res://data/mastery/icons/heroes_atk.tres" id="art_heroes_atk"]
+[ext_resource type="AtlasTexture" path="res://data/mastery/icons/heroes_move.tres" id="art_heroes_move"]
+[ext_resource type="AtlasTexture" path="res://data/mastery/icons/heroes_projectile_speed.tres" id="art_heroes_projectile_speed"]
+[ext_resource type="AtlasTexture" path="res://data/mastery/icons/heroes_hp.tres" id="art_heroes_hp"]
+[ext_resource type="AtlasTexture" path="res://data/mastery/icons/drag_1.tres" id="art_drag_1"]
+[ext_resource type="AtlasTexture" path="res://data/mastery/icons/drag_2.tres" id="art_drag_2"]
+[ext_resource type="AtlasTexture" path="res://data/mastery/icons/drag_3.tres" id="art_drag_3"]
+[ext_resource type="AtlasTexture" path="res://data/mastery/icons/drag_4.tres" id="art_drag_4"]
+[ext_resource type="AtlasTexture" path="res://data/mastery/icons/common_tier_5.tres" id="art_common_tier_5"]
+[ext_resource type="AtlasTexture" path="res://data/mastery/icons/common_tier_10.tres" id="art_common_tier_10"]
+[ext_resource type="AtlasTexture" path="res://data/mastery/icons/rare_tier_5.tres" id="art_rare_tier_5"]
+[ext_resource type="AtlasTexture" path="res://data/mastery/icons/rare_tier_10.tres" id="art_rare_tier_10"]
+[ext_resource type="AtlasTexture" path="res://data/mastery/icons/epic_tier_5.tres" id="art_epic_tier_5"]
+[ext_resource type="AtlasTexture" path="res://data/mastery/icons/epic_tier_10.tres" id="art_epic_tier_10"]
+
+[sub_resource type="Resource" id="capacity_1"]
+script = ExtResource("upgrade")
+id = &"capacity_1"
+title = "Reservas I"
+description = "+2 de capacidade e preenchimento imediato."
+group = &"shop"
+center = Vector2i(0, 0)
+icon = ExtResource("art_capacity_1")
+cost = 5
+requires = Array[StringName]([])
+effect = 1
+amount = 2
+
+[sub_resource type="Resource" id="capacity_2"]
+script = ExtResource("upgrade")
+id = &"capacity_2"
+title = "Reservas II"
+description = "+2 de capacidade e preenchimento imediato."
+group = &"shop"
+center = Vector2i(0, -96)
+icon = ExtResource("art_capacity_2")
+cost = 7
+requires = Array[StringName]([&"capacity_1"])
+effect = 1
+amount = 2
+
+[sub_resource type="Resource" id="capacity_3"]
+script = ExtResource("upgrade")
+id = &"capacity_3"
+title = "Reservas III"
+description = "+2 de capacidade e preenchimento imediato."
+group = &"shop"
+center = Vector2i(0, -192)
+icon = ExtResource("art_capacity_3")
+cost = 15
+requires = Array[StringName]([&"capacity_2"])
+effect = 1
+amount = 2
+
+[sub_resource type="Resource" id="capacity_4"]
+script = ExtResource("upgrade")
+id = &"capacity_4"
+title = "Reservas IV"
+description = "+2 de capacidade e preenchimento imediato."
+group = &"shop"
+center = Vector2i(0, -288)
+icon = ExtResource("art_capacity_4")
+cost = 20
+requires = Array[StringName]([&"capacity_3"])
+effect = 1
+amount = 2
+
+[sub_resource type="Resource" id="capacity_5"]
+script = ExtResource("upgrade")
+id = &"capacity_5"
+title = "Reservas V"
+description = "+2 de capacidade e preenchimento imediato."
+group = &"shop"
+center = Vector2i(0, -384)
+icon = ExtResource("art_capacity_5")
+cost = 25
+requires = Array[StringName]([&"capacity_4"])
+effect = 1
+amount = 2
+
+[sub_resource type="Resource" id="capacity_6"]
+script = ExtResource("upgrade")
+id = &"capacity_6"
+title = "Reservas VI"
+description = "+2 de capacidade e preenchimento imediato."
+group = &"shop"
+center = Vector2i(0, -480)
+icon = ExtResource("art_capacity_6")
+cost = 30
+requires = Array[StringName]([&"capacity_5"])
+effect = 1
+amount = 2
+
+[sub_resource type="Resource" id="capacity_7"]
+script = ExtResource("upgrade")
+id = &"capacity_7"
+title = "Reservas VII"
+description = "+3 de capacidade e preenchimento imediato."
+group = &"shop"
+center = Vector2i(0, -576)
+icon = ExtResource("art_capacity_7")
+cost = 40
+requires = Array[StringName]([&"capacity_6"])
+effect = 1
+amount = 3
+
+[sub_resource type="Resource" id="offer_1"]
+script = ExtResource("upgrade")
+id = &"offer_1"
+title = "Oferta 1 · Rare"
+description = "Adiciona uma oferta paga de Rare à loja."
+group = &"shop"
+center = Vector2i(-96, 0)
+icon = ExtResource("art_offer_1")
+cost = 5
+requires = Array[StringName]([&"capacity_1"])
+effect = 3
+amount = 1
+
+[sub_resource type="Resource" id="offer_2"]
+script = ExtResource("upgrade")
+id = &"offer_2"
+title = "Oferta 2 · Common"
+description = "Adiciona uma oferta paga de Common à loja."
+group = &"shop"
+center = Vector2i(-192, 0)
+icon = ExtResource("art_offer_2")
+cost = 8
+requires = Array[StringName]([&"offer_1"])
+effect = 2
+amount = 1
+
+[sub_resource type="Resource" id="offer_3"]
+script = ExtResource("upgrade")
+id = &"offer_3"
+title = "Oferta 3 · Rare"
+description = "Adiciona uma oferta paga de Rare à loja."
+group = &"shop"
+center = Vector2i(-288, 0)
+icon = ExtResource("art_offer_3")
+cost = 12
+requires = Array[StringName]([&"offer_2"])
+effect = 3
+amount = 1
+
+[sub_resource type="Resource" id="offer_4"]
+script = ExtResource("upgrade")
+id = &"offer_4"
+title = "Oferta 4 · Epic"
+description = "Adiciona uma oferta paga de Epic à loja."
+group = &"shop"
+center = Vector2i(-384, 0)
+icon = ExtResource("art_offer_4")
+cost = 18
+requires = Array[StringName]([&"offer_3"])
+effect = 4
+amount = 1
+
+[sub_resource type="Resource" id="offer_5"]
+script = ExtResource("upgrade")
+id = &"offer_5"
+title = "Oferta 5 · Rare"
+description = "Adiciona uma oferta paga de Rare à loja."
+group = &"shop"
+center = Vector2i(-480, 0)
+icon = ExtResource("art_offer_5")
+cost = 22
+requires = Array[StringName]([&"offer_4"])
+effect = 3
+amount = 1
+
+[sub_resource type="Resource" id="offer_6"]
+script = ExtResource("upgrade")
+id = &"offer_6"
+title = "Oferta 6 · Common"
+description = "Adiciona uma oferta paga de Common à loja."
+group = &"shop"
+center = Vector2i(-576, 0)
+icon = ExtResource("art_offer_6")
+cost = 26
+requires = Array[StringName]([&"offer_5"])
+effect = 2
+amount = 1
+
+[sub_resource type="Resource" id="offer_7"]
+script = ExtResource("upgrade")
+id = &"offer_7"
+title = "Oferta 7 · Rare"
+description = "Adiciona uma oferta paga de Rare à loja."
+group = &"shop"
+center = Vector2i(-672, 0)
+icon = ExtResource("art_offer_7")
+cost = 32
+requires = Array[StringName]([&"offer_6"])
+effect = 3
+amount = 1
+
+[sub_resource type="Resource" id="offer_8"]
+script = ExtResource("upgrade")
+id = &"offer_8"
+title = "Oferta 8 · Epic"
+description = "Adiciona uma oferta paga de Epic à loja."
+group = &"shop"
+center = Vector2i(-768, 0)
+icon = ExtResource("art_offer_8")
+cost = 38
+requires = Array[StringName]([&"offer_7"])
+effect = 4
+amount = 1
+
+[sub_resource type="Resource" id="tower_atk"]
+script = ExtResource("upgrade")
+id = &"tower_atk"
+title = "Dano da torre"
+description = "+1 de dano por disparo."
+group = &"tower"
+center = Vector2i(96, 0)
+icon = ExtResource("art_tower_atk")
+cost = 7
+requires = Array[StringName]([&"capacity_1"])
+effect = 9
+amount = 1
+
+[sub_resource type="Resource" id="tower_atk_spd"]
+script = ExtResource("upgrade")
+id = &"tower_atk_spd"
+title = "Cadência da torre"
+description = "+10% de ataques por segundo."
+group = &"tower"
+center = Vector2i(192, -96)
+icon = ExtResource("art_tower_atk_spd")
+cost = 15
+requires = Array[StringName]([&"tower_atk"])
+effect = 10
+amount = 10
+
+[sub_resource type="Resource" id="tower_hp"]
+script = ExtResource("upgrade")
+id = &"tower_hp"
+title = "Vida da torre"
+description = "+5 HP na próxima run."
+group = &"tower"
+center = Vector2i(96, -96)
+icon = ExtResource("art_tower_hp")
+cost = 5
+requires = Array[StringName]([&"tower_atk"])
+effect = 7
+amount = 5
+
+[sub_resource type="Resource" id="heroes_reach"]
+script = ExtResource("upgrade")
+id = &"heroes_reach"
+title = "Alcance dos heróis"
+description = "+10% do alcance base de todos os heróis."
+group = &"heroes"
+center = Vector2i(96, 192)
+icon = ExtResource("art_heroes_reach")
+cost = 10
+requires = Array[StringName]([&"heroes_atk"])
+effect = 11
+amount = 1
+
+[sub_resource type="Resource" id="heroes_atk"]
+script = ExtResource("upgrade")
+id = &"heroes_atk"
+title = "Dano dos heróis"
+description = "+1 de dano."
+group = &"heroes"
+center = Vector2i(0, 96)
+icon = ExtResource("art_heroes_atk")
+cost = 7
+requires = Array[StringName]([&"capacity_1"])
+effect = 12
+amount = 1
+
+[sub_resource type="Resource" id="heroes_move"]
+script = ExtResource("upgrade")
+id = &"heroes_move"
+title = "Movimento dos heróis"
+description = "+10% da velocidade base de movimento dos heróis."
+group = &"heroes"
+center = Vector2i(192, 192)
+icon = ExtResource("art_heroes_move")
+cost = 10
+requires = Array[StringName]([&"heroes_atk"])
+effect = 13
+amount = 1
+
+[sub_resource type="Resource" id="heroes_projectile_speed"]
+script = ExtResource("upgrade")
+id = &"heroes_projectile_speed"
+title = "Projéteis dos heróis"
+description = "+10% de velocidade nos projéteis dos heróis."
+group = &"heroes"
+center = Vector2i(96, 288)
+icon = ExtResource("art_heroes_projectile_speed")
+cost = 10
+requires = Array[StringName]([&"heroes_reach"])
+effect = 14
+amount = 1
+
+[sub_resource type="Resource" id="heroes_hp"]
+script = ExtResource("upgrade")
+id = &"heroes_hp"
+title = "Vida dos heróis"
+description = "+1 HP."
+group = &"heroes"
+center = Vector2i(192, 288)
+icon = ExtResource("art_heroes_hp")
+cost = 5
+requires = Array[StringName]([&"heroes_move"])
+effect = 15
+amount = 1
+
+[sub_resource type="Resource" id="drag_1"]
+script = ExtResource("upgrade")
+id = &"drag_1"
+title = "Reposicionamento 1"
+description = "−0,3 s na recarga global."
+group = &"gameplay"
+center = Vector2i(0, 192)
+icon = ExtResource("art_drag_1")
+cost = 5
+requires = Array[StringName]([&"heroes_atk"])
+effect = 6
+amount = 3
+
+[sub_resource type="Resource" id="drag_2"]
+script = ExtResource("upgrade")
+id = &"drag_2"
+title = "Reposicionamento 2"
+description = "−0,3 s na recarga global."
+group = &"gameplay"
+center = Vector2i(0, 288)
+icon = ExtResource("art_drag_2")
+cost = 10
+requires = Array[StringName]([&"drag_1"])
+effect = 6
+amount = 3
+
+[sub_resource type="Resource" id="drag_3"]
+script = ExtResource("upgrade")
+id = &"drag_3"
+title = "Reposicionamento 3"
+description = "−0,3 s na recarga global."
+group = &"gameplay"
+center = Vector2i(0, 384)
+icon = ExtResource("art_drag_3")
+cost = 15
+requires = Array[StringName]([&"drag_2"])
+effect = 6
+amount = 3
+
+[sub_resource type="Resource" id="drag_4"]
+script = ExtResource("upgrade")
+id = &"drag_4"
+title = "Reposicionamento 4"
+description = "−0,3 s na recarga global."
+group = &"gameplay"
+center = Vector2i(0, 480)
+icon = ExtResource("art_drag_4")
+cost = 20
+requires = Array[StringName]([&"drag_3"])
+effect = 6
+amount = 3
+
+[sub_resource type="Resource" id="common_tier_5"]
+script = ExtResource("upgrade")
+id = &"common_tier_5"
+title = "Common · sorte de tier +5"
+description = "+5 pontos percentuais no maior tier elegível."
+group = &"packs"
+center = Vector2i(-96, -96)
+icon = ExtResource("art_common_tier_5")
+cost = 10
+requires = Array[StringName]([&"offer_1"])
+effect = 16
+amount = 5
+
+[sub_resource type="Resource" id="common_tier_10"]
+script = ExtResource("upgrade")
+id = &"common_tier_10"
+title = "Common · sorte de tier +10"
+description = "+10 pontos percentuais no maior tier elegível."
+group = &"packs"
+center = Vector2i(-96, -192)
+icon = ExtResource("art_common_tier_10")
+cost = 20
+requires = Array[StringName]([&"common_tier_5"])
+effect = 16
+amount = 10
+
+[sub_resource type="Resource" id="rare_tier_5"]
+script = ExtResource("upgrade")
+id = &"rare_tier_5"
+title = "Rare · sorte de tier +5"
+description = "+5 pontos percentuais no maior tier elegível."
+group = &"packs"
+center = Vector2i(-96, 96)
+icon = ExtResource("art_rare_tier_5")
+cost = 10
+requires = Array[StringName]([&"offer_1"])
+effect = 17
+amount = 5
+
+[sub_resource type="Resource" id="rare_tier_10"]
+script = ExtResource("upgrade")
+id = &"rare_tier_10"
+title = "Rare · sorte de tier +10"
+description = "+10 pontos percentuais no maior tier elegível."
+group = &"packs"
+center = Vector2i(-96, 192)
+icon = ExtResource("art_rare_tier_10")
+cost = 20
+requires = Array[StringName]([&"rare_tier_5"])
+effect = 17
+amount = 10
+
+[sub_resource type="Resource" id="epic_tier_5"]
+script = ExtResource("upgrade")
+id = &"epic_tier_5"
+title = "Epic · sorte de tier +5"
+description = "+5 pontos percentuais no maior tier elegível."
+group = &"packs"
+center = Vector2i(-384, -96)
+icon = ExtResource("art_epic_tier_5")
+cost = 10
+requires = Array[StringName]([&"offer_4"])
+effect = 18
+amount = 5
+
+[sub_resource type="Resource" id="epic_tier_10"]
+script = ExtResource("upgrade")
+id = &"epic_tier_10"
+title = "Epic · sorte de tier +10"
+description = "+10 pontos percentuais no maior tier elegível."
+group = &"packs"
+center = Vector2i(-384, -192)
+icon = ExtResource("art_epic_tier_10")
+cost = 20
+requires = Array[StringName]([&"epic_tier_5"])
+effect = 18
+amount = 10
+
+[sub_resource type="Resource" id="hero_knight_iron_constitution"]
+script = ExtResource("upgrade")
+id = &"hero.knight.iron_constitution"
+title = "Iron Constitution"
+description = "Knight · HP máximo +1"
+group = &"heroes"
+center = Vector2i(336, 192)
+icon = ExtResource("art_heroes_hp")
+cost = 8
+requires = Array[StringName]([&"heroes_atk"])
+effect = 19
+hero_id = &"knight"
+hero_tier = 1
+hero_order = 1
+target = 0
+parameter = &"max_hp"
+operation = 0
+value = 1
+
+[sub_resource type="Resource" id="hero_knight_sword_mastery"]
+script = ExtResource("upgrade")
+id = &"hero.knight.sword_mastery"
+title = "Sword Mastery"
+description = "Knight · Frequência de ataque básico +10%"
+group = &"heroes"
+center = Vector2i(336, 288)
+icon = ExtResource("art_tower_atk_spd")
+cost = 12
+requires = Array[StringName]([&"hero.knight.iron_constitution"])
+effect = 19
+hero_id = &"knight"
+hero_tier = 1
+hero_order = 2
+target = 0
+parameter = &"attack_interval"
+operation = 1
+value = 0.9090909090909091
+
+[sub_resource type="Resource" id="hero_knight_wide_slash"]
+script = ExtResource("upgrade")
+id = &"hero.knight.wide_slash"
+title = "Wide Slash"
+description = "Knight · Raio do cone de Sword Slash ×1,15"
+group = &"heroes"
+center = Vector2i(336, 384)
+icon = ExtResource("art_heroes_reach")
+cost = 20
+requires = Array[StringName]([&"hero.knight.sword_mastery"])
+effect = 19
+hero_id = &"knight"
+hero_tier = 1
+hero_order = 3
+target = 2
+parameter = &"reach"
+operation = 1
+value = 1.15
+
+[sub_resource type="Resource" id="hero_knight_cleave_mastery"]
+script = ExtResource("upgrade")
+id = &"hero.knight.cleave_mastery"
+title = "Cleave Mastery"
+description = "Knight · Sword Slash: limite 3 → 4 alvos"
+group = &"heroes"
+center = Vector2i(336, 480)
+icon = ExtResource("art_heroes_atk")
+cost = 28
+requires = Array[StringName]([&"hero.knight.wide_slash"])
+effect = 19
+hero_id = &"knight"
+hero_tier = 1
+hero_order = 4
+target = 2
+parameter = &"limit"
+operation = 2
+value = 4
+
+[sub_resource type="Resource" id="hero_archer_eagle_eye"]
+script = ExtResource("upgrade")
+id = &"hero.archer.eagle_eye"
+title = "Eagle Eye"
+description = "Archer · Alcance de ataque básico e de lançamento da skill ×1,10"
+group = &"heroes"
+center = Vector2i(432, 192)
+icon = ExtResource("art_heroes_reach")
+cost = 10
+requires = Array[StringName]([&"heroes_atk"])
+effect = 19
+hero_id = &"archer"
+hero_tier = 1
+hero_order = 1
+target = 0
+parameter = &"attack_reach"
+operation = 1
+value = 1.10
+
+[sub_resource type="Resource" id="hero_archer_swift_arrows"]
+script = ExtResource("upgrade")
+id = &"hero.archer.swift_arrows"
+title = "Swift Arrows"
+description = "Archer · Velocidade dos projéteis básico e skill ×1,20"
+group = &"heroes"
+center = Vector2i(432, 288)
+icon = ExtResource("art_heroes_projectile_speed")
+cost = 10
+requires = Array[StringName]([&"hero.archer.eagle_eye"])
+effect = 19
+hero_id = &"archer"
+hero_tier = 1
+hero_order = 2
+target = 0
+parameter = &"projectile_speed"
+operation = 1
+value = 1.20
+
+[sub_resource type="Resource" id="hero_archer_rapid_fire"]
+script = ExtResource("upgrade")
+id = &"hero.archer.rapid_fire"
+title = "Rapid Fire"
+description = "Archer · Frequência de ataque básico +10%"
+group = &"heroes"
+center = Vector2i(432, 384)
+icon = ExtResource("art_tower_atk_spd")
+cost = 16
+requires = Array[StringName]([&"hero.archer.swift_arrows"])
+effect = 19
+hero_id = &"archer"
+hero_tier = 1
+hero_order = 3
+target = 0
+parameter = &"attack_interval"
+operation = 1
+value = 0.9090909090909091
+
+[sub_resource type="Resource" id="hero_archer_deadly_precision"]
+script = ExtResource("upgrade")
+id = &"hero.archer.deadly_precision"
+title = "Deadly Precision"
+description = "Archer · Precise Shot: multiplicador 2,00 → 2,25"
+group = &"heroes"
+center = Vector2i(432, 480)
+icon = ExtResource("art_heroes_atk")
+cost = 26
+requires = Array[StringName]([&"hero.archer.rapid_fire"])
+effect = 19
+hero_id = &"archer"
+hero_tier = 1
+hero_order = 4
+target = 2
+parameter = &"damage"
+operation = 2
+value = 2.25
+
+[sub_resource type="Resource" id="hero_mage_arcane_knowledge"]
+script = ExtResource("upgrade")
+id = &"hero.mage.arcane_knowledge"
+title = "Arcane Knowledge"
+description = "Mage · ATK +10%"
+group = &"heroes"
+center = Vector2i(528, 192)
+icon = ExtResource("art_heroes_atk")
+cost = 10
+requires = Array[StringName]([&"heroes_atk"])
+effect = 19
+hero_id = &"mage"
+hero_tier = 1
+hero_order = 1
+target = 0
+parameter = &"attack_damage"
+operation = 1
+value = 1.10
+
+[sub_resource type="Resource" id="hero_mage_mana_flow"]
+script = ExtResource("upgrade")
+id = &"hero.mage.mana_flow"
+title = "Mana Flow"
+description = "Mage · Velocidade dos projéteis básico e skill ×1,15"
+group = &"heroes"
+center = Vector2i(528, 288)
+icon = ExtResource("art_heroes_projectile_speed")
+cost = 12
+requires = Array[StringName]([&"hero.mage.arcane_knowledge"])
+effect = 19
+hero_id = &"mage"
+hero_tier = 1
+hero_order = 2
+target = 0
+parameter = &"projectile_speed"
+operation = 1
+value = 1.15
+
+[sub_resource type="Resource" id="hero_mage_lingering_magic"]
+script = ExtResource("upgrade")
+id = &"hero.mage.lingering_magic"
+title = "Lingering Magic"
+description = "Mage · Lentidão de Arcane Bolt: duração 3 → 3,5 s"
+group = &"heroes"
+center = Vector2i(528, 384)
+icon = ExtResource("art_drag_1")
+cost = 18
+requires = Array[StringName]([&"hero.mage.mana_flow"])
+effect = 19
+hero_id = &"mage"
+hero_tier = 1
+hero_order = 3
+target = 2
+parameter = &"duration"
+operation = 2
+value = 3.5
+
+[sub_resource type="Resource" id="hero_mage_arcane_empowerment"]
+script = ExtResource("upgrade")
+id = &"hero.mage.arcane_empowerment"
+title = "Arcane Empowerment"
+description = "Mage · Arcane Bolt: multiplicador 1,50 → 1,70"
+group = &"heroes"
+center = Vector2i(528, 480)
+icon = ExtResource("art_heroes_atk")
+cost = 25
+requires = Array[StringName]([&"hero.mage.lingering_magic"])
+effect = 19
+hero_id = &"mage"
+hero_tier = 1
+hero_order = 4
+target = 2
+parameter = &"damage"
+operation = 2
+value = 1.70
+
+[sub_resource type="Resource" id="hero_assassin_shadow_step"]
+script = ExtResource("upgrade")
+id = &"hero.assassin.shadow_step"
+title = "Shadow Step"
+description = "Assassin · MOVE SPD +12%"
+group = &"heroes"
+center = Vector2i(624, 192)
+icon = ExtResource("art_heroes_move")
+cost = 8
+requires = Array[StringName]([&"heroes_atk"])
+effect = 19
+hero_id = &"assassin"
+hero_tier = 1
+hero_order = 1
+target = 0
+parameter = &"move_speed"
+operation = 1
+value = 1.12
+
+[sub_resource type="Resource" id="hero_assassin_quick_hands"]
+script = ExtResource("upgrade")
+id = &"hero.assassin.quick_hands"
+title = "Quick Hands"
+description = "Assassin · Frequência de ataque básico +10%"
+group = &"heroes"
+center = Vector2i(624, 288)
+icon = ExtResource("art_tower_atk_spd")
+cost = 14
+requires = Array[StringName]([&"hero.assassin.shadow_step"])
+effect = 19
+hero_id = &"assassin"
+hero_tier = 1
+hero_order = 2
+target = 0
+parameter = &"attack_interval"
+operation = 1
+value = 0.9090909090909091
+
+[sub_resource type="Resource" id="hero_assassin_sharpened_daggers"]
+script = ExtResource("upgrade")
+id = &"hero.assassin.sharpened_daggers"
+title = "Sharpened Daggers"
+description = "Assassin · Twin Strike: cada hit 1,00 → 1,15 × ATK"
+group = &"heroes"
+center = Vector2i(624, 384)
+icon = ExtResource("art_heroes_atk")
+cost = 20
+requires = Array[StringName]([&"hero.assassin.quick_hands"])
+effect = 19
+hero_id = &"assassin"
+hero_tier = 1
+hero_order = 3
+target = 2
+parameter = &"damage"
+operation = 2
+value = 1.15
+
+[sub_resource type="Resource" id="hero_assassin_relentless_assassin"]
+script = ExtResource("upgrade")
+id = &"hero.assassin.relentless_assassin"
+title = "Relentless Assassin"
+description = "Assassin · Skill CDR +5 p.p.; 4 → 3,8 s sem outros CDR"
+group = &"heroes"
+center = Vector2i(624, 480)
+icon = ExtResource("art_drag_1")
+cost = 28
+requires = Array[StringName]([&"hero.assassin.sharpened_daggers"])
+effect = 19
+hero_id = &"assassin"
+hero_tier = 1
+hero_order = 4
+target = 0
+parameter = &"mastery_cdr"
+operation = 0
+value = 0.05
+
+[sub_resource type="Resource" id="hero_guardian_heavy_armor"]
+script = ExtResource("upgrade")
+id = &"hero.guardian.heavy_armor"
+title = "Heavy Armor"
+description = "Guardian · HP máximo +2"
+group = &"heroes"
+center = Vector2i(816, 192)
+icon = ExtResource("art_heroes_hp")
+cost = 16
+requires = Array[StringName]([&"heroes_atk"])
+effect = 19
+hero_id = &"guardian"
+hero_tier = 2
+hero_order = 1
+target = 0
+parameter = &"max_hp"
+operation = 0
+value = 2
+
+[sub_resource type="Resource" id="hero_guardian_heavy_impact"]
+script = ExtResource("upgrade")
+id = &"hero.guardian.heavy_impact"
+title = "Heavy Impact"
+description = "Guardian · Heavy Swing: 0,70 → 0,80 × ATK/alvo"
+group = &"heroes"
+center = Vector2i(816, 288)
+icon = ExtResource("art_heroes_atk")
+cost = 22
+requires = Array[StringName]([&"hero.guardian.heavy_armor"])
+effect = 19
+hero_id = &"guardian"
+hero_tier = 2
+hero_order = 2
+target = 1
+parameter = &"damage"
+operation = 2
+value = 0.8
+
+[sub_resource type="Resource" id="hero_guardian_shield_expansion"]
+script = ExtResource("upgrade")
+id = &"hero.guardian.shield_expansion"
+title = "Shield Expansion"
+description = "Guardian · Raio de Shield Bash: 1,2 M → 1,4 M"
+group = &"heroes"
+center = Vector2i(816, 384)
+icon = ExtResource("art_heroes_reach")
+cost = 32
+requires = Array[StringName]([&"hero.guardian.heavy_impact"])
+effect = 19
+hero_id = &"guardian"
+hero_tier = 2
+hero_order = 3
+target = 2
+parameter = &"reach"
+operation = 2
+value = 56
+
+[sub_resource type="Resource" id="hero_guardian_reinforced_shield"]
+script = ExtResource("upgrade")
+id = &"hero.guardian.reinforced_shield"
+title = "Reinforced Shield"
+description = "Guardian · Knockback de Shield Bash: 0,6 M → 0,75 M"
+group = &"heroes"
+center = Vector2i(816, 480)
+icon = ExtResource("art_tower_hp")
+cost = 40
+requires = Array[StringName]([&"hero.guardian.shield_expansion"])
+effect = 19
+hero_id = &"guardian"
+hero_tier = 2
+hero_order = 4
+target = 2
+parameter = &"knockback"
+operation = 2
+value = 30
+
+[sub_resource type="Resource" id="hero_barbarian_brute_strength"]
+script = ExtResource("upgrade")
+id = &"hero.barbarian.brute_strength"
+title = "Brute Strength"
+description = "Barbarian · ATK +10%"
+group = &"heroes"
+center = Vector2i(912, 192)
+icon = ExtResource("art_heroes_atk")
+cost = 18
+requires = Array[StringName]([&"heroes_atk"])
+effect = 19
+hero_id = &"barbarian"
+hero_tier = 2
+hero_order = 1
+target = 0
+parameter = &"attack_damage"
+operation = 1
+value = 1.10
+
+[sub_resource type="Resource" id="hero_barbarian_blood_rush"]
+script = ExtResource("upgrade")
+id = &"hero.barbarian.blood_rush"
+title = "Blood Rush"
+description = "Barbarian · MOVE SPD +10%"
+group = &"heroes"
+center = Vector2i(912, 288)
+icon = ExtResource("art_heroes_move")
+cost = 22
+requires = Array[StringName]([&"hero.barbarian.brute_strength"])
+effect = 19
+hero_id = &"barbarian"
+hero_tier = 2
+hero_order = 2
+target = 0
+parameter = &"move_speed"
+operation = 1
+value = 1.10
+
+[sub_resource type="Resource" id="hero_barbarian_expanded_whirlwind"]
+script = ExtResource("upgrade")
+id = &"hero.barbarian.expanded_whirlwind"
+title = "Expanded Whirlwind"
+description = "Barbarian · Raio de Whirlwind: 1,25 M → 1,5 M"
+group = &"heroes"
+center = Vector2i(912, 384)
+icon = ExtResource("art_heroes_reach")
+cost = 36
+requires = Array[StringName]([&"hero.barbarian.blood_rush"])
+effect = 19
+hero_id = &"barbarian"
+hero_tier = 2
+hero_order = 3
+target = 2
+parameter = &"radius"
+operation = 2
+value = 60
+
+[sub_resource type="Resource" id="hero_barbarian_furious_cleave"]
+script = ExtResource("upgrade")
+id = &"hero.barbarian.furious_cleave"
+title = "Furious Cleave"
+description = "Barbarian · Whirlwind: limite 5 → 6 alvos"
+group = &"heroes"
+center = Vector2i(912, 480)
+icon = ExtResource("art_heroes_atk")
+cost = 48
+requires = Array[StringName]([&"hero.barbarian.expanded_whirlwind"])
+effect = 19
+hero_id = &"barbarian"
+hero_tier = 2
+hero_order = 4
+target = 2
+parameter = &"limit"
+operation = 2
+value = 6
+
+[sub_resource type="Resource" id="hero_cleric_sacred_protection"]
+script = ExtResource("upgrade")
+id = &"hero.cleric.sacred_protection"
+title = "Sacred Protection"
+description = "Cleric · HP máximo +1"
+group = &"heroes"
+center = Vector2i(1008, 192)
+icon = ExtResource("art_heroes_hp")
+cost = 15
+requires = Array[StringName]([&"heroes_atk"])
+effect = 19
+hero_id = &"cleric"
+hero_tier = 2
+hero_order = 1
+target = 0
+parameter = &"max_hp"
+operation = 0
+value = 1
+
+[sub_resource type="Resource" id="hero_cleric_greater_blessing"]
+script = ExtResource("upgrade")
+id = &"hero.cleric.greater_blessing"
+title = "Greater Blessing"
+description = "Cleric · Cura: 15% → 18% do HP máximo do receptor"
+group = &"heroes"
+center = Vector2i(1008, 288)
+icon = ExtResource("art_heroes_atk")
+cost = 30
+requires = Array[StringName]([&"hero.cleric.sacred_protection"])
+effect = 19
+hero_id = &"cleric"
+hero_tier = 2
+hero_order = 2
+target = 2
+parameter = &"magnitude"
+operation = 2
+value = 0.18
+
+[sub_resource type="Resource" id="hero_cleric_divine_reach"]
+script = ExtResource("upgrade")
+id = &"hero.cleric.divine_reach"
+title = "Divine Reach"
+description = "Cleric · Raio de Divine Blessing: 3 M → 3,6 M"
+group = &"heroes"
+center = Vector2i(1008, 384)
+icon = ExtResource("art_heroes_reach")
+cost = 42
+requires = Array[StringName]([&"hero.cleric.greater_blessing"])
+effect = 19
+hero_id = &"cleric"
+hero_tier = 2
+hero_order = 3
+target = 2
+parameter = &"radius"
+operation = 2
+value = 144
+
+[sub_resource type="Resource" id="hero_cleric_holy_empowerment"]
+script = ExtResource("upgrade")
+id = &"hero.cleric.holy_empowerment"
+title = "Holy Empowerment"
+description = "Cleric · Buff ATK: +15% → +18%"
+group = &"heroes"
+center = Vector2i(1008, 480)
+icon = ExtResource("art_heroes_atk")
+cost = 55
+requires = Array[StringName]([&"hero.cleric.divine_reach"])
+effect = 19
+hero_id = &"cleric"
+hero_tier = 2
+hero_order = 4
+target = 2
+parameter = &"blessing_power"
+operation = 2
+value = 0.18
+
+[sub_resource type="Resource" id="hero_firemage_flame_mastery"]
+script = ExtResource("upgrade")
+id = &"hero.firemage.flame_mastery"
+title = "Flame Mastery"
+description = "Firemage · ATK +10%"
+group = &"heroes"
+center = Vector2i(1104, 192)
+icon = ExtResource("art_heroes_atk")
+cost = 20
+requires = Array[StringName]([&"heroes_atk"])
+effect = 19
+hero_id = &"firemage"
+hero_tier = 2
+hero_order = 1
+target = 0
+parameter = &"attack_damage"
+operation = 1
+value = 1.10
+
+[sub_resource type="Resource" id="hero_firemage_burning_embers"]
+script = ExtResource("upgrade")
+id = &"hero.firemage.burning_embers"
+title = "Burning Embers"
+description = "Firemage · Ember Shot: dano secundário 0,35 → 0,45 × ATK"
+group = &"heroes"
+center = Vector2i(1104, 288)
+icon = ExtResource("art_heroes_atk")
+cost = 28
+requires = Array[StringName]([&"hero.firemage.flame_mastery"])
+effect = 19
+hero_id = &"firemage"
+hero_tier = 2
+hero_order = 2
+target = 1
+parameter = &"secondary"
+operation = 2
+value = 0.45
+
+[sub_resource type="Resource" id="hero_firemage_greater_explosion"]
+script = ExtResource("upgrade")
+id = &"hero.firemage.greater_explosion"
+title = "Greater Explosion"
+description = "Firemage · Raio de Fireball: 1,5 M → 1,8 M"
+group = &"heroes"
+center = Vector2i(1104, 384)
+icon = ExtResource("art_heroes_reach")
+cost = 40
+requires = Array[StringName]([&"hero.firemage.burning_embers"])
+effect = 19
+hero_id = &"firemage"
+hero_tier = 2
+hero_order = 3
+target = 2
+parameter = &"radius"
+operation = 2
+value = 72
+
+[sub_resource type="Resource" id="hero_firemage_infernal_blast"]
+script = ExtResource("upgrade")
+id = &"hero.firemage.infernal_blast"
+title = "Infernal Blast"
+description = "Firemage · Fireball: dano secundário 0,60 → 0,70 × ATK"
+group = &"heroes"
+center = Vector2i(1104, 480)
+icon = ExtResource("art_heroes_atk")
+cost = 50
+requires = Array[StringName]([&"hero.firemage.greater_explosion"])
+effect = 19
+hero_id = &"firemage"
+hero_tier = 2
+hero_order = 4
+target = 2
+parameter = &"secondary"
+operation = 2
+value = 0.70
+
+[sub_resource type="Resource" id="hero_bard_resonance"]
+script = ExtResource("upgrade")
+id = &"hero.bard.resonance"
+title = "Resonance"
+description = "Bard · Sound Wave: limite 2 → 3 alvos"
+group = &"heroes"
+center = Vector2i(1200, 192)
+icon = ExtResource("art_heroes_atk")
+cost = 20
+requires = Array[StringName]([&"heroes_atk"])
+effect = 19
+hero_id = &"bard"
+hero_tier = 2
+hero_order = 1
+target = 1
+parameter = &"limit"
+operation = 2
+value = 3
+
+[sub_resource type="Resource" id="hero_bard_echoing_anthem"]
+script = ExtResource("upgrade")
+id = &"hero.bard.echoing_anthem"
+title = "Echoing Anthem"
+description = "Bard · Raio de War Anthem: 3 M → 3,45 M"
+group = &"heroes"
+center = Vector2i(1200, 288)
+icon = ExtResource("art_heroes_reach")
+cost = 32
+requires = Array[StringName]([&"hero.bard.resonance"])
+effect = 19
+hero_id = &"bard"
+hero_tier = 2
+hero_order = 2
+target = 2
+parameter = &"radius"
+operation = 2
+value = 138
+
+[sub_resource type="Resource" id="hero_bard_lasting_melody"]
+script = ExtResource("upgrade")
+id = &"hero.bard.lasting_melody"
+title = "Lasting Melody"
+description = "Bard · Duração do buff: 5 → 5,5 s"
+group = &"heroes"
+center = Vector2i(1200, 384)
+icon = ExtResource("art_drag_1")
+cost = 44
+requires = Array[StringName]([&"hero.bard.echoing_anthem"])
+effect = 19
+hero_id = &"bard"
+hero_tier = 2
+hero_order = 3
+target = 2
+parameter = &"duration"
+operation = 2
+value = 5.5
+
+[sub_resource type="Resource" id="hero_bard_song_of_war"]
+script = ExtResource("upgrade")
+id = &"hero.bard.song_of_war"
+title = "Song of War"
+description = "Bard · Buff de frequência básica: +25% → +30%"
+group = &"heroes"
+center = Vector2i(1200, 480)
+icon = ExtResource("art_heroes_atk")
+cost = 60
+requires = Array[StringName]([&"hero.bard.lasting_melody"])
+effect = 19
+hero_id = &"bard"
+hero_tier = 2
+hero_order = 4
+target = 2
+parameter = &"magnitude"
+operation = 2
+value = 0.30
+
+[sub_resource type="Resource" id="hero_paladin_divine_armor"]
+script = ExtResource("upgrade")
+id = &"hero.paladin.divine_armor"
+title = "Divine Armor"
+description = "Paladin · HP máximo +2"
+group = &"heroes"
+center = Vector2i(1392, 192)
+icon = ExtResource("art_heroes_hp")
+cost = 25
+requires = Array[StringName]([&"heroes_atk"])
+effect = 19
+hero_id = &"paladin"
+hero_tier = 3
+hero_order = 1
+target = 0
+parameter = &"max_hp"
+operation = 0
+value = 2
+
+[sub_resource type="Resource" id="hero_paladin_sacred_blade"]
+script = ExtResource("upgrade")
+id = &"hero.paladin.sacred_blade"
+title = "Sacred Blade"
+description = "Paladin · Holy Cleave: 0,85 → 0,95 × ATK/alvo"
+group = &"heroes"
+center = Vector2i(1392, 288)
+icon = ExtResource("art_heroes_atk")
+cost = 36
+requires = Array[StringName]([&"hero.paladin.divine_armor"])
+effect = 19
+hero_id = &"paladin"
+hero_tier = 3
+hero_order = 2
+target = 1
+parameter = &"damage"
+operation = 2
+value = 0.95
+
+[sub_resource type="Resource" id="hero_paladin_radiant_judgment"]
+script = ExtResource("upgrade")
+id = &"hero.paladin.radiant_judgment"
+title = "Radiant Judgment"
+description = "Paladin · Raio de Divine Judgment: 2 M → 2,3 M"
+group = &"heroes"
+center = Vector2i(1392, 384)
+icon = ExtResource("art_heroes_reach")
+cost = 52
+requires = Array[StringName]([&"hero.paladin.sacred_blade"])
+effect = 19
+hero_id = &"paladin"
+hero_tier = 3
+hero_order = 3
+target = 2
+parameter = &"radius"
+operation = 2
+value = 92
+
+[sub_resource type="Resource" id="hero_paladin_divine_aegis"]
+script = ExtResource("upgrade")
+id = &"hero.paladin.divine_aegis"
+title = "Divine Aegis"
+description = "Paladin · Escudo: 20% → 25% do HP máximo do receptor"
+group = &"heroes"
+center = Vector2i(1392, 480)
+icon = ExtResource("art_heroes_atk")
+cost = 75
+requires = Array[StringName]([&"hero.paladin.radiant_judgment"])
+effect = 19
+hero_id = &"paladin"
+hero_tier = 3
+hero_order = 4
+target = 2
+parameter = &"magnitude"
+operation = 2
+value = 0.25
+
+[sub_resource type="Resource" id="hero_lancer_swift_advance"]
+script = ExtResource("upgrade")
+id = &"hero.lancer.swift_advance"
+title = "Swift Advance"
+description = "Lancer · MOVE SPD +10%"
+group = &"heroes"
+center = Vector2i(1488, 192)
+icon = ExtResource("art_heroes_move")
+cost = 25
+requires = Array[StringName]([&"heroes_atk"])
+effect = 19
+hero_id = &"lancer"
+hero_tier = 3
+hero_order = 1
+target = 0
+parameter = &"move_speed"
+operation = 1
+value = 1.10
+
+[sub_resource type="Resource" id="hero_lancer_piercing_spear"]
+script = ExtResource("upgrade")
+id = &"hero.lancer.piercing_spear"
+title = "Piercing Spear"
+description = "Lancer · Spear Thrust: segundo alvo 0,60 → 0,75 × ATK"
+group = &"heroes"
+center = Vector2i(1488, 288)
+icon = ExtResource("art_heroes_atk")
+cost = 36
+requires = Array[StringName]([&"hero.lancer.swift_advance"])
+effect = 19
+hero_id = &"lancer"
+hero_tier = 3
+hero_order = 2
+target = 1
+parameter = &"secondary"
+operation = 2
+value = 0.75
+
+[sub_resource type="Resource" id="hero_lancer_wide_thrust"]
+script = ExtResource("upgrade")
+id = &"hero.lancer.wide_thrust"
+title = "Wide Thrust"
+description = "Lancer · Largura total de Piercing Lance: 0,6 M → 0,75 M"
+group = &"heroes"
+center = Vector2i(1488, 384)
+icon = ExtResource("art_heroes_reach")
+cost = 50
+requires = Array[StringName]([&"hero.lancer.piercing_spear"])
+effect = 19
+hero_id = &"lancer"
+hero_tier = 3
+hero_order = 3
+target = 2
+parameter = &"width"
+operation = 2
+value = 30
+
+[sub_resource type="Resource" id="hero_lancer_lance_mastery"]
+script = ExtResource("upgrade")
+id = &"hero.lancer.lance_mastery"
+title = "Lance Mastery"
+description = "Lancer · Piercing Lance: 1,25 → 1,40 × ATK/alvo"
+group = &"heroes"
+center = Vector2i(1488, 480)
+icon = ExtResource("art_heroes_atk")
+cost = 65
+requires = Array[StringName]([&"hero.lancer.wide_thrust"])
+effect = 19
+hero_id = &"lancer"
+hero_tier = 3
+hero_order = 4
+target = 2
+parameter = &"damage"
+operation = 2
+value = 1.40
+
+[sub_resource type="Resource" id="hero_druid_natural_vitality"]
+script = ExtResource("upgrade")
+id = &"hero.druid.natural_vitality"
+title = "Natural Vitality"
+description = "Druid · HP máximo +2"
+group = &"heroes"
+center = Vector2i(1584, 192)
+icon = ExtResource("art_heroes_hp")
+cost = 25
+requires = Array[StringName]([&"heroes_atk"])
+effect = 19
+hero_id = &"druid"
+hero_tier = 3
+hero_order = 1
+target = 0
+parameter = &"max_hp"
+operation = 0
+value = 2
+
+[sub_resource type="Resource" id="hero_druid_thorn_expansion"]
+script = ExtResource("upgrade")
+id = &"hero.druid.thorn_expansion"
+title = "Thorn Expansion"
+description = "Druid · Raio de Thorn Burst ×1,15"
+group = &"heroes"
+center = Vector2i(1584, 288)
+icon = ExtResource("art_heroes_reach")
+cost = 38
+requires = Array[StringName]([&"hero.druid.natural_vitality"])
+effect = 19
+hero_id = &"druid"
+hero_tier = 3
+hero_order = 2
+target = 1
+parameter = &"radius"
+operation = 1
+value = 1.15
+
+[sub_resource type="Resource" id="hero_druid_grasp_of_nature"]
+script = ExtResource("upgrade")
+id = &"hero.druid.grasp_of_nature"
+title = "Grasp of Nature"
+description = "Druid · Raio de Nature's Grasp: 2 M → 2,3 M"
+group = &"heroes"
+center = Vector2i(1584, 384)
+icon = ExtResource("art_heroes_reach")
+cost = 55
+requires = Array[StringName]([&"hero.druid.thorn_expansion"])
+effect = 19
+hero_id = &"druid"
+hero_tier = 3
+hero_order = 3
+target = 2
+parameter = &"radius"
+operation = 2
+value = 92
+
+[sub_resource type="Resource" id="hero_druid_ancient_roots"]
+script = ExtResource("upgrade")
+id = &"hero.druid.ancient_roots"
+title = "Ancient Roots"
+description = "Druid · Nature's Grasp: cada tick 0,50 → 0,60 × ATK"
+group = &"heroes"
+center = Vector2i(1584, 480)
+icon = ExtResource("art_heroes_atk")
+cost = 65
+requires = Array[StringName]([&"hero.druid.grasp_of_nature"])
+effect = 19
+hero_id = &"druid"
+hero_tier = 3
+hero_order = 4
+target = 2
+parameter = &"secondary"
+operation = 2
+value = 0.60
+
+[sub_resource type="Resource" id="hero_necromancer_shadow_power"]
+script = ExtResource("upgrade")
+id = &"hero.necromancer.shadow_power"
+title = "Shadow Power"
+description = "Necromancer · Shadow Bolt: 1,00 → 1,15 × ATK"
+group = &"heroes"
+center = Vector2i(1680, 192)
+icon = ExtResource("art_heroes_atk")
+cost = 28
+requires = Array[StringName]([&"heroes_atk"])
+effect = 19
+hero_id = &"necromancer"
+hero_tier = 3
+hero_order = 1
+target = 1
+parameter = &"damage"
+operation = 2
+value = 1.15
+
+[sub_resource type="Resource" id="hero_necromancer_dark_reach"]
+script = ExtResource("upgrade")
+id = &"hero.necromancer.dark_reach"
+title = "Dark Reach"
+description = "Necromancer · Alcance do ataque básico ×1,10"
+group = &"heroes"
+center = Vector2i(1680, 288)
+icon = ExtResource("art_heroes_reach")
+cost = 35
+requires = Array[StringName]([&"hero.necromancer.shadow_power"])
+effect = 19
+hero_id = &"necromancer"
+hero_tier = 3
+hero_order = 2
+target = 0
+parameter = &"attack_reach"
+operation = 1
+value = 1.10
+
+[sub_resource type="Resource" id="hero_necromancer_reinforced_bones"]
+script = ExtResource("upgrade")
+id = &"hero.necromancer.reinforced_bones"
+title = "Reinforced Bones"
+description = "Necromancer · HP do esqueleto: 40% → 50% do HP máximo do invocador"
+group = &"heroes"
+center = Vector2i(1680, 384)
+icon = ExtResource("art_heroes_atk")
+cost = 55
+requires = Array[StringName]([&"hero.necromancer.dark_reach"])
+effect = 19
+hero_id = &"necromancer"
+hero_tier = 3
+hero_order = 3
+target = 2
+parameter = &"magnitude"
+operation = 2
+value = 0.50
+
+[sub_resource type="Resource" id="hero_necromancer_undead_mastery"]
+script = ExtResource("upgrade")
+id = &"hero.necromancer.undead_mastery"
+title = "Undead Mastery"
+description = "Necromancer · ATK do esqueleto: 50% → 60% do ATK do invocador"
+group = &"heroes"
+center = Vector2i(1680, 480)
+icon = ExtResource("art_heroes_atk")
+cost = 75
+requires = Array[StringName]([&"hero.necromancer.reinforced_bones"])
+effect = 19
+hero_id = &"necromancer"
+hero_tier = 3
+hero_order = 4
+target = 2
+parameter = &"damage"
+operation = 2
+value = 0.60
+
+[sub_resource type="Resource" id="hero_alchemist_light_equipment"]
+script = ExtResource("upgrade")
+id = &"hero.alchemist.light_equipment"
+title = "Light Equipment"
+description = "Alchemist · MOVE SPD +10%"
+group = &"heroes"
+center = Vector2i(1776, 192)
+icon = ExtResource("art_heroes_move")
+cost = 25
+requires = Array[StringName]([&"heroes_atk"])
+effect = 19
+hero_id = &"alchemist"
+hero_tier = 3
+hero_order = 1
+target = 0
+parameter = &"move_speed"
+operation = 1
+value = 1.10
+
+[sub_resource type="Resource" id="hero_alchemist_volatile_mixture"]
+script = ExtResource("upgrade")
+id = &"hero.alchemist.volatile_mixture"
+title = "Volatile Mixture"
+description = "Alchemist · Raio de Volatile Flask ×1,15"
+group = &"heroes"
+center = Vector2i(1776, 288)
+icon = ExtResource("art_heroes_reach")
+cost = 38
+requires = Array[StringName]([&"hero.alchemist.light_equipment"])
+effect = 19
+hero_id = &"alchemist"
+hero_tier = 3
+hero_order = 2
+target = 1
+parameter = &"radius"
+operation = 1
+value = 1.15
+
+[sub_resource type="Resource" id="hero_alchemist_concentrated_acid"]
+script = ExtResource("upgrade")
+id = &"hero.alchemist.concentrated_acid"
+title = "Concentrated Acid"
+description = "Alchemist · Corrosive Flask: tick de 0,35 → 0,40 × ATK/s"
+group = &"heroes"
+center = Vector2i(1776, 384)
+icon = ExtResource("art_heroes_atk")
+cost = 55
+requires = Array[StringName]([&"hero.alchemist.volatile_mixture"])
+effect = 19
+hero_id = &"alchemist"
+hero_tier = 3
+hero_order = 3
+target = 2
+parameter = &"secondary"
+operation = 2
+value = 0.40
+
+[sub_resource type="Resource" id="hero_alchemist_advanced_corrosion"]
+script = ExtResource("upgrade")
+id = &"hero.alchemist.advanced_corrosion"
+title = "Advanced Corrosion"
+description = "Alchemist · Vulnerabilidade externa: +20% → +25%"
+group = &"heroes"
+center = Vector2i(1776, 480)
+icon = ExtResource("art_heroes_atk")
+cost = 85
+requires = Array[StringName]([&"hero.alchemist.concentrated_acid"])
+effect = 19
+hero_id = &"alchemist"
+hero_tier = 3
+hero_order = 4
+target = 2
+parameter = &"vulnerability"
+operation = 2
+value = 0.25
+
+[resource]
+script = ExtResource("catalog")
+upgrades = Array[ExtResource("upgrade")]([SubResource("capacity_1"), SubResource("capacity_2"), SubResource("capacity_3"), SubResource("capacity_4"), SubResource("capacity_5"), SubResource("capacity_6"), SubResource("capacity_7"), SubResource("offer_1"), SubResource("offer_2"), SubResource("offer_3"), SubResource("offer_4"), SubResource("offer_5"), SubResource("offer_6"), SubResource("offer_7"), SubResource("offer_8"), SubResource("tower_atk"), SubResource("tower_atk_spd"), SubResource("tower_hp"), SubResource("heroes_atk"), SubResource("heroes_reach"), SubResource("heroes_move"), SubResource("heroes_projectile_speed"), SubResource("heroes_hp"), SubResource("drag_1"), SubResource("drag_2"), SubResource("drag_3"), SubResource("drag_4"), SubResource("common_tier_5"), SubResource("common_tier_10"), SubResource("rare_tier_5"), SubResource("rare_tier_10"), SubResource("epic_tier_5"), SubResource("epic_tier_10"), SubResource("hero_knight_iron_constitution"), SubResource("hero_knight_sword_mastery"), SubResource("hero_knight_wide_slash"), SubResource("hero_knight_cleave_mastery"), SubResource("hero_archer_eagle_eye"), SubResource("hero_archer_swift_arrows"), SubResource("hero_archer_rapid_fire"), SubResource("hero_archer_deadly_precision"), SubResource("hero_mage_arcane_knowledge"), SubResource("hero_mage_mana_flow"), SubResource("hero_mage_lingering_magic"), SubResource("hero_mage_arcane_empowerment"), SubResource("hero_assassin_shadow_step"), SubResource("hero_assassin_quick_hands"), SubResource("hero_assassin_sharpened_daggers"), SubResource("hero_assassin_relentless_assassin"), SubResource("hero_guardian_heavy_armor"), SubResource("hero_guardian_heavy_impact"), SubResource("hero_guardian_shield_expansion"), SubResource("hero_guardian_reinforced_shield"), SubResource("hero_barbarian_brute_strength"), SubResource("hero_barbarian_blood_rush"), SubResource("hero_barbarian_expanded_whirlwind"), SubResource("hero_barbarian_furious_cleave"), SubResource("hero_cleric_sacred_protection"), SubResource("hero_cleric_greater_blessing"), SubResource("hero_cleric_divine_reach"), SubResource("hero_cleric_holy_empowerment"), SubResource("hero_firemage_flame_mastery"), SubResource("hero_firemage_burning_embers"), SubResource("hero_firemage_greater_explosion"), SubResource("hero_firemage_infernal_blast"), SubResource("hero_bard_resonance"), SubResource("hero_bard_echoing_anthem"), SubResource("hero_bard_lasting_melody"), SubResource("hero_bard_song_of_war"), SubResource("hero_paladin_divine_armor"), SubResource("hero_paladin_sacred_blade"), SubResource("hero_paladin_radiant_judgment"), SubResource("hero_paladin_divine_aegis"), SubResource("hero_lancer_swift_advance"), SubResource("hero_lancer_piercing_spear"), SubResource("hero_lancer_wide_thrust"), SubResource("hero_lancer_lance_mastery"), SubResource("hero_druid_natural_vitality"), SubResource("hero_druid_thorn_expansion"), SubResource("hero_druid_grasp_of_nature"), SubResource("hero_druid_ancient_roots"), SubResource("hero_necromancer_shadow_power"), SubResource("hero_necromancer_dark_reach"), SubResource("hero_necromancer_reinforced_bones"), SubResource("hero_necromancer_undead_mastery"), SubResource("hero_alchemist_light_equipment"), SubResource("hero_alchemist_volatile_mixture"), SubResource("hero_alchemist_concentrated_acid"), SubResource("hero_alchemist_advanced_corrosion")])

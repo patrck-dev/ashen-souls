@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="PackDefinition" format=3]
+
+[ext_resource type="Script" path="res://scripts/session/pack_definition.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/runtime/ui/roguelike-rpg-pack/epic.png" id="2"]
+
+[resource]
+script = ExtResource("1")
+type = 2
+display_name = "Epic"
+price = 7
+initial_offers = 0
+texture = ExtResource("2")
+color = Color(0.851, 0.702, 0.878, 1)
+tier_weights = PackedFloat32Array(10, 40, 50)
+eligibility = Dictionary[StringName, int]({&"knight": 4, &"archer": 4, &"mage": 4, &"assassin": 4, &"guardian": 6, &"barbarian": 6, &"cleric": 6, &"firemage": 6, &"bard": 6, &"paladin": 7, &"druid": 7, &"lancer": 7, &"necromancer": 7, &"alchemist": 7})

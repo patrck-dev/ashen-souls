@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="HeroRarity" format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/hero_rarity.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"rare"
+max_hp = 6
+attack_damage = 2
+color = Color(0.41, 0.66, 1, 1)
