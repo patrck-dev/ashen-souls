@@ -7,6 +7,7 @@ enum Phase { MENU, PREPARATION, COMBAT, RESULTS }
 
 const ARENA: PackedScene = preload("res://scenes/arena.tscn")
 const MASTERY_CATALOG: MasteryCatalog = preload("res://data/mastery/tree.tres")
+const ENEMY_CATALOG: EnemySpeciesCatalog = preload("res://data/enemies/species_catalog.tres")
 
 @export var pack_pool: PackPool
 @export var save_path: String = "user://ashen-souls-progress-v2.json"
@@ -34,6 +35,31 @@ var _seed_source: RandomNumberGenerator = RandomNumberGenerator.new()
 var _save_suspended: bool
 var _legacy_save: String
 var _draw_state: String
+var _test_profile_path: String
+var _test_writer: Callable
+var _eligible_species: Dictionary[String, bool] = {}
+var _species_totals: Dictionary = {}
+var _terminal_receipt: Dictionary = {}
+var _attempt_id: String
+var _pending_terminal: Dictionary = {}
+
+
+## Ativação explícita para fixtures debug, antes de anexar a sessão à árvore.
+func enable_transaction_test_profile(fixture_id: String, writer: Callable = Callable()) -> bool:
+	if is_inside_tree() or not OS.is_debug_build() or not _valid_attempt_id(fixture_id) \
+		or "--p01-3-test" not in OS.get_cmdline_user_args() \
+		or "--studio-validate" in OS.get_cmdline_user_args():
+		return false
+	var directory := "user://p01-3-fixtures".path_join(fixture_id)
+	if DirAccess.make_dir_recursive_absolute(directory) != OK:
+		return false
+	_test_profile_path = directory.path_join("profile.json")
+	save_path = _test_profile_path
+	_test_writer = writer
+	for species in ENEMY_CATALOG.lightweight_pool + ENEMY_CATALOG.planned_bosses:
+		if species.bestiary_eligible:
+			_eligible_species[String(species.id)] = true
+	return true
 
 
 func _ready() -> void:
@@ -62,13 +88,13 @@ func buy_offer(slot: int) -> bool:
 
 
 func restart_progress() -> bool:
-	if phase != Phase.MENU:
+	if phase != Phase.MENU or not _test_profile_path.is_empty():
 		return false
 	var fresh_shop := ShopStock.new()
 	var snapshot := {"version": ProgressSave.VERSION, "shop_layout": 1, "coins": fresh_shop.coins, "mastery": 0,
 		"acquired": [], "bought": [], "drawn": [], "opened": [], "seed": 0}
 	if not save_path.is_empty() and ProgressSave.restart(save_path, snapshot) != OK:
-		save_notice = "Não foi possível reiniciar o progresso."
+		save_notice = "SAVE_RESTART_FAILED"
 		changed.emit()
 		return false
 	_restore_snapshot(snapshot)
@@ -90,7 +116,7 @@ func buy_upgrade(id: StringName) -> bool:
 	shop.apply_mastery(mastery)
 	if not _save():
 		_restore_snapshot(previous)
-		save_notice = "A compra não foi gravada. Seu saldo foi preservado."
+		save_notice = "SAVE_PURCHASE_FAILED"
 		changed.emit()
 		return false
 	save_notice = ""
@@ -138,7 +164,6 @@ func start_preparation(replay_seed: int = -1) -> bool:
 	add_child(arena)
 	arena.combat.spawn_seed = seed_value
 	arena.set_combat_hud(false)
-	arena.combat.run_finished.connect(_on_run_finished, CONNECT_ONE_SHOT)
 	phase = Phase.PREPARATION
 	changed.emit()
 	return true
@@ -189,23 +214,43 @@ func consult_hero(id: StringName) -> void:
 func launch_combat() -> bool:
 	if phase != Phase.PREPARATION or opening_index != -1 or opened_count != prepared_pack_count():
 		return false
-	_configure_run()
+	if not _test_profile_path.is_empty():
+		_attempt_id = Crypto.new().generate_random_bytes(16).hex_encode()
+		if not _valid_attempt_id(_attempt_id):
+			return false
+	if not _configure_run():
+		changed.emit()
+		return false
 	shop.consume_reservations()
 	phase = Phase.COMBAT
-	arena.combat.start()
+	arena.combat.run_finished.connect(_on_run_finished.bind(arena), CONNECT_ONE_SHOT)
+	var smoke := "--studio-validate" in OS.get_cmdline_user_args()
+	arena.combat.start(ArenaCombat.Context.DIAGNOSTIC if smoke else ArenaCombat.Context.RUN)
 	arena.set_combat_hud(true)
 	changed.emit()
 	return true
 
 
-func _configure_run() -> void:
+func _configure_run() -> bool:
 	var team: Array[HeroLoadout] = []
 	for setup in _revealed:
-		team.append(mastery.effective_hero(setup))
+		if setup == null:
+			save_notice = "COMBAT_INVALID_ATTRIBUTES"
+			return false
+		var effective := mastery.effective_hero(setup)
+		if effective.resolved_profile() == null or effective.max_hp <= 0.0:
+			save_notice = "COMBAT_INVALID_ATTRIBUTES"
+			return false
+		team.append(effective)
+	var reposition := mastery.resolve_reposition(ArenaCombat.REPOSITION_INTERVAL)
+	if not reposition.errors.is_empty() or not mastery.apply_tower(arena.tower, true):
+		save_notice = "COMBAT_INVALID_ATTRIBUTES"
+		return false
 	arena.combat.starting_team = team
-	arena.combat.reposition_interval = maxf(0.1, ArenaCombat.REPOSITION_INTERVAL -
-		mastery.effect(MasteryUpgrade.Effect.DRAG_TENTHS) / 10.0)
-	mastery.apply_tower(arena.tower)
+	arena.combat.reposition_interval = reposition.values[&"ATTRIBUTE.reposition_interval"]
+	if save_notice == "COMBAT_INVALID_ATTRIBUTES":
+		save_notice = ""
+	return true
 
 
 func open_hero_lab() -> void:
@@ -252,6 +297,8 @@ func _tier_bonuses() -> Dictionary[PackDefinition.Type, int]:
 func return_to_menu() -> void:
 	if opening_index != -1 or (phase != Phase.PREPARATION and phase != Phase.RESULTS):
 		return
+	if not _pending_terminal.is_empty() and not retry_terminal_save():
+		return
 	_return_to_shop(phase == Phase.RESULTS)
 
 
@@ -277,24 +324,122 @@ func _return_to_shop(renew: bool) -> void:
 		_revealed.clear()
 		opened_count = 0
 		result = null
+		_attempt_id = ""
 	phase = Phase.MENU
 	changed.emit()
 
 
-func _on_run_finished(snapshot: RunResult) -> void:
-	if phase != Phase.COMBAT:
+func _on_run_finished(snapshot: RunResult, source: AshenArena) -> void:
+	if phase != Phase.COMBAT or source != arena:
 		return
 	phase = Phase.RESULTS
 	arena.set_combat_hud(false)
 	result = snapshot
 	snapshot.run_id = run_id
 	snapshot.new_record = snapshot.level > best_level
-	best_level = maxi(best_level, snapshot.level)
 	snapshot.discoveries = _run_discoveries.duplicate()
+	if not _test_profile_path.is_empty():
+		if snapshot.context == ArenaCombat.Context.RUN:
+			_prepare_terminal_save(snapshot)
+		else:
+			changed.emit()
+		return
+	best_level = maxi(best_level, snapshot.level)
 	shop.refill_coins()
 	snapshot.mastery_awarded = snapshot.mastery_points
 	mastery_crystals += snapshot.mastery_awarded
 	_save_and_notify()
+
+
+func _prepare_terminal_save(terminal: RunResult) -> void:
+	var candidate := _snapshot()
+	candidate.mastery += terminal.mastery_points
+	candidate.best_level = maxi(best_level, terminal.level)
+	candidate.terminal_receipt = {"cycle": run_id, "attempt": _attempt_id, "outcome": int(terminal.outcome)}
+	_pending_terminal = candidate
+	for species_id: StringName in terminal.species_kills:
+		var key := String(species_id)
+		var delta := terminal.species_kills[species_id]
+		if not _eligible_species.has(key) or delta <= 0:
+			save_notice = "SAVE_INVALID_RESULT"
+			_save_suspended = true
+			changed.emit()
+			return
+		candidate.species_totals[key] = int(_species_totals.get(key, 0)) + delta
+	retry_terminal_save()
+
+
+func retry_terminal_save() -> bool:
+	if phase != Phase.RESULTS or _pending_terminal.is_empty():
+		return false
+	var candidate := _pending_terminal
+	var current := ProgressSave.read(_test_profile_path, ProgressSave.TEST_VERSION)
+	if not _matches_snapshot(current, candidate):
+		var newer_cycle := _restore_snapshot(current, false) and ProgressSave.number(current.get("run_id", 1)) > run_id
+		if newer_cycle or not _write_test_snapshot(candidate):
+			save_notice = "SAVE_PENDING_RETRY"
+			changed.emit()
+			return false
+	result.mastery_awarded = int(candidate.mastery) - mastery_crystals
+	mastery_crystals = candidate.mastery
+	best_level = candidate.best_level
+	_species_totals = candidate.species_totals
+	_terminal_receipt = candidate.terminal_receipt
+	shop.refill_coins()
+	_pending_terminal = {}
+	save_notice = ""
+	changed.emit()
+	return true
+
+
+func has_pending_terminal_save() -> bool:
+	return not _pending_terminal.is_empty()
+
+
+func _matches_snapshot(current: Dictionary, candidate: Dictionary) -> bool:
+	return _restore_snapshot(current, false) and current == JSON.parse_string(JSON.stringify(candidate))
+
+
+func _write_test_snapshot(candidate: Dictionary) -> bool:
+	if _save_suspended or save_path != _test_profile_path or not _restore_snapshot(candidate, false):
+		return false
+	if _has_unsupported_test_version():
+		return false
+	if not _legacy_save.is_empty():
+		var archive := _test_profile_path + ".pre-v4"
+		if not FileAccess.file_exists(archive) and DirAccess.copy_absolute(_legacy_save, archive) != OK:
+			return false
+	var validate := _restore_snapshot.bind(false)
+	if _test_writer.is_valid():
+		_test_writer.call(_test_profile_path, candidate.duplicate(true), validate)
+	else:
+		ProgressSave.store(_test_profile_path, candidate, true, validate)
+	# Mesmo se o escritor reportar erro, o arquivo confirmado é a fonte de verdade.
+	var confirmed := _matches_snapshot(ProgressSave.read(_test_profile_path, ProgressSave.TEST_VERSION), candidate)
+	if confirmed:
+		_legacy_save = ""
+	return confirmed
+
+
+func _has_unsupported_test_version() -> bool:
+	var primary := ProgressSave.read_document(_test_profile_path)
+	return primary.has("version") and ProgressSave.number(primary.version) not in [2, ProgressSave.VERSION, ProgressSave.TEST_VERSION]
+
+
+func migrate_test_profile() -> bool:
+	if phase != Phase.MENU or _test_profile_path.is_empty():
+		return false
+	if _legacy_save.is_empty():
+		var current := ProgressSave.read(_test_profile_path, ProgressSave.TEST_VERSION)
+		return current.get("version") == ProgressSave.TEST_VERSION and _restore_snapshot(current, false)
+	var candidate := ProgressSave.read(_legacy_save)
+	if not _restore_snapshot(candidate, false):
+		return false
+	candidate.version = ProgressSave.TEST_VERSION
+	candidate.run_id = candidate.get("run_id", 1)
+	candidate.species_totals = {}
+	candidate.terminal_receipt = {}
+	return _write_test_snapshot(candidate)
 
 
 func _snapshot() -> Dictionary:
@@ -319,6 +464,10 @@ func _snapshot() -> Dictionary:
 			snapshot.rarities.append(int(_pack_contents[index].rarity))
 			if _revealed[index]:
 				snapshot.opened.append(index)
+	if not _test_profile_path.is_empty():
+		snapshot.version = ProgressSave.TEST_VERSION
+		snapshot.species_totals = _species_totals
+		snapshot.terminal_receipt = _terminal_receipt
 	return snapshot.duplicate(true)
 
 
@@ -328,43 +477,63 @@ func _save_and_notify() -> void:
 
 
 func _save() -> bool:
+	if not _test_profile_path.is_empty():
+		if _pending_terminal.is_empty() and _write_test_snapshot(_snapshot()):
+			save_notice = ""
+			return true
+		save_notice = "SAVE_PROFILE_TEST_FAILED"
+		return false
 	if save_path.is_empty() or _save_suspended:
 		return true
 	if not _legacy_save.is_empty():
 		var archive := save_path + ".pre-v3"
 		if not FileAccess.file_exists(archive) and DirAccess.copy_absolute(_legacy_save, archive) != OK:
-			save_notice = "Falha ao preservar a cópia do save anterior."
+			save_notice = "SAVE_BACKUP_FAILED"
 			return false
 		_legacy_save = ""
 	if ProgressSave.store(save_path, _snapshot()) == OK:
 		save_notice = ""
 		return true
-	save_notice = "Falha ao gravar o progresso."
+	save_notice = "SAVE_PROGRESS_FAILED"
 	return false
 
 
 func _load_progress() -> void:
+	if not _test_profile_path.is_empty():
+		save_path = _test_profile_path
 	if save_path.is_empty():
 		return
 	var primary_exists := FileAccess.file_exists(save_path)
-	var primary := ProgressSave.read(save_path) if primary_exists else {}
+	var test_profile := not _test_profile_path.is_empty()
+	var max_version := ProgressSave.TEST_VERSION if test_profile else ProgressSave.VERSION
+	var primary := ProgressSave.read(save_path, max_version) if primary_exists else {}
 	if _restore_snapshot(primary):
-		if primary.version == 2:
+		if primary.version < max_version:
 			_legacy_save = save_path
 		return
 	var backup_path := save_path + ".bak"
-	var backup := ProgressSave.read(backup_path)
+	var backup := ProgressSave.read(backup_path, max_version)
 	if _restore_snapshot(backup):
-		if backup.version == 2:
+		if backup.version < max_version:
 			_legacy_save = backup_path
-		_save_suspended = primary_exists
-		save_notice = "Backup carregado. Novas alterações ficam em memória." if primary_exists else "Progresso restaurado do backup."
+		_save_suspended = primary_exists and (not test_profile or _has_unsupported_test_version())
+		save_notice = "SAVE_BACKUP_MEMORY" if _save_suspended else "SAVE_BACKUP_RESTORED"
 	elif primary_exists or FileAccess.file_exists(backup_path):
-		save_notice = "Save inválido ou incompatível. Progresso desta sessão fica em memória."
+		save_notice = "SAVE_INVALID_PROFILE"
 		_save_suspended = true
 
 
-func _restore_snapshot(snapshot: Dictionary) -> bool:
+func _restore_snapshot(snapshot: Dictionary, apply: bool = true) -> bool:
+	var version := ProgressSave.number(snapshot.get("version"))
+	var totals: Dictionary = {}
+	var receipt: Dictionary = {}
+	if version == ProgressSave.TEST_VERSION and not _test_profile_path.is_empty():
+		if not _valid_test_metadata(snapshot):
+			return false
+		totals = snapshot.species_totals
+		receipt = snapshot.terminal_receipt
+	elif version not in [2, ProgressSave.VERSION]:
+		return false
 	var crystals := ProgressSave.number(snapshot.get("mastery"))
 	var coins := ProgressSave.number(snapshot.get("coins"))
 	var saved_seed := ProgressSave.number(snapshot.get("seed"), 4294967295)
@@ -459,6 +628,10 @@ func _restore_snapshot(snapshot: Dictionary) -> bool:
 		for index in opened_indices:
 			restored_collection.record(contents[index])
 
+	if not apply:
+		return true
+	_species_totals = totals.duplicate()
+	_terminal_receipt = receipt.duplicate()
 	collection = restored_collection
 	run_id = restored_run
 	best_level = restored_record
@@ -471,6 +644,31 @@ func _restore_snapshot(snapshot: Dictionary) -> bool:
 	_pack_contents = contents
 	_revealed = revealed
 	opened_count = snapshot.opened.size()
+	return true
+
+
+func _valid_test_metadata(snapshot: Dictionary) -> bool:
+	if not snapshot.get("species_totals") is Dictionary or not snapshot.get("terminal_receipt") is Dictionary:
+		return false
+	for key: Variant in snapshot.species_totals:
+		if not _eligible_species.has(key) or ProgressSave.number(snapshot.species_totals[key]) <= 0:
+			return false
+	var receipt: Dictionary = snapshot.terminal_receipt
+	if receipt.is_empty():
+		return snapshot.species_totals.is_empty()
+	var cycle := ProgressSave.number(receipt.get("cycle"))
+	var next_cycle := ProgressSave.number(snapshot.get("run_id"))
+	var outcome := ProgressSave.number(receipt.get("outcome"))
+	return cycle > 0 and cycle < next_cycle and _valid_attempt_id(receipt.get("attempt")) \
+		and outcome in [RunProgress.Outcome.VICTORY, RunProgress.Outcome.DEFEAT]
+
+
+func _valid_attempt_id(value: Variant) -> bool:
+	if not value is String or value.length() != 32:
+		return false
+	for character: String in value:
+		if not character in "0123456789abcdef":
+			return false
 	return true
 
 

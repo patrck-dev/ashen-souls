@@ -81,8 +81,8 @@ func _test() -> void:
 
 func _defend_tower(combat: ArenaCombat) -> bool:
 	var tower := combat.arena.tower.global_position
-	var closest: CombatEnemy
-	for enemy: CombatEnemy in combat.enemies_layer.get_children():
+	var closest: CombatTarget
+	for enemy: CombatTarget in combat.enemy_targets():
 		if not closest or enemy.global_position.distance_to(tower) < closest.global_position.distance_to(tower):
 			closest = enemy
 	if not closest:

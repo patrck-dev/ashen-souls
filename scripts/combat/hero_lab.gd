@@ -4,7 +4,21 @@ extends Node2D
 signal closed
 
 const ARENA := preload("res://scenes/arena.tscn")
+const MINIMAL_BENCHMARK := preload("res://scripts/combat/minimal_enemy_benchmark.gd")
+const ENEMY_FOUNDATION := preload("res://scripts/combat/enemy_foundation_lab.gd")
+const LightweightGroup := preload("res://scripts/combat/lightweight_enemy_group.gd")
 const THEME := preload("res://data/ui/b01_iron.tres")
+const PERFORMANCE_COUNTS := [100, 200, 500, 1000]
+const MINIMAL_SCENARIO := 0
+const FOUNDATION_SCENARIO := 1
+const LIGHTWEIGHT_COMBAT_SCENARIO := 2
+const LIGHTWEIGHT_SKILL_NOTES := {
+	&"mage": "Projétil de dano direto, com base de 170% do ATK.",
+	&"guardian": "Dano direto em cone, com base de 120% do ATK.",
+	&"alchemist": "Impacto de 75% do ATK e cinco pulsos de 35% na poça.",
+	&"druid": "Impacto de 50% do ATK e dois pulsos de 50% na área de espinhos.",
+}
+const MINIMAL_MAX_COUNT := 2000
 const STEP := 1.0 / 60.0
 const AI_LABELS := ["Reposicionando", "Patrulhando", "Buscando", "Perseguindo", "Atacando", "Eliminado",
 	"Recuperando movimento", "Reagindo ao dano"]
@@ -14,7 +28,7 @@ const FLAGS := {
 	&"areas": "Áreas especiais", &"basic_areas": "Áreas básicas", &"trajectories": "Projéteis", &"targets": "Alvos",
 	&"hp": "Barras de HP", &"charge": "Barras de carga", &"cooldowns": "Recargas", &"numbers": "Dano flutuante",
 	&"healing": "Cura flutuante", &"statuses": "Status", &"vfx": "VFX",
-	&"sprites": "Sprites", &"fps": "FPS e entidades",
+	&"sprites": "Sprites", &"fps": "Entidades",
 }
 const DEMOS := {
 	&"knight": [1, 0, 32], &"archer": [1, 0, 140], &"mage": [1, 0, 125],
@@ -26,6 +40,8 @@ const DEMOS := {
 
 var classes: Array[HeroConfig]
 var mastery: MasteryProgress
+const RelicPreview := preload("res://scripts/session/relic_progress.gd")
+var _diagnostic_relics: Array[StringName] = []
 var arena: AshenArena
 var combat: ArenaCombat
 var metrics: LabMetrics
@@ -43,14 +59,12 @@ var _enemy_type: OptionButton
 var _formation: OptionButton
 var _enemy_count: SpinBox
 var _enemy_still: CheckBox
-var _enemy_safe: CheckBox
 var _dummy_hp: SpinBox
 var _basic_enabled: CheckBox
 var _skill_enabled: CheckBox
 var _cdr: SpinBox
 var _cdr_by_class: Dictionary[StringName, float] = {}
 var _stagger_reduction := 0.0
-var _dummy_regen: SpinBox
 var _seed: SpinBox
 var _speed: OptionButton
 var _mode: OptionButton
@@ -64,20 +78,81 @@ var _enemies_ai: CheckBox
 var _heroes_ai: CheckBox
 var _continuous: CheckBox
 var _unit_picker: OptionButton
+var _diagnostic_level: SpinBox
+var _diagnostic_cards: OptionButton
+var _diagnostic_card_detail: Label
+var _diagnostic_choices: SoulChoices
+var _diagnostic_card := -1
 var _inspect: Label
 var _stats: Label
 var _notice: Label
 var _tabs: TabContainer
 var _pause: Button
+var _performance_stats: Label
+var _performance_start: Button
+var _minimal: MINIMAL_BENCHMARK
+var _foundation: ENEMY_FOUNDATION
+var _foundation_controls: VBoxContainer
+var _foundation_damage: SpinBox
+var _foundation_hp: Label
+var _foundation_target_hp: Label
+var _foundation_initial_target_hp: SpinBox
+var _foundation_targets_invulnerable: CheckBox
+var _foundation_hit_one: Button
+var _foundation_hit_all: Button
+var _foundation_area_radius: SpinBox
+var _foundation_area_interval: SpinBox
+var _foundation_auto_damage: CheckBox
+var _foundation_respawn: CheckBox
+var _foundation_fade: CheckBox
+var _foundation_drop: CheckBox
+var _foundation_sample_time: float
+var _foundation_sample_hits: int
+var _foundation_sample_deaths: int
+var _foundation_hits_per_second: float
+var _foundation_deaths_per_second: float
+var _lightweight_count: int
+var _lightweight_respawn: CheckBox
+var _lightweight_collisions: CheckBox
+var _lightweight_congestion: CheckBox
+var _leave_lightweight: Button
+var _sandbox_controls: Array[Control] = []
+var _sandbox_enemy_controls: VBoxContainer
+var _performance_tab: int
+var _inspection_panel: PanelContainer
+var _leave_minimal: Button
+var _performance_refresh: float
+var _sampled_simulation: float
+var _sampled_movement: int
 
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	_build_ui()
+	if mastery.global_tree != null:
+		_mastery.set_pressed_no_signal(true)
 	reset()
 
 
-func reset(team: Array[HeroLoadout] = []) -> void:
+func reset(team: Array[HeroLoadout] = [], lightweight_count := 0, lightweight_waves := false) -> void:
+	_diagnostic_card = -1
+	_diagnostic_choices = null
+	_refresh_diagnostic_card()
+	if is_instance_valid(_foundation):
+		remove_child(_foundation)
+		_foundation.queue_free()
+		_foundation = null
+		_foundation_controls.hide()
+		_performance_start.text = "Iniciar teste"
+		_set_minimal_ui(false)
+	if is_instance_valid(_minimal):
+		remove_child(_minimal)
+		_minimal.queue_free()
+		_minimal = null
+		_set_minimal_ui(false)
+	_performance_refresh = 0.0
+	_sampled_simulation = 0.0
+	_sampled_movement = 0
 	if is_instance_valid(arena):
 		remove_child(arena)
 		arena.queue_free()
@@ -92,25 +167,52 @@ func reset(team: Array[HeroLoadout] = []) -> void:
 		var node := arena.get_node(node_name)
 		arena.remove_child(node)
 		node.queue_free()
+	var fps_label: Label = arena.get_node("FPSOverlay/Label")
+	fps_label.offset_top = 5.0
+	fps_label.offset_bottom = 29.0
 	arena.get_node("EnemyAIOverlay").process_mode = Node.PROCESS_MODE_DISABLED
 	combat = arena.combat
 	combat.lab_mode = true
+	_lightweight_count = lightweight_count
 	combat.stagger_protection_damage_reduction = _stagger_reduction
 	combat.skill_cdr_by_class = _cdr_by_class
-	combat.lab_survival = _mode.selected == 2
+	combat.lab_survival = _mode.selected == 2 and lightweight_count == 0
 	combat.starting_team = team
 	combat.spawn_seed = int(_seed.value)
+	if not lightweight_waves:
+		var points := PackedVector2Array()
+		if lightweight_count > 0:
+			points = _performance_spawn_points(lightweight_count, arena.combat_bounds,
+				arena.tower.get_footprint(), combat.spawn_seed, 22.0, lightweight_count)
+		combat.configure_population(points, lightweight_count, lightweight_count > 0 and _lightweight_collisions.button_pressed)
+		combat.lightweight_respawn = lightweight_count > 0 and _lightweight_respawn.button_pressed
+		combat.lightweight_enemies.congestion_aware = _lightweight_congestion.button_pressed
+	for control in _sandbox_controls:
+		control.visible = lightweight_count == 0
+	_sandbox_enemy_controls.visible = lightweight_count == 0 and not lightweight_waves
+	_mode.disabled = lightweight_count > 0
+	_leave_lightweight.visible = lightweight_count > 0
 	metrics = LabMetrics.new(combat)
 	combat.unit_added.connect(_on_unit_added)
 	combat.hero_defeated.connect(func(_id: int) -> void: _refresh_picker())
-	combat.start()
+	var valid_tower := not _mastery.button_pressed or mastery.apply_tower(arena.tower, true)
+	var use_global := _mastery.button_pressed and mastery.global_tree != null
+	if use_global:
+		var reposition := mastery.resolve_reposition(ArenaCombat.REPOSITION_INTERVAL)
+		combat.reposition_interval = reposition.values[&"ATTRIBUTE.reposition_interval"]
+	var relics := _diagnostic_relics if lightweight_count == 0 else []
+	if use_global or not relics.is_empty():
+		var source := mastery if _mastery.button_pressed else MasteryProgress.new(mastery.catalog)
+		_diagnostic_choices = SoulChoices.new(source, combat.spawn_seed, 10, 10, relics)
+		combat.apply_run_passives(_diagnostic_choices)
+		combat.enable_hero_progression()
+	combat.start(ArenaCombat.Context.DIAGNOSTIC if lightweight_count > 0 else ArenaCombat.Context.HERO_LAB)
 	combat.set_physics_process(false)
 	combat.visuals.flags = _flags
 	_set_flag(_flags[&"sprites"], &"sprites")
 	_apply_controls()
-	_apply_tower_mastery()
 	_refresh_picker()
-	_notice.text = ""
+	_notice.text = "" if valid_tower else "COMBAT_INVALID_ATTRIBUTES"
 	_render_inspection()
 
 
@@ -119,22 +221,108 @@ func _physics_process(delta: float) -> void:
 		return
 	if _step_pending:
 		_step_pending = false
-		combat.advance(STEP)
+		_advance_lab_step()
 		return
 	_accumulator += delta * float(SPEEDS[_speed.selected])
 	while _accumulator + 0.000001 >= STEP:
 		_accumulator -= STEP
-		combat.advance(STEP)
+		_advance_lab_step()
+
+
+func session_context() -> ArenaCombat.Context:
+	if is_instance_valid(_foundation) or is_instance_valid(_minimal):
+		return ArenaCombat.Context.DIAGNOSTIC if is_inside_tree() else ArenaCombat.Context.INACTIVE
+	return combat.session_context() if is_instance_valid(combat) else ArenaCombat.Context.INACTIVE
+
+
+func set_diagnostic_relics(ids: Array) -> bool:
+	if session_context() != ArenaCombat.Context.HERO_LAB or not RelicPreview.valid_ids(ids, 4):
+		return false
+	_diagnostic_relics.assign(ids)
+	return true
+
+
+func diagnostic_relics() -> Array[StringName]:
+	return _diagnostic_relics.duplicate()
+
+
+func _advance_lab_step() -> void:
+	if is_instance_valid(_foundation):
+		_foundation.advance(STEP)
+		return
+	if is_instance_valid(_minimal):
+		_minimal.advance(STEP)
+		return
+	combat.advance(STEP)
 
 
 func _process(delta: float) -> void:
+	if is_instance_valid(_foundation):
+		_foundation_sample_time += delta
+		if _foundation_sample_time >= 0.5:
+			_sample_foundation_rates()
+			_update_foundation_stats()
+		return
+	if is_instance_valid(_minimal):
+		_performance_refresh -= delta
+		if _performance_refresh <= 0.0:
+			_performance_refresh = 0.5
+			_update_performance_stats(_minimal.entity_count, _minimal.moving_count if not paused else 0,
+				_minimal.elapsed_seconds, _minimal.movement_calls)
+		return
 	_refresh_delay -= delta
 	if _refresh_delay <= 0.0:
 		_refresh_delay = 0.15
 		_render_inspection()
+	if _performance_stats.is_visible_in_tree():
+		_performance_refresh -= delta
+		if _performance_refresh <= 0.0:
+			_performance_refresh = 0.5
+			_refresh_performance_stats()
+
+
+func _refresh_performance_stats() -> void:
+	var group := combat.lightweight_enemies
+	_performance_stats.text = "FPS: %d · Vivos: %d\nHits: %d · Mortes: %d · Cristais ativos: %d" % [
+		roundi(Engine.get_frames_per_second()), group.count(), group.hits_received + group.hits_caused,
+		group.deaths, combat.crystals.active_count()]
+	_performance_stats.text += "\nÁreas ativas: %d" % combat.skills.persistent_areas.active.size()
+	_performance_stats.text += _movement_stats(group)
+
+
+func _update_performance_stats(alive: int, moving: int, simulation: float, calls: int) -> void:
+	var sim_delta := simulation - _sampled_simulation
+	var rate := roundi((calls - _sampled_movement) / sim_delta) if sim_delta > 0.0 else 0
+	_sampled_simulation = simulation
+	_sampled_movement = calls
+	var draws := int(Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME))
+	var draw_text := str(draws) if DisplayServer.get_name() != "headless" and draws > 0 else "N/D"
+	_performance_stats.text = "FPS: %d · %d entidades · %d em movimento\nDraw calls: %s · %d chamadas/s sim." % [
+		roundi(Engine.get_frames_per_second()), alive, moving, draw_text, rate]
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	if is_instance_valid(_foundation):
+		if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+			var notice := _foundation.click_field(event.position, int(_foundation_initial_target_hp.value))
+			if not notice.is_empty():
+				_notice.text = notice
+				_update_foundation_stats()
+				get_viewport().set_input_as_handled()
+		return
+	if is_instance_valid(_minimal):
+		return
+	if _diagnostic_card != -1:
+		if (event is InputEventKey and event.pressed and event.keycode == KEY_ESCAPE) \
+				or (event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_RIGHT):
+			_diagnostic_card = -1
+			_notice.text = ""
+			get_viewport().set_input_as_handled()
+			return
+		if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+			_use_diagnostic_card(arena.viewport_to_world(event.position))
+			get_viewport().set_input_as_handled()
+			return
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
 		var point := arena.viewport_to_world(event.position)
 		if _moving and _has_selection():
@@ -162,7 +350,7 @@ func _build_ui() -> void:
 	root.add_child(sidebar)
 	sidebar.set_anchors_and_offsets_preset(Control.PRESET_RIGHT_WIDE)
 	sidebar.offset_left = -306
-	sidebar.offset_top = 12
+	sidebar.offset_top = 32
 	sidebar.offset_right = -12
 	sidebar.offset_bottom = -12
 	sidebar.theme_type_variation = &"FramedPanel"
@@ -187,8 +375,8 @@ func _build_ui() -> void:
 	_seed = _spin(setup, "Seed", 0, 4294967295, 704)
 	_speed = _option(setup, ["0,25×", "0,5×", "1×", "2×", "4×"])
 	_speed.select(2)
-	_button(setup, "Reiniciar arena", func() -> void: reset())
-	_button(setup, "Iniciar Survival com a equipe", _survival)
+	_button(setup, "Reiniciar arena", _restart_arena)
+	_sandbox_controls.append(_button(setup, "Iniciar Survival com a equipe", _survival))
 	_button(setup, "Zerar recargas", _reset_cooldowns)
 	_mastery = _check(setup, "Usar melhorias de maestria", false)
 	_mastery.toggled.connect(_toggle_mastery)
@@ -197,6 +385,7 @@ func _build_ui() -> void:
 	_enemies_ai = _check(setup, "IA dos inimigos", true)
 	_heroes_ai = _check(setup, "IA dos heróis", true)
 	_continuous = _check(setup, "Ondas contínuas", false)
+	_sandbox_controls.append(_continuous)
 	for control: CheckBox in [_tower_safe, _tower_attack, _enemies_ai, _heroes_ai, _continuous]:
 		control.toggled.connect(func(_pressed: bool) -> void: _apply_controls())
 
@@ -206,20 +395,29 @@ func _build_ui() -> void:
 		names.append("%s · T%d" % [String(config.id).capitalize(), config.tier])
 	_hero_type = _option(actors, names)
 	_rarity = _option(actors, HeroLoadout.RARITY_NAMES)
+	_rarity.visible = mastery.global_tree == null
 	_hero_count = _spin(actors, "Quantidade de heróis", 1, 20, 1)
 	_button(actors, "Adicionar heróis", _add_heroes)
-	_button(actors, "Demonstrar habilidade", demo)
-	_label(actors, "Inimigos", 20, &"Heading")
-	_enemy_type = _option(actors, ["Goblin", "Skeleton", "Zombie", "Boss", "Dummy"])
-	_enemy_type.select(4)
-	_formation = _option(actors, ["Horizontal", "Vertical", "Diagonal", "Grupo", "Círculo", "Bordas"])
-	_enemy_count = _spin(actors, "Quantidade de inimigos", 1, 100, 3)
-	_enemy_still = _check(actors, "Estacionários", true)
-	_enemy_safe = _check(actors, "Invulneráveis", false)
-	_dummy_hp = _spin(actors, "HP do Dummy", 1, 999, 60)
-	_dummy_regen = _spin(actors, "Regeneração do Dummy por s", 0, 100, 0)
-	_button(actors, "Gerar inimigos", _add_enemies)
-	_button(actors, "Remover inimigos", func() -> void: combat.clear_enemies())
+	_sandbox_controls.append(_button(actors, "Demonstrar habilidade", demo))
+	var sandbox_enemies := VBoxContainer.new()
+	_sandbox_enemy_controls = sandbox_enemies
+	actors.add_child(sandbox_enemies)
+	_sandbox_controls.append(sandbox_enemies)
+	_label(sandbox_enemies, "Inimigos", 20, &"Heading")
+	_enemy_type = _option(sandbox_enemies, ["Comuns", "Chefe", "Alvo de treino"])
+	for id in LesserBossSpec.IDS:
+		_enemy_type.add_item(tr("P081_" + String(id).to_upper()))
+	for id in GreaterBossSpec.IDS:
+		_enemy_type.add_item(tr("P082_" + String(id).to_upper()))
+	for id in SupremeBossSpec.IDS:
+		_enemy_type.add_item(tr("P083_" + String(id).to_upper()))
+	_enemy_type.select(2)
+	_formation = _option(sandbox_enemies, ["Horizontal", "Vertical", "Diagonal", "Grupo", "Círculo", "Bordas"])
+	_enemy_count = _spin(sandbox_enemies, "Quantidade de inimigos", 1, 1000, 3)
+	_enemy_still = _check(sandbox_enemies, "Estacionários", true)
+	_dummy_hp = _spin(sandbox_enemies, "HP do alvo de treino", 1, 999, 60)
+	_button(sandbox_enemies, "Gerar inimigos", _add_enemies)
+	_button(sandbox_enemies, "Remover inimigos", func() -> void: combat.clear_enemies())
 
 	var masteries := _tab(_tabs, "Maestrias")
 	_label(masteries, "Classe selecionada em Unidades", 16)
@@ -227,13 +425,46 @@ func _build_ui() -> void:
 	masteries.add_child(_fixture_list)
 	_button(masteries, "Ativar as quatro da classe", _select_class_masteries)
 	_button(masteries, "Limpar seleção de teste", _clear_fixture)
-	_button(masteries, "Aplicar e demonstrar", demo)
+	_button(masteries, "Aplicar e demonstrar", _apply_and_demonstrate_masteries)
 	_comparison = _label(masteries, "", 15)
 	_comparison.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_hero_type.item_selected.connect(func(_index: int) -> void: _refresh_masteries())
 	_refresh_masteries()
 
+	var relic_tab := _tab(_tabs, tr("P112_RELIC_TAB"))
+	var selectors: Array[OptionButton] = []
+	var catalog := RelicPreview.Catalog
+	var relic_locale := "pt_BR" if TranslationServer.get_locale().begins_with("pt") else "en"
+	var options := PackedStringArray([tr("P112_RELIC_NONE")])
+	for id in catalog.ids():
+		options.append(catalog.ENTRIES[id]["name"][relic_locale])
+	for slot in range(4):
+		selectors.append(_option(relic_tab, options))
+	_button(relic_tab, tr("P112_RELIC_APPLY"), func() -> void:
+		var ids: Array[StringName] = []
+		for selector in selectors:
+			if selector.selected > 0:
+				ids.append(catalog.ids()[selector.selected - 1])
+		if set_diagnostic_relics(ids):
+			reset(_resolve_team())
+		else:
+			_notice.text = tr("P112_RELIC_INVALID")
+	)
 	var debug := _tab(_tabs, "Debug")
+	var cards_tab := _tab(_tabs, tr("P071_LAB_CARDS"))
+	var card_names: PackedStringArray = []
+	for card in SoulChoices.Card.values():
+		card_names.append(SoulChoiceOverlay.title_for(card))
+	_diagnostic_cards = _option(cards_tab, card_names)
+	_diagnostic_card_detail = _label(cards_tab, "", 14)
+	_diagnostic_card_detail.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_diagnostic_cards.item_selected.connect(func(_index: int) -> void: _refresh_diagnostic_card())
+	_refresh_diagnostic_card()
+	_button(cards_tab, tr("P071_LAB_USE"), _start_diagnostic_card)
+	_button(cards_tab, tr("P101_CANCEL_BUTTON"), func() -> void:
+		if combat.world_events != null:
+			combat.world_events.cancel()
+	)
 	_basic_enabled = _check(debug, "Ataques básicos", true)
 	_skill_enabled = _check(debug, "Habilidades especiais", true)
 	_basic_enabled.toggled.connect(func(_checked: bool) -> void: _apply_controls())
@@ -253,9 +484,102 @@ func _build_ui() -> void:
 		var toggle := _check(debug, FLAGS[key], _flags.get(key, false))
 		toggle.toggled.connect(_set_flag.bind(key))
 	_button(debug, "Exportar relatório JSON", _export)
+	var performance := _tab(_tabs, "Performance")
+	_performance_tab = _tabs.get_tab_count() - 1
+	_performance_stats = _label(performance, "", 14)
+	_performance_stats.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	var scenario := _option(performance, ["Minimal Enemy Benchmark", "Stress de dano em área", "Combate com inimigos comuns"])
+	var enemy_count := _option(performance, ["100", "200", "500", "1.000", "2.000"])
+	enemy_count.select(1)
+	var minimal_mode := _option(performance, ["A — Static Sprites", "B — Movement Only",
+		"C — Movement + Walk Animation", "D — Physics Movement + Walk Animation"])
+	_performance_start = _button(performance, "Iniciar teste", func() -> void:
+		if scenario.selected == LIGHTWEIGHT_COMBAT_SCENARIO:
+			_start_lightweight_combat(PERFORMANCE_COUNTS[enemy_count.selected])
+			return
+		if scenario.selected == FOUNDATION_SCENARIO:
+			_start_enemy_foundation(PERFORMANCE_COUNTS[enemy_count.selected])
+			return
+		if scenario.selected == MINIMAL_SCENARIO:
+			var count: int = MINIMAL_MAX_COUNT if enemy_count.selected == PERFORMANCE_COUNTS.size() \
+				else PERFORMANCE_COUNTS[enemy_count.selected]
+			_start_minimal_benchmark(count, minimal_mode.selected as MINIMAL_BENCHMARK.Mode)
+			return
+	)
+	_leave_minimal = _button(performance, "Sair do benchmark", func() -> void: reset())
+	_leave_minimal.hide()
+	_lightweight_collisions = _check(performance, "Colisão entre inimigos comuns", false)
+	_lightweight_collisions.hide()
+	_lightweight_collisions.toggled.connect(func(enabled: bool) -> void:
+		_lightweight_congestion.disabled = not enabled
+		var group := _active_lightweight_group()
+		if group != null:
+			group.common_collisions = enabled)
+	_lightweight_congestion = _check(performance, "Congestion-Aware Movement (E08.1)", false)
+	_lightweight_congestion.disabled = true
+	_lightweight_congestion.hide()
+	_lightweight_congestion.toggled.connect(func(enabled: bool) -> void:
+		var group := _active_lightweight_group()
+		if group != null:
+			group.congestion_aware = enabled)
+	_lightweight_respawn = _check(performance, "Respawn dos inimigos", false)
+	_lightweight_respawn.hide()
+	_lightweight_respawn.toggled.connect(func(enabled: bool) -> void:
+		if is_instance_valid(combat) and _lightweight_count > 0:
+			combat.lightweight_respawn = enabled)
+	_leave_lightweight = _button(performance, "Sair do combate", func() -> void: reset())
+	_leave_lightweight.hide()
+	_foundation_controls = VBoxContainer.new()
+	performance.add_child(_foundation_controls)
+	_foundation_controls.hide()
+	_foundation_hp = _label(_foundation_controls, "", 14)
+	_foundation_damage = _spin(_foundation_controls, "Dano do hit", 0, 999, 1)
+	_foundation_damage.min_value = 0.25
+	_foundation_damage.step = 0.25
+	_foundation_damage.value = 1.0
+	_foundation_damage.value_changed.connect(func(value: float) -> void: _foundation.area_damage = value)
+	_foundation_hit_one = _button(_foundation_controls, "Atingir referência", _hit_foundation.bind(false))
+	_foundation_hit_all = _button(_foundation_controls, "Atingir todos", _hit_foundation.bind(true))
+	_build_foundation_area_controls()
+	_foundation_target_hp = _label(_foundation_controls, "", 14)
+	_foundation_initial_target_hp = _spin(_foundation_controls, "HP inicial dos alvos", 1, 999, 30)
+	_foundation_initial_target_hp.tooltip_text = "Vale para cada novo marcador e para a torre ao iniciar ou reiniciar."
+	_foundation_targets_invulnerable = _check(_foundation_controls, "Alvos invulneráveis", true)
+	_foundation_targets_invulnerable.toggled.connect(func(enabled: bool) -> void:
+		_foundation.set_targets_invulnerable(enabled))
+	_button(_foundation_controls, "Adicionar alvo", func() -> void:
+		_foundation.prepare_target_placement()
+		_notice.text = "Clique no terreno para colocar um alvo.")
+	_button(_foundation_controls, "Remover alvo selecionado", func() -> void:
+		_foundation.remove_selected_target()
+		_notice.text = ""
+		_update_foundation_stats())
+	_button(_foundation_controls, "Usar só a torre", func() -> void:
+		_foundation.clear_targets()
+		_notice.text = ""
+		_update_foundation_stats())
+	scenario.item_selected.connect(func(index: int) -> void:
+		var minimal := index == MINIMAL_SCENARIO
+		var foundation := index == FOUNDATION_SCENARIO
+		var lightweight_combat := index == LIGHTWEIGHT_COMBAT_SCENARIO
+		_lightweight_respawn.visible = lightweight_combat
+		_lightweight_collisions.visible = foundation or lightweight_combat
+		_lightweight_congestion.visible = foundation or lightweight_combat
+		if _lightweight_count > 0 and not lightweight_combat:
+			reset()
+		if (is_instance_valid(_minimal) and not minimal) or (is_instance_valid(_foundation) and not foundation):
+			reset()
+		minimal_mode.visible = minimal
+		if minimal and enemy_count.item_count == PERFORMANCE_COUNTS.size():
+			enemy_count.add_item("2.000")
+		elif not minimal and enemy_count.item_count > PERFORMANCE_COUNTS.size():
+			if enemy_count.selected == PERFORMANCE_COUNTS.size():
+				enemy_count.select(PERFORMANCE_COUNTS.size() - 1)
+			enemy_count.remove_item(PERFORMANCE_COUNTS.size()))
 	_tabs.current_tab = 1
 
 	var panel := PanelContainer.new()
+	_inspection_panel = panel
 	panel.theme_type_variation = &"FramedPanel"
 	root.add_child(panel)
 	panel.position = Vector2(12, 12)
@@ -264,6 +588,8 @@ func _build_ui() -> void:
 	panel.add_child(selection)
 	_unit_picker = _option(selection, ["Selecionar herói"])
 	_unit_picker.item_selected.connect(_select_unit)
+	_diagnostic_level = _spin(selection, tr("P06_LAB_LEVEL"), 1, 5, 2)
+	_button(selection, tr("P06_LAB_APPLY"), _diagnose_level)
 	_inspect = _label(selection, "", 15)
 	_inspect.custom_minimum_size.x = 226
 	_inspect.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -346,10 +672,7 @@ func _mode_changed(index: int) -> void:
 
 
 func _survival() -> void:
-	var team: Array[HeroLoadout] = []
-	for hero: CombatHero in combat._heroes:
-		if hero.summoner_id == 0:
-			team.append(hero.loadout)
+	var team := _resolve_team()
 	if team.is_empty():
 		team.append(_loadout(classes[_hero_type.selected]))
 	_mode.select(2)
@@ -358,7 +681,7 @@ func _survival() -> void:
 	_tower_attack.set_pressed_no_signal(true)
 	_enemies_ai.set_pressed_no_signal(true)
 	_heroes_ai.set_pressed_no_signal(true)
-	reset(team)
+	reset(team, 0, true)
 	set_paused(false)
 
 
@@ -369,7 +692,7 @@ func _apply_controls() -> void:
 	combat.hero_ai = _heroes_ai.button_pressed
 	combat.basic_enabled = _basic_enabled.button_pressed
 	combat.skill_enabled = _skill_enabled.button_pressed
-	combat.spawn_enabled = _continuous.button_pressed
+	combat.spawn_enabled = _continuous.button_pressed and _lightweight_count == 0
 	combat.tower_attack = _tower_attack.button_pressed
 	if combat.running and is_instance_valid(arena.tower):
 		arena.tower.health.damage_enabled = not _tower_safe.button_pressed
@@ -378,13 +701,9 @@ func _apply_controls() -> void:
 func _loadout(config: HeroConfig) -> HeroLoadout:
 	var setup := HeroLoadout.new()
 	setup.hero_class = config
-	setup.rarity = _rarity.selected as HeroLoadout.Rarity
+	if mastery.global_tree == null:
+		setup.rarity = _rarity.selected as HeroLoadout.Rarity
 	return _resolve_loadout(setup)
-
-
-func _apply_tower_mastery() -> void:
-	if _mastery.button_pressed:
-		mastery.apply_tower(arena.tower)
 
 
 func _resolve_loadout(base: HeroLoadout) -> HeroLoadout:
@@ -393,15 +712,22 @@ func _resolve_loadout(base: HeroLoadout) -> HeroLoadout:
 	return mastery.apply_individual(base, _fixture_ids)
 
 
-func _toggle_mastery(_enabled: bool) -> void:
+func _resolve_team() -> Array[HeroLoadout]:
 	var team: Array[HeroLoadout] = []
-	for hero in combat._heroes:
-		if hero.summoner_id == 0:
+	if not is_instance_valid(combat):
+		return team
+	for hero: CombatHero in combat._heroes:
+		if hero.summoner_id == 0 and hero.is_targetable():
 			var base := HeroLoadout.new()
 			base.hero_class = hero.loadout.hero_class
 			base.rarity = hero.loadout.rarity
 			team.append(_resolve_loadout(base))
-	reset(team)
+	return team
+
+
+func _toggle_mastery(_enabled: bool) -> void:
+	var team := _resolve_team()
+	reset(team, _lightweight_count, combat.lab_survival)
 
 
 func _refresh_masteries() -> void:
@@ -439,6 +765,26 @@ func _clear_fixture() -> void:
 	_notice.text = "Use Aplicar e demonstrar para recriar o cenário sem maestrias."
 
 
+func _apply_and_demonstrate_masteries() -> void:
+	if _lightweight_count == 0 and not combat.lab_survival:
+		demo()
+		return
+	var config := classes[_hero_type.selected]
+	reset(_resolve_team(), _lightweight_count, combat.lab_survival)
+	for hero: CombatHero in combat._heroes:
+		if hero.loadout.hero_class == config and (mastery.global_tree != null or int(hero.loadout.rarity) == _rarity.selected):
+			selected = hero
+			break
+	if not _has_selection():
+		_add_heroes()
+	if _has_selection():
+		selected.special_remaining = 0.0
+		_refresh_picker()
+		_show_comparison(selected)
+		_notice.text = "Demonstração · " + selected.skill.title
+		_render_inspection()
+
+
 func _show_comparison(hero: CombatHero) -> void:
 	var setup := HeroLoadout.new()
 	setup.hero_class = hero.loadout.hero_class
@@ -448,8 +794,11 @@ func _show_comparison(hero: CombatHero) -> void:
 	for index in MasteryUpgrade.ATTRIBUTES.size():
 		var field: StringName = MasteryUpgrade.ATTRIBUTES[index]
 		rows.append("%s · %.2f → %.2f" % [labels[index], setup.get(field), hero.loadout.get(field)])
-	rows.append("Skill CD · %.2f → %.2f s" % [HeroSkill.for_class(setup.hero_class.id).cooldown, hero.skill_cooldown()])
+	var base_skill := HeroSkill.for_class(setup.hero_class.id)
+	rows.append("Skill CD · %.2f → %.2f s" % [base_skill.cooldown, hero.skill_cooldown()])
 	var ids := mastery.acquired() if _mastery.button_pressed else _fixture_ids
+	if _mastery.button_pressed:
+		ids.append_array(mastery.hero_purchases)
 	for node in mastery.catalog.upgrades:
 		if node.hero_id != setup.hero_class.id or not ids.has(node.id):
 			continue
@@ -460,26 +809,36 @@ func _show_comparison(hero: CombatHero) -> void:
 				previous = HeroSkill.basic_for_class(setup.hero_class.id)
 				effective = hero.basic
 			MasteryUpgrade.Target.SKILL:
-				previous = HeroSkill.for_class(setup.hero_class.id)
+				previous = base_skill
 				effective = hero.skill
+		if node.parameter == &"reach_multiplier":
+			rows.append("%s · %.1f → %.1f px" % [node.title,
+				base_skill.attack_reach(setup), hero.skill.attack_reach(hero.loadout)])
+			continue
 		rows.append("%s · %.3f → %.3f" % [node.title, previous.get(node.parameter), effective.get(node.parameter)])
 	_comparison.text = "\n".join(rows)
 
 
 func _add_heroes() -> void:
 	var setup := _loadout(classes[_hero_type.selected])
-	var origin := _staging_point()
 	for index in int(_hero_count.value):
+		var origin := _staging_point()
+		if not origin.is_finite():
+			_notice.text = "Área de posicionamento ocupada."
+			break
 		selected = combat.add_hero(setup, origin)
-		origin = _staging_point()
 	_refresh_picker()
 
 
 func _staging_point() -> Vector2:
 	var origin := arena.combat_bounds.get_center() + Vector2(-176, 76)
+	var group := combat.lightweight_enemies
+	var check_collisions := group != null and group.common_collisions
 	for index in 120:
 		var point := origin + Vector2((index % 8) * 40, floori(index / 8.0) * 26)
 		if not arena.combat_bounds.grow(-30).has_point(point):
+			continue
+		if check_collisions and not group.is_spawn_clear(point):
 			continue
 		var occupied := false
 		for unit: CombatHero in combat._heroes:
@@ -488,37 +847,37 @@ func _staging_point() -> Vector2:
 				break
 		if not occupied:
 			return point
-	return origin
+	return Vector2.INF if check_collisions else origin
 
 
 func _add_enemies() -> void:
 	var center := selected.global_position if _has_selection() else _staging_point()
 	_spawn_group(center, int(_enemy_count.value), _formation.selected, 100.0, _enemy_type.selected,
-		_enemy_still.button_pressed, _enemy_safe.button_pressed)
+		_enemy_still.button_pressed)
 
 
 func _spawn_group(origin: Vector2, count: int, formation: int, distance: float, type: int,
-		still: bool, safe: bool) -> void:
-	var config := combat.enemy_configs[clampi(type, 0, combat.enemy_configs.size() - 1)]
+		still: bool) -> void:
 	var stats: EnemyStats
-	if type == 3:
-		config = combat.boss_config
-	elif type == 4:
-		config = combat.enemy_configs[1]
-		stats = EnemyStats.new()
-		stats.max_hp = int(_dummy_hp.value)
+	if still or type == 2:
+		stats = combat.lightweight_enemies.profile.duplicate() as EnemyStats
+		if still:
+			stats.move_speed = 0.0
+		if type == 2:
+			stats.max_hp = int(_dummy_hp.value)
+			stats.attack_damage = 0
 	for index in count:
 		var point := _formation_point(origin, formation, distance, count, index)
-		var enemy := combat.add_enemy(config, point, stats)
-		enemy.stationary = still
-		enemy.passive = type == 4 and still
-		enemy.no_attack = type == 4
-		enemy.regeneration = _dummy_regen.value if type == 4 else 0.0
-		enemy.health.damage_enabled = not safe
-		if type == 4:
-			enemy.profile_label = "Dummy"
-			metrics.units[-enemy.spawn_id]["class"] = "Dummy"
-			enemy.sprite.self_modulate = Color("#bcd9d8")
+		if type == 1:
+			combat.add_boss(point)
+		elif type >= 9:
+			combat.add_boss(point, SupremeBossSpec.make(type - 9, combat.boss_config))
+		elif type >= 6:
+			combat.add_boss(point, GreaterBossSpec.make(type - 6, combat.boss_config))
+		elif type >= 3:
+			combat.add_boss(point, LesserBossSpec.make(type - 3, combat.boss_config))
+		else:
+			combat.lightweight_enemies.spawn_diagnostic(point, stats, combat._next_spawn_id)
 
 
 func _formation_point(origin: Vector2, formation: int, distance: float, count: int, index: int) -> Vector2:
@@ -547,14 +906,18 @@ func demo() -> void:
 	var config := classes[_hero_type.selected]
 	var origin := arena.combat_bounds.get_center() + Vector2(-176, 76)
 	selected = combat.add_hero(_loadout(config), origin)
+	if selected == null:
+		_notice.text = "COMBAT_INVALID_ATTRIBUTES"
+		return
 	var layout: Array = DEMOS[config.id]
-	_spawn_group(origin, layout[0], layout[1], layout[2], 4, config.id not in [&"druid", &"alchemist"], false)
+	_spawn_group(origin, layout[0], layout[1], layout[2], 2, config.id not in [&"druid", &"alchemist"])
 	if config.id == &"cleric":
 		selected.health.current = selected.health.maximum * 0.5
 	elif config.id in [&"bard", &"paladin"]:
 		for index in 2:
 			var ally := combat.add_hero(_loadout(classes[0]), origin + Vector2(-26, (index * 2 - 1) * 27))
-			ally.health.current *= 0.36 + index * 0.2
+			if ally != null:
+				ally.health.current *= 0.36 + index * 0.2
 	if config.id == &"necromancer":
 		_continuous.set_pressed_no_signal(true)
 		_apply_controls()
@@ -577,17 +940,18 @@ func _set_flag(checked: bool, key: StringName) -> void:
 	if key in [&"sprites", &"vfx"]:
 		combat.death_effects.visible = _flags[&"sprites"] and _flags[&"vfx"]
 	if key == &"sprites":
+		combat.lightweight_enemies.visible = checked
 		for hero: CombatHero in combat._heroes:
 			hero.sprite.visible = checked
-		for enemy: CombatEnemy in combat._enemies:
-			enemy.sprite.visible = checked
+		for boss: CombatBoss in combat._bosses:
+			boss.sprite.visible = checked
 		if is_instance_valid(arena.tower):
 			arena.tower.get_node("Sprite2D").visible = checked
 	if key == &"vfx":
 		for projectile: CombatProjectile in combat.projectiles_layer.get_children():
 			projectile.effects_visible = checked
 			projectile.queue_redraw()
-	combat.visuals.queue_redraw()
+	combat.visuals.refresh_flags()
 
 
 func _refresh_picker() -> void:
@@ -600,7 +964,6 @@ func _refresh_picker() -> void:
 			index = _unit_picker.item_count - 1
 	_unit_picker.select(index)
 	combat.visuals.selected = selected if _has_selection() else null
-	combat.visuals.queue_redraw()
 
 
 func _select_unit(index: int) -> void:
@@ -611,18 +974,60 @@ func _select_unit(index: int) -> void:
 			selected = hero
 			break
 	combat.visuals.selected = selected
+
+
+func _start_diagnostic_card() -> void:
+	if session_context() != ArenaCombat.Context.HERO_LAB:
+		return
+	if _diagnostic_choices == null:
+		var source := mastery
+		if mastery.global_tree != null and not _mastery.button_pressed:
+			source = MasteryProgress.new(mastery.catalog)
+		_diagnostic_choices = SoulChoices.new(source, combat.spawn_seed)
+	_diagnostic_card = _diagnostic_cards.selected
+	if SoulChoices.radius(_diagnostic_card) > 0.0:
+		_notice.text = tr("P071_LAB_TARGET")
+	else:
+		_use_diagnostic_card(Vector2.INF)
+
+
+func _use_diagnostic_card(point: Vector2) -> void:
+	var card := _diagnostic_card
+	_diagnostic_card = -1
+	_notice.text = tr("P071_LAB_APPLIED" if _diagnostic_choices.diagnose(combat, card, point)
+		else "P071_LAB_INVALID")
+	_refresh_diagnostic_card()
+
+
+func _refresh_diagnostic_card() -> void:
+	if is_instance_valid(_diagnostic_card_detail):
+		_diagnostic_card_detail.text = SoulChoiceOverlay.description_for(
+			_diagnostic_cards.selected, _diagnostic_choices)
+
+
+func _diagnose_level() -> void:
+	if not _has_selection() or not combat.running:
+		return
+	combat.enable_hero_progression()
+	var target := int(_diagnostic_level.value)
+	if target > selected.run_level:
+		var xp := combat.hero_progression.thresholds[target - 2] - selected.run_xp
+		combat.hero_progression.grant(selected, xp)
 	combat.visuals.queue_redraw()
+	_render_inspection()
 
 
 func _render_inspection() -> void:
 	var rows: PackedStringArray = []
 	var stats: PackedStringArray = []
 	if _flags[&"fps"]:
-		var fps := Engine.get_frames_per_second()
-		stats.append("%d FPS · %.1f ms\n%d heróis · %d inimigos · %d projéteis" % [fps, 1000.0 / maxf(1.0, fps),
-			combat._heroes.size(), combat._enemies.size(), combat.projectiles_layer.get_child_count()])
+		stats.append("%d heróis · %d inimigos · %d projéteis" % [
+			combat._heroes.size(), combat.enemy_targets().size(), combat.projectiles_layer.get_child_count()])
 	if not combat.running:
-		stats.append("Survival encerrado · %d baixas" % combat.progress.enemy_kills)
+		if combat.lab_survival:
+			stats.append("Survival encerrado · %d baixas" % combat.progress.enemy_kills)
+		else:
+			stats.append("Torre destruída · reinicie a arena.")
 	if _has_selection():
 		var skill := selected.skill
 		var unit_name := String(selected.loadout.hero_class.id).capitalize()
@@ -631,7 +1036,9 @@ func _render_inspection() -> void:
 		rows.append("%.2f/%.2f HP   ·   %.2f ATK" % [selected.health.current,
 			selected.health.maximum, selected.effective_attack()])
 		rows.append("%.2f ataques/s · %.1f movimento" % [selected.attack_rate_multiplier() /
-			combat.skills.interval(selected), selected.loadout.move_speed])
+			combat.skills.interval(selected), selected.movement_speed()])
+		if combat.hero_progression != null:
+			rows.append(tr("P06_LEVEL") % selected.run_level + " · " + combat.hero_progression.xp_tooltip(selected))
 		var basic_name := selected.basic.title if selected.basic else "Melee"
 		rows.append("%s · alcance %.1f" % [basic_name, selected.effective_reach()])
 		rows.append(AI_LABELS[selected.state])
@@ -649,7 +1056,10 @@ func _render_inspection() -> void:
 		if skill:
 			rows.append("")
 			rows.append(skill.title + " · " + skill.type_label())
-			rows.append("Base · " + skill.description if selected.loadout.effective_skill else skill.description)
+			var note: String = LIGHTWEIGHT_SKILL_NOTES.get(selected.loadout.hero_class.id, "")
+			if note.is_empty():
+				note = "Base · " + skill.description if selected.loadout.has_individual_upgrades else skill.description
+			rows.append(note)
 			rows.append("Carga %.0f%% · %.2f s restantes" % [selected.skill_charge() * 100.0, selected.special_remaining])
 		for key: StringName in selected.statuses:
 			var status := selected.statuses[key]
@@ -744,8 +1154,10 @@ func _reset_cooldowns() -> void:
 	for hero: CombatHero in combat._heroes:
 		hero.special_remaining = 0.0
 		hero._cooldown = 0.0
-	for enemy: CombatEnemy in combat._enemies:
+	for enemy: CombatBoss in combat._bosses:
 		enemy._cooldown = 0.0
+	for enemy in combat.lightweight_enemies.live_targets():
+		enemy.next_attack_at = 0.0
 	if is_instance_valid(arena.tower):
 		arena.tower._cooldown = 0.0
 
@@ -765,13 +1177,204 @@ func _frame() -> void:
 
 
 func _export() -> void:
+	_export_report(metrics.report(), "hero-lab")
+
+
+func _export_report(report: Dictionary, prefix: String) -> void:
 	var stamp := Time.get_datetime_string_from_system().replace(":", "-")
-	var path := "user://hero-lab-%s-%d.json" % [stamp, Time.get_ticks_msec()]
+	var path := "user://%s-%s-%d.json" % [prefix, stamp, Time.get_ticks_msec()]
 	var file := FileAccess.open(path, FileAccess.WRITE)
 	if file:
-		file.store_string(JSON.stringify(metrics.report(), "\t"))
+		file.store_string(JSON.stringify(report, "\t"))
 		file.close()
 		_notice.text = "Relatório salvo em " + ProjectSettings.globalize_path(path)
 	else:
 		_notice.text = "Falha ao exportar o relatório."
 
+
+
+func _start_minimal_benchmark(count: int, mode: MINIMAL_BENCHMARK.Mode) -> void:
+	if is_instance_valid(_foundation):
+		reset()
+	if not is_instance_valid(_minimal):
+		_minimal = MINIMAL_BENCHMARK.new()
+		_minimal.setup_field(arena, arena.combat_bounds, arena.tower.get_footprint())
+		_detach_lab_arena()
+		add_child(_minimal)
+	var spacing := 18.0 if count == MINIMAL_MAX_COUNT else 22.0
+	var points := _performance_spawn_points(count, _minimal.bounds, _minimal.tower_footprint,
+		int(_seed.value), spacing)
+	_minimal.start(points, mode)
+	_prepare_isolated_ui("Sair do benchmark")
+
+
+func _start_enemy_foundation(count: int) -> void:
+	if is_instance_valid(_foundation) or is_instance_valid(_minimal):
+		reset()
+	_foundation = ENEMY_FOUNDATION.new()
+	_foundation.setup_field(arena, arena.combat_bounds, arena.tower.get_footprint())
+	var seed_value := int(_seed.value)
+	var points := _performance_spawn_points(count, _foundation.bounds, _foundation.tower_footprint, seed_value, 22.0, count)
+	_foundation.setup_crystals(arena, seed_value)
+	_detach_lab_arena()
+	add_child(_foundation)
+	_foundation.start(points, count, int(_foundation_initial_target_hp.value),
+		_foundation_targets_invulnerable.button_pressed, _lightweight_collisions.button_pressed)
+	_foundation.enemy_group().congestion_aware = _lightweight_congestion.button_pressed
+	_foundation.area_damage = _foundation_damage.value
+	_foundation.area_radius = _foundation_area_radius.value
+	_foundation.area_interval = _foundation_area_interval.value
+	_foundation.automatic_damage = _foundation_auto_damage.button_pressed
+	_foundation.automatic_respawn = _foundation_respawn.button_pressed
+	_foundation.ashen_fade_enabled = _foundation_fade.button_pressed
+	_foundation.crystal_drop_enabled = _foundation_drop.button_pressed
+	_foundation_sample_time = 0.0
+	_foundation_sample_hits = 0
+	_foundation_sample_deaths = 0
+	_foundation_hits_per_second = 0.0
+	_foundation_deaths_per_second = 0.0
+	_prepare_isolated_ui("Sair do stress de dano em área")
+	_performance_start.text = "Reiniciar cenário"
+	_foundation_controls.show()
+	_update_foundation_stats()
+
+
+func _restart_arena() -> void:
+	if _lightweight_count > 0:
+		_start_lightweight_combat(_lightweight_count)
+	elif combat.lab_survival:
+		_survival()
+	else:
+		reset()
+
+
+func _start_lightweight_combat(count: int) -> void:
+	var team := _resolve_team()
+	_mode.select(1)
+	reset(team, count)
+	set_paused(false)
+	_refresh_performance_stats()
+	_notice.text = "Adicione heróis em Unidades. Use Arena para controlar a torre."
+
+
+func _build_foundation_area_controls() -> void:
+	_foundation_area_radius = _spin(_foundation_controls, "Raio da área (px)", 8, 1600, 120)
+	_foundation_area_radius.value_changed.connect(func(value: float) -> void: _foundation.area_radius = value)
+	_foundation_area_interval = _spin(_foundation_controls, "Intervalo dos hits (s)", 0, 60, 1)
+	_foundation_area_interval.min_value = 0.1
+	_foundation_area_interval.step = 0.1
+	_foundation_area_interval.value = 1.0
+	_foundation_area_interval.value_changed.connect(func(value: float) -> void: _foundation.area_interval = value)
+	_button(_foundation_controls, "Posicionar área", func() -> void:
+		_foundation.prepare_area_placement()
+		_notice.text = "Clique no terreno para posicionar a área.")
+	_button(_foundation_controls, "Aplicar dano em área", func() -> void:
+		_notice.text = "" if _foundation.pulse_area() else "Posicione a área antes de aplicar o dano."
+		_update_foundation_stats())
+	_foundation_auto_damage = _check(_foundation_controls, "Dano automático em área", false)
+	_foundation_auto_damage.toggled.connect(func(enabled: bool) -> void: _foundation.automatic_damage = enabled)
+	_foundation_respawn = _check(_foundation_controls, "Respawn automático", false)
+	_foundation_respawn.toggled.connect(func(enabled: bool) -> void: _foundation.automatic_respawn = enabled)
+	_foundation_fade = _check(_foundation_controls, "Ashen Fade", true)
+	_foundation_fade.toggled.connect(func(enabled: bool) -> void: _foundation.ashen_fade_enabled = enabled)
+	_foundation_drop = _check(_foundation_controls, "Drop de cristais", true)
+	_foundation_drop.toggled.connect(func(enabled: bool) -> void: _foundation.crystal_drop_enabled = enabled)
+
+
+func _hit_foundation(all_enemies: bool) -> void:
+	if all_enemies:
+		_foundation.hit_all(_foundation_damage.value)
+	else:
+		_foundation.hit_reference(_foundation_damage.value)
+	_update_foundation_stats()
+
+
+func _update_foundation_stats() -> void:
+	var alive := _foundation.count()
+	var hp := _foundation.reference_hp()
+	_performance_stats.text = "FPS: %d · Vivos: %d\nHits/s: %.1f · Mortes/s: %.1f\nEm fade: %d · Cristais: %d" % [
+		roundi(Engine.get_frames_per_second()), alive, _foundation_hits_per_second,
+		_foundation_deaths_per_second, _foundation.active_fades(), _foundation.active_crystals()]
+	_performance_stats.text += _movement_stats(_foundation.enemy_group())
+	_foundation_hp.text = "HP da referência: %s / %d%s" % [
+		String.num(hp, 2), _foundation.max_hp(), " · removida" if hp == 0.0 else ""]
+	_foundation_target_hp.text = _foundation.target_hp_text()
+	_foundation_hit_one.disabled = hp == 0.0
+	_foundation_hit_all.disabled = alive == 0
+
+
+func _active_lightweight_group() -> LightweightGroup:
+	if is_instance_valid(_foundation):
+		return _foundation.enemy_group()
+	if is_instance_valid(combat):
+		return combat.lightweight_enemies
+	return null
+
+
+func _movement_stats(group: LightweightGroup) -> String:
+	if not group.common_collisions:
+		return ""
+	return "\nBloqueados: %d · Tentativas/s: %.0f" % [group.blocked_enemies, group.movement_attempts_per_second]
+
+
+func _sample_foundation_rates() -> void:
+	var hits := _foundation.hit_total()
+	var deaths := _foundation.death_total()
+	_foundation_hits_per_second = (hits - _foundation_sample_hits) / _foundation_sample_time
+	_foundation_deaths_per_second = (deaths - _foundation_sample_deaths) / _foundation_sample_time
+	_foundation_sample_hits = hits
+	_foundation_sample_deaths = deaths
+	_foundation_sample_time = 0.0
+
+
+func _detach_lab_arena() -> void:
+	remove_child(arena)
+	arena.queue_free()
+	arena = null
+	combat = null
+	metrics = null
+	selected = null
+
+
+func _prepare_isolated_ui(exit_label: String) -> void:
+	_speed.select(2)
+	_accumulator = 0.0
+	_step_pending = false
+	_performance_refresh = 0.0
+	_sampled_simulation = 0.0
+	_sampled_movement = 0
+	_notice.text = ""
+	set_paused(false)
+	_leave_minimal.text = exit_label
+	_set_minimal_ui(true)
+
+
+func _set_minimal_ui(active: bool) -> void:
+	_inspection_panel.visible = not active
+	_leave_minimal.visible = active
+	if active:
+		_tabs.current_tab = _performance_tab
+	for index in _tabs.get_tab_count():
+		if index != _performance_tab:
+			_tabs.set_tab_disabled(index, active)
+
+
+func _performance_spawn_points(count: int, bounds: Rect2, footprint: Rect2, seed_value: int,
+		spacing := 22.0, reserve := 0) -> PackedVector2Array:
+	var points: Array[Vector2] = []
+	var field := bounds.grow(-34.0)
+	var keep_clear := footprint.grow(68.0)
+	for row in floori(field.size.y / spacing):
+		for column in floori(field.size.x / spacing):
+			var point := field.position + Vector2(column, row) * spacing
+			if not keep_clear.has_point(point):
+				points.append(point)
+	var rng := RandomNumberGenerator.new()
+	rng.seed = seed_value
+	var sample_size := mini(count + reserve, points.size())
+	for index in sample_size:
+		var other := rng.randi_range(index, points.size() - 1)
+		var point := points[index]
+		points[index] = points[other]
+		points[other] = point
+	return PackedVector2Array(points.slice(0, sample_size))

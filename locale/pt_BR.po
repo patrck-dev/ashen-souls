@@ -1,0 +1,1700 @@
+msgid ""
+msgstr ""
+"Language: pt_BR\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+msgid "UI_SETTINGS"
+msgstr "Configurações"
+
+msgid "UI_DISPLAY"
+msgstr "Vídeo"
+
+msgid "UI_LANGUAGE"
+msgstr "Idioma"
+
+msgid "UI_DISPLAY_MODE"
+msgstr "Modo de exibição"
+
+msgid "UI_RESOLUTION"
+msgstr "Resolução"
+
+msgid "UI_CURRENT_MONITOR_RESOLUTION"
+msgstr "Resolução atual do monitor."
+
+msgid "UI_BACK"
+msgstr "Voltar"
+
+msgid "UI_RESTORE_DEFAULTS"
+msgstr "Restaurar padrões"
+
+msgid "UI_APPLY"
+msgstr "Aplicar"
+
+msgid "UI_KEEP_DISPLAY_QUESTION"
+msgstr "Manter estas configurações de vídeo?"
+
+msgid "UI_REVERT"
+msgstr "Reverter"
+
+msgid "UI_KEEP_CHANGES"
+msgstr "Manter alterações"
+
+msgid "UI_WINDOWED"
+msgstr "Em janela"
+
+msgid "UI_BORDERLESS"
+msgstr "Tela cheia sem bordas"
+
+msgid "UI_FULLSCREEN"
+msgstr "Tela cheia"
+
+msgid "UI_DISPLAY_STANDALONE"
+msgstr "Abra o jogo em uma janela independente para ajustar modo e resolução."
+
+msgid "UI_DISPLAY_COUNTDOWN"
+msgstr "Reversão automática em {seconds} s."
+
+msgid "UI_DISPLAY_UNAVAILABLE"
+msgstr "Este modo de vídeo ou resolução está indisponível."
+
+msgid "UI_DISPLAY_RESTORED"
+msgstr "Configuração anterior restaurada."
+
+msgid "UI_DISPLAY_MODE_LOST"
+msgstr "O modo de vídeo ficou indisponível."
+
+msgid "UI_SETTINGS_SAVE_FAILED"
+msgstr "Não foi possível salvar as configurações."
+
+msgid "UI_OPTIONS"
+msgstr "Opções"
+
+msgid "UI_ENTER_ARENA"
+msgstr "Ir para a arena"
+
+msgid "UI_RECRUITMENT"
+msgstr "Recrutamento"
+
+msgid "UI_SANCTUARY"
+msgstr "Santuário"
+
+msgid "UI_OPEN_ALL"
+msgstr "Abrir todos"
+
+msgid "UI_BATTLE"
+msgstr "Batalhar"
+
+msgid "UI_RETURN_TO_SANCTUARY"
+msgstr "Voltar ao Santuário"
+
+msgid "UI_PAUSE"
+msgstr "Pausa"
+
+msgid "UI_RESUME"
+msgstr "Continuar"
+
+msgid "UI_LEAVE_RUN"
+msgstr "Sair"
+
+msgid "UI_PACKS_OPENED"
+msgstr "{opened}/{total} abertos"
+
+msgid "UI_PACK_OPENING"
+msgstr "Abrindo…"
+
+msgid "RESULT_VICTORY"
+msgstr "Vitória"
+
+msgid "RESULT_DEFEAT"
+msgstr "Derrota"
+
+msgid "RESULT_SUMMARY"
+msgstr "Nível {level}  ·  +{points} PM{record}"
+
+msgid "RESULT_NEW_RECORD"
+msgstr "  ·  Novo recorde"
+
+msgid "RESULT_DISCOVERIES"
+msgstr "Descobertas · {heroes}"
+
+msgid "RESULT_NO_DISCOVERIES"
+msgstr "Coleção · nenhuma variante nova"
+
+msgid "RESULT_STATS"
+msgstr "{time}  ·  {enemies} inimigos  ·  {crystals} cristais\n{survivors} sobreviventes  ·  {losses} baixas  ·  {tower_hp} HP da torre\nChefe {boss}  ·  Saldo de maestria {balance} PM"
+
+msgid "RESULT_BOSS_UNDEFEATED"
+msgstr "invicto"
+
+msgid "RESULT_BOSS_DEFEATED"
+msgstr "derrotado"
+
+msgid "SAVE_PENDING_RETRY"
+msgstr "Resultado pendente. Volte ao Santuário para tentar gravar novamente."
+
+msgid "SAVE_INVALID_RESULT"
+msgstr "Resultado inválido. Progresso não gravado."
+
+msgid "SAVE_PROFILE_TEST_FAILED"
+msgstr "Falha ao gravar o perfil de teste."
+
+msgid "SAVE_PROGRESS_FAILED"
+msgstr "Falha ao gravar o progresso."
+
+msgid "SAVE_RESTART_FAILED"
+msgstr "Não foi possível reiniciar o progresso."
+
+msgid "SAVE_PURCHASE_FAILED"
+msgstr "A compra não foi gravada. Seu saldo foi preservado."
+
+msgid "SAVE_BACKUP_FAILED"
+msgstr "Falha ao preservar a cópia do save anterior."
+
+msgid "SAVE_BACKUP_MEMORY"
+msgstr "Backup carregado. Novas alterações ficam em memória."
+
+msgid "SAVE_BACKUP_RESTORED"
+msgstr "Progresso restaurado do backup."
+
+msgid "SAVE_INVALID_PROFILE"
+msgstr "Save inválido ou incompatível. Progresso desta sessão fica em memória."
+
+msgid "HERO_KNIGHT_NAME"
+msgstr "Cavaleiro"
+
+msgid "HERO_ARCHER_NAME"
+msgstr "Arqueira"
+
+msgid "HERO_MAGE_NAME"
+msgstr "Mago"
+
+msgid "HERO_ASSASSIN_NAME"
+msgstr "Assassino"
+
+msgid "HERO_GUARDIAN_NAME"
+msgstr "Guardião"
+
+msgid "HERO_BARBARIAN_NAME"
+msgstr "Bárbaro"
+
+msgid "HERO_CLERIC_NAME"
+msgstr "Clérigo"
+
+msgid "HERO_FIREMAGE_NAME"
+msgstr "Mago de Fogo"
+
+msgid "HERO_BARD_NAME"
+msgstr "Bardo"
+
+msgid "HERO_PALADIN_NAME"
+msgstr "Paladino"
+
+msgid "HERO_LANCER_NAME"
+msgstr "Lanceiro"
+
+msgid "HERO_DRUID_NAME"
+msgstr "Druida"
+
+msgid "HERO_NECROMANCER_NAME"
+msgstr "Necromante"
+
+msgid "HERO_ALCHEMIST_NAME"
+msgstr "Alquimista"
+
+msgid "UI_RESERVED_PACK"
+msgid_plural "UI_RESERVED_PACKS"
+msgstr[0] "{count} pacote reservado"
+msgstr[1] "{count} pacotes reservados"
+
+msgid "COMBAT_INVALID_ATTRIBUTES"
+msgstr "Atributos de combate inválidos."
+
+msgid "JOURNEY_HUD"
+msgstr "Profundidade %s / V  ·  Combate %s  ·  %s"
+
+msgid "JOURNEY_PREPARATION"
+msgstr "Preparação"
+
+msgid "JOURNEY_HORDE"
+msgstr "Horda"
+
+msgid "JOURNEY_BOSS"
+msgstr "Confronto com chefe"
+
+msgid "JOURNEY_REWARD"
+msgstr "Chefe derrotado"
+
+msgid "JOURNEY_TRANSITION"
+msgstr "Próxima profundidade"
+
+msgid "JOURNEY_FINAL_TRANSITION"
+msgstr "Encerramento do playtest"
+
+msgid "JOURNEY_ENDED"
+msgstr "Playtest concluído"
+
+msgid "JOURNEY_DEFEAT"
+msgstr "Torre destruída"
+
+msgid "JOURNEY_HORDE_CLOCK"
+msgstr "Tempo restante de horda %s"
+
+msgid "JOURNEY_START"
+msgstr "Iniciar combate"
+
+msgid "JOURNEY_CONFIRM"
+msgstr "Continuar"
+
+msgid "P084_REWARD_CHOICES"
+msgstr "Baú recebido · Escolhas da Barra de Almas"
+
+msgid "P084_CHEST"
+msgstr "Baú do chefe · %d Cinzas · %d Almas de Herói · %s"
+
+msgid "P084_SOUL_BALANCE"
+msgstr "Saldo de Almas de Herói · %d"
+
+msgid "P084_RUN_SOULS"
+msgstr "Almas de Herói nesta jornada · %d"
+
+msgid "P084_PENDING_RECRUITS"
+msgstr "Recrutamentos pendentes · %d"
+
+msgid "JOURNEY_PAUSE"
+msgstr "Pausar"
+
+msgid "JOURNEY_RESUME"
+msgstr "Retomar"
+
+msgid "P04_COMMON"
+msgstr "Comum"
+
+msgid "P04_RARE"
+msgstr "Raro"
+
+msgid "P04_EPIC"
+msgstr "Épico"
+
+msgid "P04_SHOP"
+msgstr "Contratos de Alma"
+
+msgid "P092_CAPACITY_1_EFFECT"
+msgstr "+2 capacidade e saldo uma vez na compra"
+
+msgid "P092_CAPACITY_2_EFFECT"
+msgstr "+2 capacidade e saldo uma vez na compra"
+
+msgid "P092_CAPACITY_3_EFFECT"
+msgstr "+2 capacidade e saldo uma vez na compra"
+
+msgid "P092_CAPACITY_4_EFFECT"
+msgstr "+2 capacidade e saldo uma vez na compra"
+
+msgid "P092_CAPACITY_5_EFFECT"
+msgstr "+2 capacidade e saldo uma vez na compra"
+
+msgid "P092_CAPACITY_6_EFFECT"
+msgstr "+2 capacidade e saldo uma vez na compra"
+
+msgid "P092_CAPACITY_7_EFFECT"
+msgstr "+3 capacidade e saldo uma vez na compra"
+
+msgid "P092_OFFER_1_EFFECT"
+msgstr "+1 oferta paga Raro"
+
+msgid "P092_OFFER_2_EFFECT"
+msgstr "+1 oferta paga Comum"
+
+msgid "P092_OFFER_3_EFFECT"
+msgstr "+1 oferta paga Raro"
+
+msgid "P092_OFFER_4_EFFECT"
+msgstr "+1 oferta paga Épico"
+
+msgid "P092_OFFER_5_EFFECT"
+msgstr "+1 oferta paga Raro"
+
+msgid "P092_OFFER_6_EFFECT"
+msgstr "+1 oferta paga Comum"
+
+msgid "P092_OFFER_7_EFFECT"
+msgstr "+1 oferta paga Raro"
+
+msgid "P092_OFFER_8_EFFECT"
+msgstr "+1 oferta paga Épico"
+
+msgid "P092_DRAG_1_EFFECT"
+msgstr "−0,3 s de reposicionamento"
+
+msgid "P092_DRAG_2_EFFECT"
+msgstr "−0,3 s de reposicionamento"
+
+msgid "P092_DRAG_3_EFFECT"
+msgstr "−0,3 s de reposicionamento"
+
+msgid "P092_DRAG_4_EFFECT"
+msgstr "−0,3 s de reposicionamento"
+
+msgid "P092_TOWER_HP_EFFECT"
+msgstr "+15% HP máximo"
+
+msgid "P092_TOWER_HP_2_EFFECT"
+msgstr "+15% HP máximo"
+
+msgid "P092_TOWER_ATK_EFFECT"
+msgstr "+10% ATK"
+
+msgid "P092_TOWER_ATK_2_EFFECT"
+msgstr "+10% ATK"
+
+msgid "P092_TOWER_ATK_SPD_EFFECT"
+msgstr "+10% frequência"
+
+msgid "P092_TOWER_ATK_SPD_2_EFFECT"
+msgstr "+10% frequência"
+
+msgid "P092_SOUL_ATTUNEMENT_EFFECT"
+msgstr "−5% limiar da Barra de Almas"
+
+msgid "P092_SOUL_ATTUNEMENT_2_EFFECT"
+msgstr "−5% limiar da Barra de Almas"
+
+msgid "P092_SPELL_POWER_EFFECT"
+msgstr "+10% dano de cartas ofensivas ativas"
+
+msgid "P092_SPELL_POWER_2_EFFECT"
+msgstr "+10% dano de cartas ofensivas ativas"
+
+msgid "P092_HEROES_HP_EFFECT"
+msgstr "+1 HP"
+
+msgid "P092_HEROES_ATK_EFFECT"
+msgstr "+1 ATK"
+
+msgid "P092_HEROES_MOVE_EFFECT"
+msgstr "+1 ponto MOVE SPD"
+
+msgid "P092_HEROES_REACH_EFFECT"
+msgstr "+1 ponto ATK REACH"
+
+msgid "P092_HEROES_PROJECTILE_SPEED_EFFECT"
+msgstr "+1 ponto PROJECTILE SPD"
+
+msgid "P092_COMBAT_MASTERY_EFFECT"
+msgstr "+10% frequência básica"
+
+msgid "P092_ARCANE_KNOWLEDGE_EFFECT"
+msgstr "+5 p.p. de redução da recarga de habilidade"
+
+msgid "P092_SOUL_WISDOM_EFFECT"
+msgstr "+15% XP coletiva"
+
+msgid "P092_BLESSED_RECOVERY_EFFECT"
+msgstr "+10% cura de cartas de suporte, inclusive Tower Restoration"
+
+msgid "P092_EXPANDED_MAGIC_EFFECT"
+msgstr "+10% raio de cartas ativas direcionadas"
+
+msgid "P094_MIGRATION_REQUIRED"
+msgstr "Execute primeiro o diagnóstico de migração com uma cópia descartável."
+
+msgid "P094_LEGACY"
+msgstr "Bônus legado adquirido · %s"
+
+msgid "P094_NEXT"
+msgstr "Próxima · %s"
+
+msgid "P094_ROLE_0"
+msgstr "Combate corpo a corpo"
+
+msgid "P094_ROLE_1"
+msgstr "Magia"
+
+msgid "P094_ROLE_2"
+msgstr "Combate à distância"
+
+msgid "P102_GOBLIN"
+msgstr "Goblin do Tesouro"
+
+msgid "P102_PORTAL"
+msgstr "Portal Abissal"
+
+msgid "P102_GOBLIN_DESC"
+msgstr "Intercepte o goblin antes que chegue à saída. Ele não ataca."
+
+msgid "P102_PORTAL_DESC"
+msgstr "Derrote todos os inimigos do portal antes que ele expire."
+
+msgid "P102_STOP_GOBLIN"
+msgstr "Derrote o goblin antes da fuga"
+
+msgid "P102_CLOSE_PORTAL"
+msgstr "Elimine todo o grupo do portal"
+
+msgid "P102_GOBLIN_LOOT"
+msgstr "15 Cinzas · 2 Almas de Herói · 1 XP base"
+
+msgid "P102_PORTAL_LOOT"
+msgstr "Bônus · 5 Cinzas e 5 Almas de Herói"
+
+msgid "P102_PORTAL_PROGRESS"
+msgstr "Gerados %d/%d · Derrotados %d/%d"
+
+msgid "P102_GOBLIN_HP"
+msgstr "HP do goblin · %.1f / %.0f"
+
+msgid "P102_ESCAPED"
+msgstr "O goblin fugiu"
+
+msgid "P102_EXIT_0"
+msgstr "Saída pela borda esquerda"
+
+msgid "P102_EXIT_1"
+msgstr "Saída pela borda direita"
+
+msgid "P102_EXIT_2"
+msgstr "Saída pela borda superior"
+
+msgid "P102_EXIT_3"
+msgstr "Saída pela borda inferior"
+
+msgid "P101_CATEGORY"
+msgstr "Evento mundial"
+
+msgid "P101_ALTAR"
+msgstr "Altar Amaldiçoado"
+
+msgid "P101_TREASURE"
+msgstr "Tesouro Esquecido"
+
+msgid "P101_BREAK"
+msgstr "Destrua o altar"
+
+msgid "P101_OPEN"
+msgstr "Fique perto do baú por 5 s"
+
+msgid "P101_ALTAR_LOOT"
+msgstr "5 Cinzas · 3 Almas de Herói"
+
+msgid "P101_TREASURE_LOOT"
+msgstr "10 Cinzas, 5 Almas de Herói ou um contrato"
+
+msgid "P101_CONTRACT_TIER"
+msgstr "Contrato de Alma T%d"
+
+msgid "P101_RESOURCES"
+msgstr "%d Cinzas · %d Almas de Herói"
+
+msgid "P101_SUCCESS"
+msgstr "Concluído · %s"
+
+msgid "P101_FAILED"
+msgstr "Tempo esgotado"
+
+msgid "P101_CANCELLED"
+msgstr "Evento cancelado"
+
+msgid "P101_CANCEL_BUTTON"
+msgstr "Cancelar evento mundial"
+
+msgid "P101_HP"
+msgstr "HP do altar · %.1f / %.0f"
+
+msgid "P101_OPEN_PROGRESS"
+msgstr "Abertura · %.1f / %.0f s"
+
+msgid "P101_ALTAR_DESC"
+msgstr "Destrua o altar em até 45 s. Enquanto ativo, ele invoca inimigos."
+
+msgid "P101_TREASURE_DESC"
+msgstr "Mantenha um herói vivo perto do baú por 5 segundos cumulativos para abri-lo."
+
+msgid "P094_ALL"
+msgstr "Todas"
+
+msgid "P094_REGION_0"
+msgstr "Economia"
+
+msgid "P094_REGION_1"
+msgstr "Torre"
+
+msgid "P094_REGION_2"
+msgstr "Heróis"
+
+msgid "P094_REGION_3"
+msgstr "Tática"
+
+msgid "P094_REGION_4"
+msgstr "Roguelike"
+
+msgid "P094_REGION_5"
+msgstr "Relíquias"
+
+msgid "P094_ROOT"
+msgstr "Santuário"
+
+msgid "P094_CENTER"
+msgstr "Centralizar"
+
+msgid "P094_PAN"
+msgstr "Arraste para mover · Role para ampliar · Tab para selecionar"
+
+msgid "P094_SEARCH"
+msgstr "Buscar classes"
+
+msgid "P094_EMPTY"
+msgstr "Nenhuma classe encontrada"
+
+msgid "P094_UNDISCOVERED"
+msgstr "Não descoberta"
+
+msgid "P094_DISCOVER_HINT"
+msgstr "Recrute esta classe para revelar a ficha."
+
+msgid "P094_AWAKEN_HINT"
+msgstr "Alcance o nível 5 em uma jornada para despertar esta classe."
+
+msgid "P094_FREE"
+msgstr "Raiz gratuita. Selecione um ramo para ver suas melhorias."
+
+msgid "P094_SELECT_NODE"
+msgstr "Selecione uma melhoria nesta região."
+
+msgid "P094_PROGRESS"
+msgstr "Adquiridas %d/%d"
+
+msgid "P094_INDIVIDUAL"
+msgstr "Maestrias individuais"
+
+msgid "P094_MOVE"
+msgstr "Movimento (px/s)"
+
+msgid "P094_INTERVAL"
+msgstr "Intervalo básico (s)"
+
+msgid "P094_REACH"
+msgstr "Alcance básico (px)"
+
+msgid "P094_PROJECTILE"
+msgstr "Projétil (px/s)"
+
+msgid "P094_ATTRIBUTES"
+msgstr "Atributos permanentes · Base → Efetivo"
+
+msgid "P094_BASIC"
+msgstr "Ataque básico"
+
+msgid "P094_SKILL"
+msgstr "Habilidade especial"
+
+msgid "P094_TIMING"
+msgstr "Intervalo %.2f s"
+
+msgid "P094_POWER"
+msgstr "Impacto principal %.0f%% ATK"
+
+msgid "P094_MAGNITUDE"
+msgstr "Magnitude do efeito %.0f%%"
+
+msgid "P094_RADIUS"
+msgstr "Raio de %.0f px"
+
+msgid "P094_NO_FUNDS"
+msgstr "Saldo insuficiente"
+
+msgid "P094_LIMIT"
+msgstr "Alvos por impacto · %d"
+
+msgid "P094_PULSE_LIMIT"
+msgstr "Alvos por pulso · %d"
+
+msgid "P094_DURATION"
+msgstr "Duração %.1f s"
+
+msgid "P094_SECONDARY"
+msgstr "Dano secundário %.0f%% ATK"
+
+msgid "P094_ACTION_SINGLE"
+msgstr "Golpe direto"
+
+msgid "P094_ACTION_MISSILE"
+msgstr "Projétil direcionado"
+
+msgid "P094_ACTION_TWIN"
+msgstr "Golpes sucessivos no mesmo alvo"
+
+msgid "P094_ACTION_CONE"
+msgstr "Atinge inimigos em um cone frontal"
+
+msgid "P094_ACTION_CIRCLE"
+msgstr "Atinge inimigos ao redor do herói"
+
+msgid "P094_ACTION_HEAL"
+msgstr "Cura e fortalece aliados próximos"
+
+msgid "P094_ACTION_ANTHEM"
+msgstr "Acelera os ataques básicos dos aliados próximos"
+
+msgid "P094_ACTION_JUDGMENT"
+msgstr "Protege aliados e causa dano a inimigos próximos"
+
+msgid "P094_ACTION_LINE"
+msgstr "Perfura inimigos em linha reta"
+
+msgid "P094_ACTION_GRASP"
+msgstr "Dano inicial e pulsos repetidos"
+
+msgid "P094_ACTION_SUMMON"
+msgstr "Invoca esqueletos que herdam HP e ATK"
+
+msgid "P094_ACTION_FLASK"
+msgstr "Impacto em área com pulsos quando deixa uma poça"
+
+msgid "P094_ACTION_TARGET_AREA"
+msgstr "Impacto em área centrado no alvo"
+
+msgid "P093_COST"
+msgstr "%d Almas de Herói"
+
+msgid "P093_CHAIN"
+msgstr "Exige as etapas anteriores"
+
+msgid "P093_BUY"
+msgstr "Comprar melhoria"
+
+msgid "P093_CONFIRM"
+msgstr "Confirmar compra"
+
+msgid "P093_CANCEL"
+msgstr "Cancelar"
+
+msgid "P093_HERO_KNIGHT_IRON_CONSTITUTION"
+msgstr "I · Iron Constitution"
+
+msgid "P093_HERO_KNIGHT_IRON_CONSTITUTION_EFFECT"
+msgstr "HP máximo +1"
+
+msgid "P093_HERO_KNIGHT_SWORD_MASTERY"
+msgstr "II · Sword Mastery"
+
+msgid "P093_HERO_KNIGHT_SWORD_MASTERY_EFFECT"
+msgstr "Frequência de ataque básico +10%"
+
+msgid "P093_HERO_KNIGHT_WIDE_SLASH"
+msgstr "III · Wide Slash"
+
+msgid "P093_HERO_KNIGHT_WIDE_SLASH_EFFECT"
+msgstr "Raio do cone de Sword Slash ×1,15"
+
+msgid "P093_HERO_KNIGHT_CLEAVE_MASTERY"
+msgstr "IV · Cleave Mastery"
+
+msgid "P093_HERO_KNIGHT_CLEAVE_MASTERY_EFFECT"
+msgstr "Sword Slash: limite 3 → 4 alvos"
+
+msgid "P093_HERO_KNIGHT_IRON_RESOLVE"
+msgstr "V · Iron Resolve"
+
+msgid "P093_HERO_KNIGHT_IRON_RESOLVE_EFFECT"
+msgstr "5% de redução de dano recebido."
+
+msgid "P093_HERO_ARCHER_EAGLE_EYE"
+msgstr "I · Eagle Eye"
+
+msgid "P093_HERO_ARCHER_EAGLE_EYE_EFFECT"
+msgstr "Alcance de ataque básico e de lançamento da skill ×1,10"
+
+msgid "P093_HERO_ARCHER_SWIFT_ARROWS"
+msgstr "II · Swift Arrows"
+
+msgid "P093_HERO_ARCHER_SWIFT_ARROWS_EFFECT"
+msgstr "Velocidade dos projéteis básico e skill ×1,20"
+
+msgid "P093_HERO_ARCHER_RAPID_FIRE"
+msgstr "III · Rapid Fire"
+
+msgid "P093_HERO_ARCHER_RAPID_FIRE_EFFECT"
+msgstr "Frequência de ataque básico +10%"
+
+msgid "P093_HERO_ARCHER_DEADLY_PRECISION"
+msgstr "IV · Deadly Precision"
+
+msgid "P093_HERO_ARCHER_DEADLY_PRECISION_EFFECT"
+msgstr "Precise Shot: multiplicador 2,00 → 2,25"
+
+msgid "P093_HERO_ARCHER_MASTER_MARKSMAN"
+msgstr "V · Master Marksman"
+
+msgid "P093_HERO_ARCHER_MASTER_MARKSMAN_EFFECT"
+msgstr "+10% dano do ataque básico."
+
+msgid "P093_HERO_MAGE_ARCANE_KNOWLEDGE"
+msgstr "I · Arcane Knowledge"
+
+msgid "P093_HERO_MAGE_ARCANE_KNOWLEDGE_EFFECT"
+msgstr "ATK +10%"
+
+msgid "P093_HERO_MAGE_MANA_FLOW"
+msgstr "II · Mana Flow"
+
+msgid "P093_HERO_MAGE_MANA_FLOW_EFFECT"
+msgstr "Velocidade dos projéteis básico e skill ×1,15"
+
+msgid "P093_HERO_MAGE_LINGERING_MAGIC"
+msgstr "III · Arcane Reach"
+
+msgid "P093_HERO_MAGE_LINGERING_MAGIC_EFFECT"
+msgstr "Arcane Bolt: alcance de lançamento ×1,10"
+
+msgid "P093_HERO_MAGE_ARCANE_EMPOWERMENT"
+msgstr "IV · Arcane Empowerment"
+
+msgid "P093_HERO_MAGE_ARCANE_EMPOWERMENT_EFFECT"
+msgstr "Arcane Bolt: multiplicador 1,70 → 1,90"
+
+msgid "P093_HERO_MAGE_ARCANE_ASCENSION"
+msgstr "V · Arcane Ascension"
+
+msgid "P093_HERO_MAGE_ARCANE_ASCENSION_EFFECT"
+msgstr "+5 p.p. Skill CDR."
+
+msgid "P093_HERO_ASSASSIN_SHADOW_STEP"
+msgstr "I · Shadow Step"
+
+msgid "P093_HERO_ASSASSIN_SHADOW_STEP_EFFECT"
+msgstr "MOVE SPD +12%"
+
+msgid "P093_HERO_ASSASSIN_QUICK_HANDS"
+msgstr "II · Quick Hands"
+
+msgid "P093_HERO_ASSASSIN_QUICK_HANDS_EFFECT"
+msgstr "Frequência de ataque básico +10%"
+
+msgid "P093_HERO_ASSASSIN_SHARPENED_DAGGERS"
+msgstr "III · Sharpened Daggers"
+
+msgid "P093_HERO_ASSASSIN_SHARPENED_DAGGERS_EFFECT"
+msgstr "Twin Strike: cada hit 1,00 → 1,15 × ATK"
+
+msgid "P093_HERO_ASSASSIN_RELENTLESS_ASSASSIN"
+msgstr "IV · Relentless Assassin"
+
+msgid "P093_HERO_ASSASSIN_RELENTLESS_ASSASSIN_EFFECT"
+msgstr "Skill CDR +5 p.p.; 4 → 3,8 s sem outros CDR"
+
+msgid "P093_HERO_ASSASSIN_LETHAL_BLADES"
+msgstr "V · Lethal Blades"
+
+msgid "P093_HERO_ASSASSIN_LETHAL_BLADES_EFFECT"
+msgstr "+10% dano do ataque básico."
+
+msgid "P093_HERO_GUARDIAN_HEAVY_ARMOR"
+msgstr "I · Heavy Armor"
+
+msgid "P093_HERO_GUARDIAN_HEAVY_ARMOR_EFFECT"
+msgstr "HP máximo +2"
+
+msgid "P093_HERO_GUARDIAN_HEAVY_IMPACT"
+msgstr "II · Heavy Impact"
+
+msgid "P093_HERO_GUARDIAN_HEAVY_IMPACT_EFFECT"
+msgstr "Heavy Swing: 0,70 → 0,80 × ATK/alvo"
+
+msgid "P093_HERO_GUARDIAN_SHIELD_EXPANSION"
+msgstr "III · Shield Expansion"
+
+msgid "P093_HERO_GUARDIAN_SHIELD_EXPANSION_EFFECT"
+msgstr "Raio de Shield Bash: 1,2 M → 1,4 M"
+
+msgid "P093_HERO_GUARDIAN_REINFORCED_SHIELD"
+msgstr "IV · Reinforced Shield"
+
+msgid "P093_HERO_GUARDIAN_REINFORCED_SHIELD_EFFECT"
+msgstr "Shield Bash: 1,20 → 1,40 × ATK/alvo"
+
+msgid "P093_HERO_GUARDIAN_UNBREAKABLE_GUARD"
+msgstr "V · Unbreakable Guard"
+
+msgid "P093_HERO_GUARDIAN_UNBREAKABLE_GUARD_EFFECT"
+msgstr "8% de redução de dano recebido."
+
+msgid "P093_HERO_BARBARIAN_BRUTE_STRENGTH"
+msgstr "I · Brute Strength"
+
+msgid "P093_HERO_BARBARIAN_BRUTE_STRENGTH_EFFECT"
+msgstr "ATK +10%"
+
+msgid "P093_HERO_BARBARIAN_BLOOD_RUSH"
+msgstr "II · Blood Rush"
+
+msgid "P093_HERO_BARBARIAN_BLOOD_RUSH_EFFECT"
+msgstr "MOVE SPD +10%"
+
+msgid "P093_HERO_BARBARIAN_EXPANDED_WHIRLWIND"
+msgstr "III · Expanded Whirlwind"
+
+msgid "P093_HERO_BARBARIAN_EXPANDED_WHIRLWIND_EFFECT"
+msgstr "Raio de Whirlwind: 1,25 M → 1,5 M"
+
+msgid "P093_HERO_BARBARIAN_FURIOUS_CLEAVE"
+msgstr "IV · Furious Cleave"
+
+msgid "P093_HERO_BARBARIAN_FURIOUS_CLEAVE_EFFECT"
+msgstr "Whirlwind: limite 5 → 6 alvos"
+
+msgid "P093_HERO_BARBARIAN_RELENTLESS_FURY"
+msgstr "V · Relentless Fury"
+
+msgid "P093_HERO_BARBARIAN_RELENTLESS_FURY_EFFECT"
+msgstr "+10% frequência de ataque básico."
+
+msgid "P093_HERO_CLERIC_SACRED_PROTECTION"
+msgstr "I · Sacred Protection"
+
+msgid "P093_HERO_CLERIC_SACRED_PROTECTION_EFFECT"
+msgstr "HP máximo +1"
+
+msgid "P093_HERO_CLERIC_GREATER_BLESSING"
+msgstr "II · Greater Blessing"
+
+msgid "P093_HERO_CLERIC_GREATER_BLESSING_EFFECT"
+msgstr "Cura: 15% → 18% do HP máximo do receptor"
+
+msgid "P093_HERO_CLERIC_DIVINE_REACH"
+msgstr "III · Divine Reach"
+
+msgid "P093_HERO_CLERIC_DIVINE_REACH_EFFECT"
+msgstr "Raio de Divine Blessing: 3 M → 3,6 M"
+
+msgid "P093_HERO_CLERIC_HOLY_EMPOWERMENT"
+msgstr "IV · Holy Empowerment"
+
+msgid "P093_HERO_CLERIC_HOLY_EMPOWERMENT_EFFECT"
+msgstr "Buff ATK: +15% → +18%"
+
+msgid "P093_HERO_CLERIC_DIVINE_DEVOTION"
+msgstr "V · Divine Devotion"
+
+msgid "P093_HERO_CLERIC_DIVINE_DEVOTION_EFFECT"
+msgstr "+5 p.p. Skill CDR."
+
+msgid "P093_HERO_FIREMAGE_FLAME_MASTERY"
+msgstr "I · Flame Mastery"
+
+msgid "P093_HERO_FIREMAGE_FLAME_MASTERY_EFFECT"
+msgstr "ATK +10%"
+
+msgid "P093_HERO_FIREMAGE_BURNING_EMBERS"
+msgstr "II · Burning Embers"
+
+msgid "P093_HERO_FIREMAGE_BURNING_EMBERS_EFFECT"
+msgstr "Ember Shot: dano secundário 0,35 → 0,45 × ATK"
+
+msgid "P093_HERO_FIREMAGE_GREATER_EXPLOSION"
+msgstr "III · Greater Explosion"
+
+msgid "P093_HERO_FIREMAGE_GREATER_EXPLOSION_EFFECT"
+msgstr "Raio de Fireball: 1,5 M → 1,8 M"
+
+msgid "P093_HERO_FIREMAGE_INFERNAL_BLAST"
+msgstr "IV · Infernal Blast"
+
+msgid "P093_HERO_FIREMAGE_INFERNAL_BLAST_EFFECT"
+msgstr "Fireball: dano secundário 0,60 → 0,70 × ATK"
+
+msgid "P093_HERO_FIREMAGE_FIRE_LORD"
+msgstr "V · Fire Lord"
+
+msgid "P093_HERO_FIREMAGE_FIRE_LORD_EFFECT"
+msgstr "+10% dano de Fireball, uma vez por hit."
+
+msgid "P093_HERO_BARD_RESONANCE"
+msgstr "I · Resonance"
+
+msgid "P093_HERO_BARD_RESONANCE_EFFECT"
+msgstr "Sound Wave: limite 2 → 3 alvos"
+
+msgid "P093_HERO_BARD_ECHOING_ANTHEM"
+msgstr "II · Echoing Anthem"
+
+msgid "P093_HERO_BARD_ECHOING_ANTHEM_EFFECT"
+msgstr "Raio de War Anthem: 3 M → 3,45 M"
+
+msgid "P093_HERO_BARD_LASTING_MELODY"
+msgstr "III · Lasting Melody"
+
+msgid "P093_HERO_BARD_LASTING_MELODY_EFFECT"
+msgstr "Duração do buff: 5 → 5,5 s"
+
+msgid "P093_HERO_BARD_SONG_OF_WAR"
+msgstr "IV · Song of War"
+
+msgid "P093_HERO_BARD_SONG_OF_WAR_EFFECT"
+msgstr "Buff de frequência básica: +25% → +30%"
+
+msgid "P093_HERO_BARD_ETERNAL_SYMPHONY"
+msgstr "V · Eternal Symphony"
+
+msgid "P093_HERO_BARD_ETERNAL_SYMPHONY_EFFECT"
+msgstr "+5 p.p. Skill CDR."
+
+msgid "P093_HERO_PALADIN_DIVINE_ARMOR"
+msgstr "I · Divine Armor"
+
+msgid "P093_HERO_PALADIN_DIVINE_ARMOR_EFFECT"
+msgstr "HP máximo +2"
+
+msgid "P093_HERO_PALADIN_SACRED_BLADE"
+msgstr "II · Sacred Blade"
+
+msgid "P093_HERO_PALADIN_SACRED_BLADE_EFFECT"
+msgstr "Holy Cleave: 0,85 → 0,95 × ATK/alvo"
+
+msgid "P093_HERO_PALADIN_RADIANT_JUDGMENT"
+msgstr "III · Radiant Judgment"
+
+msgid "P093_HERO_PALADIN_RADIANT_JUDGMENT_EFFECT"
+msgstr "Raio de Divine Judgment: 2 M → 2,3 M"
+
+msgid "P093_HERO_PALADIN_DIVINE_AEGIS"
+msgstr "IV · Divine Aegis"
+
+msgid "P093_HERO_PALADIN_DIVINE_AEGIS_EFFECT"
+msgstr "Escudo: 20% → 25% do HP máximo do receptor"
+
+msgid "P093_HERO_PALADIN_SACRED_RESOLVE"
+msgstr "V · Sacred Resolve"
+
+msgid "P093_HERO_PALADIN_SACRED_RESOLVE_EFFECT"
+msgstr "8% de redução de dano recebido."
+
+msgid "P093_HERO_LANCER_SWIFT_ADVANCE"
+msgstr "I · Swift Advance"
+
+msgid "P093_HERO_LANCER_SWIFT_ADVANCE_EFFECT"
+msgstr "MOVE SPD +10%"
+
+msgid "P093_HERO_LANCER_PIERCING_SPEAR"
+msgstr "II · Piercing Spear"
+
+msgid "P093_HERO_LANCER_PIERCING_SPEAR_EFFECT"
+msgstr "Spear Thrust: segundo alvo 0,60 → 0,75 × ATK"
+
+msgid "P093_HERO_LANCER_WIDE_THRUST"
+msgstr "III · Wide Thrust"
+
+msgid "P093_HERO_LANCER_WIDE_THRUST_EFFECT"
+msgstr "Largura total de Piercing Lance: 0,6 M → 0,75 M"
+
+msgid "P093_HERO_LANCER_LANCE_MASTERY"
+msgstr "IV · Lance Mastery"
+
+msgid "P093_HERO_LANCER_LANCE_MASTERY_EFFECT"
+msgstr "Piercing Lance: 1,25 → 1,40 × ATK/alvo"
+
+msgid "P093_HERO_LANCER_SPEAR_SUPREMACY"
+msgstr "V · Spear Supremacy"
+
+msgid "P093_HERO_LANCER_SPEAR_SUPREMACY_EFFECT"
+msgstr "+10% alcance de ataque básico."
+
+msgid "P093_HERO_DRUID_NATURAL_VITALITY"
+msgstr "I · Natural Vitality"
+
+msgid "P093_HERO_DRUID_NATURAL_VITALITY_EFFECT"
+msgstr "HP máximo +2"
+
+msgid "P093_HERO_DRUID_THORN_EXPANSION"
+msgstr "II · Thorn Expansion"
+
+msgid "P093_HERO_DRUID_THORN_EXPANSION_EFFECT"
+msgstr "Raio de Thorn Burst ×1,15"
+
+msgid "P093_HERO_DRUID_GRASP_OF_NATURE"
+msgstr "III · Grasp of Nature"
+
+msgid "P093_HERO_DRUID_GRASP_OF_NATURE_EFFECT"
+msgstr "Raio de Nature's Grasp: 2 M → 2,3 M"
+
+msgid "P093_HERO_DRUID_ANCIENT_ROOTS"
+msgstr "IV · Ancient Roots"
+
+msgid "P093_HERO_DRUID_ANCIENT_ROOTS_EFFECT"
+msgstr "Nature's Grasp: cada tick 0,50 → 0,60 × ATK"
+
+msgid "P093_HERO_DRUID_ANCIENT_GROVE"
+msgstr "V · Ancient Grove"
+
+msgid "P093_HERO_DRUID_ANCIENT_GROVE_EFFECT"
+msgstr "Nature's Grasp: +1 s de duração e um pulso adicional."
+
+msgid "P093_HERO_NECROMANCER_SHADOW_POWER"
+msgstr "I · Shadow Power"
+
+msgid "P093_HERO_NECROMANCER_SHADOW_POWER_EFFECT"
+msgstr "Shadow Bolt: 1,00 → 1,15 × ATK"
+
+msgid "P093_HERO_NECROMANCER_DARK_REACH"
+msgstr "II · Dark Reach"
+
+msgid "P093_HERO_NECROMANCER_DARK_REACH_EFFECT"
+msgstr "Alcance do ataque básico ×1,10"
+
+msgid "P093_HERO_NECROMANCER_REINFORCED_BONES"
+msgstr "III · Reinforced Bones"
+
+msgid "P093_HERO_NECROMANCER_REINFORCED_BONES_EFFECT"
+msgstr "HP do esqueleto: 40% → 50% do HP máximo do invocador"
+
+msgid "P093_HERO_NECROMANCER_UNDEAD_MASTERY"
+msgstr "IV · Undead Mastery"
+
+msgid "P093_HERO_NECROMANCER_UNDEAD_MASTERY_EFFECT"
+msgstr "ATK do esqueleto: 50% → 60% do ATK do invocador"
+
+msgid "P093_HERO_NECROMANCER_RESTLESS_DEAD"
+msgstr "V · Restless Dead"
+
+msgid "P093_HERO_NECROMANCER_RESTLESS_DEAD_EFFECT"
+msgstr "+10% frequência de ataque dos esqueletos invocados."
+
+msgid "P093_HERO_ALCHEMIST_LIGHT_EQUIPMENT"
+msgstr "I · Light Equipment"
+
+msgid "P093_HERO_ALCHEMIST_LIGHT_EQUIPMENT_EFFECT"
+msgstr "MOVE SPD +10%"
+
+msgid "P093_HERO_ALCHEMIST_VOLATILE_MIXTURE"
+msgstr "II · Volatile Mixture"
+
+msgid "P093_HERO_ALCHEMIST_VOLATILE_MIXTURE_EFFECT"
+msgstr "Raio de Volatile Flask ×1,15"
+
+msgid "P093_HERO_ALCHEMIST_CONCENTRATED_ACID"
+msgstr "III · Concentrated Acid"
+
+msgid "P093_HERO_ALCHEMIST_CONCENTRATED_ACID_EFFECT"
+msgstr "Corrosive Flask: tick de 0,35 → 0,40 × ATK/s"
+
+msgid "P093_HERO_ALCHEMIST_ADVANCED_CORROSION"
+msgstr "IV · Advanced Corrosion"
+
+msgid "P093_HERO_ALCHEMIST_ADVANCED_CORROSION_EFFECT"
+msgstr "Corrosive Flask: duração 5 → 6 s"
+
+msgid "P093_HERO_ALCHEMIST_PERFECT_FORMULA"
+msgstr "V · Perfect Formula"
+
+msgid "P093_HERO_ALCHEMIST_PERFECT_FORMULA_EFFECT"
+msgstr "Corrosive Flask: +2 alvos por pulso."
+
+msgid "P092_TREE"
+msgstr "Maestria global"
+
+msgid "P092_OWNED"
+msgstr "Adquirida"
+
+msgid "P092_LOCK"
+msgstr "Exige %s"
+
+msgid "P092_COST"
+msgstr "%d Cinzas"
+
+msgid "P092_LAB"
+msgstr "Laboratório de Heróis"
+
+msgid "P092_COINS"
+msgstr "Moedas %d / %d"
+
+msgid "P092_LATER"
+msgstr "Indisponível até P11"
+
+msgid "P092_CAPACITY_1"
+msgstr "Reservas 1"
+
+msgid "P092_CAPACITY_2"
+msgstr "Reservas 2"
+
+msgid "P092_CAPACITY_3"
+msgstr "Reservas 3"
+
+msgid "P092_CAPACITY_4"
+msgstr "Reservas 4"
+
+msgid "P092_CAPACITY_5"
+msgstr "Reservas 5"
+
+msgid "P092_CAPACITY_6"
+msgstr "Reservas 6"
+
+msgid "P092_CAPACITY_7"
+msgstr "Reservas 7"
+
+msgid "P092_OFFER_1"
+msgstr "Contratos 1"
+
+msgid "P092_OFFER_2"
+msgstr "Contratos 2"
+
+msgid "P092_OFFER_3"
+msgstr "Contratos 3"
+
+msgid "P092_OFFER_4"
+msgstr "Contratos 4"
+
+msgid "P092_OFFER_5"
+msgstr "Contratos 5"
+
+msgid "P092_OFFER_6"
+msgstr "Contratos 6"
+
+msgid "P092_OFFER_7"
+msgstr "Contratos 7"
+
+msgid "P092_OFFER_8"
+msgstr "Contratos 8"
+
+msgid "P092_DRAG_1"
+msgstr "Comando tático 1"
+
+msgid "P092_DRAG_2"
+msgstr "Comando tático 2"
+
+msgid "P092_DRAG_3"
+msgstr "Comando tático 3"
+
+msgid "P092_DRAG_4"
+msgstr "Comando tático 4"
+
+msgid "P092_TOWER_HP"
+msgstr "Vitalidade da torre I"
+
+msgid "P092_TOWER_HP_2"
+msgstr "Vitalidade da torre II"
+
+msgid "P092_TOWER_ATK"
+msgstr "Força da torre I"
+
+msgid "P092_TOWER_ATK_2"
+msgstr "Força da torre II"
+
+msgid "P092_TOWER_ATK_SPD"
+msgstr "Ritmo da torre I"
+
+msgid "P092_TOWER_ATK_SPD_2"
+msgstr "Ritmo da torre II"
+
+msgid "P092_SOUL_ATTUNEMENT"
+msgstr "Sintonia da alma I"
+
+msgid "P092_SOUL_ATTUNEMENT_2"
+msgstr "Sintonia da alma II"
+
+msgid "P092_SPELL_POWER"
+msgstr "Poder mágico I"
+
+msgid "P092_SPELL_POWER_2"
+msgstr "Poder mágico II"
+
+msgid "P092_HEROES_HP"
+msgstr "Vitalidade superior"
+
+msgid "P092_HEROES_ATK"
+msgstr "Força superior"
+
+msgid "P092_HEROES_MOVE"
+msgstr "Agilidade superior"
+
+msgid "P092_HEROES_REACH"
+msgstr "Alcance superior"
+
+msgid "P092_HEROES_PROJECTILE_SPEED"
+msgstr "Projéteis velozes"
+
+msgid "P092_COMBAT_MASTERY"
+msgstr "Maestria de combate"
+
+msgid "P092_ARCANE_KNOWLEDGE"
+msgstr "Conhecimento arcano"
+
+msgid "P092_SOUL_WISDOM"
+msgstr "Sabedoria da alma"
+
+msgid "P092_BLESSED_RECOVERY"
+msgstr "Recuperação abençoada"
+
+msgid "P092_EXPANDED_MAGIC"
+msgstr "Magia ampliada"
+
+msgid "P092_RELIC_SLOT_2"
+msgstr "Espaço de relíquia 2"
+
+msgid "P092_RELIC_SLOT_3"
+msgstr "Espaço de relíquia 3"
+
+msgid "P092_RELIC_SLOT_4"
+msgstr "Espaço de relíquia 4"
+
+msgid "P04_BALANCE"
+msgstr "Moedas %d / %d  ·  Maestria %d"
+
+msgid "P04_OFFERS"
+msgstr "Ofertas de contratos"
+
+msgid "P04_MASTERY"
+msgstr "Reservas e ofertas"
+
+msgid "P04_TIER_INFO"
+msgstr "Um herói Tier %d · %d moedas"
+
+msgid "P04_RESERVED"
+msgstr "Comprado"
+
+msgid "P04_NO_COINS"
+msgstr "Sem saldo"
+
+msgid "P04_LOCKED"
+msgstr "Bloqueado"
+
+msgid "P04_BUY"
+msgstr "Adquirir contrato"
+
+msgid "P04_BUY_SELECTED"
+msgstr "Adquirir contrato %s"
+
+msgid "P04_RESERVATIONS"
+msgstr "Reservados para a próxima batalha · %d"
+
+msgid "P04_PREPARE"
+msgstr "Preparar batalha"
+
+msgid "P04_TEAM"
+msgstr "Heróis reencarnados"
+
+msgid "P04_BACK"
+msgstr "Voltar à loja"
+
+msgid "P04_RETRY"
+msgstr "Tentar salvar novamente"
+
+msgid "P04_RESERVES_UPGRADE"
+msgstr "Reservas %d · %d PM"
+
+msgid "P04_OFFER_UPGRADE"
+msgstr "Desbloqueio de oferta %d · %d PM"
+
+msgid "P04_INVALID_TEAM"
+msgstr "Não foi possível preparar a equipe nos pontos iniciais da arena."
+
+msgid "P04_INVALID_PROFILE"
+msgstr "Não foi possível abrir o perfil isolado de contratos."
+
+msgid "P04_ISOLATION"
+msgstr "Inicie o playtest com ASHEN_FIXTURE_ROOT isolado."
+
+msgid "P04_FIGHT"
+msgstr "Batalhar"
+
+msgid "P05_BALANCE"
+msgstr "Saldo de Cinzas · %d"
+
+msgid "P05_RUN_TOTAL"
+msgstr "Cinzas da jornada · %d"
+
+msgid "P05_SOUL_BAR"
+msgstr "Barra de Almas"
+
+msgid "P05_ABANDON"
+msgstr "Abandonar jornada"
+
+msgid "P05_CHOOSE"
+msgstr "Escolha uma carta"
+
+msgid "P05_AIM"
+msgstr "Clique esquerdo para lançar · Esc ou clique direito para cancelar"
+
+msgid "P05_OFFENSIVE"
+msgstr "Ofensiva"
+
+msgid "P05_SUPPORT"
+msgstr "Suporte"
+
+msgid "P05_PASSIVE"
+msgstr "Passiva da torre"
+
+msgid "P05_RECRUIT"
+msgstr "Recrutamento"
+
+msgid "P05_CONTRACT"
+msgstr "Contrato"
+
+msgid "P05_METEOR"
+msgstr "Chuva de Meteoros"
+
+msgid "P05_METEOR_DESC"
+msgstr "5 de dano a cada inimigo no raio de 100 px."
+
+msgid "P05_INFERNO"
+msgstr "Inferno"
+
+msgid "P05_INFERNO_DESC"
+msgstr "2 de dano por segundo durante 6 s no raio de 85 px."
+
+msgid "P05_DIVINE"
+msgstr "Cura Divina"
+
+msgid "P05_DIVINE_DESC"
+msgstr "Restaura 60% do HP máximo dos heróis vivos no raio de 100 px."
+
+msgid "P05_RESTORATION"
+msgstr "Restauração da Torre"
+
+msgid "P05_RESTORATION_DESC"
+msgstr "Restaura 25% do HP máximo da torre."
+
+msgid "P05_REPAIRS"
+msgstr "Reparos Sagrados"
+
+msgid "P05_REPAIRS_DESC"
+msgstr "Restaura 0,5%% do HP máximo da torre por segundo ativo por acúmulo. Acúmulos %d/%d."
+
+msgid "P05_KNIGHT"
+msgstr "Reencarnar Cavaleiro"
+
+msgid "P05_KNIGHT_DESC"
+msgstr "Recruta um Cavaleiro."
+
+msgid "P05_COMMON"
+msgstr "Contrato de Alma Comum"
+
+msgid "P05_COMMON_DESC"
+msgstr "Recruta um herói aleatório de Tier I."
+
+msgid "P05_RARE"
+msgstr "Contrato de Alma Raro"
+
+msgid "P05_RARE_DESC"
+msgstr "Recruta um herói aleatório de Tier II."
+
+msgid "P05_EPIC"
+msgstr "Contrato de Alma Épico"
+
+msgid "P05_EPIC_DESC"
+msgstr "Recruta um herói aleatório de Tier III."
+
+msgid "P06_XP_MAX"
+msgstr "%.2f XP · Nível máximo"
+
+msgid "P06_XP_NEXT"
+msgstr "%.2f / %.0f XP"
+
+msgid "P06_LAB_LEVEL"
+msgstr "Nível de diagnóstico"
+
+msgid "P06_LAB_APPLY"
+msgstr "Aplicar ao herói selecionado"
+
+msgid "P06_LEVEL"
+msgstr "Nível %d"
+
+msgid "P06_LEVEL_SHORT"
+msgstr "Nv %d"
+
+msgid "P06_HEROES"
+msgstr "Heróis"
+
+msgid "P06_AWAKENED"
+msgstr "Alma desperta"
+
+msgid "P06_DORMANT"
+msgstr "Alma adormecida"
+
+msgid "P06_NEW_AWAKENINGS"
+msgstr "Despertar da alma · %s"
+
+msgid "P071_THUNDERSTRIKE"
+msgstr "Golpe Trovejante"
+
+msgid "P071_THUNDERSTRIKE_DESC"
+msgstr "12 de dano no raio de 40 px."
+
+msgid "P071_JUDGMENT"
+msgstr "Julgamento Divino"
+
+msgid "P071_JUDGMENT_DESC"
+msgstr "6 de dano, ou 12 contra chefes, no raio de 70 px."
+
+msgid "P071_RIFT"
+msgstr "Fenda Abissal"
+
+msgid "P071_RIFT_DESC"
+msgstr "1,5 de dano por segundo durante 8 s no raio de 120 px."
+
+msgid "P071_ARROW_RAIN"
+msgstr "Chuva de Flechas"
+
+msgid "P071_ARROW_RAIN_DESC"
+msgstr "3 de dano por segundo durante 3 s no raio de 75 px."
+
+msgid "P071_SACRED_GROUND"
+msgstr "Solo Sagrado"
+
+msgid "P071_SACRED_GROUND_DESC"
+msgstr "Cura 10% do HP máximo por segundo durante 8 s no raio de 100 px."
+
+msgid "P071_BATTLE_FURY"
+msgstr "Fúria de Batalha"
+
+msgid "P071_BATTLE_FURY_DESC"
+msgstr "+30% ATK e +20% de frequência básica por 10 s no raio de 100 px."
+
+msgid "P071_GUARDIAN"
+msgstr "Bênção do Guardião"
+
+msgid "P071_GUARDIAN_DESC"
+msgstr "Reduz o dano recebido em 40% por 8 s no raio de 100 px."
+
+msgid "P071_RENEWAL"
+msgstr "Renovação Arcana"
+
+msgid "P071_RENEWAL_DESC"
+msgstr "Completa a carga da habilidade especial no raio de 90 px."
+
+msgid "P071_REINCARNATE"
+msgstr "Reencarnar %s"
+
+msgid "P071_RECRUIT_DESC"
+msgstr "Recruta este herói no nível 1 com XP zero."
+
+msgid "P071_LAB_CARDS"
+msgstr "Cartas"
+
+msgid "P071_LAB_USE"
+msgstr "Testar carta selecionada"
+
+msgid "P071_LAB_TARGET"
+msgstr "Clique na arena para testar a carta. Esc cancela."
+
+msgid "P071_LAB_APPLIED"
+msgstr "Carta resolvida no laboratório."
+
+msgid "P071_LAB_INVALID"
+msgstr "Carta indisponível ou alvo inválido."
+
+msgid "P072_HERO_PASSIVE"
+msgstr "Passiva de herói"
+
+msgid "P072_STACKS"
+msgstr "Aquisições %d/%d"
+
+msgid "P072_VITALITY"
+msgstr "Vitalidade"
+
+msgid "P072_VITALITY_DESC"
+msgstr "+10% HP máximo. "
+
+msgid "P072_WARRIORS_MIGHT"
+msgstr "Poder do Guerreiro"
+
+msgid "P072_WARRIORS_MIGHT_DESC"
+msgstr "+10% ATK. "
+
+msgid "P072_BATTLE_TEMPO"
+msgstr "Ritmo de Batalha"
+
+msgid "P072_BATTLE_TEMPO_DESC"
+msgstr "+10% frequência de ataque básico. "
+
+msgid "P072_SWIFT_SOULS"
+msgstr "Almas Velozes"
+
+msgid "P072_SWIFT_SOULS_DESC"
+msgstr "+10% MOVE SPD. "
+
+msgid "P072_EXTENDED_REACH"
+msgstr "Alcance Ampliado"
+
+msgid "P072_EXTENDED_REACH_DESC"
+msgstr "+10% ATK REACH. "
+
+msgid "P072_ARCANE_MASTERY"
+msgstr "Maestria Arcana"
+
+msgid "P072_ARCANE_MASTERY_DESC"
+msgstr "+5 p.p. Skill CDR (pontos percentuais). "
+
+msgid "P072_SOUL_GROWTH"
+msgstr "Crescimento da Alma"
+
+msgid "P072_SOUL_GROWTH_DESC"
+msgstr "+20% XP coletiva. "
+
+msgid "P072_IRON_WILL"
+msgstr "Vontade de Ferro"
+
+msgid "P072_IRON_WILL_DESC"
+msgstr "+5 p.p. redução de dano dos heróis (pontos percentuais). "
+
+msgid "P072_VANGUARD"
+msgstr "Vanguarda"
+
+msgid "P072_VANGUARD_DESC"
+msgstr "+20% HP máximo de heróis melee. "
+
+msgid "P072_MARKSMANS_FOCUS"
+msgstr "Foco do Atirador"
+
+msgid "P072_MARKSMANS_FOCUS_DESC"
+msgstr "+20% dano básico de heróis ranged. "
+
+msgid "P072_SACRED_DEVOTION"
+msgstr "Devoção Sagrada"
+
+msgid "P072_SACRED_DEVOTION_DESC"
+msgstr "+20% cura produzida por habilidades de heróis. "
+
+msgid "P072_GIANT_SLAYER"
+msgstr "Matador de Gigantes"
+
+msgid "P072_GIANT_SLAYER_DESC"
+msgstr "+15% dano de heróis contra chefes. "
+
+msgid "P072_FORTIFICATION"
+msgstr "Fortificação"
+
+msgid "P072_FORTIFICATION_DESC"
+msgstr "+15% HP máximo da torre. "
+
+msgid "P072_TOWER_MIGHT"
+msgstr "Poder da Torre"
+
+msgid "P072_TOWER_MIGHT_DESC"
+msgstr "+15% dano da torre. "
+
+msgid "P072_RAPID_FIRE"
+msgstr "Disparo Rápido"
+
+msgid "P072_RAPID_FIRE_DESC"
+msgstr "+10% frequência de ataque da torre. "
+
+msgid "P072_WATCHTOWER"
+msgstr "Torre de Vigia"
+
+msgid "P072_WATCHTOWER_DESC"
+msgstr "+10% alcance da torre. "
+
+msgid "P072_REINFORCED_WALLS"
+msgstr "Muralhas Reforçadas"
+
+msgid "P072_REINFORCED_WALLS_DESC"
+msgstr "+5 p.p. redução de dano da torre (pontos percentuais). "
+
+msgid "P081_VARKHAN"
+msgstr "Varkhan, o Carrasco Rubro"
+
+msgid "P081_GHORVAK"
+msgstr "Ghorvak, o Devorador de Ossos"
+
+msgid "P081_MORGHAST"
+msgstr "Morghast, a Raiz Profana"
+
+msgid "P081_ARRIVAL"
+msgstr "%s está chegando"
+
+msgid "P081_PLACEHOLDER"
+msgstr "Chefe provisório"
+
+msgid "P082_ZYRAX"
+msgstr "Zyrax, o Ferrão Abissal"
+
+msgid "P082_DOLMORR"
+msgstr "Dolmorr, o Arauto do Sino Final"
+
+msgid "P082_NETHRION"
+msgstr "Nethrion, o Carcereiro das Almas"
+
+msgid "P083_AURETH"
+msgstr "Aureth, a Santa Caída"
+
+msgid "P083_THAL_ZERATH"
+msgstr "Thal’Zerath, o Inquisidor Profano"
+
+msgid "P112_RELIC_TAB"
+msgstr "Relíquias"
+
+msgid "P112_RELIC_NONE"
+msgstr "Slot vazio"
+
+msgid "P112_RELIC_APPLY"
+msgstr "Aplicar e reiniciar arena"
+
+msgid "P112_RELIC_INVALID"
+msgstr "Escolha até quatro relíquias distintas."
+
+
+msgid "P113_COLLECTION"
+msgstr "Coleção"
+
+msgid "P113_COUNT"
+msgstr "Descobertas %d/%d"
+
+msgid "P113_LOADOUT"
+msgstr "Relíquias equipadas  %d/%d"
+
+msgid "P113_LOCKED"
+msgstr "Slot bloqueado"
+
+msgid "P113_UNKNOWN"
+msgstr "Relíquia desconhecida"
+
+msgid "P113_EQUIPPED"
+msgstr "Equipada"
+
+msgid "P113_SELECT"
+msgstr "Selecione uma relíquia"
+
+msgid "P113_REMOVE"
+msgstr "Remover"
+
+msgid "P113_EQUIP"
+msgstr "Equipar"
+
+msgid "P113_FULL"
+msgstr "Todos os slots disponíveis estão ocupados"
+
+msgid "P113_DISCOVERED"
+msgstr "Descoberta"
+
+msgid "P113_WAR"
+msgstr "Guerra"
+
+msgid "P113_PROTECTION"
+msgstr "Proteção"
+
+msgid "P113_SANCTUARY"
+msgstr "Santuário"
+
+msgid "P113_ARCANE"
+msgstr "Arcana"
+
+msgid "P113_SOUL"
+msgstr "Espiritual"
+
+msgid "P113_PENDING"
+msgstr "Relíquia pendente até o encerramento · %s"
+
+msgid "P113_NEW"
+msgstr "Relíquia adicionada à coleção · %s"
+
+msgid "P113_PHOENIX"
+msgstr "Coração da Fênix ativado"
+
+msgid "P092_RELIC_SLOT_2_EFFECT"
+msgstr "Desbloqueia o segundo slot de relíquia."
+
+msgid "P092_RELIC_SLOT_3_EFFECT"
+msgstr "Desbloqueia o terceiro slot de relíquia."
+
+msgid "P092_RELIC_SLOT_4_EFFECT"
+msgstr "Desbloqueia o quarto slot de relíquia."

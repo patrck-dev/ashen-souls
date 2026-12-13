@@ -1,5 +1,7 @@
 # Game design
 
+As metas de horda e a sequência de diagnóstico seguem o [Horde Simulation & Performance Plan 1.0](https://github.com/patrck-dev/codex-game-studio/blob/main/ashen-souls/horde-performance-plan.md). A [P01](HORDE_PERFORMANCE_P01.md) mede 100 a 1.000 inimigos. A meta de 500 a 60 FPS pertence ao plano de desempenho.
+
 ## Santuário, interface e recrutamento
 
 O Santuário mantém ofertas e reservas ao lado de Maestrias e Coleção. **Ir para a arena** carrega a torre e o cenário e abre o recrutamento. **Batalhar** ativa a simulação na arena já carregada após a última apresentação. A Coleção registra as 42 variantes catalogadas e o histórico de recrutamento por classe e raridade. Os resultados exibem desfecho, nível, maestria, recorde e novas descobertas. A [especificação desta entrega](https://github.com/patrck-dev/codex-game-studio/blob/main/ashen-souls/sanctuary-ui-recruitment.md) rege esses fluxos.
@@ -7,6 +9,8 @@ O Santuário mantém ofertas e reservas ao lado de Maestrias e Coleção. **Ir p
 ## Locomoção no combate
 
 O herói conserva sua orientação durante a ação e por 0,50 s de recuperação. A janela começa no último golpe ou na emissão do projétil ou efeito. Ações válidas podem ocorrer durante a recuperação. O reposicionamento manual segue as regras da arena.
+
+Inimigos comuns balançam até ±3° ao redor da base dos pés e sobem até 2 px ao caminhar. Na velocidade nominal, dão 2,5 passos por segundo com fase individual. A cadência acompanha o deslocamento. Attack e Hit assumem a pose neutra, e Dead preserva a orientação durante o Ashen Fade. O chefe mantém sua cena e apresentação próprias. [Enemy Movement Animation System 1.0](ENEMY_ANIMATIONS.md)
 
 ## Death Effects 1.0
 
@@ -40,7 +44,7 @@ B03 conecta a [Mastery Tree](MASTERY.md) aos desbloqueios da loja, aos atributos
 
 Os heróis reproduzem seis estados visuais e reagem ao dano efetivo com 0,50 s de Hit e 1,00 s de proteção contra novas reações. Inimigos usam uma textura estática em `Sprite2D`. A orientação acompanha o deslocamento horizontal. [Hero Animation System 1.1](HERO_ANIMATIONS.md)
 
-A câmera fixa em 1× revela o terreno que cabe na janela, com a torre no centro. Os heróis usam a área de reposicionamento da composição 16:9. Os inimigos avançam à velocidade normal desde os corredores de referência, que podem ficar visíveis em janelas maiores. Colisões, seleção de alvos e ataques passam a valer na entrada da área de combate. [Regras e validação do viewport adaptativo](ADAPTIVE_VIEWPORT.md)
+A câmera fixa em 1× mantém a base da torre no centro e mostra 1280 × 720 px de mundo em 16:9. Outros formatos revelam mais cenário no eixo necessário. Os heróis usam a área de reposicionamento da composição 16:9. Cada inimigo de horda nasce fora da câmera e avança à velocidade normal até a entrada lógica, onde passa a participar de colisões, seleção de alvos e ataques. [Regras e validação do viewport adaptativo](ADAPTIVE_VIEWPORT.md)
 
 Na arena, cada inimigo avança para a torre até detectar um herói vivo em seu raio. Ele escolhe o mais próximo e o persegue mesmo que o alvo saia do raio de detecção. Ao perder esse alvo, procura outro herói dentro do raio atual e volta à torre se a busca estiver vazia. O alcance de ataque determina quando parar para atacar.
 

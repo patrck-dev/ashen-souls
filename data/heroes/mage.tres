@@ -1,9 +1,9 @@
-[gd_resource type="Resource" script_class="HeroConfig" format=3]
+[gd_resource type="Resource" script_class="HeroConfig" format=3 uid="uid://dgirhifx54mp5"]
 
-[ext_resource type="Script" path="res://scripts/combat/hero_config.gd" id="1"]
-[ext_resource type="Texture2D" path="res://assets/runtime/heroes/mage.png" id="2"]
-[ext_resource type="Texture2D" path="res://assets/runtime/heroes/mage-attack.png" id="3"]
-[ext_resource type="Script" path="res://scripts/combat/hero_animation.gd" id="4"]
+[ext_resource type="Script" uid="uid://dcys2xua5egpt" path="res://scripts/combat/hero_config.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://bwtinvfmekibw" path="res://assets/runtime/heroes/mage.png" id="2"]
+[ext_resource type="Texture2D" uid="uid://bltxowxyuyp6j" path="res://assets/runtime/heroes/mage-attack.png" id="3"]
+[ext_resource type="Script" uid="uid://c4vmsfc4suds1" path="res://scripts/combat/hero_animation.gd" id="4"]
 [ext_resource type="Texture2D" path="res://data/heroes/mage_portrait.tres" id="5"]
 
 [sub_resource type="Resource" id="Animation"]
@@ -19,9 +19,8 @@ attack_pivots = PackedVector2Array(63, 94, 63, 94, 63, 94, 63, 94)
 script = ExtResource("1")
 id = &"mage"
 texture = ExtResource("5")
-animation = SubResource("Animation")
 sprite_offset_y = -30
-tier = 1
+animation = SubResource("Animation")
 attack_points = 1
 attack = 1
 attack_interval = 2.0

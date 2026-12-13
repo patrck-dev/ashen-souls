@@ -111,7 +111,7 @@ func render() -> void:
 		slot.disabled = not known
 		slot.set_pressed_no_signal(known and _selected != null and _selected.id == id)
 		slot.portrait.modulate = Color.WHITE if known else Color(0, 0, 0)
-		var label := String(id).capitalize() if known else "???"
+		var label := tr(HeroConfig.name_key(id)) if known else "???"
 		slot.heading.text = label + (" +" if _session.collection.has_news(id) else "")
 		var markers := PackedStringArray()
 		var status := PackedStringArray()
@@ -163,11 +163,16 @@ func _render_detail() -> void:
 	base.rarity = _rarity as HeroLoadout.Rarity
 	var setup := _session.mastery.effective_hero(base)
 	var id := _selected.id
+	var profile := setup.resolved_profile()
+	if profile == null or profile.basic == null or profile.skill == null:
+		_stats.text = "COMBAT_INVALID_ATTRIBUTES"
+		_abilities.text = ""
+		return
 	var base_basic := HeroSkill.basic_for_class(id)
 	var base_skill := HeroSkill.for_class(id)
-	var basic := setup.effective_basic if setup.effective_basic else base_basic
-	var skill := setup.effective_skill if setup.effective_skill else base_skill
-	_hero_name.text = "%s · %s" % [String(id).capitalize(), setup.rank_label()]
+	var basic := profile.basic
+	var skill := profile.skill
+	_hero_name.text = "%s · %s" % [tr(HeroConfig.name_key(id)), setup.rank_label()]
 	var total := 0
 	for rarity in 3:
 		var count := _session.collection.count_for(id, rarity)
@@ -180,7 +185,7 @@ func _render_detail() -> void:
 	var base_stats := _attribute_line(base, base_basic)
 	_stats.text = "%s  •  base da variante" % base_stats if effective_stats == base_stats else (
 		"%s  •  com maestrias\n%s  •  base da variante" % [effective_stats, base_stats])
-	var cooldown := skill.cooldown * (1.0 - clampf(setup.mastery_cdr, 0.0, 0.25))
+	var cooldown := profile.skill_cooldown
 	var cooldown_text := "%.2f s" % cooldown
 	if not is_equal_approx(cooldown, base_skill.cooldown):
 		cooldown_text += " (base %.2f s)" % base_skill.cooldown

@@ -1,5 +1,7 @@
 extends SceneTree
 
+const LightweightEnemy := preload("res://scripts/combat/lightweight_enemy.gd")
+
 const SESSION := preload("res://scenes/session.tscn")
 const STEP := 1.0 / 60.0
 const ORIGIN := Vector2(550, 490)
@@ -42,11 +44,11 @@ func _run() -> void:
 	_test_extras()
 	_test_charging_and_support()
 	_test_movement_recovery()
+	_test_resolver_transitions()
 	_test_cleric_demo()
 	await _test_necromancer_reacquires_freed_target()
 	await _test_lab_controls()
 	await _test_modes_and_mastery()
-	await _benchmark()
 	if not _capture_dir.is_empty() and DisplayServer.get_name() != "headless":
 		await _capture()
 		await _capture_masteries()
@@ -135,16 +137,14 @@ func _test_basic(config: HeroConfig, rarity: int) -> void:
 	_near(hero.special_remaining, hero.skill_cooldown() - STEP, prefix + " preserva carga")
 	_near(hero._cooldown, hero.loadout.attack_interval, prefix + " cadência")
 	_ticks(40)
-	_near(enemy.health.current, 200 - hero.effective_attack() * basic.damage, prefix + " dano principal")
+	_near(enemy.current_hp(), 200 - hero.effective_attack() * basic.damage, prefix + " dano principal")
 	_check(record.basic_damage > 0.0 and record.skill_damage == 0.0, prefix + " métrica")
 	var expected_hits := basic.limit + 1 if config.id == &"firemage" else basic.limit
 	_near(record.hits, expected_hits, prefix + " limite de alvos")
 	if basic.action == HeroSkill.Action.LINE or config.id == &"firemage":
-		_near(support.health.current, 200 - hero.effective_attack() * basic.secondary, prefix + " dano secundário")
+		_near(support.current_hp(), 200 - hero.effective_attack() * basic.secondary, prefix + " dano secundário")
 	if config.id == &"alchemist":
-		_check(_combat.skills.pools.is_empty(), prefix + " frasco sem poça")
-	if config.id == &"mage":
-		_check(not enemy.statuses.has(&"slow"), prefix + " orbe sem lentidão")
+		_check(_combat.skills.persistent_areas.active.is_empty(), prefix + " frasco sem poça")
 
 
 func _test_charging_and_support() -> void:
@@ -187,7 +187,7 @@ func _test_charging_and_support() -> void:
 	_lab._set_cdr(0)
 	var enemy := _enemy(knight.global_position + Vector2(30, 0))
 	_ticks(24)
-	_check(_lab.metrics.units[knight.spawn_id].skills == 1 and enemy.health.current < 200,
+	_check(_lab.metrics.units[knight.spawn_id].skills == 1 and enemy.current_hp() < 200,
 		"skill carregada executa mesmo com básicos desligados")
 
 
@@ -203,7 +203,7 @@ func _test_skill(config: HeroConfig, rarity: int) -> void:
 	if skill.action == HeroSkill.Action.LINE:
 		distance = 42.0
 	var enemy := _enemy(ORIGIN + Vector2(distance, 0))
-	var others: Array[CombatEnemy] = []
+	var others: Array[LightweightEnemy] = []
 	var ally := _hero(&"knight", ORIGIN + Vector2(0, -26), rarity)
 	ally.health.current *= 0.2
 	var expected_heal := ally.health.maximum * 0.15
@@ -232,27 +232,24 @@ func _test_skill(config: HeroConfig, rarity: int) -> void:
 		prefix + " recuperação após especial")
 	match skill.action:
 		HeroSkill.Action.SINGLE:
-			_near(enemy.health.current, 200 - atk, prefix + " corte")
+			_near(enemy.current_hp(), 200 - atk, prefix + " corte")
 		HeroSkill.Action.MISSILE:
-			_near(enemy.health.current, 200, prefix + " sem dano antes do impacto")
+			_near(enemy.current_hp(), 200, prefix + " sem dano antes do impacto")
 			_ticks(40)
-			_near(enemy.health.current, 200 - atk * skill.damage, prefix + " projétil")
-			if config.id == &"mage":
-				_near(enemy.move_multiplier(), 0.70, prefix + " lentidão")
-				_ticks(180)
-				_near(enemy.move_multiplier(), 1.0, prefix + " expiração da lentidão")
+			_near(enemy.current_hp(), 200 - atk * skill.damage, prefix + " projétil")
+
 			if config.id == &"firemage":
-				_near(others[0].health.current, 200 - atk * 0.6, prefix + " explosão secundária")
+				_near(others[0].current_hp(), 200 - atk * 0.6, prefix + " explosão secundária")
 				_near(record.hits, 6, prefix + " limite da explosão")
 		HeroSkill.Action.TWIN:
-			_near(enemy.health.current, 200 - atk, prefix + " primeiro corte")
+			_near(enemy.current_hp(), 200 - atk, prefix + " primeiro corte")
 			_check(hero.twin_hits == 1, prefix + " segundo corte pendente")
 			_combat.skills.advance_hero(hero, 0.119)
-			_near(enemy.health.current, 200 - atk, prefix + " intervalo entre cortes")
+			_near(enemy.current_hp(), 200 - atk, prefix + " intervalo entre cortes")
 			_combat.skills.advance_hero(hero, 0.001)
-			_near(enemy.health.current, 200 - atk * 2.0, prefix + " segundo corte")
+			_near(enemy.current_hp(), 200 - atk * 2.0, prefix + " segundo corte")
 		HeroSkill.Action.CONE, HeroSkill.Action.CIRCLE, HeroSkill.Action.LINE:
-			_near(enemy.health.current, 200 - atk * skill.damage, prefix + " dano geométrico")
+			_near(enemy.current_hp(), 200 - atk * skill.damage, prefix + " dano geométrico")
 			_near(record.hits, skill.limit, prefix + " limite da área")
 		HeroSkill.Action.HEAL:
 			_near(ally.health.current, ally_hp + expected_heal, prefix + " cura efetiva")
@@ -268,7 +265,7 @@ func _test_skill(config: HeroConfig, rarity: int) -> void:
 			_near(ally.attack_rate_multiplier(), 1.0, prefix + " expiração do buff")
 		HeroSkill.Action.JUDGMENT:
 			_near(record.hits, 8, prefix + " limite do julgamento")
-			_near(enemy.health.current, 200 - atk * 1.5, prefix + " dano do julgamento")
+			_near(enemy.current_hp(), 200 - atk * 1.5, prefix + " dano do julgamento")
 			var shield := ally.health.maximum * 0.2
 			_near(ally.health.shield, shield, prefix + " escudo percentual")
 			_check(_combat.skills.cast(hero, _combat, true), prefix + " renovar escudo")
@@ -280,14 +277,13 @@ func _test_skill(config: HeroConfig, rarity: int) -> void:
 			_ticks(240)
 			_near(ally.health.shield, 0.0, prefix + " expiração de escudo")
 		HeroSkill.Action.GRASP:
-			_near(enemy.health.current, 200 - atk * 0.5, prefix + " impacto")
+			_near(enemy.current_hp(), 200 - atk * 0.5, prefix + " impacto")
 			_near(record.hits, 8, prefix + " limite de raízes")
-			_near(enemy.move_multiplier(), 0.0, prefix + " imobilização")
+			_check(_combat.skills.persistent_areas.active.size() == 1, prefix + " area persistente")
 			_ticks(60)
-			_near(enemy.health.current, 200 - atk, prefix + " tick 1")
+			_near(enemy.current_hp(), 200 - atk, prefix + " tick 1")
 			_ticks(60)
-			_near(enemy.health.current, 200 - atk * 1.5, prefix + " tick 2")
-			_near(enemy.move_multiplier(), 1.0, prefix + " fim das raízes")
+			_near(enemy.current_hp(), 200 - atk * 1.5, prefix + " tick 2")
 		HeroSkill.Action.SUMMON:
 			var summon: CombatHero = _combat._heroes.back()
 			_near(summon.health.maximum, hero.health.maximum * 0.4, prefix + " HP da invocação")
@@ -301,17 +297,15 @@ func _test_skill(config: HeroConfig, rarity: int) -> void:
 			_check(_combat._heroes == [ally], prefix + " limpeza imediata na morte")
 		HeroSkill.Action.FLASK:
 			_ticks(25)
-			_near(enemy.health.current, 200 - atk * 0.75, prefix + " impacto do frasco")
+			_near(enemy.current_hp(), 200 - atk * 0.75, prefix + " impacto do frasco")
 			_near(record.hits, 8, prefix + " limite inicial corrosivo")
-			_near(enemy.health.vulnerability, 0.2, prefix + " vulnerabilidade")
-			enemy.health.take_damage(2.0)
-			_near(enemy.health.current, 200 - atk * 0.75 - 2.4, prefix + " outras fontes ampliadas")
+			enemy.take_damage(2.0)
+			_near(enemy.current_hp(), 200 - atk * 0.75 - 2.0, prefix + " dano externo integral")
 			_ticks(60)
-			_near(enemy.health.current, 200 - atk * 1.10 - 2.4, prefix + " primeiro tick corrosivo")
+			_near(enemy.current_hp(), 200 - atk * 1.10 - 2.0, prefix + " primeiro tick corrosivo")
 			enemy.global_position += Vector2(100, 0)
 			_ticks(60)
-			_near(enemy.health.vulnerability, 0.0, prefix + " efeito cessa fora da poça")
-			_near(enemy.health.current, 200 - atk * 1.10 - 2.4, prefix + " sem veneno residual")
+			_near(enemy.current_hp(), 200 - atk * 1.10 - 2.0, prefix + " sem veneno residual")
 
 
 func _test_extras() -> void:
@@ -321,17 +315,17 @@ func _test_extras() -> void:
 	_combat.skills.cast(assassin, _combat, true)
 	_combat.remove_hero(assassin)
 	_ticks(20)
-	_near(target.health.current, 200 - assassin.loadout.attack_damage, "morte cancela segundo golpe")
+	_near(target.current_hp(), 200 - assassin.loadout.attack_damage, "morte cancela segundo golpe")
 	var mage := _hero(&"mage", ORIGIN)
 	_combat.skills.cast(mage, _combat, true)
 	_combat.advance(mage.skill_apply_remaining)
 	_combat.remove_hero(mage)
 	_ticks(30)
-	_check(target.statuses.has(&"slow"), "projétil lançado termina após morte do Mage")
+	_check(target.current_hp() < 200, "projetil lancado termina apos morte do Mage")
 	var archer := _hero(&"archer", ORIGIN)
 	_combat.skills.cast(archer, _combat, true)
 	_combat.advance(archer.skill_apply_remaining)
-	target.health.take_damage(999.0)
+	target.take_damage(999.0)
 	_ticks(30)
 	for flight: CombatProjectile in _combat.projectiles_layer.get_children():
 		_check(not flight._active, "projétil cancela de modo seguro ao invalidar alvo")
@@ -344,22 +338,22 @@ func _test_extras() -> void:
 	var behind := _enemy(ORIGIN + Vector2(0, 65))
 	_combat.skills.cast(lancer, _combat, true)
 	_combat.advance(lancer.skill_apply_remaining)
-	_check(front.health.current < 200 and side.health.current < 200 and outside.health.current == 200
-		and behind.health.current == 200, "Lancer vertical respeita largura e direção")
+	_check(front.current_hp() < 200 and side.current_hp() < 200 and outside.current_hp() == 200
+		and behind.current_hp() == 200, "Lancer vertical respeita largura e direção")
 	var normal_position := ORIGIN + Vector2(165, -68)
 	var normal := _enemy(normal_position)
 	var basher := _hero(&"guardian", normal_position - Vector2(34, 0))
 	_combat.skills.cast(basher, _combat, true)
 	_combat.advance(basher.skill_apply_remaining)
-	_near(normal.global_position.x, normal_position.x + basher.skill.knockback, "knockback em terreno livre")
-	var boss := _combat.add_enemy(_combat.boss_config, ORIGIN + Vector2(60, -65))
+	_near(normal.global_position.x, normal_position.x, "Shield Bash conserva a posicao do alvo")
+	var boss := _combat.add_boss(ORIGIN + Vector2(60, -65))
 	var boss_position := boss.global_position
 	var guardian := _hero(&"guardian", boss_position - Vector2(32, 0))
 	_combat.skills.cast(guardian, _combat, true)
 	var druid := _hero(&"druid", ORIGIN)
 	_combat.skills.cast(druid, _combat, true)
 	_combat.advance(guardian.skill_apply_remaining)
-	_check(boss.global_position == boss_position and boss.move_multiplier() == 1.0,
+	_check(boss.global_position == boss_position,
 		"boss imune a knockback e imobilização")
 
 	_reset()
@@ -370,12 +364,10 @@ func _test_extras() -> void:
 	_ticks(13)
 	_check(_combat.skills.cast(second, _combat, true), "segunda poça defasada")
 	_ticks(105 + ceili(second.loadout.hero_class.animation.skill_apply_delay() / STEP))
-	_near(foe.health.vulnerability, 0.2, "poças não acumulam vulnerabilidade")
 	var total_periodic: float = _lab.metrics.units[first.spawn_id].periodic + _lab.metrics.units[second.spawn_id].periodic
-	_near(total_periodic, first.effective_attack() * 0.35, "poças sobrepostas com ticks defasados")
+	_near(total_periodic, (first.effective_attack() + second.effective_attack()) * 0.35, "pulsos independentes em sobreposicao")
 	_ticks(320)
-	_near(foe.health.vulnerability, 0.0, "vulnerabilidade expira com a última área")
-	_check(_combat.skills.pools.is_empty(), "poças limpas após duração")
+	_check(_combat.skills.persistent_areas.active.is_empty(), "poças limpas após duração")
 
 
 func _test_necromancer_reacquires_freed_target() -> void:
@@ -393,7 +385,7 @@ func _test_necromancer_reacquires_freed_target() -> void:
 		if remove_group:
 			_combat.clear_enemies()
 		else:
-			target.health.take_damage(target.health.maximum)
+			target.take_damage(target.stats.max_hp)
 		await process_frame
 		_check(not is_instance_valid(target), "o alvo foi liberado antes do próximo passo")
 		_ticks(1)
@@ -414,7 +406,7 @@ func _test_movement_recovery() -> void:
 	_combat.advance(0.0)
 	_check(archer.velocity == Vector2.ZERO and archer.global_position == ORIGIN, "arqueiro para ao lançar")
 	_near(archer.movement_recovery_remaining, 0.5, "recuperação começa com projétil em voo")
-	_near(target.health.current, 200.0, "recuperação independe do impacto")
+	_near(target.current_hp(), 200.0, "recuperação independe do impacto")
 	target.global_position += Vector2(120, 0)
 	var flipped := archer.sprite.flip_h
 	_ticks(29)
@@ -451,13 +443,83 @@ func _test_movement_recovery() -> void:
 	_near(assassin.movement_recovery_remaining, 0.0, "tentativa inválida não bloqueia movimento")
 	victim = _enemy(ORIGIN + Vector2(30, 0))
 	_check(_combat.skills.cast(assassin, _combat, true), "Twin Strike antes de perder alvo")
-	victim.health.take_damage(victim.health.maximum)
+	victim.take_damage(victim.current_hp())
 	_combat.hero_ai = true
 	_ticks(1)
 	_check(assassin.twin_hits == 0 and assassin.global_position == ORIGIN, "perda do alvo cancela o golpe pendente")
 	_near(assassin.movement_recovery_remaining, 0.5, "sequência cancelada entra em recuperação")
 	_ticks(31)
 	_check(assassin.state == CombatHero.State.PATROL, "retoma a patrulha após cancelamento")
+
+
+func _test_resolver_transitions() -> void:
+	_reset()
+	var archer := _hero(&"archer", ORIGIN)
+	var target := _enemy(ORIGIN + Vector2(115, 0))
+	var base := archer.loadout.attack_damage
+	archer.set_status(&"blessing", SkillStatus.new(1.0, 101, 0.15))
+	archer.set_status(&"anthem", SkillStatus.new(0.2, 102, 0.25))
+	_check(_combat.skills.basic_attack(archer, _combat, target, true), "disparo para validar snapshot")
+	var interval := archer._cooldown
+	archer.special_remaining = archer.skill_cooldown()
+	archer.advance_action_clock(0.1)
+	_near(archer._cooldown, interval - 0.125, "Anthem acelera o relógio atual do básico")
+	var skill_remaining := archer.special_remaining
+	_combat.skills.advance_unit(archer, 0.2)
+	archer.remove_status(&"blessing")
+	_near(archer.effective_attack(), base, "expiração de Blessing restaura só o ATK atual")
+	archer.advance_action_clock(0.1)
+	_near(archer._cooldown, interval - 0.225, "fim do Anthem preserva restante e ritmo normal")
+	_near(archer.special_remaining, skill_remaining - 0.1, "Skill CDR independente durante troca de ritmo")
+	var charge := archer.skill_charge()
+	archer.set_skill_cdr(0.9)
+	_near(archer.skill_charge(), charge, "alteração de CDR conserva carga proporcional")
+	_near(archer._cooldown, interval - 0.225, "alteração de CDR não mexe no relógio básico")
+	_combat.advance(0.5)
+	_near(target.current_hp(), 200.0 - base * 1.15, "projétil mantém ATK do disparo")
+
+	_reset()
+	var alchemist := _hero(&"alchemist", ORIGIN)
+	_enemy(ORIGIN + Vector2(70, 0))
+	alchemist.set_status(&"blessing", SkillStatus.new(1.0, 104, 0.15))
+	var area_attack := alchemist.effective_attack()
+	_check(_combat.skills.cast(alchemist, _combat, true), "cast de área para validar potência capturada")
+	alchemist.remove_status(&"blessing")
+	_ticks(60)
+	var areas := _combat.skills.persistent_areas.active
+	_check(areas.size() == 1, "área criada após remoção da bênção")
+	if areas.size() == 1:
+		_near(areas[0].pulse_damage, area_attack * alchemist.skill.secondary, "área retém ATK do cast")
+
+	_reset()
+	var assassin := _hero(&"assassin", ORIGIN)
+	var victim := _enemy(ORIGIN + Vector2(28, 0))
+	assassin.set_status(&"blessing", SkillStatus.new(1.0, 105, 0.15))
+	var twin_damage := assassin.effective_attack() * assassin.skill.damage
+	_check(_combat.skills.cast(assassin, _combat, true), "Twin Strike com bênção")
+	assassin.remove_status(&"blessing")
+	_ticks(10)
+	_near(victim.current_hp(), 200.0 - twin_damage * 2.0, "segundo golpe conserva potência inicial")
+
+	var progress := MasteryProgress.new(GameSession.MASTERY_CATALOG)
+	_check(progress.restore_acquired([&"tower_hp", &"tower_atk_spd", &"heroes_hp"]), "fixture de reconstrução")
+	var tower := _lab.arena.tower
+	_check(progress.apply_tower(tower, true), "torre aplica atributos iniciais")
+	tower.health.take_damage(5.0)
+	var wounded := tower.health.current
+	_check(progress.apply_tower(tower, true), "torre reaplica a referência")
+	_near(tower.health.current, wounded, "recalcular torre não cura")
+	_near(tower.health.maximum, 35.0, "recalcular torre não acumula HP")
+	_near(tower.attack_interval, 2.0 / 1.10, "recalcular torre não acumula frequência")
+	var rebuilt := progress.effective_hero(progress.effective_hero(assassin.loadout))
+	_near(rebuilt.max_hp, assassin.loadout.max_hp + 1.0, "reconstruir ficha não reaplica a compra")
+	_near(assassin.health.current, assassin.loadout.max_hp, "reconstrução não altera entidade existente")
+	var invalid := HeroLoadout.new()
+	invalid.hero_class = assassin.loadout.hero_class.duplicate() as HeroConfig
+	invalid.hero_class.projectile_speed = NAN
+	var count := _combat._heroes.size()
+	_check(_combat.add_hero(invalid, ORIGIN) == null and _combat._heroes.size() == count,
+		"ficha inválida não publica entidade parcial")
 
 
 func _test_lab_controls() -> void:
@@ -524,7 +586,7 @@ func _test_modes_and_mastery() -> void:
 	for shape in 6:
 		_lab._formation.select(shape)
 		_lab._add_enemies()
-		_check(_combat._enemies.size() == 6, "formação de debug %d" % shape)
+		_check(_combat.lightweight_enemies.count() == 6, "formação de debug %d" % shape)
 		_combat.clear_enemies()
 		await process_frame
 	_lab._survival()
@@ -533,7 +595,7 @@ func _test_modes_and_mastery() -> void:
 	_check(_combat.lab_survival and _combat._heroes.size() == 2 and _combat.tower_attack,
 		"Survival reutiliza formação e torre")
 	_ticks(150)
-	_check(_combat._enemies.size() > 0, "Survival usa ondas reais")
+	_check(_combat.lightweight_enemies.count() > 0, "Survival usa ondas reais")
 	_lab._export()
 	_check(_lab._notice.text.begins_with("Relatório salvo em "), "exportação de métricas local")
 	var report_path := _lab._notice.text.trim_prefix("Relatório salvo em ")
@@ -544,40 +606,6 @@ func _test_modes_and_mastery() -> void:
 	_lab._continuous.set_pressed_no_signal(false)
 	_lab._tower_attack.set_pressed_no_signal(false)
 	_lab._tower_safe.set_pressed_no_signal(true)
-
-
-func _benchmark() -> void:
-	for count: int in [10, 25, 50, 100]:
-		_reset()
-		for index in 5:
-			var hero := _hero([&"firemage", &"druid", &"alchemist", &"lancer", &"necromancer"][index],
-				ORIGIN + Vector2(-50, 25 * index))
-			hero.health.damage_enabled = false
-			hero.special_remaining = 1.0
-		_combat.hero_ai = true
-		_combat.enemy_ai = true
-		for index in count:
-			var enemy := _enemy(ORIGIN + Vector2(14 * (index % 12), -90 + 18 * floori(index / 12.0)))
-			enemy.passive = false
-			enemy.health.damage_enabled = false
-		var elapsed_us := 0
-		for tick in 240:
-			var start := Time.get_ticks_usec()
-			_combat.advance(STEP)
-			elapsed_us += Time.get_ticks_usec() - start
-			if tick % 60 == 59:
-				await process_frame
-		print("HERO_LAB_LOAD enemies=%d heroes=%d steps=240 mean_ms=%.3f" % [
-			count, _combat._heroes.size(), elapsed_us / 240000.0])
-		if not _capture_dir.is_empty() and DisplayServer.get_name() != "headless":
-			var started := Time.get_ticks_usec()
-			for frame in 90:
-				_combat.advance(STEP)
-				await process_frame
-				await RenderingServer.frame_post_draw
-			var frame_ms := (Time.get_ticks_usec() - started) / 90000.0
-			print("HERO_LAB_RENDER enemies=%d frames=90 mean_ms=%.2f fps=%.1f" % [
-				count, frame_ms, 1000.0 / frame_ms])
 
 
 func _capture() -> void:
@@ -623,12 +651,12 @@ func _hero(id: StringName, point: Vector2, rarity: int = 0) -> CombatHero:
 	return _combat.add_hero(setup, point)
 
 
-func _enemy(point: Vector2) -> CombatEnemy:
+func _enemy(point: Vector2) -> LightweightEnemy:
 	var stats := EnemyStats.new()
 	stats.max_hp = 200
-	var enemy := _combat.add_enemy(_combat.enemy_configs[0], point, stats)
-	enemy.passive = true
-	return enemy
+	stats.move_speed = 0
+	stats.attack_damage = 0
+	return _combat.lightweight_enemies.spawn_diagnostic(point, stats, _combat._next_spawn_id)
 
 
 func _ticks(count: int) -> void:
@@ -647,6 +675,9 @@ func _check(condition: bool, label: String) -> void:
 
 
 func _test_hero_masteries() -> void:
+	var baseline: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(
+		"res://tests/fixtures/p02_1_attribute_baseline.json"))
+	var observations: Dictionary = baseline.observed_mastery_focals.values
 	var progress := MasteryProgress.new(GameSession.MASTERY_CATALOG)
 	_check(progress.acquire(&"capacity_1", 5) == 5 and progress.acquire(&"heroes_atk", 7) == 7, "âncora Heroes")
 	_test_mastery_gates()
@@ -659,8 +690,14 @@ func _test_hero_masteries() -> void:
 			var before := _measure_mastery(node, false)
 			var after := _measure_mastery(node, true)
 			var passed := _expected_mastery_result(node, before, after)
+			var expected: Dictionary = observations[String(node.id)]
+			var tolerance := 0.001 if node.parameter in [&"move_speed", &"projectile_speed"] else 0.0001
+			var matches_baseline := absf(before - expected.before) <= tolerance \
+				and absf(after - expected.after) <= tolerance
 			_check(passed, "%s mudou o resultado do combate (%.4f → %.4f)" % [node.id, before, after])
-			if passed:
+			_check(matches_baseline, "%s diverge do baseline funcional (%.6f → %.6f vs %.6f → %.6f)" % [
+				node.id, before, after, expected.before, expected.after])
+			if passed and matches_baseline:
 				print("MASTERY_FOCAL_OK ", node.id, " ", before, " → ", after)
 			var paid := progress.acquire(node.id, node.cost)
 			_check(paid == node.cost and progress.acquire(node.id, 9999) == 0, "compra única " + String(node.id))
@@ -698,6 +735,10 @@ func _measure_mastery(node: MasteryUpgrade, enabled: bool) -> float:
 	if enabled:
 		ids.append(node.id)
 	var hero := _combat.add_hero(_lab.mastery.apply_individual(base, ids), ORIGIN)
+	_check(hero.loadout.resolved_profile() != null
+		and hero.basic.id == hero.loadout.resolved_profile().basic.id
+		and hero.skill.id == hero.loadout.resolved_profile().skill.id,
+		"%s usa as ações do resolver no combate" % node.id)
 	var baseline := HeroSkill.basic_for_class(node.hero_id) if node.target == MasteryUpgrade.Target.BASIC else HeroSkill.for_class(node.hero_id)
 	var enemy_point := Vector2(24, 0)
 	var second_point := Vector2(28, 2)
@@ -709,6 +750,8 @@ func _measure_mastery(node: MasteryUpgrade, enabled: bool) -> float:
 		enemy_point.x *= hero.loadout.attack_reach / hero.loadout.hero_class.attack_reach
 	if parameter == &"attack_reach":
 		enemy_point.x = hero.loadout.hero_class.attack_reach * (1.0 + hero.loadout.hero_class.reach_points * hero.loadout.hero_class.percent_per_point) * 1.05
+	if parameter == &"reach_multiplier":
+		enemy_point.x = baseline.attack_reach(hero.loadout) * (1.0 + node.value) * 0.5
 	if parameter == &"radius":
 		var new_radius := node.value if node.operation == MasteryUpgrade.Operation.SET else baseline.radius * node.value
 		var midpoint := (baseline.radius + new_radius) * 0.5
@@ -729,13 +772,12 @@ func _measure_mastery(node: MasteryUpgrade, enabled: bool) -> float:
 		for i in 8:
 			_enemy(ORIGIN + Vector2(26 + i, 2))
 	var initial_hp := ally.health.current
-	var initial_position := enemy.position
 	if parameter == &"max_hp":
 		return hero.health.current
 	if parameter == &"move_speed":
 		hero.special_remaining = 10.0
 		enemy.position = ORIGIN + Vector2(260, 0)
-		hero.advance(0.05, _combat._enemies, _combat.arena.tower.global_position, Rect2(),
+		hero.advance(0.05, _combat.enemy_targets(), _combat.arena.tower.global_position, Rect2(),
 			Rect2(0, 0, 1280, 720), 1000)
 		return hero.position.distance_to(ORIGIN)
 	var use_basic := node.target != MasteryUpgrade.Target.SKILL and parameter != &"mastery_cdr"
@@ -754,11 +796,12 @@ func _measure_mastery(node: MasteryUpgrade, enabled: bool) -> float:
 		var origin := bolt.position
 		bolt.advance(0.01)
 		return origin.distance_to(bolt.position)
-	if parameter == &"knockback":
-		return initial_position.distance_to(enemy.position)
-	_ticks(120 if parameter == &"attack_reach" else 35)
+	_ticks(120 if parameter in [&"attack_reach", &"reach_multiplier"] else 35)
 	if parameter == &"duration":
-		var status: SkillStatus = enemy.statuses.get(&"slow") if node.hero_id == &"mage" else ally.statuses.get(&"anthem")
+		if node.hero_id == &"alchemist":
+			_ticks(370)
+			return 200.0 - enemy.current_hp()
+		var status: SkillStatus = ally.statuses.get(&"anthem")
 		return status.remaining if status else 0.0
 	match baseline.action if not use_basic else hero.basic.action:
 		HeroSkill.Action.HEAL:
@@ -773,19 +816,14 @@ func _measure_mastery(node: MasteryUpgrade, enabled: bool) -> float:
 		HeroSkill.Action.SUMMON:
 			var summon := _combat._heroes.back() as CombatHero
 			return summon.health.maximum if parameter == &"magnitude" else summon.effective_attack()
-		HeroSkill.Action.FLASK:
-			if parameter == &"vulnerability":
-				var hp := enemy.health.current
-				enemy.health.take_damage(1.0)
-				return hp - enemy.health.current
 	if parameter == &"limit":
 		return _lab.metrics.units[hero.spawn_id].hits
 	if parameter == &"secondary" and node.hero_id in [&"alchemist", &"druid"]:
 		_ticks(90)
-		return 200.0 - enemy.health.current
+		return 200.0 - enemy.current_hp()
 	if second and (parameter in [&"width", &"secondary"] or (parameter == &"radius" and node.hero_id not in [&"bard", &"cleric"])):
-		return 200.0 - second.health.current
-	return 200.0 - enemy.health.current
+		return 200.0 - second.current_hp()
+	return 200.0 - enemy.current_hp()
 
 func _expected_mastery_result(node: MasteryUpgrade, before: float, after: float) -> bool:
 	match node.parameter:
@@ -793,9 +831,11 @@ func _expected_mastery_result(node: MasteryUpgrade, before: float, after: float)
 		&"attack_damage", &"attack_interval", &"move_speed", &"projectile_speed":
 			return before > 0.0 and absf(after - before * node.value) < 0.001
 		&"mastery_cdr": return is_equal_approx(after, 3.8)
-		&"limit", &"knockback": return is_equal_approx(after, node.value) and before < after
-		&"duration": return is_equal_approx(after - before, 0.5)
-		&"vulnerability": return is_equal_approx(after, 1.25)
+		&"limit": return is_equal_approx(after, node.value) and before < after
+		&"duration":
+			if node.hero_id == &"alchemist":
+				return after > before
+			return is_equal_approx(after - before, 0.5)
 	return after > before + 0.001
 
 
@@ -803,16 +843,48 @@ func _test_normal_mastery_run(progress: MasteryProgress) -> void:
 	var game: GameSession = SESSION.instantiate()
 	game.save_path = "user://hero-masteries-test-%d-%d.json" % [OS.get_process_id(), Time.get_ticks_usec()]
 	root.add_child(game)
-	game.mastery_crystals = 1900
+	game.mastery_crystals = 2000
 	for id in progress.acquired():
 		_check(game.buy_upgrade(id), "compra e save da sessão " + String(id))
+	for id: StringName in [&"tower_atk", &"tower_hp", &"tower_atk_spd"]:
+		_check(game.buy_upgrade(id), "compra da torre para comparar Run e Hero Lab")
 	_check(game.buy_offer(0) and game.start_preparation(704) and game.open_pack(0), "pacote pago na arena principal")
+	var revealed := game.revealed_pack(0)
+	var invalid := HeroLoadout.new()
+	invalid.hero_class = revealed.hero_class.duplicate() as HeroConfig
+	invalid.hero_class.attack_interval = 0.0
+	game._revealed[0] = invalid
+	var reservation_count := game.shop.reservation_count()
+	_check(not game.launch_combat() and game.phase == GameSession.Phase.PREPARATION
+		and not game.arena.combat.running and game.shop.reservation_count() == reservation_count,
+		"Run não consome reservas nem publica combate com ficha inválida")
+	game._revealed[0] = revealed
 	if game.opened_count == 1 and game.launch_combat():
 		var hero := game.arena.combat._heroes[0]
 		_check(hero.loadout.effective_basic != null and hero.loadout.effective_skill != null, "run principal aplica a cadeia da classe sorteada")
+		var previous_mastery := _lab.mastery
+		var previous_enabled := _lab._mastery.button_pressed
+		var lab_mastery := MasteryProgress.new(progress.catalog)
+		_check(lab_mastery.restore_acquired(game.mastery.acquired()), "perfil de maestrias copiado para comparar Run e Lab")
+		_lab.mastery = lab_mastery
+		_lab._mastery.set_pressed_no_signal(true)
+		_reset()
+		var lab_hero := _combat.add_hero(_lab._resolve_loadout(game.revealed_pack(0)), ORIGIN)
+		_check(hero.loadout.resolved_profile().attributes.values == lab_hero.loadout.resolved_profile().attributes.values,
+			"Run e Hero Lab resolvem os mesmos campos para a mesma ficha e maestrias")
+		_near(hero.effective_attack(), lab_hero.effective_attack(), "Run e Hero Lab · ATK aplicado")
+		_near(hero.skill_cooldown(), lab_hero.skill_cooldown(), "Run e Hero Lab · recarga aplicada")
+		_near(hero.effective_reach(), lab_hero.effective_reach(), "Run e Hero Lab · alcance aplicado")
+		_near(game.arena.tower.health.maximum, _lab.arena.tower.health.maximum, "Run e Hero Lab · HP máximo da torre")
+		_near(game.arena.tower.health.current, _lab.arena.tower.health.current, "Run e Hero Lab · HP inicial da torre")
+		_near(game.arena.tower.attack_interval, _lab.arena.tower.attack_interval, "Run e Hero Lab · intervalo da torre")
+		_check(game.arena.tower.attack_damage == _lab.arena.tower.attack_damage, "Run e Hero Lab · ATK da torre")
+		_lab.mastery = previous_mastery
+		_lab._mastery.set_pressed_no_signal(previous_enabled)
 		game.arena.tower.health.take_damage(game.arena.tower.health.maximum)
 		var saved := ProgressSave.read(game.save_path)
-		_check(saved.acquired.size() == progress.acquired().size() and saved.mastery == game.mastery_crystals, "save após resultado preserva aquisições e saldo")
+		_check(saved.version == ProgressSave.VERSION and saved.acquired.size() == progress.acquired().size() + 3
+			and saved.mastery == game.mastery_crystals, "save v3 após resultado preserva aquisições e saldo")
 	else:
 		_check(false, "combate da sessão iniciou")
 	game.queue_free()

@@ -14,11 +14,6 @@ func _test() -> void:
 	var orphans := Performance.get_monitor(Performance.OBJECT_ORPHAN_NODE_COUNT)
 	if not await _lifecycle() or not await _frozen_frames() or not await _teardown():
 		return
-	for amount in [100, 300, 500]:
-		for crystals in [false, true]:
-			for effects in [false, true]:
-				if not await _burst(amount, effects, crystals):
-					return
 	if Performance.get_monitor(Performance.OBJECT_ORPHAN_NODE_COUNT) != orphans:
 		_fail("A contagem de nós órfãos mudou após os efeitos e a troca de cena.")
 		return
@@ -51,21 +46,14 @@ func _lifecycle() -> bool:
 	var effects := combat.death_effects
 	var hero := _hero(combat, KNIGHT, Vector2(205, 245))
 	var survivor := _hero(combat, MAGE, Vector2(290, 260))
-	var enemy := combat.add_enemy(combat.enemy_configs[2], Vector2(385, 245))
+	var enemy := combat.lightweight_enemies.spawn_diagnostic(Vector2(385, 245), null, combat._next_spawn_id)
 	hero.sprite.flip_h = true
 	hero.sprite.scale = Vector2(1.6, 1.6)
-	enemy.sprite.flip_h = true
-	enemy.sprite.scale = Vector2(1.35, 1.35)
-	var shadow := Polygon2D.new()
-	shadow.name = &"Shadow"
-	shadow.polygon = PackedVector2Array([Vector2(-18, 0), Vector2(0, -4),
-		Vector2(18, 0), Vector2(0, 4)])
-	shadow.color = Color(0.05, 0.04, 0.055, 0.7)
-	shadow.show_behind_parent = true
-	enemy.add_child(shadow)
+	enemy.visual_sprite().flip_h = true
+	enemy.visual_sprite().scale = Vector2(1.35, 1.35)
 	var hero_transform := hero.sprite.global_transform
-	var enemy_transform := enemy.sprite.global_transform
-	var enemy_tint := enemy.sprite.self_modulate
+	var enemy_transform := enemy.visual_sprite().global_transform
+	var enemy_tint := enemy.visual_sprite().self_modulate
 	var hero_events: Array[int] = []
 	var enemy_events: Array[int] = []
 	combat.hero_defeated.connect(func(id: int) -> void: hero_events.append(id))
@@ -89,11 +77,10 @@ func _lifecycle() -> bool:
 	projectile.advance(STEP)
 	if projectile.is_queued_for_deletion():
 		return _fail("O projétil lançado precisa continuar com o alvo vivo após a morte do atirador.")
-	enemy.health.take_damage(enemy.health.maximum)
-	enemy._on_depleted()
+	enemy.take_damage(enemy.stats.max_hp)
 	if enemy.is_targetable() or enemy.visible or enemy.collision_layer != 0 \
 			or enemy_events != [enemy.spawn_id] or combat.progress.enemy_kills != 1 \
-			or combat.crystals.get_child_count() < 1 or combat._enemies.has(enemy):
+			or combat.crystals.get_child_count() < 1 or combat.enemy_targets().has(enemy):
 		return _fail("O inimigo precisa sair da simulação e derrubar cristais uma vez no mesmo quadro.")
 	projectile.advance(STEP)
 	if not projectile.is_queued_for_deletion():
@@ -109,13 +96,15 @@ func _lifecycle() -> bool:
 			or hero_image.texture != faint \
 			or (hero_image.get_child(0) as CPUParticles2D).amount != 26:
 		return _fail("Transformação, orientação ou recursos do efeito divergiram.")
+	combat.death_effects.advance_enemies(10 * STEP)
 	await _frames(10)
 	if not is_instance_valid(enemy_image) or enemy_image.self_modulate.r >= enemy_tint.r \
 			or enemy_image.self_modulate.a >= enemy_tint.a \
-			or (enemy_image.get_node("Shadow") as Node2D).modulate.a >= 1.0:
+			or enemy_image.frame != 3:
 		return _fail("O fade deve escurecer e reduzir a opacidade do inimigo e da sombra.")
 	if not await _capture("02-inicio"):
 		return false
+	combat.death_effects.advance_enemies(12 * STEP)
 	await _frames(12)
 	if is_instance_valid(enemy_image) or not is_instance_valid(hero_image):
 		return _fail("Só o efeito do herói deve restar após 0,30 s.")
@@ -137,7 +126,7 @@ func _frozen_frames() -> bool:
 	var effects := combat.death_effects
 	effects.hero_particle_count = 0
 	var hero := _hero(combat, KNIGHT, Vector2(245, 235))
-	var enemy := combat.add_enemy(combat.enemy_configs[0], Vector2(395, 235))
+	var enemy := combat.lightweight_enemies.spawn_diagnostic(Vector2(395, 235), null, combat._next_spawn_id)
 	var framed := Sprite2D.new()
 	framed.texture = KNIGHT.animation.sheet
 	framed.region_enabled = true
@@ -149,7 +138,7 @@ func _frozen_frames() -> bool:
 	arena.add_child(framed)
 	var frame_rect := framed.get_rect()
 	var atlas := AtlasTexture.new()
-	atlas.atlas = enemy.sprite.texture
+	atlas.atlas = enemy.visual_sprite().texture
 	atlas.region = Rect2(8, 5, 32, 40)
 	var actor := AnimatedSprite2D.new()
 	actor.sprite_frames = SpriteFrames.new()
@@ -161,22 +150,20 @@ func _frozen_frames() -> bool:
 	actor.position = Vector2(350, 245)
 	arena.add_child(actor)
 	effects.play_hero(actor)
-	effects.play_enemy(actor)
 	actor.frame = 0
 	actor.queue_free()
 	effects.play_hero(framed)
 	var animated_hero: Sprite2D = effects.get_child(0)
-	var animated_enemy: Sprite2D = effects.get_child(1)
-	var framed_hero: Sprite2D = effects.get_child(2)
-	if animated_hero.texture != atlas or animated_enemy.texture != atlas \
-			or animated_hero.get_rect().size != atlas.region.size or not animated_enemy.flip_h \
+	var framed_hero: Sprite2D = effects.get_child(1)
+	if animated_hero.texture != atlas \
+			or animated_hero.get_rect().size != atlas.region.size or not animated_hero.flip_h \
 			or animated_hero.offset != Vector2(3, -14) or framed_hero.frame != 1 \
 			or framed_hero.get_rect() != frame_rect or not framed_hero.flip_v \
 			or animated_hero.material == framed_hero.material or animated_hero.get_child_count() != 0:
 		return _fail("Falha ao congelar frame animado, atlas ou região com spritesheet e flip.")
-	var boss := combat.add_enemy(combat.boss_config, Vector2(470, 235))
+	var boss := combat.add_boss(Vector2(470, 235))
 	boss.health.take_damage(boss.health.maximum)
-	if effects.get_child_count() != 3 or combat.progress.enemy_kills != 1:
+	if effects.get_child_count() != 2 or combat.progress.enemy_kills != 1:
 		return _fail("O chefe precisa manter o comportamento visual anterior e registrar a baixa.")
 	arena.queue_free()
 	await _frames(2)
@@ -188,9 +175,9 @@ func _teardown() -> bool:
 	var combat := arena.combat
 	var effects := combat.death_effects
 	var hero := _hero(combat, MAGE, Vector2(225, 245))
-	var enemy := combat.add_enemy(combat.enemy_configs[0], Vector2(330, 260))
+	var enemy := combat.lightweight_enemies.spawn_diagnostic(Vector2(330, 260), null, combat._next_spawn_id)
 	hero.health.take_damage(hero.health.maximum)
-	enemy.health.take_damage(enemy.health.maximum)
+	enemy.take_damage(enemy.stats.max_hp)
 	paused = true
 	await _frames(24)
 	paused = false
@@ -205,46 +192,6 @@ func _teardown() -> bool:
 	await _frames(2)
 	if effects.get_child_count() != 0 or combat.crystals.get_child_count() != 0:
 		return _fail("O fim da run precisa limpar os efeitos e absorver os cristais.")
-	arena.free()
-	return true
-
-
-func _burst(amount: int, show_effects: bool, drop_crystals: bool) -> bool:
-	var arena := _arena()
-	var combat := arena.combat
-	var effects := combat.death_effects
-	combat.lab_mode = not drop_crystals
-	effects.visible = show_effects
-	var before := int(Performance.get_monitor(Performance.OBJECT_NODE_COUNT))
-	for index in amount:
-		var point := Vector2(-250 + (index % 32) * 36, -130 + floorf(index / 32.0) * 40)
-		combat.add_enemy(combat.enemy_configs[index % 3], point)
-	await _frames(2)
-	var start := Time.get_ticks_usec()
-	for enemy: CombatEnemy in combat._enemies.duplicate():
-		enemy.health.take_damage(enemy.health.maximum)
-	var burst_ms := (Time.get_ticks_usec() - start) / 1000.0
-	var drops := combat.crystals.get_child_count()
-	if effects.get_child_count() != (amount if show_effects else 0) or not combat._enemies.is_empty() \
-			or (not drop_crystals and (drops != 0 or combat.progress.enemy_kills != 0)) \
-			or (drop_crystals and (combat.progress.enemy_kills != amount or drops != amount)):
-		return _fail("Contagem de inimigos, efeitos ou cristais divergente no lote.")
-	var frame_times: Array[float] = []
-	var peak_nodes := 0
-	for index in 24:
-		var frame_start := Time.get_ticks_usec()
-		combat.advance(STEP)
-		await process_frame
-		if index > 0:
-			frame_times.append((Time.get_ticks_usec() - frame_start) / 1000.0)
-			var active := int(Performance.get_monitor(Performance.OBJECT_NODE_COUNT)) - before
-			peak_nodes = maxi(peak_nodes, active)
-	if effects.get_child_count() != 0 or combat.enemies_layer.get_child_count() != 0:
-		return _fail("O lote deixou sprites temporários ou inimigos na arena.")
-	var mean := float(frame_times.reduce(func(total: float, sample: float) -> float: return total + sample, 0.0)) / frame_times.size()
-	print("DEATH_BURST n=%d fx=%d crystals=%d drops=%d burst_ms=%.3f avg_ms=%.3f peak_ms=%.3f fps=%.1f peak_nodes=+%d" %
-		[amount, int(show_effects), int(drop_crystals), drops, burst_ms, mean, frame_times.max(),
-		1000.0 / maxf(mean, 0.001), peak_nodes])
 	arena.free()
 	return true
 

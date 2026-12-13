@@ -80,7 +80,7 @@ func _test_animation(arena: AshenArena, resolution: Vector2i) -> bool:
 	var combat := arena.combat
 	var layer := combat.crystals
 	var target := arena.tower.crystal_collect_point.global_position
-	var old_enemy := combat.add_enemy(combat.enemy_configs[0], target + Vector2(-130, 105))
+	var old_enemy := combat.lightweight_enemies.spawn_diagnostic(target + Vector2(-130, 105), null, combat._next_spawn_id, combat.progress.level)
 	var origins: Array[Vector2] = []
 	for _index in range(4):
 		combat.progress.collect_crystal(5)
@@ -90,13 +90,13 @@ func _test_animation(arena: AshenArena, resolution: Vector2i) -> bool:
 		table[1] = chances
 		layer.config.color_chances = table
 		var offset := Vector2(45 + layer.get_child_count() * 26, 110)
-		var enemy := combat.add_enemy(combat.enemy_configs[0], target + offset)
+		var enemy := combat.lightweight_enemies.spawn_diagnostic(target + offset, null, combat._next_spawn_id, combat.progress.level)
 		origins.append(enemy.global_position)
-		enemy.health.take_damage(enemy.health.maximum)
-		if enemy.spawn_level != 2 or enemy.health.take_damage(1):
+		enemy.take_damage(enemy.stats.max_hp)
+		if enemy.spawn_level != 2 or enemy.take_damage(1) > 0.0:
 			return _fail("Nível no spawn ou invalidação após a morte.")
 	origins.append(old_enemy.global_position)
-	old_enemy.health.take_damage(old_enemy.health.maximum)
+	old_enemy.take_damage(old_enemy.stats.max_hp)
 	if old_enemy.spawn_level != 1 or layer.get_child_count() != 4 or combat.progress.enemy_kills != 4:
 		return _fail("Cada inimigo deve render um único cristal com base no nível registrado no spawn.")
 	var expected_kinds := [
@@ -169,10 +169,10 @@ func _test_terminal(arena: AshenArena) -> bool:
 	combat.crystals.config.color_chances = chances
 	progress.collect_crystal(18)
 	var far_point := arena.tower.global_position + Vector2(490, 200)
-	combat.add_enemy(combat.enemy_configs[0], far_point).health.take_damage(999)
+	combat.lightweight_enemies.spawn_diagnostic(far_point, null, combat._next_spawn_id, combat.progress.level).take_damage(999)
 	combat.advance(1.1)
 	var flying: CrystalPickup = combat.crystals.get_child(0)
-	combat.add_enemy(combat.enemy_configs[1], far_point).health.take_damage(999)
+	combat.lightweight_enemies.spawn_diagnostic(far_point, null, combat._next_spawn_id, combat.progress.level).take_damage(999)
 	combat.advance(0.31)
 	var grounded: CrystalPickup = combat.crystals.get_child(-1)
 	if flying.state != CrystalPickup.State.COLLECTING or grounded.state != CrystalPickup.State.GROUND:
@@ -194,12 +194,12 @@ func _test_burst(arena: AshenArena) -> bool:
 	var expected_points := 0
 	for index in range(100):
 		var point := Vector2(index % 50 * 18 - 100, floori(index / 50.0) * 20 + 260)
-		var enemy := combat.add_enemy(combat.enemy_configs[0], point)
+		var enemy := combat.lightweight_enemies.spawn_diagnostic(point, null, combat._next_spawn_id, combat.progress.level)
 		# Os níveis 4–10 só existem na tabela, então exercitamos o atributo diretamente.
 		enemy.spawn_level = index % 10 + 1
-		enemy.health.take_damage(999)
-		combat._on_enemy_died(enemy)
-		if enemy.health.take_damage(999) or combat.crystals.get_child_count() != index + 1:
+		enemy.take_damage(999)
+		combat._on_lightweight_enemy_died(enemy)
+		if enemy.take_damage(999) > 0.0 or combat.crystals.get_child_count() != index + 1:
 			return _fail("Cada baixa deve gerar exatamente um drop, mesmo com notificações repetidas.")
 		var pickup: CrystalPickup = combat.crystals.get_child(index)
 		counts[pickup.kind] += 1

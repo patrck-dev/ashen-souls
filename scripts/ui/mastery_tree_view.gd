@@ -62,7 +62,6 @@ func bind_session(session: GameSession) -> void:
 		_buttons[upgrade.id] = button
 		var icon := TextureRect.new()
 		icon.texture = upgrade.icon
-		icon.texture_filter = TEXTURE_FILTER_NEAREST
 		icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 		icon.position = Vector2(8, 8)

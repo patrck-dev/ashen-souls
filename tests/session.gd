@@ -216,7 +216,7 @@ func _prepare(session: GameSession, screen: Control, order: Array[int]) -> Packe
 			_fail("A preparação deve exigir todos os pacotes.")
 			return []
 		combat.advance(10.0)
-		if combat.running or combat.elapsed_seconds != 0.0 or combat.enemies_layer.get_child_count() != 0:
+		if combat.running or combat.elapsed_seconds != 0.0 or combat.enemy_targets().size() != 0:
 			_fail("Durante os pacotes, o combate não deve atualizar ou gerar inimigos.")
 			return []
 		var card: RunPackCard = cards.get_child(index)
@@ -275,11 +275,12 @@ func _test_defeat(session: GameSession) -> bool:
 	var combat: ArenaCombat = session.arena.combat
 	_force_blue_drop(combat)
 	combat.advance(combat.spawn_interval - 0.01)
-	if combat.enemies_layer.get_child_count() != 0:
+	if combat.enemy_targets().size() != 0:
 		return _fail("A contagem para o primeiro spawn começa após a confirmação de combate.")
 	combat.advance(0.01)
-	var enemy: CombatEnemy = combat.enemies_layer.get_child(0)
-	enemy.health.take_damage(enemy.health.current)
+	var enemy := combat.lightweight_enemies.live_targets()[0]
+	enemy.approaching = false
+	enemy.take_damage(enemy.current_hp())
 	var hero: CombatHero = combat.heroes_layer.get_child(0)
 	hero.health.take_damage(hero.health.current)
 	if session.mastery_crystals != 0:
@@ -305,7 +306,7 @@ func _test_victory(session: GameSession) -> bool:
 	for _index in range(50):
 		combat.progress.collect_crystal(1)
 	combat.advance(0.0)
-	var boss: CombatEnemy = combat.enemies_layer.get_child(0)
+	var boss: CombatBoss = combat._bosses[0]
 	boss.health.take_damage(boss.health.current)
 	await process_frame
 	var snapshot: RunResult = session.result

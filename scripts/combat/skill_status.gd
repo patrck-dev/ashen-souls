@@ -4,6 +4,7 @@ extends RefCounted
 var remaining: float
 var source: int
 var magnitude: float
+var secondary_magnitude: float
 var tick_damage: float
 var interval: float
 var next_tick: float

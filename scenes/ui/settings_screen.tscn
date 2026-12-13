@@ -1,0 +1,154 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/settings_screen.gd" id="1"]
+[ext_resource type="Theme" path="res://data/ui/b01_iron.tres" id="2"]
+
+[node name="Settings" type="ColorRect"]
+process_mode = 3
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme = ExtResource("2")
+script = ExtResource("1")
+
+[node name="Center" type="CenterContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="Frame" type="PanelContainer" parent="Center"]
+custom_minimum_size = Vector2(480, 0)
+theme_type_variation = &"FramedPanel"
+
+[node name="Surface" type="Panel" parent="Center/Frame"]
+show_behind_parent = true
+mouse_filter = 2
+theme_type_variation = &"OverlaySurface"
+
+[node name="Layout" type="VBoxContainer" parent="Center/Frame"]
+theme_override_constants/separation = 14
+
+[node name="Title" type="Label" parent="Center/Frame/Layout"]
+theme_type_variation = &"Heading"
+theme_override_font_sizes/font_size = 27
+text = "UI_SETTINGS"
+
+[node name="Pages" type="VBoxContainer" parent="Center/Frame/Layout"]
+unique_name_in_owner = true
+theme_override_constants/separation = 8
+
+[node name="Display" type="PanelContainer" parent="Center/Frame/Layout/Pages"]
+theme_type_variation = &"InsetPanel"
+
+[node name="Fields" type="VBoxContainer" parent="Center/Frame/Layout/Pages/Display"]
+theme_override_constants/separation = 8
+
+[node name="Category" type="Label" parent="Center/Frame/Layout/Pages/Display/Fields"]
+theme_type_variation = &"Heading"
+text = "UI_DISPLAY"
+
+[node name="Grid" type="GridContainer" parent="Center/Frame/Layout/Pages/Display/Fields"]
+columns = 2
+theme_override_constants/h_separation = 20
+theme_override_constants/v_separation = 8
+
+[node name="ModeLabel" type="Label" parent="Center/Frame/Layout/Pages/Display/Fields/Grid"]
+text = "UI_DISPLAY_MODE"
+
+[node name="DisplayMode" type="OptionButton" parent="Center/Frame/Layout/Pages/Display/Fields/Grid"]
+unique_name_in_owner = true
+theme_type_variation = &"DisplaySelector"
+custom_minimum_size = Vector2(232, 38)
+size_flags_horizontal = 3
+mouse_default_cursor_shape = 2
+
+[node name="ResolutionLabel" type="Label" parent="Center/Frame/Layout/Pages/Display/Fields/Grid"]
+text = "UI_RESOLUTION"
+
+[node name="Resolution" type="OptionButton" parent="Center/Frame/Layout/Pages/Display/Fields/Grid"]
+unique_name_in_owner = true
+theme_type_variation = &"DisplaySelector"
+custom_minimum_size = Vector2(232, 38)
+size_flags_horizontal = 3
+mouse_default_cursor_shape = 2
+
+[node name="ResolutionHint" type="Label" parent="Center/Frame/Layout/Pages/Display/Fields"]
+unique_name_in_owner = true
+theme_type_variation = &"Muted"
+theme_override_font_sizes/font_size = 16
+text = "UI_CURRENT_MONITOR_RESOLUTION"
+horizontal_alignment = 2
+
+[node name="LanguageRow" type="HBoxContainer" parent="Center/Frame/Layout/Pages"]
+theme_override_constants/separation = 20
+
+[node name="LanguageLabel" type="Label" parent="Center/Frame/Layout/Pages/LanguageRow"]
+text = "UI_LANGUAGE"
+size_flags_horizontal = 3
+
+[node name="Language" type="OptionButton" parent="Center/Frame/Layout/Pages/LanguageRow"]
+unique_name_in_owner = true
+theme_type_variation = &"DisplaySelector"
+custom_minimum_size = Vector2(232, 38)
+mouse_default_cursor_shape = 2
+
+[node name="Notice" type="Label" parent="Center/Frame/Layout"]
+unique_name_in_owner = true
+visible = false
+theme_type_variation = &"Muted"
+autowrap_mode = 3
+
+[node name="Actions" type="HBoxContainer" parent="Center/Frame/Layout"]
+unique_name_in_owner = true
+theme_override_constants/separation = 8
+
+[node name="Back" type="Button" parent="Center/Frame/Layout/Actions"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 38)
+text = "UI_BACK"
+mouse_default_cursor_shape = 2
+
+[node name="Spacer" type="Control" parent="Center/Frame/Layout/Actions"]
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="RestoreDefaults" type="Button" parent="Center/Frame/Layout/Actions"]
+unique_name_in_owner = true
+text = "UI_RESTORE_DEFAULTS"
+mouse_default_cursor_shape = 2
+
+[node name="Apply" type="Button" parent="Center/Frame/Layout/Actions"]
+unique_name_in_owner = true
+theme_type_variation = &"PrimaryButton"
+text = "UI_APPLY"
+mouse_default_cursor_shape = 2
+
+[node name="Confirmation" type="VBoxContainer" parent="Center/Frame/Layout"]
+unique_name_in_owner = true
+visible = false
+theme_override_constants/separation = 10
+
+[node name="Question" type="Label" parent="Center/Frame/Layout/Confirmation"]
+text = "UI_KEEP_DISPLAY_QUESTION"
+
+[node name="Countdown" type="Label" parent="Center/Frame/Layout/Confirmation"]
+unique_name_in_owner = true
+theme_type_variation = &"Muted"
+
+[node name="Actions" type="HBoxContainer" parent="Center/Frame/Layout/Confirmation"]
+alignment = 2
+theme_override_constants/separation = 8
+
+[node name="Revert" type="Button" parent="Center/Frame/Layout/Confirmation/Actions"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 38)
+text = "UI_REVERT"
+mouse_default_cursor_shape = 2
+
+[node name="Keep" type="Button" parent="Center/Frame/Layout/Confirmation/Actions"]
+unique_name_in_owner = true
+theme_type_variation = &"PrimaryButton"
+text = "UI_KEEP_CHANGES"
+mouse_default_cursor_shape = 2

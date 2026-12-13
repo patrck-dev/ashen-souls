@@ -10,9 +10,9 @@ A unidade sai do combate no quadro em que seu HP chega a zero. A arena preserva 
 | Cinzas | 26 partículas quadradas por herói. O valor 0 desativa as partículas e preserva a dissolução |
 | Inimigo comum | 0,06 s para escurecer até 48% do brilho inicial, seguidos de 0,24 s de fade |
 
-Os parâmetros de dissolução e fade ficam no nó `DeathEffects` da arena. O perfil da classe define a duração inicial de Faint. A camada captura transformações, flips e a textura do quadro em um `Sprite2D` temporário. O shader do herói usa as coordenadas do quadro para dissolver pixels de cima para baixo, inclusive com atlas ou espelhamento. Cada dissolução tem seu próprio material. O fade comum usa a modulação nativa. Se a unidade tiver um nó `Shadow`, a sombra acompanha a opacidade. [Componente](../scripts/combat/death_effects.gd) · [Arena](../scenes/arena.tscn)
+Os parâmetros de dissolução e fade ficam no nó `DeathEffects` da arena. O perfil da classe define a duração inicial de Faint. A camada captura transformações, flips e a textura do quadro em um `Sprite2D` temporário. O shader do herói usa as coordenadas do quadro para dissolver pixels de cima para baixo, inclusive com atlas ou espelhamento. Cada dissolução tem seu próprio material. O fade comum usa a modulação nativa. O fade comum recebe o Sprite2D na pose Dead e conserva seu espelhamento. [Componente](../scripts/combat/death_effects.gd) · [Arena](../scenes/arena.tscn)
 
-O chefe segue a remoção imediata. A pausa congela os tweens durante a run, e o desfecho encerra os efeitos. A troca de arena libera os nós temporários e seus tweens. A expiração e a remoção de invocações pelo invocador mantêm a saída imediata com o comportamento de habilidades existente.
+O chefe segue a remoção imediata. A pausa congela a dissolução e o relógio dos fades, e o desfecho encerra os efeitos. A troca de arena libera os nós temporários e seus tweens. A expiração e a remoção de invocações pelo invocador mantêm a saída imediata com o comportamento de habilidades existente.
 
 ## Validação
 
@@ -24,7 +24,7 @@ A inspeção gráfica em 1280 × 720 confirmou o cinza do herói, a erosão por 
 
 Amostra em Godot 4.7.2 Compatibility, Radeon RX 580, 1280 × 720, VSync desligado e passo simulado de 1/60 s. Cada lote usa a mesma distribuição de inimigos e a mesma seed nos quatro cenários. A coluna da baixa mede a chamada síncrona que processa o lote inteiro. O tempo e o pico de quadro são medições após a baixa inicial. O FPS é o inverso do tempo médio nessa janela curta e representa vazão do teste. Os nós temporários são medidos após a liberação das unidades derrotadas.
 
-Na raiz do projeto, execute o Godot do Studio com `--path . --resolution 1280x720 --fixed-fps 60 --disable-vsync --script res://tests/death_effects.gd` para registrar os tempos. Acrescente `-- --death-capture <diretório-existente>` para gravar os quatro quadros de inspeção.
+Os resultados abaixo são históricos. Para reproduzir cenários na implementação atual, use **Hero Lab → Performance → Stress de dano em área**.
 
 | Mortes | Fade | Cristais | Baixa (ms) | Quadro médio (ms) | Pico (ms) | FPS | Nós temporários |
 | ---: | :---: | :---: | ---: | ---: | ---: | ---: | ---: |

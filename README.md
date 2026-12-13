@@ -12,10 +12,10 @@ Arraste um herói vivo com o botão esquerdo. Verde indica um destino válido e 
 | Configuração | Valor inicial |
 | --- | --- |
 | Renderizador | Godot Compatibility |
-| Referência / janela inicial / mínimo | 1280 × 720 / 1600 × 900 / 960 × 540 |
+| Referência / janela inicial / mínimo | 1280 × 720 / 1920 × 1080 / 960 × 540 |
 | Câmera da arena | Centrada na base da torre, com expansão adaptativa |
-| Renderização | Escala nativa de 1×, com viewport do tamanho da janela |
-| Escala e filtro | Escala uniforme, nearest neighbor e alinhamento à grade de pixels |
+| Renderização | `canvas_items` com `expand`, escala fracionária e zoom 1× |
+| Escala e filtro | Mesma composição em 16:9, Linear global e movimento subpixel |
 | Plataforma de exportação | Preset Windows x64 (`x86_64`) |
 
 ## Comparar a interface da v0.2
@@ -34,7 +34,7 @@ Na raiz do jogo, rode `python tools/validate.py --test-input`. Se `python` apont
 
 As marcas de chão branca, azul e violeta indicam os tiers 1, 2 e 3 dos heróis. O jogo gera a seed de cada run internamente. Os testes podem fornecer uma seed fixa para repetir um cenário. O argumento de usuário `--inspect-arena` após `--` exibe o mapa de inspeção quando a arena é carregada.
 
-**F3** alterna a inspeção da IA inimiga. O círculo dourado mostra onde o inimigo pode adquirir um herói. A linha verde aponta para o herói em foco e a linha salmão aponta para a torre. Use `--inspect-enemy-ai` após `--` para abrir a arena com essa inspeção ativa.
+**F3** alterna o contador de FPS. **F4** alterna a inspeção da IA inimiga. O círculo dourado mostra onde o inimigo pode adquirir um herói. A linha verde aponta para o herói em foco e a linha salmão aponta para a torre. Use `--inspect-enemy-ai` após `--` para abrir a arena com essa inspeção ativa.
 
 ## Assets
 

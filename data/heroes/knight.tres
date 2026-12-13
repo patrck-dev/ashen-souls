@@ -1,12 +1,10 @@
-[gd_resource type="Resource" script_class="HeroConfig" format=3]
+[gd_resource type="Resource" script_class="HeroConfig" format=3 uid="uid://d4n0qe3fi81bb"]
 
-[ext_resource type="Script" path="res://scripts/combat/hero_config.gd" id="1"]
-[ext_resource type="Texture2D" path="res://assets/runtime/heroes/knight.png" id="2"]
-[ext_resource type="Texture2D" path="res://assets/runtime/heroes/knight-attack.png" id="3"]
-[ext_resource type="Script" path="res://scripts/combat/hero_animation.gd" id="4"]
+[ext_resource type="Script" uid="uid://dcys2xua5egpt" path="res://scripts/combat/hero_config.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://b0nxv2qlwla8y" path="res://assets/runtime/heroes/knight.png" id="2"]
+[ext_resource type="Texture2D" uid="uid://bhot007j7arwr" path="res://assets/runtime/heroes/knight-attack.png" id="3"]
+[ext_resource type="Script" uid="uid://c4vmsfc4suds1" path="res://scripts/combat/hero_animation.gd" id="4"]
 [ext_resource type="Texture2D" path="res://data/heroes/knight_portrait.tres" id="5"]
-[ext_resource type="Texture2D" path="res://assets/runtime/heroes/knight-80.png" id="6"]
-[ext_resource type="Texture2D" path="res://assets/runtime/heroes/knight-80-attack.png" id="7"]
 
 [sub_resource type="Resource" id="Animation"]
 script = ExtResource("4")
@@ -18,26 +16,10 @@ skill_effect_height = 30.0
 main_pivots = PackedVector2Array(30, 63, 30, 63, 30, 63, 30, 63, 30, 62, 30, 62, 30, 62, 30, 60, 30, 63, 31, 63)
 attack_pivots = PackedVector2Array(60, 95, 60, 95, 60, 95, 60, 95)
 
-[sub_resource type="Resource" id="Animation80"]
-script = ExtResource("4")
-sheet = ExtResource("6")
-attack_sheet = ExtResource("7")
-basic_frame = 4
-skill_apply_frame = 4
-skill_effect_height = 38.0
-main_pivots = PackedVector2Array(38, 79, 38, 79, 38, 79, 38, 79, 38, 78, 38, 78, 38, 78, 38, 75, 38, 79, 39, 79)
-attack_pivots = PackedVector2Array(75, 119, 75, 119, 75, 119, 75, 119)
-
 [resource]
 script = ExtResource("1")
 id = &"knight"
 texture = ExtResource("5")
-animation = SubResource("Animation")
 sprite_offset_y = -31
-tier = 1
+animation = SubResource("Animation")
 hp_points = 1
-attack = 0
-attack_interval = 1.5
-attack_reach = 40.0
-move_speed = 75.0
-projectile_speed = 300.0

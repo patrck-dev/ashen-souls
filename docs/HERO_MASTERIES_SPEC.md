@@ -2,6 +2,8 @@
 
 **Revisão 1.0 — 10/12/2026.** Especificação autorizada para orientar a implementação da especialização de heróis. Catálogo, custos, topologia e fórmulas adicionais abaixo são baseline de implementação/playtest, não balanceamento final nem comprovação de código entregue.
 
+Os efeitos de Mage, Guardian, Druid e Alchemist abaixo incluem os ajustes da E10 para o Enemy System 2.0. [Especificação atualizada](https://github.com/patrck-dev/codex-game-studio/blob/main/ashen-souls/hero-masteries.md)
+
 ## 1. Escopo e fontes
 
 - [Master GDD](index.html), [Hero Basic Attacks 1.0](hero-basic-attacks.html), [Hero Skills 1.1](hero-skills.html), [Crystal Drop & Collection 1.1](crystal-system.html), [Protótipo v0.2](prototype-v0.2.md), [Plano operacional v0.2](development-plan-v0.2.md).
@@ -67,8 +69,8 @@ Básico: **Magic Orb**. Skill: **Arcane Bolt**. Custo total: **65 PM**.
 | --- | --- | ---: | --- | --- |
 | 1 · `hero.mage.arcane_knowledge` | Arcane Knowledge | 10 | ATK +10% | ATK efetivo e dano de básico/skill. |
 | 2 · `hero.mage.mana_flow` | Mana Flow | 12 | Velocidade dos projéteis básico e skill ×1,15 | Medir deslocamento real dos dois projéteis. |
-| 3 · `hero.mage.lingering_magic` | Lingering Magic | 18 | Lentidão de Arcane Bolt: duração 3 → 3,5 s | Medir duração; intensidade permanece 30%, sem somar. |
-| 4 · `hero.mage.arcane_empowerment` | Arcane Empowerment | 25 | Arcane Bolt: multiplicador 1,50 → 1,70 | Dano bruto/ATK; básico inalterado. |
+| 3 · `hero.mage.lingering_magic` | Arcane Reach | 18 | Alcance de lançamento de Arcane Bolt ×1,10 | Testar alvo entre os alcances antigo e novo e confirmar alcance básico original. |
+| 4 · `hero.mage.arcane_empowerment` | Arcane Empowerment | 25 | Arcane Bolt: multiplicador 1,70 → 1,90 × ATK | Conferir dano por impacto. |
 
 ### T1 · Assassin
 Básico: **Dagger Strike**. Skill: **Twin Strike**. Custo total: **70 PM**.
@@ -88,7 +90,7 @@ Básico: **Heavy Swing**. Skill: **Shield Bash**. Custo total: **110 PM**.
 | 1 · `hero.guardian.heavy_armor` | Heavy Armor | 16 | HP máximo +2 | HP inicial/máximo e barra. |
 | 2 · `hero.guardian.heavy_impact` | Heavy Impact | 22 | Heavy Swing: 0,70 → 0,80 × ATK/alvo | Dano dos alvos válidos; limite 3. |
 | 3 · `hero.guardian.shield_expansion` | Shield Expansion | 32 | Raio de Shield Bash: 1,2 M → 1,4 M | Alvo na faixa adicional; cone 100° e limite mantidos. |
-| 4 · `hero.guardian.reinforced_shield` | Reinforced Shield | 40 | Knockback de Shield Bash: 0,6 M → 0,75 M | Distância real em inimigo comum; resistência de boss. |
+| 4 · `hero.guardian.reinforced_shield` | Reinforced Shield | 40 | Shield Bash: multiplicador 1,20 → 1,40 × ATK por alvo | Conferir dano no cone e posição dos alvos após o hit. |
 
 ### T2 · Barbarian
 Básico: **Axe Sweep**. Skill: **Whirlwind**. Custo total: **124 PM**.
@@ -157,8 +159,8 @@ Básico: **Thorn Burst**. Skill: **Nature's Grasp**. Custo total: **183 PM**.
 | --- | --- | ---: | --- | --- |
 | 1 · `hero.druid.natural_vitality` | Natural Vitality | 25 | HP máximo +2 | HP inicial/máximo e barra. |
 | 2 · `hero.druid.thorn_expansion` | Thorn Expansion | 38 | Raio de Thorn Burst ×1,15 | Área real do básico; limite 3, sem root. |
-| 3 · `hero.druid.grasp_of_nature` | Grasp of Nature | 55 | Raio de Nature's Grasp: 2 M → 2,3 M | Alvos no anel adicional; limite 8 e root 2 s mantidos. |
-| 4 · `hero.druid.ancient_roots` | Ancient Roots | 65 | Nature's Grasp: cada tick 0,50 → 0,60 × ATK | Dois ticks; impacto inicial 0,50, resistência e não acúmulo preservados. |
+| 3 · `hero.druid.grasp_of_nature` | Grasp of Nature | 55 | Raio de Nature's Grasp: 80 → 92 px | Testar alvos no anel adicional e o limite de oito. |
+| 4 · `hero.druid.ancient_roots` | Ancient Roots | 65 | Nature's Grasp: cada pulso 0,50 → 0,60 × ATK | Conferir impacto de 0,50 e dois pulsos. |
 
 ### T3 · Necromancer
 Básico: **Shadow Bolt**. Skill: **Raise the Dead**. Custo total: **193 PM**.
@@ -177,8 +179,8 @@ Básico: **Volatile Flask**. Skill: **Corrosive Flask**. Custo total: **203 PM**
 | --- | --- | ---: | --- | --- |
 | 1 · `hero.alchemist.light_equipment` | Light Equipment | 25 | MOVE SPD +10% | Velocidade real durante deslocamento livre. |
 | 2 · `hero.alchemist.volatile_mixture` | Volatile Mixture | 38 | Raio de Volatile Flask ×1,15 | Alvo na faixa adicional; limite 3, sem poça no básico. |
-| 3 · `hero.alchemist.concentrated_acid` | Concentrated Acid | 55 | Corrosive Flask: tick de 0,35 → 0,40 × ATK/s | Ticks reais; impacto 0,75 e duração 5 s preservados. |
-| 4 · `hero.alchemist.advanced_corrosion` | Advanced Corrosion | 85 | Vulnerabilidade externa: +20% → +25% | Dano externo real; não amplifica própria Corrosive Flask, sem acúmulo. |
+| 3 · `hero.alchemist.concentrated_acid` | Concentrated Acid | 55 | Corrosive Flask: cada pulso 0,35 → 0,40 × ATK | Conferir dano por pulso e impacto de 0,75. |
+| 4 · `hero.alchemist.advanced_corrosion` | Advanced Corrosion | 85 | Poça de Corrosive Flask: 5 → 6 s | Conferir o sexto pulso e a expiração da área. |
 
 ## 5. Contrato técnico do runtime
 

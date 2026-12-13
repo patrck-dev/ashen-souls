@@ -1,6 +1,8 @@
 # Contexto de continuidade
 
-**Atualizado em 10/12/2026.** Ashen Souls combina defesa de torre, auto battler, abertura de pacotes e reposicionamento tático em pixel art. O Santuário integra Arsenal de Ferro, Maestrias e Ashen Codex na cena inicial. O recrutamento e o combate compartilham a mesma instância da arena. As 14 classes executam um ataque básico e uma habilidade especial periódica, ambos automáticos, tanto nas runs quanto no Hero Lab. [Catálogo técnico](HERO_SKILLS.md) · [Guia do Hero Lab](HERO_LAB.md)
+**Atualizado em 11/12/2026.** Ashen Souls combina defesa de torre, auto battler, abertura de pacotes e reposicionamento tático em pixel art. O Santuário integra Arsenal de Ferro, Maestrias e Ashen Codex na cena inicial. O recrutamento e o combate compartilham a mesma instância da arena. As 14 classes executam um ataque básico e uma habilidade especial periódica, ambos automáticos, tanto nas runs quanto no Hero Lab. [Catálogo técnico](HERO_SKILLS.md) · [Guia do Hero Lab](HERO_LAB.md)
+
+O Lightweight Enemy System atende todos os inimigos comuns da partida e do Hero Lab. Colisão mútua, Congestion-Aware Movement e caminhada Original são o padrão em **Batalhar** e no Survival. [Consolidação E11](TASKS.md#enemy-system-20--e11)
 
 Guardian é a classe Tier 2 de Heavy Swing e Shield Bash. A demonstração do Cleric usa a cura no próprio herói. [Validação da revisão](guardian-cleric-qa/RESULTADOS.md)
 
@@ -8,17 +10,21 @@ Guardian é a classe Tier 2 de Heavy Swing e Shield Bash. A demonstração do Cl
 
 A especificação [Sanctuary, UI & Recruitment 1.0](https://github.com/patrck-dev/codex-game-studio/blob/main/ashen-souls/sanctuary-ui-recruitment.md) rege interface, navegação e recrutamento. As demais regras do protótipo vêm da Prototype Specification. Ordem, dependências e entregas vêm do plano. O Master GDD dá contexto de produto e o manual orienta o uso do Studio. Consulte os quatro documentos em [Game Design](GAME_DESIGN.md), o [roadmap e os critérios P01–P11](TASKS.md) e as [decisões do projeto](DECISIONS.md).
 
+## Desempenho da horda
+
+A P01 adiciona o contador **F3** à arena e presets de desempenho ao Hero Lab. O painel de IA usa **F4**. O [relatório P01](HORDE_PERFORMANCE_P01.md) acompanha a baseline, a auditoria e a próxima intervenção condicionada ao aceite.
+
 ## Estado e arquitetura
 
-A Etapa 01 instanciou o Starter Kit em `C:/GameDev/projects/ashen-souls`. O repositório local usa `main` e o arquivo `.studio-path` aponta para `../../studio`. Use o `config/tools.local.json` do Studio para localizar os executáveis. A configuração vigente usa Godot 4.7.2 Compatibility, referência 1280 × 720, janela inicial 1600 × 900, escala inteira com viewport adaptativo, nearest neighbor e preset Windows x64. Em 09/12, o Git local estava sem commits e sem remoto configurado.
+A Etapa 01 instanciou o Starter Kit em `C:/GameDev/projects/ashen-souls`. O repositório local usa `main` e o arquivo `.studio-path` aponta para `../../studio`. Use o `config/tools.local.json` do Studio para localizar os executáveis. A configuração vigente usa Godot 4.7.2 Compatibility, referência 1280 × 720, escala fracionária com extensão por aspecto, filtro Linear global e preset Windows x64. O jogo abre em Borderless Fullscreen na resolução do monitor até o jogador confirmar outra preferência em Settings. Em 09/12, o Git local estava sem commits e sem remoto configurado.
 
 `scenes/session.tscn` é a cena inicial. `ShopStock` controla moedas, capacidade, ofertas e reservas. `GameSession` fixa resultados do sorteio por slot de reserva, salva cada revelação e credita a maestria uma vez no encerramento normal. O painel de recrutamento abre pacotes em sequência sobre a arena congelada. Batalhar usa essa mesma arena e instancia uma unidade por pacote. `HeroCollection` registra pares de classe e raridade, total de recrutamentos e novidades. O save v3 preserva o caminho do arquivo v2 e guarda a primeira cópia migrada em `.pre-v3`. A política de interrupção de combate restaura a reserva já paga e revelada para recomeçar a tentativa. Consulte as [evidências e instruções](sanctuary-qa/RESULTADOS.md).
 
-`scenes/arena.tscn` mantém a câmera na base da torre, com terreno que se estende pelo viewport. `scripts/arena.gd` calcula os limites de câmera e spawn em coordenadas de mundo. A área de reposicionamento 1280 × 720 é fixa. Os inimigos compensam na aproximação a distância extra de spawn. **F2** abre os dados de inspeção. A prévia segue em `scenes/sprite_preview.tscn` e a demonstração do Starter Kit em `scenes/main.tscn`. `tools/validate.py` inclui a [matriz de viewport adaptativo](ADAPTIVE_VIEWPORT.md).
+`scenes/arena.tscn` mantém a câmera na base da torre, com terreno que se estende pelo viewport. `scripts/arena.gd` calcula os limites de câmera e spawn em coordenadas de mundo. A área de reposicionamento 1280 × 720 é fixa. A expansão do enquadramento prolonga a rota de aproximação dos novos spawns à velocidade normal. **F2** abre os dados de inspeção. A prévia segue em `scenes/sprite_preview.tscn` e a demonstração do Starter Kit em `scenes/main.tscn`. `tools/validate.py` inclui a [matriz de viewport adaptativo](ADAPTIVE_VIEWPORT.md).
 
 O combate roda em `scripts/combat/arena_combat.gd`. O controlador atualiza a simulação na física e instancia inimigos e heróis a partir de recursos em `data/`. Cada herói detecta inimigos a partir da posição atual e mantém o foco enquanto o alvo estiver válido. Sem alvo, patrulha em trechos curtos com intervalos sorteados por herói e retorna à faixa intermediária ao alcançar o raio de patrulha. Perseguição e drop manual usam o limite compartilhado da arena. Torre e unidades compartilham o componente de vida e os disparos usam o componente compartilhado de projétil. Os sinais `enemy_defeated` e `hero_defeated` entregam o ID da unidade removida, e `run_finished` entrega as estatísticas finais à sessão. O laboratório instancia a mesma arena, com relógio e métricas próprios e sem persistência de progresso.
 
-O raio de detecção inimigo fica no `EnemyConfig` de cada tipo e se aplica às duas hordas. `CombatEnemy` adquire o herói mais próximo e conserva esse alvo enquanto ele estiver válido. **F3** desenha os raios e as linhas para os alvos na arena.
+Os comuns leves compartilham detecção de 120 px a 5 Hz, mantêm o alvo enquanto ele estiver válido e usam o quadro Dead no Ashen Fade. `CombatBoss` responde pelo chefe provisório. A cena legada `enemy.tscn` usa esse mesmo script. **F4** desenha os raios e as linhas para os alvos na arena.
 
 `scripts/combat/hero_drag.gd` captura o mouse e mostra a prévia. O controlador de combate valida o destino e aplica o cooldown global de 5 s. `RunProgress` registra baixas, cristais absorvidos e pontos ponderados. `CrystalCollection` sorteia um cristal por baixa pelo nível registrado no spawn e move o cristal até a porta da torre. [Regras e parâmetros](CRYSTAL_COLLECTION.md). O chefe provisório usa o Skeleton tingido.
 

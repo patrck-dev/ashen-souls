@@ -1,14 +1,9 @@
-[gd_resource type="Resource" script_class="HeroConfig" format=3]
+[gd_resource type="Resource" script_class="HeroConfig" format=3 uid="uid://bho2ui6nsornr"]
 
-[ext_resource type="Script" path="res://scripts/combat/hero_config.gd" id="1"]
-[ext_resource type="Texture2D" path="res://assets/runtime/heroes/druid.png" id="2"]
-[ext_resource type="Texture2D" path="res://assets/runtime/heroes/druid-attack.png" id="3"]
-[ext_resource type="Script" path="res://scripts/combat/hero_animation.gd" id="4"]
-
-[sub_resource type="AtlasTexture" id="Portrait"]
-atlas = ExtResource("2")
-region = Rect2(0, 0, 64, 64)
-filter_clip = true
+[ext_resource type="Script" uid="uid://dcys2xua5egpt" path="res://scripts/combat/hero_config.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://c2e5ulpk6cgbn" path="res://assets/runtime/heroes/druid.png" id="2"]
+[ext_resource type="Texture2D" uid="uid://dxajfv21w1qbr" path="res://assets/runtime/heroes/druid-attack.png" id="3"]
+[ext_resource type="Script" uid="uid://c4vmsfc4suds1" path="res://scripts/combat/hero_animation.gd" id="4"]
 
 [sub_resource type="Resource" id="Animation"]
 script = ExtResource("4")
@@ -19,12 +14,17 @@ skill_apply_frame = 3
 main_pivots = PackedVector2Array(31, 62, 31, 62, 31, 62, 31, 62, 31, 62, 31, 61, 31, 62, 31, 62, 32, 62, 32, 61)
 attack_pivots = PackedVector2Array(64, 94, 64, 94, 64, 95, 64, 95)
 
+[sub_resource type="AtlasTexture" id="Portrait"]
+atlas = ExtResource("2")
+region = Rect2(0, 0, 64, 64)
+filter_clip = true
+
 [resource]
 script = ExtResource("1")
 id = &"druid"
 texture = SubResource("Portrait")
-animation = SubResource("Animation")
 sprite_offset_y = -30
+animation = SubResource("Animation")
 tier = 3
 hp_points = 1
 attack_speed_points = 1

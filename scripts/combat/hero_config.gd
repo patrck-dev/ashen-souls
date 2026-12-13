@@ -28,6 +28,11 @@ const TIER_COLORS: Array[Color] = [Color("#e5ddd2"), Color("#8dc8ee"), Color("#d
 @export_range(0.1, 30.0) var patrol_interval: float = 2.0
 
 
+## A chave pertence à apresentação. O ID continua sendo a referência do gameplay.
+static func name_key(class_id: StringName) -> StringName:
+	return StringName("HERO_%s_NAME" % String(class_id).to_upper())
+
+
 func tier_label() -> String:
 	return "Tier %d" % tier
 

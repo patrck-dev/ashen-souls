@@ -1,8 +1,8 @@
-[gd_resource type="Resource" script_class="EnemyConfig" format=3]
+[gd_resource type="Resource" script_class="EnemyConfig" format=3 uid="uid://b4t8nxxmxxqhk"]
 
-[ext_resource type="Script" path="res://scripts/combat/enemy_config.gd" id="1"]
-[ext_resource type="Texture2D" path="res://assets/runtime/enemies/skeleton/sprite.png" id="2"]
-[ext_resource type="Script" path="res://scripts/combat/enemy_stats.gd" id="3"]
+[ext_resource type="Script" uid="uid://b0kbn0lff2bhu" path="res://scripts/combat/enemy_config.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://chdlq8re17vvg" path="res://assets/runtime/enemies/skeleton/sprite.png" id="2"]
+[ext_resource type="Script" uid="uid://reolc2ribdj" path="res://scripts/combat/enemy_stats.gd" id="3"]
 
 [sub_resource type="Resource" id="BossStats"]
 script = ExtResource("3")
@@ -13,8 +13,6 @@ move_speed = 35.0
 
 [resource]
 script = ExtResource("1")
-knockback_scale = 0.0
-root_immune = true
 texture = ExtResource("2")
 sprite_offset_y = -28
 tint = Color(1, 0.48, 0.56, 1)

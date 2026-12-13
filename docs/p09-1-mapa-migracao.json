@@ -1,0 +1,337 @@
+{
+  "mapa": "ashen-souls/P09.1/2",
+  "estado": "decisões incorporadas, aguardando aceite definitivo da P09.1",
+  "fontes": {
+    "base": "https://github.com/patrck-dev/codex-game-studio/blob/main/ashen-souls/",
+    "documentos": [
+      "operational-development-plan.md (autorização P09.1)",
+      "mastery-tree.md §§2–10",
+      "hero-soul-mastery.md 1.0",
+      "relatorios/p00-auditoria-tecnica.md",
+      "relatorios/p02-1-auditoria-atributos-baseline-equivalencia.md",
+      "relatorios/p04-soul-contracts.md"
+    ],
+    "origem": "data/mastery/tree.tres por id, custo padrão 5 em scripts/session/mastery_upgrade.gd. Requisitos e operações por ID em tests/fixtures/p02_1_attribute_baseline.json, global_masteries e individual_masteries.",
+    "sha256_tree_lf": "65b5af48d326e0ed74e46dea36dd757e8ff2d5cfc3209669b05e78c83bcd4a94",
+    "historico": {
+      "revisao": "1816cebde77044a26a26640a5b4c77701852ada4",
+      "alcance": "Único commit local, histórico completo local. origin/main aponta para a mesma revisão, sem outras branches ou tags anunciadas. Snapshot de trabalho e P02.1 concordam nos 89 preços. P00 e catálogo atual coincidem em 33+56 IDs.",
+      "cobranca": "Na revisão, MasteryProgress.acquire devolve o custo do catálogo e GameSession desconta esse custo. GameSession._snapshot grava acquired e saldo, sem preço pago, data ou revisão de cada compra. Saves anteriores e raízes A03 aceitas impedem atribuir a tabela a cada aquisição."
+    }
+  },
+  "contagens": {
+    "origem": [
+      33,
+      56
+    ],
+    "destino": [
+      42,
+      70
+    ],
+    "novas": [
+      15,
+      14
+    ],
+    "custos_novos_catalogos": {
+      "Ashes": 9905,
+      "Hero_Souls": 553
+    }
+  },
+  "regras": {
+    "preservar": "Transferir somente se adquirido, uma vez, sem nova cobrança, restituição ou reaplicação. IDs globais sem origem são propostos. Pré-requisito alvo vale para compras futuras na mesma cadeia. Raiz e slot de relíquia 1 gratuitos ficam fora do catálogo.",
+    "pontos": "Manter LegacyAttributeAdapter e percent_per_point da classe, alcance e movimento sobre referência, projéteis somente quando aplicáveis. Preservar operações e escopos medidos em P02.1, inclusive pulsos sem alterar impacto inicial.",
+    "classe_adquirida": "Mover para Heroes pelo mesmo ID com efeito ativo, inclusive em duplicatas e classes adormecidas. Conservar lacunas e ordem original. Não completar cadeia, conceder despertar, cobrar Hero Souls ou restituir PM. Novas compras exigem despertar comprovado e todas as etapas anteriores. Se o leitor legado rejeitar lacuna, bloquear para comprovação e preservar original.",
+    "nova": "Sem direito legado. Nunca conceder durante a migração.",
+    "torre_compatibilidade": "Para etapa I adquirida na origem, substituir somente sua contribuição percentual pelo maior valor entre o bônus fixo legado e a contribuição percentual I sobre a mesma base. Etapa II soma seu percentual sobre a base e permanece comprável. Sem empilhar o bônus fixo com o percentual I. Usar precisão fracionária até a resolução do atributo.",
+    "compensação_aprovada": "Creditar somente IDs de chance adquiridos pela tabela aprovada. Retirar seus efeitos das compras novas, mantendo-os nas reservas legadas pagas. Registrar uma vez por perfil e ID."
+  },
+  "decisoes": {
+    "PM": {
+      "proporcao": 1,
+      "origem": "mastery",
+      "destino": "ashes",
+      "regra": "Converter o saldo livre integral uma vez, somar ao saldo Ashes existente e zerar o saldo PM ativo. Manter Hero Souls e registrar o saldo original no recibo."
+    },
+    "tower_hp": {
+      "base_referencia": 30,
+      "bonus_legado": 5,
+      "etapa_I": 0.15,
+      "etapa_II": 0.15,
+      "I_migrada": 35,
+      "I_migrada_com_II": 39.5
+    },
+    "tower_atk": {
+      "base_referencia": 1,
+      "bonus_legado": 1,
+      "etapa_I": 0.1,
+      "etapa_II": 0.1,
+      "I_migrada": 2,
+      "I_migrada_com_II": 2.1
+    },
+    "preco": "Compensação aprovada de 10 ou 20 Ashes por ID adquirido conforme os preços de lista confirmados na revisão 1816ceb. A regra aprovada dispensa prova individual do valor pago. A soma de 90 Ashes exige os seis IDs.",
+    "reserva_sem_resultado": {
+      "acao": "Transportar o direito pago com slot, tipo, ordem e contrato de sorteio legado. Congelar matriz de elegibilidade, pesos, variante e benefícios de chance legados do perfil. Compartilhar o estado RNG do lote e avançá-lo pela ordem original somente na resolução futura, uma vez por slot.",
+      "rng": "Preservar seed e draw_state conforme gravados. Reusar a inicialização legada quando ainda não houve sorteio e o fallback hash([seed, quantidade_preparada]) do leitor legado para continuação sem draw_state, quando aplicável. Não sorteia na projeção.",
+      "tier_fixo": "Exclusivo dos Soul Contracts novos. A compensação das melhorias de chance não remove direitos das reservas já pagas.",
+      "bloqueio": "Manter bloqueio se não houver evidência suficiente para reconstruir o direito já sorteado ou as condições legadas."
+    }
+  },
+  "perfis": {
+    "v2_v3": "GameSession._restore_snapshot e ProgressSave. Validar versão e origem antes de transformar. Preservar cópia íntegra, inclusive extensões desconhecidas. Bloquear inconsistências, versão incompatível ou primário inválido até validar recuperação por backup sem reset.",
+    "v4_P01": "Somente teste. Preservar species_totals e terminal_receipt no próprio perfil, validar ciclo. Nunca importar na produção.",
+    "p04_contracts_1": "schema p04-contracts-1, mesmo com version 3. Isolado. SoulContractProfile.snapshot preserva mastery, acquired, coins, bought, seed, draw_state, prepared por ordem, history por classe, ashes, hero_souls, awakened e cycle. Não mesclar com v2/v3/v4. Excluir pendências transitórias da run."
+  },
+  "campos": {
+    "acquired": "Lista original ordenada e única. Projetar por origem em globais e classes ou em recibo de compensação. Rejeitar duplicados e desconhecidos.",
+    "coins": "Preservar saldo exato. Capacidade 5 + deltas de capacity_n. Sem recarga ou renovação. Conferir saldo contra gastos.",
+    "shop_layout": "Layout ausente = 0. Remapear apenas uma vez para 1. bought mantém ordem e consumo, inclusive duplicatas de classe em slots diferentes.",
+    "layout_0_para_1": [
+      0,
+      1,
+      2,
+      5,
+      3,
+      4,
+      6,
+      7,
+      8,
+      9
+    ],
+    "slots_layout_1": [
+      "Common",
+      "Common",
+      "Rare",
+      "Common",
+      "Rare",
+      "Epic",
+      "Rare",
+      "Common",
+      "Rare",
+      "Epic"
+    ],
+    "precos_moedas": {
+      "Common": 3,
+      "Rare": 5,
+      "Epic": 7
+    },
+    "reservas": "bought[k] indica slot. drawn[k] fixa classe inclusive oculta, opened contém índices k revelados, rarities[k] preserva variante e seus bônus no contrato pago. Manter original de tank com alias guardian. Sem raridade e aberto usar LEGACY −1. Sem raridade e com resultado oculto, bloquear quando a variante ou o direito original permanecer ambíguo. Sufixo comprado sem drawn transporta o direito de sorteio legado na ordem original.",
+    "rng": "Preservar seed uint32 e draw_state decimal textual, inclusive ausência. Não avançar o gerador nem refazer resultado.",
+    "historico": "collection por classe/raridade, unread e run_discoveries intactos, sem recontar revelações. Ausência histórica permanece desconhecida. Preservar best_level e run_id, sem inferir Depth, Bestiary ou despertar. Aceitar awakened apenas da fonte comprovada do mesmo perfil.",
+    "transacao": "Recibos com chave estável de perfil, família de migração P09 e operação (saldo PM ou ID original de chance). Guardar versão do mapa, hash canônico do snapshot, revisão de evidência, moeda e valor creditado. Repetição com recibo integral é neutra. Recibo divergente ou parcial bloqueia. Aplicar recibos, créditos e projeção em uma transação futura."
+  },
+  "colunas": {
+    "globais": [
+      "origem",
+      "destino",
+      "nome",
+      "ação",
+      "PM_lista",
+      "Ashes",
+      "efeito_legado",
+      "efeito_alvo",
+      "requer"
+    ],
+    "classes": [
+      "origem",
+      "destino",
+      "etapa",
+      "ação",
+      "PM_lista",
+      "Hero_Souls",
+      "efeito_legado",
+      "efeito_alvo",
+      "requer"
+    ],
+    "retiradas": [
+      "origem",
+      "destino_nó",
+      "ação",
+      "PM_1816ceb",
+      "PM_atual",
+      "Ashes_compensação_aprovada",
+      "efeito_legado",
+      "efeito_alvo"
+    ]
+  },
+  "globais": [
+    ["capacity_1","capacity_1","Reserves 1","preservar",5,5,"+2 de capacidade e preenchimento imediato.","+2 capacidade e saldo uma vez na compra",null],
+    ["capacity_2","capacity_2","Reserves 2","preservar",7,70,"+2 de capacidade e preenchimento imediato.","+2 capacidade e saldo uma vez na compra","capacity_1"],
+    ["capacity_3","capacity_3","Reserves 3","preservar",15,130,"+2 de capacidade e preenchimento imediato.","+2 capacidade e saldo uma vez na compra","capacity_2"],
+    ["capacity_4","capacity_4","Reserves 4","preservar",20,220,"+2 de capacidade e preenchimento imediato.","+2 capacidade e saldo uma vez na compra","capacity_3"],
+    ["capacity_5","capacity_5","Reserves 5","preservar",25,350,"+2 de capacidade e preenchimento imediato.","+2 capacidade e saldo uma vez na compra","capacity_4"],
+    ["capacity_6","capacity_6","Reserves 6","preservar",30,500,"+2 de capacidade e preenchimento imediato.","+2 capacidade e saldo uma vez na compra","capacity_5"],
+    ["capacity_7","capacity_7","Reserves 7","preservar",40,750,"+3 de capacidade e preenchimento imediato.","+3 capacidade e saldo uma vez na compra","capacity_6"],
+    ["offer_1","offer_1","Contracts 1","preservar",5,40,"Adiciona uma oferta paga de Rare à loja.","+1 oferta paga Rare",null],
+    ["offer_2","offer_2","Contracts 2","preservar",8,80,"Adiciona uma oferta paga de Common à loja.","+1 oferta paga Common","offer_1"],
+    ["offer_3","offer_3","Contracts 3","preservar",12,150,"Adiciona uma oferta paga de Rare à loja.","+1 oferta paga Rare","offer_2"],
+    ["offer_4","offer_4","Contracts 4","preservar",18,250,"Adiciona uma oferta paga de Epic à loja.","+1 oferta paga Epic","offer_3"],
+    ["offer_5","offer_5","Contracts 5","preservar",22,350,"Adiciona uma oferta paga de Rare à loja.","+1 oferta paga Rare","offer_4"],
+    ["offer_6","offer_6","Contracts 6","preservar",26,500,"Adiciona uma oferta paga de Common à loja.","+1 oferta paga Common","offer_5"],
+    ["offer_7","offer_7","Contracts 7","preservar",32,700,"Adiciona uma oferta paga de Rare à loja.","+1 oferta paga Rare","offer_6"],
+    ["offer_8","offer_8","Contracts 8","preservar",38,1000,"Adiciona uma oferta paga de Epic à loja.","+1 oferta paga Epic","offer_7"],
+    ["drag_1","drag_1","Tactical Command 1","preservar",5,50,"−0,3 s na recarga global.","−0,3 s de reposicionamento",null],
+    ["drag_2","drag_2","Tactical Command 2","preservar",10,100,"−0,3 s na recarga global.","−0,3 s de reposicionamento","drag_1"],
+    ["drag_3","drag_3","Tactical Command 3","preservar",15,180,"−0,3 s na recarga global.","−0,3 s de reposicionamento","drag_2"],
+    ["drag_4","drag_4","Tactical Command 4","preservar",20,300,"−0,3 s na recarga global.","−0,3 s de reposicionamento","drag_3"],
+    ["tower_hp","tower_hp","Tower Vitality I","torre_compatibilidade",5,30,"+5 HP na próxima run.","+15% HP máximo",null],
+    [null,"tower_hp_2","Tower Vitality II","nova",null,150,null,"+15% HP máximo","tower_hp"],
+    ["tower_atk","tower_atk","Tower Strength I","torre_compatibilidade",7,40,"+1 de dano por disparo.","+10% ATK",null],
+    [null,"tower_atk_2","Tower Strength II","nova",null,180,null,"+10% ATK","tower_atk"],
+    ["tower_atk_spd","tower_atk_spd","Tower Tempo I","preservar",15,40,"+10% de ataques por segundo.","+10% frequência",null],
+    [null,"tower_atk_spd_2","Tower Tempo II","nova",null,180,null,"+10% frequência","tower_atk_spd"],
+    [null,"soul_attunement","Soul Attunement I","nova",null,100,null,"−5% limiar da Soul Bar",null],
+    [null,"soul_attunement_2","Soul Attunement II","nova",null,240,null,"−5% limiar da Soul Bar","soul_attunement"],
+    [null,"spell_power","Spell Power I","nova",null,100,null,"+10% dano de cartas ofensivas ativas",null],
+    [null,"spell_power_2","Spell Power II","nova",null,240,null,"+10% dano de cartas ofensivas ativas","spell_power"],
+    ["heroes_hp","heroes_hp","Greater Vitality","preservar",5,40,"+1 HP.","+1 HP",null],
+    ["heroes_atk","heroes_atk","Greater Strength","preservar",7,60,"+1 de dano.","+1 ATK",null],
+    ["heroes_move","heroes_move","Greater Agility","preservar",10,45,"+10% da velocidade base de movimento dos heróis.","+1 ponto MOVE SPD",null],
+    ["heroes_reach","heroes_reach","Greater Reach","preservar",10,45,"+10% do alcance base de todos os heróis.","+1 ponto ATK REACH",null],
+    ["heroes_projectile_speed","heroes_projectile_speed","Swift Projectiles","preservar",10,50,"+10% de velocidade nos projéteis dos heróis.","+1 ponto PROJECTILE SPD",null],
+    [null,"combat_mastery","Combat Mastery","nova",null,100,null,"+10% frequência básica",null],
+    [null,"arcane_knowledge","Arcane Knowledge","nova",null,150,null,"+5 p.p. Skill CDR",null],
+    [null,"soul_wisdom","Soul Wisdom","nova",null,120,null,"+15% XP coletiva",null],
+    [null,"blessed_recovery","Blessed Recovery","nova",null,140,null,"+10% cura de cartas de suporte, inclusive Tower Restoration",null],
+    [null,"expanded_magic","Expanded Magic","nova",null,180,null,"+10% raio de cartas ativas direcionadas",null],
+    [null,"relic_slot_2","Relic Slot 2","nova",null,250,null,"+1 espaço de relíquia",null],
+    [null,"relic_slot_3","Relic Slot 3","nova",null,600,null,"+1 espaço de relíquia","relic_slot_2"],
+    [null,"relic_slot_4","Relic Slot 4","nova",null,1100,null,"+1 espaço de relíquia","relic_slot_3"]
+  ],
+  "classes": [
+    ["hero.knight.iron_constitution","hero.knight.iron_constitution",1,"classe_adquirida",8,2,"HP máximo +1","HP máximo +1",null],
+    ["hero.knight.sword_mastery","hero.knight.sword_mastery",2,"classe_adquirida",12,3,"Frequência de ataque básico +10%","Frequência de ataque básico +10%","hero.knight.iron_constitution"],
+    ["hero.knight.wide_slash","hero.knight.wide_slash",3,"classe_adquirida",20,5,"Raio do cone de Sword Slash ×1,15","Raio do cone de Sword Slash ×1,15","hero.knight.sword_mastery"],
+    ["hero.knight.cleave_mastery","hero.knight.cleave_mastery",4,"classe_adquirida",28,7,"Sword Slash: limite 3 → 4 alvos","Sword Slash: limite 3 → 4 alvos","hero.knight.wide_slash"],
+    [null,"hero.knight.iron_resolve",5,"nova",null,10,null,"5% de redução de dano recebido.","hero.knight.cleave_mastery"],
+    ["hero.archer.eagle_eye","hero.archer.eagle_eye",1,"classe_adquirida",10,2,"Alcance de ataque básico e de lançamento da skill ×1,10","Alcance de ataque básico e de lançamento da skill ×1,10",null],
+    ["hero.archer.swift_arrows","hero.archer.swift_arrows",2,"classe_adquirida",10,3,"Velocidade dos projéteis básico e skill ×1,20","Velocidade dos projéteis básico e skill ×1,20","hero.archer.eagle_eye"],
+    ["hero.archer.rapid_fire","hero.archer.rapid_fire",3,"classe_adquirida",16,5,"Frequência de ataque básico +10%","Frequência de ataque básico +10%","hero.archer.swift_arrows"],
+    ["hero.archer.deadly_precision","hero.archer.deadly_precision",4,"classe_adquirida",26,7,"Precise Shot: multiplicador 2,00 → 2,25","Precise Shot: multiplicador 2,00 → 2,25","hero.archer.rapid_fire"],
+    [null,"hero.archer.master_marksman",5,"nova",null,10,null,"+10% dano do ataque básico.","hero.archer.deadly_precision"],
+    ["hero.mage.arcane_knowledge","hero.mage.arcane_knowledge",1,"classe_adquirida",10,2,"ATK +10%","ATK +10%",null],
+    ["hero.mage.mana_flow","hero.mage.mana_flow",2,"classe_adquirida",12,3,"Velocidade dos projéteis básico e skill ×1,15","Velocidade dos projéteis básico e skill ×1,15","hero.mage.arcane_knowledge"],
+    ["hero.mage.lingering_magic","hero.mage.lingering_magic",3,"classe_adquirida",18,5,"Alcance de lançamento de Arcane Bolt +10%. Ataque básico inalterado.","Arcane Bolt: alcance de lançamento ×1,10","hero.mage.mana_flow"],
+    ["hero.mage.arcane_empowerment","hero.mage.arcane_empowerment",4,"classe_adquirida",25,7,"Arcane Bolt: 1,70 → 1,90 × ATK.","Arcane Bolt: multiplicador 1,70 → 1,90","hero.mage.lingering_magic"],
+    [null,"hero.mage.arcane_ascension",5,"nova",null,10,null,"+5 p.p. Skill CDR.","hero.mage.arcane_empowerment"],
+    ["hero.assassin.shadow_step","hero.assassin.shadow_step",1,"classe_adquirida",8,2,"MOVE SPD +12%","MOVE SPD +12%",null],
+    ["hero.assassin.quick_hands","hero.assassin.quick_hands",2,"classe_adquirida",14,3,"Frequência de ataque básico +10%","Frequência de ataque básico +10%","hero.assassin.shadow_step"],
+    ["hero.assassin.sharpened_daggers","hero.assassin.sharpened_daggers",3,"classe_adquirida",20,5,"Twin Strike: cada hit 1,00 → 1,15 × ATK","Twin Strike: cada hit 1,00 → 1,15 × ATK","hero.assassin.quick_hands"],
+    ["hero.assassin.relentless_assassin","hero.assassin.relentless_assassin",4,"classe_adquirida",28,7,"Skill CDR +5 p.p.; 4 → 3,8 s sem outros CDR","Skill CDR +5 p.p.; 4 → 3,8 s sem outros CDR","hero.assassin.sharpened_daggers"],
+    [null,"hero.assassin.lethal_blades",5,"nova",null,10,null,"+10% dano do ataque básico.","hero.assassin.relentless_assassin"],
+    ["hero.guardian.heavy_armor","hero.guardian.heavy_armor",1,"classe_adquirida",16,3,"HP máximo +2","HP máximo +2",null],
+    ["hero.guardian.heavy_impact","hero.guardian.heavy_impact",2,"classe_adquirida",22,5,"Heavy Swing: 0,70 → 0,80 × ATK/alvo","Heavy Swing: 0,70 → 0,80 × ATK/alvo","hero.guardian.heavy_armor"],
+    ["hero.guardian.shield_expansion","hero.guardian.shield_expansion",3,"classe_adquirida",32,7,"Raio de Shield Bash: 1,2 M → 1,4 M","Raio de Shield Bash: 1,2 M → 1,4 M","hero.guardian.heavy_impact"],
+    ["hero.guardian.reinforced_shield","hero.guardian.reinforced_shield",4,"classe_adquirida",40,10,"Shield Bash: 1,20 → 1,40 × ATK por alvo, sem empurrão.","Shield Bash: 1,20 → 1,40 × ATK/alvo","hero.guardian.shield_expansion"],
+    [null,"hero.guardian.unbreakable_guard",5,"nova",null,14,null,"8% de redução de dano recebido.","hero.guardian.reinforced_shield"],
+    ["hero.barbarian.brute_strength","hero.barbarian.brute_strength",1,"classe_adquirida",18,3,"ATK +10%","ATK +10%",null],
+    ["hero.barbarian.blood_rush","hero.barbarian.blood_rush",2,"classe_adquirida",22,5,"MOVE SPD +10%","MOVE SPD +10%","hero.barbarian.brute_strength"],
+    ["hero.barbarian.expanded_whirlwind","hero.barbarian.expanded_whirlwind",3,"classe_adquirida",36,7,"Raio de Whirlwind: 1,25 M → 1,5 M","Raio de Whirlwind: 1,25 M → 1,5 M","hero.barbarian.blood_rush"],
+    ["hero.barbarian.furious_cleave","hero.barbarian.furious_cleave",4,"classe_adquirida",48,10,"Whirlwind: limite 5 → 6 alvos","Whirlwind: limite 5 → 6 alvos","hero.barbarian.expanded_whirlwind"],
+    [null,"hero.barbarian.relentless_fury",5,"nova",null,14,null,"+10% frequência de ataque básico.","hero.barbarian.furious_cleave"],
+    ["hero.cleric.sacred_protection","hero.cleric.sacred_protection",1,"classe_adquirida",15,3,"HP máximo +1","HP máximo +1",null],
+    ["hero.cleric.greater_blessing","hero.cleric.greater_blessing",2,"classe_adquirida",30,5,"Cura: 15% → 18% do HP máximo do receptor","Cura: 15% → 18% do HP máximo do receptor","hero.cleric.sacred_protection"],
+    ["hero.cleric.divine_reach","hero.cleric.divine_reach",3,"classe_adquirida",42,7,"Raio de Divine Blessing: 3 M → 3,6 M","Raio de Divine Blessing: 3 M → 3,6 M","hero.cleric.greater_blessing"],
+    ["hero.cleric.holy_empowerment","hero.cleric.holy_empowerment",4,"classe_adquirida",55,10,"Buff ATK: +15% → +18%","Buff ATK: +15% → +18%","hero.cleric.divine_reach"],
+    [null,"hero.cleric.divine_devotion",5,"nova",null,14,null,"+5 p.p. Skill CDR.","hero.cleric.holy_empowerment"],
+    ["hero.firemage.flame_mastery","hero.firemage.flame_mastery",1,"classe_adquirida",20,3,"ATK +10%","ATK +10%",null],
+    ["hero.firemage.burning_embers","hero.firemage.burning_embers",2,"classe_adquirida",28,5,"Ember Shot: dano secundário 0,35 → 0,45 × ATK","Ember Shot: dano secundário 0,35 → 0,45 × ATK","hero.firemage.flame_mastery"],
+    ["hero.firemage.greater_explosion","hero.firemage.greater_explosion",3,"classe_adquirida",40,7,"Raio de Fireball: 1,5 M → 1,8 M","Raio de Fireball: 1,5 M → 1,8 M","hero.firemage.burning_embers"],
+    ["hero.firemage.infernal_blast","hero.firemage.infernal_blast",4,"classe_adquirida",50,10,"Fireball: dano secundário 0,60 → 0,70 × ATK","Fireball: dano secundário 0,60 → 0,70 × ATK","hero.firemage.greater_explosion"],
+    [null,"hero.firemage.fire_lord",5,"nova",null,14,null,"+10% dano de Fireball, uma vez por hit.","hero.firemage.infernal_blast"],
+    ["hero.bard.resonance","hero.bard.resonance",1,"classe_adquirida",20,3,"Sound Wave: limite 2 → 3 alvos","Sound Wave: limite 2 → 3 alvos",null],
+    ["hero.bard.echoing_anthem","hero.bard.echoing_anthem",2,"classe_adquirida",32,5,"Raio de War Anthem: 3 M → 3,45 M","Raio de War Anthem: 3 M → 3,45 M","hero.bard.resonance"],
+    ["hero.bard.lasting_melody","hero.bard.lasting_melody",3,"classe_adquirida",44,7,"Duração do buff: 5 → 5,5 s","Duração do buff: 5 → 5,5 s","hero.bard.echoing_anthem"],
+    ["hero.bard.song_of_war","hero.bard.song_of_war",4,"classe_adquirida",60,10,"Buff de frequência básica: +25% → +30%","Buff de frequência básica: +25% → +30%","hero.bard.lasting_melody"],
+    [null,"hero.bard.eternal_symphony",5,"nova",null,14,null,"+5 p.p. Skill CDR.","hero.bard.song_of_war"],
+    ["hero.paladin.divine_armor","hero.paladin.divine_armor",1,"classe_adquirida",25,4,"HP máximo +2","HP máximo +2",null],
+    ["hero.paladin.sacred_blade","hero.paladin.sacred_blade",2,"classe_adquirida",36,6,"Holy Cleave: 0,85 → 0,95 × ATK/alvo","Holy Cleave: 0,85 → 0,95 × ATK/alvo","hero.paladin.divine_armor"],
+    ["hero.paladin.radiant_judgment","hero.paladin.radiant_judgment",3,"classe_adquirida",52,9,"Raio de Divine Judgment: 2 M → 2,3 M","Raio de Divine Judgment: 2 M → 2,3 M","hero.paladin.sacred_blade"],
+    ["hero.paladin.divine_aegis","hero.paladin.divine_aegis",4,"classe_adquirida",75,13,"Escudo: 20% → 25% do HP máximo do receptor","Escudo: 20% → 25% do HP máximo do receptor","hero.paladin.radiant_judgment"],
+    [null,"hero.paladin.sacred_resolve",5,"nova",null,18,null,"8% de redução de dano recebido.","hero.paladin.divine_aegis"],
+    ["hero.lancer.swift_advance","hero.lancer.swift_advance",1,"classe_adquirida",25,4,"MOVE SPD +10%","MOVE SPD +10%",null],
+    ["hero.lancer.piercing_spear","hero.lancer.piercing_spear",2,"classe_adquirida",36,6,"Spear Thrust: segundo alvo 0,60 → 0,75 × ATK","Spear Thrust: segundo alvo 0,60 → 0,75 × ATK","hero.lancer.swift_advance"],
+    ["hero.lancer.wide_thrust","hero.lancer.wide_thrust",3,"classe_adquirida",50,9,"Largura total de Piercing Lance: 0,6 M → 0,75 M","Largura total de Piercing Lance: 0,6 M → 0,75 M","hero.lancer.piercing_spear"],
+    ["hero.lancer.lance_mastery","hero.lancer.lance_mastery",4,"classe_adquirida",65,13,"Piercing Lance: 1,25 → 1,40 × ATK/alvo","Piercing Lance: 1,25 → 1,40 × ATK/alvo","hero.lancer.wide_thrust"],
+    [null,"hero.lancer.spear_supremacy",5,"nova",null,18,null,"+10% alcance de ataque básico.","hero.lancer.lance_mastery"],
+    ["hero.druid.natural_vitality","hero.druid.natural_vitality",1,"classe_adquirida",25,4,"HP máximo +2","HP máximo +2",null],
+    ["hero.druid.thorn_expansion","hero.druid.thorn_expansion",2,"classe_adquirida",38,6,"Raio de Thorn Burst ×1,15","Raio de Thorn Burst ×1,15","hero.druid.natural_vitality"],
+    ["hero.druid.grasp_of_nature","hero.druid.grasp_of_nature",3,"classe_adquirida",55,9,"Raio de Nature's Grasp: 80 → 92 px.","Raio de Nature's Grasp: 2 M → 2,3 M","hero.druid.thorn_expansion"],
+    ["hero.druid.ancient_roots","hero.druid.ancient_roots",4,"classe_adquirida",65,13,"Nature's Grasp: dois pulsos de 0,50 → 0,60 × ATK. Impacto inicial inalterado.","Nature's Grasp: cada tick 0,50 → 0,60 × ATK","hero.druid.grasp_of_nature"],
+    [null,"hero.druid.ancient_grove",5,"nova",null,18,null,"Nature's Grasp: +1 s de duração e um pulso adicional.","hero.druid.ancient_roots"],
+    ["hero.necromancer.shadow_power","hero.necromancer.shadow_power",1,"classe_adquirida",28,4,"Shadow Bolt: 1,00 → 1,15 × ATK","Shadow Bolt: 1,00 → 1,15 × ATK",null],
+    ["hero.necromancer.dark_reach","hero.necromancer.dark_reach",2,"classe_adquirida",35,6,"Alcance do ataque básico ×1,10","Alcance do ataque básico ×1,10","hero.necromancer.shadow_power"],
+    ["hero.necromancer.reinforced_bones","hero.necromancer.reinforced_bones",3,"classe_adquirida",55,9,"HP do esqueleto: 40% → 50% do HP máximo do invocador","HP do esqueleto: 40% → 50% do HP máximo do invocador","hero.necromancer.dark_reach"],
+    ["hero.necromancer.undead_mastery","hero.necromancer.undead_mastery",4,"classe_adquirida",75,13,"ATK do esqueleto: 50% → 60% do ATK do invocador","ATK do esqueleto: 50% → 60% do ATK do invocador","hero.necromancer.reinforced_bones"],
+    [null,"hero.necromancer.restless_dead",5,"nova",null,18,null,"+10% frequência de ataque dos esqueletos invocados.","hero.necromancer.undead_mastery"],
+    ["hero.alchemist.light_equipment","hero.alchemist.light_equipment",1,"classe_adquirida",25,4,"MOVE SPD +10%","MOVE SPD +10%",null],
+    ["hero.alchemist.volatile_mixture","hero.alchemist.volatile_mixture",2,"classe_adquirida",38,6,"Raio de Volatile Flask ×1,15","Raio de Volatile Flask ×1,15","hero.alchemist.light_equipment"],
+    ["hero.alchemist.concentrated_acid","hero.alchemist.concentrated_acid",3,"classe_adquirida",55,9,"Corrosive Flask: 0,35 → 0,40 × ATK por pulso. Impacto inicial inalterado.","Corrosive Flask: tick de 0,35 → 0,40 × ATK/s","hero.alchemist.volatile_mixture"],
+    ["hero.alchemist.advanced_corrosion","hero.alchemist.advanced_corrosion",4,"classe_adquirida",85,13,"Duração da poça de Corrosive Flask: 5 → 6 s, com seis pulsos de dano.","Corrosive Flask: duração 5 → 6 s","hero.alchemist.concentrated_acid"],
+    [null,"hero.alchemist.perfect_formula",5,"nova",null,18,null,"Corrosive Flask: +2 alvos por pulso.","hero.alchemist.advanced_corrosion"]
+  ],
+  "retiradas": [
+    ["common_tier_5",null,"compensação_aprovada",10,10,10,"+5 pontos percentuais no maior tier elegível.","Chance preservada nas reservas legadas pagas. Tier fixo nos contratos novos."],
+    ["common_tier_10",null,"compensação_aprovada",20,20,20,"+10 pontos percentuais no maior tier elegível.","Chance preservada nas reservas legadas pagas. Tier fixo nos contratos novos."],
+    ["rare_tier_5",null,"compensação_aprovada",10,10,10,"+5 pontos percentuais no maior tier elegível.","Chance preservada nas reservas legadas pagas. Tier fixo nos contratos novos."],
+    ["rare_tier_10",null,"compensação_aprovada",20,20,20,"+10 pontos percentuais no maior tier elegível.","Chance preservada nas reservas legadas pagas. Tier fixo nos contratos novos."],
+    ["epic_tier_5",null,"compensação_aprovada",10,10,10,"+5 pontos percentuais no maior tier elegível.","Chance preservada nas reservas legadas pagas. Tier fixo nos contratos novos."],
+    ["epic_tier_10",null,"compensação_aprovada",20,20,20,"+10 pontos percentuais no maior tier elegível.","Chance preservada nas reservas legadas pagas. Tier fixo nos contratos novos."]
+  ],
+  "validacao": {
+    "modo": "Simulação pura em memória, sem escritor. Projeções de direitos, sem execução de combate ou leitura de perfis reais. Não substitui a validação integral do leitor e do backup.",
+    "fixtures": [
+      "tests/terminal_save.gd::_legacy (v2 e v3)",
+      "tests/session.gd (tank e variantes)",
+      "tests/soul_contracts.gd::_check_legacy (estrutura parcial, resultado e RNG sintéticos)",
+      "Derivações descartáveis dos esquemas P01/P04 e da lista de IDs P02.1"
+    ],
+    "criterios": [
+      "89 origens únicas, 112 destinos únicos e referências de cadeia existentes. 56 IDs individuais coincidem com P00 e etapas I–IV.",
+      "Projeção v3 com PM zero e 81 compras compatíveis conserva 56 individuais e 25 globais, capacidade 20 e 10 ofertas, sem despertar inferido.",
+      "Mesmo snapshot gera projeção idêntica inclusive com recibo repetido. Um recibo conflitante bloqueia. Um registro por ID, sem cobrança ou restituição. Nenhuma alteração do original nos 16 casos.",
+      "Lacuna sintética testa apenas a projeção de uma aquisição comprovada. As checagens de validade do leitor continuam obrigatórias. Nenhuma projeção é autorização de gravação."
+    ],
+    "colunas": [
+      "fixture",
+      "resultado",
+      "bloqueios"
+    ],
+    "casos": [
+      ["P01 v2","bloqueado",["PM"]],
+      ["P01 v3 completa","bloqueado",["PM","common_tier_10","common_tier_5","epic_tier_10","epic_tier_5","rare_tier_10","rare_tier_5","tower_atk","tower_hp"]],
+      ["P04 reserva paga parcial","bloqueado",["PM","common_tier_5","reserva"]],
+      ["v3 56 sem despertar","projeção em memória",[]],
+      ["v2 tank oculto com variante","projeção em memória",[]],
+      ["v2 legado aberto","projeção em memória",[]],
+      ["v2 oculto ambíguo","bloqueado",["variante"]],
+      ["layout 0","projeção em memória",[]],
+      ["v4 isolado","projeção em memória",[]],
+      ["P04 isolado","projeção em memória",[]],
+      ["desconhecido","bloqueado",["inválido"]],
+      ["ID órfão","bloqueado",["inválido"]],
+      ["duplicata","bloqueado",["inválido"]],
+      ["lacuna comprovada, projeção de direito","projeção em memória",[]],
+      ["reserva sem chance","bloqueado",["reserva"]],
+      ["saldo inconsistente","bloqueado",["estoque"]]
+    ],
+    "consolidacao": {
+      "modo": "Nove bloqueios anteriores, mesmas fixtures em memória. Os sete casos antes aprovados não foram repetidos. Foram conferidos créditos, reapresentação de recibo, ajustes da torre, dados de reservas e rejeição integral sem modificar o documento. A simulação preservou os parâmetros de sorteio e não executou o sorteio.",
+      "colunas": [
+        "fixture",
+        "resultado",
+        "bloqueios"
+      ],
+      "casos": [
+        ["P01 v2","projeção em memória",[]],
+        ["P01 v3 completa","projeção em memória",[]],
+        ["P04 reserva paga parcial","projeção em memória",[]],
+        ["v2 oculto ambíguo","bloqueado",["variante oculta sem evidência suficiente"]],
+        ["desconhecido","bloqueado",["versão incompatível"]],
+        ["ID órfão","bloqueado",["ID desconhecido"]],
+        ["duplicata","bloqueado",["aquisição duplicada"]],
+        ["reserva sem chance","projeção em memória",[]],
+        ["saldo inconsistente","bloqueado",["saldo incompatível com as compras"]]
+      ]
+    }
+  }
+}

@@ -1,6 +1,6 @@
 extends CanvasLayer
 
-const REFERENCE_SPRITE := Rect2(-32, -62, 64, 66)
+const LightweightEnemy := preload("res://scripts/combat/lightweight_enemy.gd")
 const MAP_ORIGIN := Vector2(26, 115)
 const MAP_SIZE := Vector2(334, 170)
 const CAMERA_COLOR := Color("#a3aab5")
@@ -31,7 +31,7 @@ func _unhandled_key_input(event: InputEvent) -> void:
 	if key.keycode == KEY_F2 or key.physical_keycode == KEY_F2:
 		_set_open(not visible)
 		get_viewport().set_input_as_handled()
-	elif key.keycode == KEY_F3 or key.physical_keycode == KEY_F3:
+	elif key.keycode == KEY_F4 or key.physical_keycode == KEY_F4:
 		_set_enemy_overlay(not _enemy_overlay.visible)
 		get_viewport().set_input_as_handled()
 
@@ -61,17 +61,35 @@ func _process(delta: float) -> void:
 
 func _draw_enemy_targets() -> void:
 	var tower: CombatTower = arena.tower if is_instance_valid(arena.tower) else null
-	for enemy: CombatEnemy in arena.combat.enemies_layer.get_children():
-		if not enemy.health.is_alive():
-			continue
+	for enemy: CombatTarget in arena.combat.enemy_targets():
+		var detection: float
+		var target_point := Vector2.INF
+		var targeting_hero := false
+		if enemy is LightweightEnemy:
+			if not enemy.is_targetable():
+				continue
+			detection = arena.combat.lightweight_enemies.profile.detection_radius
+			var target: LightweightEnemyTarget = enemy.pursuit_target
+			targeting_hero = target != null and target.active
+			if targeting_hero:
+				target_point = target.position
+			elif tower != null and tower.health.is_alive():
+				target_point = tower.global_position
+		elif enemy is CombatBoss:
+			if not enemy.health.is_alive():
+				continue
+			detection = enemy.detection_radius
+			var target: Node2D = enemy.get_target(tower)
+			if target != null:
+				target_point = target.global_position
+				targeting_hero = target is CombatHero
 		var origin := _enemy_overlay.to_local(enemy.global_position)
-		if enemy.detection_radius > 0.0:
-			_enemy_overlay.draw_arc(origin, enemy.detection_radius, 0.0, TAU, 48,
+		if detection > 0.0:
+			_enemy_overlay.draw_arc(origin, detection, 0.0, TAU, 48,
 				DETECTION_COLOR, 1.0, true)
-		var target := enemy.get_target(tower)
-		if target != null:
-			var endpoint := _enemy_overlay.to_local(target.global_position)
-			var color := COMBAT_COLOR if target is CombatHero else ENEMY_COLOR
+		if target_point.is_finite():
+			var endpoint := _enemy_overlay.to_local(target_point)
+			var color := COMBAT_COLOR if targeting_hero else ENEMY_COLOR
 			_enemy_overlay.draw_line(origin, endpoint, color, 1.0, true)
 			_enemy_overlay.draw_circle(endpoint, 3.0, color)
 
@@ -80,13 +98,14 @@ func _draw_map() -> void:
 	if not visible:
 		return
 	var camera_rect := arena.get_visible_world_rect()
-	var zones := arena.get_enemy_spawn_zones(REFERENCE_SPRITE)
+	var sprite_rect := LightweightEnemy.SPAWN_SPRITE_RECT
+	var zones := arena.get_enemy_spawn_zones(sprite_rect)
 	var extent := camera_rect.merge(arena.combat_bounds)
 	for zone in zones:
 		if zone.has_area():
 			extent = extent.merge(zone)
-	var enemies := arena.combat.enemies_layer.get_children()
-	for enemy: CombatEnemy in enemies:
+	var enemies := arena.combat.enemy_targets()
+	for enemy in enemies:
 		extent = extent.expand(enemy.approach_origin)
 	var scale_factor := minf(MAP_SIZE.x / extent.size.x, MAP_SIZE.y / extent.size.y)
 	var map := Transform2D(0.0, Vector2.ONE * scale_factor, 0.0,
@@ -110,8 +129,8 @@ func _draw_map() -> void:
 	_draw_text(339, "Spawn → entrada · Distância direta · Tempo atual/previsto", ENEMY_COLOR)
 	var row := 358
 	for index in range(enemies.size() - 1, maxi(-1, enemies.size() - 6), -1):
-		var enemy: CombatEnemy = enemies[index]
-		var approaching := enemy.state == CombatEnemy.State.APPROACH
+		var enemy = enemies[index]
+		var approaching: bool = enemy.approaching if enemy is LightweightEnemy else enemy.state == CombatBoss.State.APPROACH
 		_panel.draw_line(map * enemy.approach_origin, map * enemy.approach_entry, ENEMY_COLOR)
 		_panel.draw_circle(map * enemy.global_position, 2.5, ENEMY_COLOR if approaching else COMBAT_COLOR)
 		_draw_text(row, "#%d %s · %s → %s · %.0f px · %.2f/%.2f s" % [

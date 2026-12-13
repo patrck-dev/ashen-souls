@@ -1,5 +1,7 @@
 extends Control
 
+signal settings_requested
+
 const MASTERY_VIEW := preload("res://scripts/ui/mastery_tree_view.gd")
 
 @onready var begin: Button = %Begin
@@ -17,7 +19,7 @@ func _ready() -> void:
 	%CollectionTab.pressed.connect(_show_collection)
 	_codex.mastery_requested.connect(_focus_class)
 	var options: PopupMenu = %Options.get_popup()
-	options.add_item("Alternar tela cheia (F11)", 0)
+	options.add_item("UI_SETTINGS", 0)
 	if OS.is_debug_build():
 		options.add_item("Hero Lab", 1)
 	options.add_separator()
@@ -83,7 +85,7 @@ func render() -> void:
 	%Mastery.text = "%d PM" % _session.mastery_crystals
 	%Best.text = "Recorde · nível %d" % _session.best_level if _session.best_level else ""
 	var count := stock.reservation_count()
-	%InventoryCount.text = "%d %s" % [count, "pacote reservado" if count == 1 else "pacotes reservados"]
+	%InventoryCount.text = tr_n("UI_RESERVED_PACK", "UI_RESERVED_PACKS", count).format({"count": count})
 	_sync_inventory(stock.reservations())
 	begin.disabled = count == 0
 	begin.tooltip_text = "Reserve um pacote para entrar na arena." if begin.disabled else ""
@@ -144,14 +146,15 @@ func focus_action() -> void:
 
 func _option_selected(id: int) -> void:
 	match id:
-		0:
-			var display := get_node_or_null("/root/DisplayLayout")
-			if display:
-				display.toggle_fullscreen()
+		0: settings_requested.emit()
 		1: _session.open_hero_lab()
 		2:
 			%RestartDialog.popup_centered()
 			%RestartDialog.get_cancel_button().grab_focus()
+
+
+func focus_options() -> void:
+	%Options.grab_focus()
 
 
 func _restart() -> void:

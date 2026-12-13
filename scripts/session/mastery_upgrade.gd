@@ -23,8 +23,8 @@ enum Operation { ADD, MULTIPLY, SET }
 
 const ATTRIBUTES := [&"max_hp", &"attack_damage", &"attack_interval", &"attack_reach",
 	&"move_speed", &"projectile_speed", &"mastery_cdr"]
-const ACTION_PARAMETERS := [&"damage", &"reach", &"radius", &"width", &"limit",
-	&"duration", &"secondary", &"knockback", &"magnitude", &"blessing_power", &"vulnerability"]
+const ACTION_PARAMETERS := [&"damage", &"reach", &"reach_multiplier", &"radius", &"width", &"limit",
+	&"duration", &"secondary", &"magnitude", &"blessing_power"]
 
 @export var hero_id: StringName
 @export var hero_tier: int
@@ -33,19 +33,3 @@ const ACTION_PARAMETERS := [&"damage", &"reach", &"radius", &"width", &"limit",
 @export var parameter: StringName
 @export var operation: Operation
 @export var value: float
-
-
-func apply_modifier(setup: HeroLoadout) -> void:
-	var recipient: Object = setup
-	match target:
-		Target.BASIC: recipient = setup.effective_basic
-		Target.SKILL: recipient = setup.effective_skill
-	var previous := float(recipient.get(parameter))
-	var result := value
-	match operation:
-		Operation.ADD: result = previous + value
-		Operation.MULTIPLY: result = previous * value
-	if parameter == &"limit":
-		recipient.set(parameter, int(result))
-	else:
-		recipient.set(parameter, result)

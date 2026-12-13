@@ -4,6 +4,12 @@ extends Node2D
 const DISSOLVE := preload("res://scripts/combat/ashen_dissolve.gdshader")
 const ASH_COLORS := preload("res://data/effects/ash_colors.tres")
 
+class EnemyFade:
+	var image: Sprite2D
+	var tint: Color
+	var dark: Color
+	var elapsed: float
+
 @export_range(0.01, 1.0) var enemy_darkening_seconds := 0.06
 @export_range(0.01, 1.0) var enemy_fade_seconds := 0.24
 @export_range(0.0, 1.0) var enemy_brightness := 0.48
@@ -13,23 +19,46 @@ const ASH_COLORS := preload("res://data/effects/ash_colors.tres")
 @export_range(0, 30) var hero_particle_count := 26
 var manual_hero_clock := false
 var _hero_tweens: Array[Tween] = []
+var _enemy_fades: Array[EnemyFade] = []
 
 
-func play_enemy(source: Node2D, shadow: Node2D = null) -> void:
-	var image := _freeze(source, shadow)
-	if image == null:
+func play_enemy_corpse(image: Sprite2D) -> void:
+	image.reparent(self)
+	var fade := EnemyFade.new()
+	fade.image = image
+	fade.tint = image.self_modulate
+	fade.dark = _enemy_dark_color(fade.tint)
+	_enemy_fades.append(fade)
+
+
+func advance_enemies(delta: float) -> void:
+	if _enemy_fades.is_empty():
 		return
-	image.material = source.material
-	var tint := image.self_modulate
-	var dark := Color(tint.r * enemy_brightness, tint.g * enemy_brightness,
-		tint.b * enemy_brightness, tint.a)
-	var tween := image.create_tween()
-	tween.tween_property(image, ^"self_modulate", dark, enemy_darkening_seconds)
-	tween.tween_property(image, ^"self_modulate:a", 0.0, enemy_fade_seconds)
-	var shadow_image := image.get_node_or_null(^"Shadow") as Node2D
-	if shadow_image:
-		tween.parallel().tween_property(shadow_image, ^"modulate:a", 0.0, enemy_fade_seconds)
-	tween.tween_callback(image.queue_free)
+	var kept := 0
+	for fade: EnemyFade in _enemy_fades:
+		fade.elapsed += delta
+		if fade.elapsed < enemy_darkening_seconds:
+			fade.image.self_modulate = fade.tint.lerp(fade.dark, fade.elapsed / enemy_darkening_seconds)
+		else:
+			var progress := (fade.elapsed - enemy_darkening_seconds) / enemy_fade_seconds
+			var color := fade.dark
+			color.a *= maxf(0.0, 1.0 - progress)
+			fade.image.self_modulate = color
+			if progress >= 0.999999:
+				fade.image.hide()
+				fade.image.queue_free()
+				continue
+		_enemy_fades[kept] = fade
+		kept += 1
+	_enemy_fades.resize(kept)
+
+
+func active_enemy_fades() -> int:
+	return _enemy_fades.size()
+
+
+func _enemy_dark_color(tint: Color) -> Color:
+	return Color(tint.r * enemy_brightness, tint.g * enemy_brightness, tint.b * enemy_brightness, tint.a)
 
 
 func play_hero(source: Node2D, shadow: Node2D = null, faint_hold := 0.0) -> void:
@@ -72,6 +101,7 @@ func advance_heroes(delta: float) -> void:
 
 
 func clear() -> void:
+	_enemy_fades.clear()
 	for tween: Tween in _hero_tweens:
 		tween.kill()
 	_hero_tweens.clear()
@@ -116,7 +146,6 @@ func _freeze(source: Node2D, shadow: Node2D) -> Sprite2D:
 	var unit := source.get_parent() as Node2D
 	var unit_tint := unit.modulate if unit else Color.WHITE
 	image.self_modulate = unit_tint * source.modulate * source.self_modulate
-	image.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	add_child(image)
 	image.global_transform = source.global_transform
 	if shadow and shadow.visible:

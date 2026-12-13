@@ -21,11 +21,14 @@ var _destination: Vector2
 var _age: float
 var _flight_time: float
 var _trail_visible: bool
+var _ashes := false
 
 
-func configure(type: CrystalDropConfig.Kind, origin: Vector2, landing_offset: Vector2) -> void:
+func configure(type: CrystalDropConfig.Kind, origin: Vector2, landing_offset: Vector2, ashes := false) -> void:
 	kind = type
-	texture = TEXTURES[kind]
+	_ashes = ashes
+	if not _ashes:
+		texture = TEXTURES[kind]
 	position = origin
 	_origin = origin
 	_landing = origin + landing_offset
@@ -68,9 +71,12 @@ func _flight_position(seconds_behind: float) -> Vector2:
 
 
 func _draw() -> void:
+	if _ashes:
+		draw_circle(Vector2.ZERO, 3.0, Color("#9f5334"))
+		draw_circle(Vector2(-1, -1), 1.5, Color("#ffd29b"))
 	if not _trail_visible:
 		return
-	var tint := COLORS[kind]
+	var tint := Color("#e7965d") if _ashes else COLORS[kind]
 	for index in range(1, 4):
 		var point := _flight_position(index * 0.023) - position
 		if point.length_squared() < 16.0:

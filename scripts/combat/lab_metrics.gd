@@ -3,26 +3,23 @@ extends RefCounted
 
 const LOG_LIMIT := 180
 const FIELDS := ["direct", "periodic", "received", "kills", "attacks", "skills",
-	"basic_damage", "skill_damage", "summon_damage", "hits", "healing", "absorbed", "control_seconds", "summons",
+	"basic_damage", "skill_damage", "summon_damage", "hits", "healing", "absorbed", "summons",
 	"survival_seconds", "hit_seconds"]
 
 var combat: ArenaCombat
 var units: Dictionary[int, Dictionary] = {}
 var events: Array[Dictionary] = []
-
-
 func _init(arena_combat: ArenaCombat) -> void:
 	combat = arena_combat
 	combat.unit_added.connect(_register)
 	combat.skills.action.connect(_action)
 	combat.skills.hit.connect(_hit)
-	combat.skills.control.connect(_control)
 
 
 func _register(unit: CombatUnit) -> void:
 	var hero := unit as CombatHero
 	var key := unit.spawn_id if hero else -unit.spawn_id
-	var label := String(hero.loadout.hero_class.id) if hero else (unit as CombatEnemy).profile_label
+	var label := String(hero.loadout.hero_class.id) if hero else "Boss"
 	var row := _blank()
 	row.merge({"id": key, "class": label, "spawned": combat.elapsed_seconds,
 		"owner": hero.summoner_id if hero else 0, "ended": -1.0})
@@ -51,12 +48,12 @@ func _resolved(kind: StringName, amount: float, source: int, unit: CombatUnit, t
 		_add(source, "absorbed", amount)
 	else:
 		row.received += amount
-		_add(source, "periodic" if kind in [&"dot", &"corrosion_tick"] else "direct", amount)
+		_add(source, "periodic" if kind == &"dot" else "direct", amount)
 		if kind == &"basic_damage":
 			_add(source, "basic_damage", amount)
 			if units.has(source) and units[source].owner != 0:
 				_add(int(units[source].owner), "summon_damage", amount)
-		elif kind in [&"skill_damage", &"dot", &"corrosion", &"corrosion_tick"]:
+		elif kind in [&"skill_damage", &"dot"]:
 			_add(source, "skill_damage", amount)
 		if target < 0 and not unit.health.is_alive():
 			_add(source, "kills", 1)
@@ -73,12 +70,17 @@ func _action(hero: CombatHero, kind: StringName) -> void:
 	_log(String(kind), hero.spawn_id, 0, 0.0)
 
 
-func _hit(source: int, _unit: CombatUnit) -> void:
+func _hit(source: int, target: CombatTarget, kind: StringName, amount: float) -> void:
 	_add(source, "hits", 1)
-
-
-func _control(source: int, seconds: float) -> void:
-	_add(source, "control_seconds", seconds)
+	if amount <= 0.0:
+		return
+	_add(source, "periodic" if kind == &"dot" else "direct", amount)
+	_add(source, "basic_damage" if kind == &"basic_damage" else "skill_damage", amount)
+	if kind == &"basic_damage" and units.has(source) and units[source].owner != 0:
+		_add(int(units[source].owner), "summon_damage", amount)
+	if not target.is_targetable():
+		_add(source, "kills", 1)
+	combat.visuals.number(target, kind, amount)
 
 
 func _add(key: int, field: String, amount: float) -> void:

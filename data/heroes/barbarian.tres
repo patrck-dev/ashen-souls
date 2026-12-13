@@ -1,14 +1,9 @@
-[gd_resource type="Resource" script_class="HeroConfig" format=3]
+[gd_resource type="Resource" script_class="HeroConfig" format=3 uid="uid://b68xkesyli0sv"]
 
-[ext_resource type="Script" path="res://scripts/combat/hero_config.gd" id="1"]
-[ext_resource type="Texture2D" path="res://assets/runtime/heroes/barbarian.png" id="2"]
-[ext_resource type="Texture2D" path="res://assets/runtime/heroes/barbarian-attack.png" id="3"]
-[ext_resource type="Script" path="res://scripts/combat/hero_animation.gd" id="4"]
-
-[sub_resource type="AtlasTexture" id="Portrait"]
-atlas = ExtResource("2")
-region = Rect2(0, 0, 64, 64)
-filter_clip = true
+[ext_resource type="Script" uid="uid://dcys2xua5egpt" path="res://scripts/combat/hero_config.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://cv7hbk37unk8n" path="res://assets/runtime/heroes/barbarian.png" id="2"]
+[ext_resource type="Texture2D" uid="uid://cvax7j60ej0h3" path="res://assets/runtime/heroes/barbarian-attack.png" id="3"]
+[ext_resource type="Script" uid="uid://c4vmsfc4suds1" path="res://scripts/combat/hero_animation.gd" id="4"]
 
 [sub_resource type="Resource" id="Animation"]
 script = ExtResource("4")
@@ -19,16 +14,16 @@ skill_apply_frame = 3
 main_pivots = PackedVector2Array(33, 62, 33, 62, 33, 62, 33, 62, 33, 61, 33, 62, 33, 61, 33, 62, 32, 62, 32, 61)
 attack_pivots = PackedVector2Array(64, 94, 64, 94, 64, 94, 64, 94)
 
+[sub_resource type="AtlasTexture" id="Portrait"]
+atlas = ExtResource("2")
+region = Rect2(0, 0, 64, 64)
+filter_clip = true
+
 [resource]
 script = ExtResource("1")
 id = &"barbarian"
 texture = SubResource("Portrait")
-animation = SubResource("Animation")
 sprite_offset_y = -30
+animation = SubResource("Animation")
 tier = 2
 attack_points = 1
-attack = 0
-attack_interval = 1.5
-attack_reach = 40.0
-move_speed = 75.0
-projectile_speed = 300.0

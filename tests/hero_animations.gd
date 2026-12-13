@@ -1,5 +1,7 @@
 extends SceneTree
 
+const LightweightEnemy := preload("res://scripts/combat/lightweight_enemy.gd")
+
 const SESSION := preload("res://scenes/session.tscn")
 const Pose := HeroAnimation.Pose
 const STEP := 1.0 / 60.0
@@ -14,6 +16,12 @@ var game: GameSession
 var lab: HeroLab
 var failed := false
 var capture_dir := ""
+
+
+func _spawn_enemy(combat: ArenaCombat, point: Vector2) -> LightweightEnemy:
+	var stats := combat.lightweight_enemies.profile.duplicate() as EnemyStats
+	stats.max_hp = 999
+	return combat.lightweight_enemies.spawn_diagnostic(point, stats, combat._next_spawn_id)
 
 
 func _initialize() -> void:
@@ -74,9 +82,8 @@ func _hero(config: HeroConfig, rarity: int = 0, point: Vector2 = ORIGIN) -> Comb
 
 func _check_frames(config: HeroConfig) -> void:
 	var combat := _reset()
-	var enemy := combat.add_enemy(combat.enemy_configs[0], ORIGIN + Vector2(28, 0))
-	enemy.health.maximum = 999.0
-	enemy.health.current = 999.0
+	var enemy := _spawn_enemy(combat, ORIGIN + Vector2(28, 0))
+	enemy._hp = 999.0
 	var profile := config.animation
 	profile.prepare()
 	var cell := profile.main_frame_size()
@@ -121,7 +128,7 @@ func _check_frames(config: HeroConfig) -> void:
 func _check_locomotion() -> void:
 	var combat := _reset()
 	var hero := _hero(game.pack_pool.find_class(&"knight"))
-	var enemy := combat.add_enemy(combat.enemy_configs[0], ORIGIN + Vector2(-100, 0))
+	var enemy := _spawn_enemy(combat, ORIGIN + Vector2(-100, 0))
 	combat.hero_ai = true
 	_tick(1)
 	_check(hero.global_position.x < ORIGIN.x and hero.sprite.flip_h
@@ -159,21 +166,21 @@ func _check_lancer_thrust() -> void:
 	var combat := _reset()
 	var start := combat.arena.tower.global_position + Vector2(-115, 112)
 	var lancer := _hero(game.pack_pool.find_class(&"lancer"), 0, start)
-	var enemy := combat.add_enemy(combat.enemy_configs[0], start + Vector2(27, -26))
-	enemy.health.current = 100.0
+	var enemy := _spawn_enemy(combat, start + Vector2(27, -26))
+	enemy._hp = 100.0
 	_check(combat.skills.basic_attack(lancer, combat, enemy), "Lancer executa básico com alvo diagonal")
 	var cue: SkillVisuals.Cue = combat.visuals._cues.back()
-	_check(enemy.health.current < 100.0 and cue.end.y < cue.origin.y and cue.visual_end.x > cue.visual_origin.x
+	_check(enemy.current_hp() < 100.0 and cue.end.y < cue.origin.y and cue.visual_end.x > cue.visual_origin.x
 		and cue.visual_origin.is_equal_approx(start + Vector2(18, -28))
 		and is_equal_approx(cue.visual_end.y, cue.visual_origin.y), "básico causa dano e exibe estocada para a direita")
 	await _capture("09-lancer-basico")
 	combat.visuals._cues.clear()
 	enemy.global_position = start + Vector2(-32, 22)
-	var hp := enemy.health.current
+	var hp := enemy.current_hp()
 	_check(combat.skills.cast(lancer, combat, true), "Lancer executa skill com alvo diagonal")
 	combat.advance(lancer.skill_apply_remaining)
 	cue = combat.visuals._cues.back()
-	_check(enemy.health.current < hp and cue.end.y > cue.origin.y and cue.visual_end.x < cue.visual_origin.x
+	_check(enemy.current_hp() < hp and cue.end.y > cue.origin.y and cue.visual_end.x < cue.visual_origin.x
 		and cue.visual_origin.is_equal_approx(start + Vector2(-18, -28))
 		and is_equal_approx(cue.visual_end.y, cue.visual_origin.y), "skill causa dano e exibe estocada para a esquerda")
 	await _capture("10-lancer-skill")
@@ -194,8 +201,8 @@ func _check_skill_application() -> void:
 		var start := combat.arena.tower.global_position + Vector2(-146, 112)
 		var hero := _hero(game.pack_pool.find_class(id), 0, start)
 		var projectile := id in [&"archer", &"mage", &"firemage", &"alchemist"]
-		var enemy := combat.add_enemy(combat.enemy_configs[0], start + Vector2(105 if projectile else 31, 8))
-		enemy.health.current = 100.0
+		var enemy := _spawn_enemy(combat, start + Vector2(105 if projectile else 31, 8))
+		enemy._hp = 100.0
 		var visual := hero.animation_player
 		var expected_frame := int(release_frames[id])
 		var release_tick := ceili((expected_frame - 1) / 8.0 / STEP)
@@ -203,7 +210,7 @@ func _check_skill_application() -> void:
 			and combat.visuals._cues.is_empty(), "%s começa no primeiro quadro" % id)
 		_tick(release_tick - 1)
 		_check(visual.frame_index == expected_frame - 2 and combat.projectiles_layer.get_child_count() == 0
-			and combat.visuals._cues.is_empty() and enemy.health.current == 100.0
+			and combat.visuals._cues.is_empty() and enemy.current_hp() == 100.0
 			and not combat.skills.basic_attack(hero, combat, enemy, true), "%s aguarda o quadro de aplicação" % id)
 		_tick(1)
 		var projectiles := combat.projectiles_layer.get_child_count()
@@ -215,7 +222,7 @@ func _check_skill_application() -> void:
 		if id == &"bard":
 			_check(hero.statuses.has(&"anthem"), "Bard concede ATK SPD ao aplicar")
 		elif not projectile:
-			_check(enemy.health.current < 100.0, "%s aplica dano no quadro indicado" % id)
+			_check(enemy.current_hp() < 100.0, "%s aplica dano no quadro indicado" % id)
 		if id in [&"knight", &"guardian"]:
 			var cue: SkillVisuals.Cue = combat.visuals._cues.back()
 			var height := roundf(30.0 * visual.profile.main_frame_size() / 64.0) if id == &"knight" else 27.0
@@ -228,7 +235,7 @@ func _check_skill_application() -> void:
 
 	var combat := _reset()
 	var mage := _hero(game.pack_pool.find_class(&"mage"))
-	combat.add_enemy(combat.enemy_configs[0], ORIGIN + Vector2(90, 0))
+	_spawn_enemy(combat, ORIGIN + Vector2(90, 0))
 	_check(combat.skills.cast(mage, combat, true), "Mage inicia disparo que será cancelado")
 	_tick(10)
 	mage.health.take_damage(mage.health.maximum)
@@ -245,7 +252,7 @@ func _check_hit() -> void:
 	var combat := _reset(true)
 	var hero := _hero(game.pack_pool.find_class(&"knight"))
 	var visual := hero.animation_player
-	var enemy := combat.add_enemy(combat.enemy_configs[0], ORIGIN + Vector2(27, 0))
+	var enemy := _spawn_enemy(combat, ORIGIN + Vector2(27, 0))
 	hero.health.shield = 1.0
 	hero.health.take_damage(1.0)
 	_check(hero.hit_remaining == 0.0, "escudo absorve dano integral sem disparar hit")
@@ -324,33 +331,32 @@ func _check_twin_strike() -> void:
 	config.animation = config.animation.duplicate() as HeroAnimation
 	config.animation.skill_apply_frame = 3
 	var hero := _hero(config)
-	var enemy := combat.add_enemy(combat.enemy_configs[0], ORIGIN + Vector2(25, 0))
-	enemy.health.maximum = 50.0
-	enemy.health.current = 50.0
+	var enemy := _spawn_enemy(combat, ORIGIN + Vector2(25, 0))
+	enemy._hp = 50.0
 	var interval := hero.skill.interval
 	_check(combat.skills.cast(hero, combat, true), "aceite de skill com segundo golpe no quadro 3")
-	var hp_after_first := enemy.health.current
+	var hp_after_first := enemy.current_hp()
 	_check(hp_after_first < 50.0 and hero.twin_hits == 1 and hero.animation_player.frame_index == 0,
 		"primeiro golpe mantém a aplicação imediata")
 	combat.advance(interval * 0.5)
-	_check(enemy.health.current == hp_after_first and hero.animation_player.frame_index == 1,
+	_check(enemy.current_hp() == hp_after_first and hero.animation_player.frame_index == 1,
 		"quadros 1 e 2 antecedem a aplicação do segundo golpe")
 	combat.advance(interval * 0.5)
-	_check(enemy.health.current < hp_after_first and hero.twin_hits == 0 and hero.animation_player.frame_index == 2,
+	_check(enemy.current_hp() < hp_after_first and hero.twin_hits == 0 and hero.animation_player.frame_index == 2,
 		"quadro 3 acompanha o segundo golpe sem alterar seu intervalo")
 	hero = _hero(config)
 	_check(combat.skills.cast(hero, combat, true), "novo Twin Strike para teste de hit")
-	var hp_before_hit := enemy.health.current
+	var hp_before_hit := enemy.current_hp()
 	hero.health.take_damage(0.1)
 	combat.advance(interval)
-	_check(enemy.health.current < hp_before_hit and hero.hit_remaining > 0.0 and hero.twin_hits == 0,
+	_check(enemy.current_hp() < hp_before_hit and hero.hit_remaining > 0.0 and hero.twin_hits == 0,
 		"Twin Strike conclui uma única vez durante hit")
 	var other := _hero(config)
 	_check(combat.skills.cast(other, combat, true), "nova execução independente")
 	other.health.take_damage(100.0)
-	var hp_after_death := enemy.health.current
+	var hp_after_death := enemy.current_hp()
 	_tick(30)
-	_check(enemy.health.current == hp_after_death, "dano fatal cancela aplicação ainda pendente")
+	_check(enemy.current_hp() == hp_after_death, "dano fatal cancela aplicação ainda pendente")
 
 
 func _compare(id: StringName) -> void:
@@ -359,12 +365,11 @@ func _compare(id: StringName) -> void:
 		var hero := _hero(game.pack_pool.find_class(id))
 		hero.health.maximum = 28.0
 		hero.health.current = 28.0
-		lab._spawn_group(ORIGIN, 6, 4, 24, 0, false, false)
-		for index: int in range(combat._enemies.size()):
-			var enemy := combat._enemies[index]
-			enemy.health.maximum = 80.0
-			enemy.health.current = 80.0
-			enemy._cooldown = index * 0.20
+		lab._spawn_group(ORIGIN, 6, 4, 24, 0, false)
+		for index: int in range(combat.lightweight_enemies.count()):
+			var enemy := combat.lightweight_enemies.live_targets()[index]
+			enemy._hp = 80.0
+			enemy.next_attack_at = index * 0.20
 		combat.enemy_ai = true
 		combat.hero_ai = true
 		_tick(1200)
@@ -435,9 +440,9 @@ func _load(animated: bool) -> void:
 		var point := Vector2(110 + (index % 20) * 34, 120 + floori(index / 20.0) * 38)
 		_hero(profiles[index % 14], index % 3, point)
 	for index: int in range(100):
-		var enemy := combat.add_enemy(combat.enemy_configs[0], Vector2(
+		var enemy := _spawn_enemy(combat, Vector2(
 			150 + (index % 20) * 40, 460 + floori(index / 20.0) * 36))
-		enemy.no_attack = true
+		enemy.stats.attack_damage = 0
 	combat.enemy_ai = true
 	combat.hero_ai = true
 	var start := Time.get_ticks_usec()

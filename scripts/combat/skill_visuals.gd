@@ -4,7 +4,7 @@ extends Node2D
 const ENEMY_HP_COLOR := Color("#ed534e")
 const ENEMY_HP_WIDTH := 18.0
 const ENEMY_HP_HEIGHT := 2
-const PORTAL_DURATION := CombatEnemy.SPAWN_WAIT + 0.12
+const PORTAL_DURATION := CombatBoss.SPAWN_WAIT + 0.12
 const PORTAL_REVEAL := 0.22
 
 class SpawnPortal:
@@ -32,7 +32,10 @@ class Cue:
 
 var combat: ArenaCombat
 var flags: Dictionary[StringName, bool] = {&"vfx": true, &"sprites": true}
-var selected: CombatHero
+var selected: CombatHero:
+	set(value):
+		selected = value
+		queue_redraw()
 var _cues: Array[Cue] = []
 var _spawn_portals: Array[SpawnPortal] = []
 var _portal_layer: Node2D
@@ -46,26 +49,29 @@ func _ready() -> void:
 	_portal_layer.z_index = -1
 	_portal_layer.draw.connect(_draw_spawn_portals)
 	add_child(_portal_layer)
+	combat.arena.framing_changed.connect(_redraw_portals)
 
 
 func enabled(key: StringName) -> bool:
 	return flags.get(key, false)
 
 
-func add_spawn_portal(enemy: CombatEnemy) -> void:
+func add_spawn_portal(sprite: Sprite2D) -> void:
 	if not enabled(&"vfx") or not enabled(&"sprites"):
 		return
 	var portal := SpawnPortal.new()
-	portal.origin = enemy.global_position.round()
-	portal.radius = clampf(enemy.get_sprite_rect().size.x * 0.41, 18.0, 30.0)
-	portal.sprite = enemy.sprite
-	portal.original_tint = enemy.sprite.modulate
+	portal.origin = (sprite.get_parent() as Node2D).global_position.round()
+	portal.radius = clampf(sprite.get_rect().size.x * 0.41, 18.0, 30.0)
+	portal.sprite = sprite
+	portal.original_tint = sprite.modulate
 	portal.reveal(0.0)
 	_spawn_portals.append(portal)
 	_portal_layer.queue_redraw()
 
 
 func clear_spawn_portals() -> void:
+	if _spawn_portals.is_empty():
+		return
 	for portal: SpawnPortal in _spawn_portals:
 		portal.reveal(1.0)
 	_spawn_portals.clear()
@@ -85,8 +91,6 @@ func add_effect(kind: StringName, skill: HeroSkill, origin: Vector2, end: Vector
 	cue.radius = radius
 	if kind == &"area":
 		cue.remaining = 0.45
-	elif kind == &"grasp_area":
-		cue.remaining = skill.duration
 	if skill.cooldown <= 0.0:
 		cue.remaining *= 0.55
 	cue.lifetime = cue.remaining
@@ -102,12 +106,12 @@ func add_aimed_area(skill: HeroSkill, origin: Vector2, end: Vector2, visual_orig
 		cue.visual_end = visual_end
 
 
-func number(unit: CombatUnit, kind: StringName, amount: float) -> void:
+func number(unit: CombatTarget, kind: StringName, amount: float) -> void:
 	var key := &"healing" if kind == &"heal" else &"numbers"
 	if not enabled(key):
 		return
 	var cue := Cue.new()
-	cue.origin = unit.hit_point.global_position
+	cue.origin = unit.impact_position()
 	cue.kind = kind
 	cue.caption = "%s%.2f" % ["+" if kind == &"heal" else "", amount]
 	cue.remaining = 0.65
@@ -121,11 +125,23 @@ func _append(cue: Cue) -> void:
 	queue_redraw()
 
 
-func advance(delta: float) -> void:
+func refresh_flags() -> void:
+	_redraw_portals()
+	queue_redraw()
+
+
+func _redraw_portals() -> void:
 	if not _spawn_portals.is_empty():
 		_portal_layer.queue_redraw()
+
+
+func advance(delta: float) -> void:
+	_redraw_portals()
 	for index in range(_spawn_portals.size() - 1, -1, -1):
 		var portal := _spawn_portals[index]
+		if not is_instance_valid(portal.sprite) or not portal.sprite.is_inside_tree():
+			_spawn_portals.remove_at(index)
+			continue
 		portal.elapsed += delta
 		portal.reveal(smoothstep(0.0, PORTAL_REVEAL, portal.elapsed) if enabled(&"vfx") else 1.0)
 		if portal.elapsed >= PORTAL_DURATION:
@@ -141,20 +157,18 @@ func _draw() -> void:
 	if not is_instance_valid(combat):
 		return
 	if enabled(&"vfx") or enabled(&"areas"):
-		for pool: HeroSkills.Pool in combat.skills.pools:
-			var edge := Color(pool.skill.color, 0.58)
-			if enabled(&"vfx"):
-				draw_circle(pool.center, pool.skill.radius, Color(edge, 0.12))
-				for index in 9:
-					var p := pool.center + Vector2.from_angle(index * 2.4) * (index + 1) * pool.skill.radius / 12.0
-					var wave := sin(pool.elapsed * 5.0 + index)
-					draw_circle(p + Vector2.UP * wave * 4.0, 1.8 + wave, edge, false, 1.0)
-			draw_arc(pool.center, pool.skill.radius, 0, TAU, 40, edge, 1.0)
+		for area: PersistentDamageAreas.Area in combat.skills.persistent_areas.active:
+			if area.skill.action == HeroSkill.Action.FLASK:
+				_draw_acid_pool(area.center, area.radius, area.skill.color, area.elapsed)
+			else:
+				_draw_thorn_bed(area.center, area.radius, area.skill.color)
 	for cue: Cue in _cues:
 		_draw_cue(cue)
 	for hero: CombatHero in combat._heroes:
 		_draw_unit(hero)
-	for enemy: CombatEnemy in combat._enemies:
+	for enemy: CombatBoss in combat._bosses:
+		if enemy.special != null and combat.running:
+			enemy.special.draw_on(self)
 		_draw_unit(enemy)
 	if is_instance_valid(combat.arena.tower):
 		var tower := combat.arena.tower
@@ -167,6 +181,29 @@ func _draw() -> void:
 			if projectile._active:
 				var origin := projectile.launch_origin if projectile.fixed else projectile.global_position
 				draw_dashed_line(origin, projectile.destination, Color("#f6c785"), 1.0, 5.0)
+
+
+func _draw_acid_pool(center: Vector2, radius: float, color: Color, elapsed: float) -> void:
+	var edge := Color(color, 0.58)
+	if enabled(&"vfx"):
+		draw_circle(center, radius, Color(edge, 0.12))
+		for index in 9:
+			var point := center + Vector2.from_angle(index * 2.4) * (index + 1) * radius / 12.0
+			var wave := sin(elapsed * 5.0 + index)
+			draw_circle(point + Vector2.UP * wave * 4.0, 1.8 + wave, edge, false, 1.0)
+	draw_arc(center, radius, 0, TAU, 40, edge, 1.0)
+
+
+func _draw_thorn_bed(center: Vector2, radius: float, color: Color) -> void:
+	var edge := Color(color, 0.58)
+	if enabled(&"vfx"):
+		draw_circle(center, radius, Color(color, 0.09))
+		for index in 12:
+			var point := center + Vector2.from_angle(index * 2.4) * (index + 1) * radius / 15.0
+			draw_line(point, point + Vector2(-3, -6), edge, 1.0)
+			draw_line(point, point + Vector2(2, -10), edge, 1.0)
+			draw_line(point, point + Vector2(5, -5), edge, 1.0)
+	draw_arc(center, radius, 0, TAU, 40, edge, 1.0)
 
 
 func _draw_spawn_portals() -> void:
@@ -211,12 +248,6 @@ func _draw_cue(cue: Cue) -> void:
 	var fraction := clampf(cue.remaining / cue.lifetime, 0.0, 1.0)
 	var basic := cue.skill.cooldown <= 0.0
 	var ink := Color(cue.skill.color, fraction * (0.44 if basic else 0.85))
-	if cue.kind == &"grasp_area":
-		if not enabled(&"vfx") and not enabled(&"areas"):
-			return
-		var fade := clampf(cue.remaining * 3.0, 0.0, 1.0)
-		_draw_area(cue, Color(ink, fade * (0.65 if enabled(&"areas") else 0.32)), 1.0, enabled(&"areas"))
-		return
 	if cue.kind == &"area":
 		if enabled(&"basic_areas" if basic else &"areas"):
 			_draw_area(cue, Color("#f8e6af"), 1.0, true)
@@ -289,11 +320,25 @@ func _draw_area(cue: Cue, ink: Color, scale_factor: float, exact: bool) -> void:
 					draw_rect(Rect2(particle, Vector2(2, 2)), ink)
 
 
+func _draw_progression(hero: CombatHero) -> void:
+	var origin := hero.global_position
+	if hero.run_level == HeroProgression.MAX_LEVEL:
+		draw_set_transform(origin, 0.0, Vector2(1.0, 0.4))
+		draw_circle(Vector2.ZERO, 15.0, Color("#ebd59c"), false, 1.5)
+		draw_set_transform(Vector2.ZERO)
+	var awakening := hero.awakening_flash > 0.0
+	var fraction := hero.awakening_flash if awakening else hero.level_flash / 0.6
+	if fraction > 0.0:
+		var color := Color("#fff5db") if awakening else Color("#f7bd5d")
+		draw_arc(origin + Vector2.UP * (1.0 - fraction) * 16.0, lerpf(28.0, 9.0, fraction),
+			0.0, TAU, 24, Color(color, fraction), 2.0)
+
+
 func _draw_unit(unit: CombatUnit) -> void:
 	if not unit.is_targetable():
 		return
 	var hero := unit as CombatHero
-	var enemy := unit as CombatEnemy
+	var enemy := unit as CombatBoss
 	var origin := unit.global_position
 	var point := unit.hit_point.global_position
 	var font := ThemeDB.fallback_font
@@ -315,6 +360,8 @@ func _draw_unit(unit: CombatUnit) -> void:
 		if is_instance_valid(target):
 			draw_dashed_line(origin, target.global_position, Color("#e7ac78"), 1.0, 5.0)
 	if hero:
+		if combat.hero_progression != null and enabled(&"vfx") and combat.running:
+			_draw_progression(hero)
 		var top := origin.y + hero.get_sprite_rect().position.y
 		var profile := hero.loadout.hero_class.animation
 		if profile and profile.main_frame_size() > hero.get_sprite_rect().size.y:
@@ -331,7 +378,7 @@ func _draw_unit(unit: CombatUnit) -> void:
 		if hero.skill and enabled(&"skill_reach"):
 			var skill := hero.skill
 			var radius := skill.radius if skill.action in [HeroSkill.Action.HEAL, HeroSkill.Action.ANTHEM,
-				HeroSkill.Action.JUDGMENT] else skill.attack_reach(hero.loadout)
+				HeroSkill.Action.JUDGMENT] else hero.skill_reach()
 			if skill.action != HeroSkill.Action.SUMMON:
 				draw_arc(origin, radius, 0, TAU, 48, Color("#b1ceffaf"), 1.0)
 	if enemy and unit.health.current < unit.health.maximum and (not combat.lab_mode or enabled(&"hp")):
@@ -356,19 +403,8 @@ func _draw_unit(unit: CombatUnit) -> void:
 			draw_arc(point, 14, PI, TAU, 18, Color("#eec777b0"), 1.0)
 		if unit.statuses.has(&"anthem"):
 			draw_string(font, point + Vector2(-5, -17), "♪", HORIZONTAL_ALIGNMENT_LEFT, -1, 15, Color("#8df4ee"))
-		if unit.statuses.has(&"slow"):
-			draw_arc(origin, 13, 0, TAU, 18, Color("#a693ffc0"), 1.5)
-		if enemy and not enemy.root_immune and unit.statuses.has(&"grasp"):
-			for side in [-1.0, 1.0]:
-				draw_polyline(PackedVector2Array([origin + Vector2(side * 14, 2),
-					origin + Vector2(side * 7, -4), origin + Vector2(side * 9, -13), origin + Vector2(side * 4, -19)]),
-					Color("#b8ee81"), 2.0)
-		if unit.health.vulnerability > 0.0:
-			_cross(point + Vector2(12, -12), 3.0, Color("#c9ee6a"))
 	if enabled(&"statuses"):
 		var names := PackedStringArray(unit.statuses.keys())
-		if unit.health.vulnerability > 0.0:
-			names.append("corrosão %.1f s · #%d" % [enemy.vulnerability_remaining, enemy.vulnerability_source])
 		draw_string(font, point + Vector2(-15, -25), " · ".join(names), HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Color("#cef1a5"))
 
 

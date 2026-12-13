@@ -1,14 +1,9 @@
-[gd_resource type="Resource" script_class="HeroConfig" format=3]
+[gd_resource type="Resource" script_class="HeroConfig" format=3 uid="uid://t6rqdbs3hkfy"]
 
-[ext_resource type="Script" path="res://scripts/combat/hero_config.gd" id="1"]
-[ext_resource type="Texture2D" path="res://assets/runtime/heroes/guardian.png" id="2"]
-[ext_resource type="Texture2D" path="res://assets/runtime/heroes/guardian-attack.png" id="3"]
-[ext_resource type="Script" path="res://scripts/combat/hero_animation.gd" id="4"]
-
-[sub_resource type="AtlasTexture" id="Portrait"]
-atlas = ExtResource("2")
-region = Rect2(0, 0, 64, 64)
-filter_clip = true
+[ext_resource type="Script" uid="uid://dcys2xua5egpt" path="res://scripts/combat/hero_config.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://rnrchqb78oo4" path="res://assets/runtime/heroes/guardian.png" id="2"]
+[ext_resource type="Texture2D" uid="uid://d3tunw7c4kijf" path="res://assets/runtime/heroes/guardian-attack.png" id="3"]
+[ext_resource type="Script" uid="uid://c4vmsfc4suds1" path="res://scripts/combat/hero_animation.gd" id="4"]
 
 [sub_resource type="Resource" id="Animation"]
 script = ExtResource("4")
@@ -20,16 +15,16 @@ skill_effect_height = 27.0
 main_pivots = PackedVector2Array(29, 61, 29, 61, 29, 61, 29, 61, 28, 61, 28, 61, 28, 61, 28, 61, 28, 62, 30, 63)
 attack_pivots = PackedVector2Array(62, 94, 62, 94, 62, 93, 62, 94)
 
+[sub_resource type="AtlasTexture" id="Portrait"]
+atlas = ExtResource("2")
+region = Rect2(0, 0, 64, 64)
+filter_clip = true
+
 [resource]
 script = ExtResource("1")
 id = &"guardian"
 texture = SubResource("Portrait")
-animation = SubResource("Animation")
 sprite_offset_y = -29
+animation = SubResource("Animation")
 tier = 2
 hp_points = 1
-attack = 0
-attack_interval = 1.5
-attack_reach = 40.0
-move_speed = 75.0
-projectile_speed = 300.0

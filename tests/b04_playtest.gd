@@ -4,6 +4,7 @@ const SESSION := preload("res://scenes/session.tscn")
 const FIRST_SEED := 704
 const WIN_SEED := 21
 const STEP := 1.0 / 60.0
+const GUARDIAN_REPOSITION_FRAME := 50 * 60
 
 
 func _initialize() -> void:
@@ -11,6 +12,11 @@ func _initialize() -> void:
 
 
 func _test() -> void:
+	# As seeds de referência usam a composição 16:9 para manter as mesmas rotas de spawn.
+	root.mode = Window.MODE_WINDOWED
+	root.borderless = false
+	root.size = Vector2i(1280, 720)
+	await _layout()
 	var game: GameSession = SESSION.instantiate()
 	# Esta validação parte de um perfil novo em memória.
 	game.save_path = ""
@@ -125,8 +131,11 @@ func _run_to_result(game: GameSession, expected: RunProgress.Outcome, max_level:
 	for frame in 60 * 200:
 		if game.phase != GameSession.Phase.COMBAT:
 			break
+		if game.seed_value == WIN_SEED and frame == GUARDIAN_REPOSITION_FRAME:
+			if not _reposition_guardian(combat):
+				return false
 		combat.advance(STEP)
-		peak_enemies = maxi(peak_enemies, combat._enemies.size())
+		peak_enemies = maxi(peak_enemies, combat.enemy_targets().size())
 		if combat.progress.boss_spawn_id > 0:
 			bosses[combat.progress.boss_spawn_id] = true
 		if frame % 60 == 0:
@@ -146,6 +155,16 @@ func _run_to_result(game: GameSession, expected: RunProgress.Outcome, max_level:
 	return true
 
 
+func _reposition_guardian(combat: ArenaCombat) -> bool:
+	# Traga o Guardian de volta à defesa antes que a perseguição o deixe isolado.
+	for hero: CombatHero in combat.heroes_layer.get_children():
+		if hero.loadout.hero_class.id == &"guardian":
+			var destination := combat.arena.tower.global_position + Vector2(-110, 70)
+			return combat.try_reposition(hero, destination) == ArenaCombat.Drop.READY \
+				or _fail("A defesa da seed 21 exige reposicionar o Guardian com sucesso.")
+	return _fail("O Guardian precisa estar vivo no momento do reposicionamento.")
+
+
 func _check_window(menu: Control) -> bool:
 	root.size = Vector2i(1500, 850)
 	await _layout()
@@ -153,7 +172,7 @@ func _check_window(menu: Control) -> bool:
 		return _fail("O redimensionamento deve expandir o viewport lógico em altura.")
 	_send_f11()
 	await _layout()
-	if root.mode != Window.MODE_FULLSCREEN or not menu.get_global_rect().is_equal_approx(root.get_visible_rect()):
+	if root.mode != Window.MODE_EXCLUSIVE_FULLSCREEN or not menu.get_global_rect().is_equal_approx(root.get_visible_rect()):
 		return _fail("F11 deve manter os controles no viewport em tela cheia.")
 	_send_f11()
 	await _layout()

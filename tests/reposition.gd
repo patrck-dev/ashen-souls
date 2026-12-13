@@ -69,12 +69,17 @@ func _test() -> void:
 		return
 
 	combat.advance(20.01)
-	var enemy: CombatEnemy = combat.enemies_layer.get_child(0)
+	var enemy := combat.lightweight_enemies.live_targets()[0]
 	_press(second.global_position)
-	var hp: int = second.health.current
-	enemy.advance(enemy.approach_duration, arena.tower, arena.tower.get_footprint())
+	var hp := second.health.current
+	enemy.advance_approach(enemy.approach_duration, -1.0)
 	enemy.global_position = second.global_position + Vector2(-22, 0)
-	combat.advance(0.01)
+	# A percepção E11 escalona a busca. O primeiro passo pode pertencer a outro slot.
+	var step := 0.01
+	for tick in ceili(combat.lightweight_enemies.profile.target_search_interval / step):
+		combat.advance(step)
+		if second.health.current < hp:
+			break
 	if not preview.visible or second.health.current != hp - 1:
 		_fail("O combate deve continuar e atingir o herói enquanto ele é arrastado.")
 		return

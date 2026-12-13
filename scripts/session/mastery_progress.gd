@@ -2,11 +2,40 @@ class_name MasteryProgress
 extends RefCounted
 
 enum State { UNAVAILABLE, LOCKED, INSUFFICIENT, AVAILABLE, ACQUIRED }
-
+const ADAPTER := preload("res://scripts/combat/legacy_attribute_adapter.gd")
+const GlobalTree := preload("res://scripts/session/global_mastery.gd")
+const HeroTree := preload("res://scripts/session/hero_soul_mastery.gd")
+var global_tree: GlobalTree
+var hero_purchases: Array[StringName] = []
 var catalog: MasteryCatalog
-
 var _definitions: Dictionary[StringName, MasteryUpgrade] = {}
 var _acquired: Array[StringName] = []
+
+
+func restore_isolated(legacy: Array, purchases: Array) -> bool:
+	var tree := GlobalTree.new()
+	var combined: Array[StringName] = []
+	for value in legacy:
+		if not (value is String or value is StringName) or not _definitions.has(value) or value in tree.legacy:
+			return false
+		tree.legacy.append(value)
+		combined.append(value)
+	for value in purchases:
+		if not (value is String or value is StringName):
+			return false
+		if not tree.available(value):
+			return false
+		tree.purchases.append(value)
+		if _definitions.has(value):
+			combined.append(value)
+	for id in tree.legacy:
+		if GlobalTree.NODES.has(id):
+			var parent: StringName = GlobalTree.NODES[id][1]
+			if parent != &"" and not tree.owns(parent):
+				return false
+	global_tree = tree
+	_acquired = combined
+	return true
 
 
 func _init(definition: MasteryCatalog) -> void:
@@ -54,7 +83,7 @@ func acquired() -> Array[StringName]:
 
 
 func owns(id: StringName) -> bool:
-	return _acquired.has(id)
+	return global_tree.owns(id) if global_tree != null else _acquired.has(id)
 
 
 func is_revealed(id: StringName) -> bool:
@@ -101,34 +130,55 @@ func restore_acquired(ids: Array) -> bool:
 
 
 func effective_hero(setup: HeroLoadout, fixture: Array[StringName] = []) -> HeroLoadout:
-	var upgraded: HeroLoadout = setup.duplicate()
-	var profile := setup.hero_class
-	var factor := profile.percent_per_point
-	upgraded.max_hp = setup.max_hp + effect(MasteryUpgrade.Effect.HERO_HP)
-	upgraded.attack_damage = setup.attack_damage + effect(MasteryUpgrade.Effect.HERO_ATK)
-	upgraded.attack_reach += profile.attack_reach * factor * effect(MasteryUpgrade.Effect.HERO_REACH)
-	upgraded.move_speed += profile.move_speed * factor * effect(MasteryUpgrade.Effect.HERO_MOVE)
-	if profile.attack != HeroConfig.Attack.MELEE:
-		upgraded.projectile_speed *= 1.0 + factor * effect(MasteryUpgrade.Effect.HERO_PROJECTILE)
-	return apply_individual(upgraded, _acquired if fixture.is_empty() else fixture)
+	var upgrades: Array[MasteryUpgrade] = []
+	for id in _acquired:
+		var upgrade: MasteryUpgrade = find(id)
+		if upgrade.effect in [MasteryUpgrade.Effect.HERO_HP, MasteryUpgrade.Effect.HERO_ATK,
+				MasteryUpgrade.Effect.HERO_REACH, MasteryUpgrade.Effect.HERO_MOVE,
+				MasteryUpgrade.Effect.HERO_PROJECTILE]:
+			upgrades.append(upgrade)
+	var individual := _acquired if fixture.is_empty() else fixture
+	if fixture.is_empty():
+		individual = individual.duplicate()
+		individual.append_array(hero_purchases)
+	upgrades.append_array(_individual_upgrades(setup, individual))
+	return setup.with_upgrades(upgrades, HeroTree.modifiers(setup.hero_class.id, individual) if setup.hero_class else [])
 
 
-func apply_tower(tower: CombatTower) -> void:
-	tower.health.maximum += effect(MasteryUpgrade.Effect.TOWER_HP)
-	tower.health.current = tower.health.maximum
-	tower.attack_damage += effect(MasteryUpgrade.Effect.TOWER_ATK)
-	tower.attack_interval /= 1.0 + effect(MasteryUpgrade.Effect.TOWER_SPEED_PERCENT) / 100.0
+func apply_tower(tower: CombatTower, initialize: bool = true) -> bool:
+	if global_tree != null:
+		return tower.apply_attributes(ADAPTER.resolve_tower(tower.attribute_reference()), initialize)
+	return tower.apply_attributes(ADAPTER.resolve_tower(tower.attribute_reference(),
+		_owned_combat_upgrades([MasteryUpgrade.Effect.TOWER_HP, MasteryUpgrade.Effect.TOWER_ATK,
+			MasteryUpgrade.Effect.TOWER_SPEED_PERCENT])), initialize)
+
+
+func resolve_reposition(seconds: float) -> AttributeResolver.Resolution:
+	return ADAPTER.resolve_reposition(seconds, _owned_combat_upgrades([MasteryUpgrade.Effect.DRAG_TENTHS]),
+		global_tree.drag_floor if global_tree != null else 0.1)
 
 
 func apply_individual(setup: HeroLoadout, ids: Array[StringName]) -> HeroLoadout:
-	for node in catalog.upgrades:
-		if node.hero_id != setup.hero_class.id or not ids.has(node.id):
-			continue
-		if not setup.effective_basic:
-			setup.effective_basic = HeroSkill.basic_for_class(node.hero_id).copy()
-			setup.effective_skill = HeroSkill.for_class(node.hero_id).copy()
-		node.apply_modifier(setup)
-	return setup
+	return setup.with_upgrades(_individual_upgrades(setup, ids))
+
+
+func _individual_upgrades(setup: HeroLoadout, ids: Array[StringName]) -> Array[MasteryUpgrade]:
+	var upgrades: Array[MasteryUpgrade] = []
+	if setup.hero_class != null:
+		for id in ids:
+			var upgrade := find(id)
+			if upgrade != null and upgrade.hero_id == setup.hero_class.id:
+				upgrades.append(upgrade)
+	return upgrades
+
+
+func _owned_combat_upgrades(effects: Array[MasteryUpgrade.Effect]) -> Array[MasteryUpgrade]:
+	var upgrades: Array[MasteryUpgrade] = []
+	for id in _acquired:
+		var upgrade := find(id)
+		if upgrade.effect in effects:
+			upgrades.append(upgrade)
+	return upgrades
 
 
 func tier_progress(tier: int, ids: Array[StringName]) -> Vector2i:

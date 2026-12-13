@@ -1,18 +1,28 @@
 class_name CombatUnit
-extends CharacterBody2D
+extends CombatTarget
 
 signal died(unit: CombatUnit)
+signal visual_indicators_changed(unit: CombatUnit)
 
 @onready var health: CombatHealth = $Health
 @onready var sprite: Sprite2D = $Sprite2D
 @onready var hit_point: Marker2D = $HitPoint
 
-var spawn_id: int
 var statuses: Dictionary[StringName, SkillStatus] = {}
 
 
 func _ready() -> void:
 	health.depleted.connect(_on_depleted)
+
+
+func set_status(key: StringName, status: SkillStatus) -> void:
+	statuses[key] = status
+	visual_indicators_changed.emit(self)
+
+
+func remove_status(key: StringName) -> void:
+	if statuses.erase(key):
+		visual_indicators_changed.emit(self)
 
 
 func get_sprite_rect() -> Rect2:
@@ -85,22 +95,12 @@ func is_targetable() -> bool:
 	return health.is_alive()
 
 
-static func closest(candidates: Array, origin: Vector2, center: Vector2, radius: float) -> CombatUnit:
-	var result: CombatUnit = null
-	var nearest_distance: float = INF
-	var radius_squared: float = radius * radius
-	for candidate: CombatUnit in candidates:
-		if not is_instance_valid(candidate) or not candidate.is_targetable():
-			continue
-		if center.distance_squared_to(candidate.global_position) > radius_squared:
-			continue
-		var distance: float = origin.distance_squared_to(candidate.global_position)
-		if distance > nearest_distance:
-			continue
-		if result == null or distance < nearest_distance or candidate.spawn_id < result.spawn_id:
-			result = candidate
-			nearest_distance = distance
-	return result
+func impact_position() -> Vector2:
+	return hit_point.global_position
+
+
+func receive_damage(amount: float, source: int = 0, kind: StringName = &"damage") -> void:
+	health.take_damage(amount, source, kind)
 
 
 func _on_depleted() -> void:

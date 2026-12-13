@@ -2,7 +2,7 @@ class_name CombatProjectile
 extends Node2D
 
 var source: Node2D
-var target: CombatUnit
+var target: CombatTarget
 var speed: float
 var damage: float
 var magic: bool
@@ -22,14 +22,14 @@ func advance(delta: float) -> void:
 		if not is_instance_valid(target) or not target.is_targetable():
 			cancel()
 			return
-		destination = target.hit_point.global_position
+		destination = target.impact_position()
 	var step := speed * delta
 	if global_position.distance_squared_to(destination) <= step * step:
 		cancel()
 		if impact.is_valid():
 			impact.call(target if is_instance_valid(target) else null, destination)
 		elif is_instance_valid(target):
-			target.health.take_damage(damage)
+			target.receive_damage(damage)
 		return
 	look_at(destination)
 	global_position = global_position.move_toward(destination, step)
@@ -47,7 +47,7 @@ func _draw() -> void:
 		return
 	var ink := skill.color if skill else (Color("#9de8ed") if magic else Color("#f4ca77"))
 	var accent := 1.35 if skill and skill.cooldown > 0.0 else 0.8
-	if fixed:
+	if fixed and skill != null:
 		var length := maxf(1.0, launch_origin.distance_to(destination))
 		var t := clampf(1.0 - global_position.distance_to(destination) / length, 0.0, 1.0)
 		var point := to_local(global_position + Vector2.UP * sin(t * PI) * minf(48.0, length * 0.4))

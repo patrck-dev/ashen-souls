@@ -10,3 +10,4 @@ texture = ExtResource("2")
 stats = ExtResource("3")
 sprite_offset_y = -27
 detection_radius = 100.0
+walk_feet = Vector2(-1, 0)

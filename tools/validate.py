@@ -63,6 +63,7 @@ def main():
             **os.environ,
             "APPDATA": str(appdata),
             "LOCALAPPDATA": str(appdata),
+            "ASHEN_FIXTURE_ROOT": str(appdata),
             "XDG_CACHE_HOME": str(appdata),
             "XDG_CONFIG_HOME": str(appdata),
             "XDG_DATA_HOME": str(appdata),
@@ -79,6 +80,16 @@ def main():
         ):
             return 1
         if not run_stage(
+            "filtro de resoluções", command + ["--script", "res://tests/display_settings.gd"],
+            temp, env, args.timeout, "GODOT_DISPLAY_SETTINGS_OK",
+        ):
+            return 1
+        if not run_stage(
+            "filtragem Linear global", command + ["--script", "res://tests/texture_filtering.gd"],
+            temp, env, args.timeout, "GODOT_TEXTURE_FILTERING_OK",
+        ):
+            return 1
+        if not run_stage(
             "geometria da arena", command + ["--script", "res://tests/arena.gd"],
             temp, env, args.timeout, "GODOT_ARENA_OK",
         ):
@@ -92,6 +103,95 @@ def main():
         if not run_stage(
             "combate", command + ["--fixed-fps", "60", "--script", "res://tests/combat.gd"],
             temp, env, args.timeout, "GODOT_COMBAT_OK",
+        ):
+            return 1
+        if not run_stage(
+            "jornada P03", command + ["--fixed-fps", "60", "--script", "res://tests/journey_slice.gd"],
+            temp, env, args.timeout, "GODOT_JOURNEY_SLICE_OK",
+        ):
+            return 1
+        if not run_stage(
+            "catálogo e Enemy Director",
+            command + ["--fixed-fps", "60", "--script", "res://tests/enemy_director.gd"],
+            temp, env, args.timeout, "GODOT_ENEMY_DIRECTOR_OK",
+        ):
+            return 1
+        if not run_stage(
+            "Contratos de Alma P04",
+            command + ["--fixed-fps", "60", "--script", "res://tests/soul_contracts.gd"],
+            temp, env, args.timeout, "GODOT_SOUL_CONTRACTS_OK",
+        ):
+            return 1
+        if not run_stage(
+            "Maestria global P09.2",
+            command + ["--fixed-fps", "60", "--script", "res://tests/global_mastery.gd"],
+            temp, env, args.timeout, "GODOT_GLOBAL_MASTERY_OK",
+        ):
+            return 1
+        if not run_stage(
+            "Maestrias individuais P09.3",
+            command + ["--fixed-fps", "60", "--script", "res://tests/hero_soul_mastery.gd"],
+            temp, env, args.timeout, "GODOT_HERO_SOUL_MASTERY_OK",
+        ):
+            return 1
+        if not run_stage(
+            "Metaprogressão e migração P09.4",
+            command + ["--fixed-fps", "60", "--script", "res://tests/metaprogression.gd"],
+            temp, env, args.timeout, "GODOT_METAPROGRESSION_OK",
+        ):
+            return 1
+        if not run_stage(
+            "Eventos mundiais P10.1",
+            command + ["--fixed-fps", "60", "--script", "res://tests/world_events.gd"],
+            temp, env, args.timeout, "GODOT_WORLD_EVENTS_OK",
+        ):
+            return 1
+        if not run_stage(
+            "Fundação de relíquias P11.1",
+            command + ["--fixed-fps", "60", "--script", "res://tests/relic_foundation.gd"],
+            temp, env, args.timeout, "GODOT_RELIC_FOUNDATION_OK",
+        ):
+            return 1
+        if not run_stage(
+            "Eventos mundiais P10.2",
+            command + ["--fixed-fps", "60", "--script", "res://tests/world_events_p10_2.gd"],
+            temp, env, args.timeout, "GODOT_WORLD_EVENTS_P10_2_OK",
+        ):
+            return 1
+        if not run_stage(
+            "Cinzas e Barra de Almas P05",
+            command + ["--fixed-fps", "60", "--script", "res://tests/soul_choices.gd"],
+            temp, env, args.timeout, "GODOT_SOUL_CHOICES_OK",
+        ):
+            return 1
+        if not run_stage(
+            "evolução e despertar P06",
+            command + ["--fixed-fps", "60", "--script", "res://tests/hero_progression.gd"],
+            temp, env, args.timeout, "GODOT_HERO_PROGRESSION_OK",
+        ):
+            return 1
+        if not run_stage(
+            "Lesser Bosses P08.1",
+            command + ["--fixed-fps", "60", "--script", "res://tests/lesser_bosses.gd"],
+            temp, env, args.timeout, "GODOT_LESSER_BOSSES_OK",
+        ):
+            return 1
+        if not run_stage(
+            "Greater Bosses P08.2",
+            command + ["--fixed-fps", "60", "--script", "res://tests/greater_bosses.gd"],
+            temp, env, args.timeout, "GODOT_GREATER_BOSSES_OK",
+        ):
+            return 1
+        if not run_stage(
+            "Supreme Bosses P08.3",
+            command + ["--fixed-fps", "60", "--script", "res://tests/supreme_bosses.gd"],
+            temp, env, args.timeout, "GODOT_SUPREME_BOSSES_OK",
+        ):
+            return 1
+        if not run_stage(
+            "Baús dos chefes P08.4",
+            command + ["--fixed-fps", "60", "--script", "res://tests/boss_chests.gd"],
+            temp, env, args.timeout, "GODOT_BOSS_CHESTS_OK",
         ):
             return 1
         if not run_stage(

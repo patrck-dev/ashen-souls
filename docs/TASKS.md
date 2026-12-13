@@ -1,5 +1,136 @@
 # Roadmap do protótipo
 
+## Resolver de atributos · P02
+
+P02.1 (baseline) e P02.2 (resolver isolado) aprovadas. A P02.3 integra o caminho legado de resolução à Run e ao Hero Lab. O teste funcional dos 56 efeitos compara as saídas do combate com a fixture congelada. A P02 aguarda o playtest e o aceite do desenvolvedor antes da P03.
+
+## Fundação P01 · Plano Operacional 1.0
+
+- P00 aprovada. Auditoria do checkout e divergências de design registradas.
+- P01.1 aprovada. Catálogo de espécies e contextos explícitos.
+- P01.2 aprovada. Baixa lógica e deltas por espécie em memória.
+- P01.3 aprovada no escopo experimental. Recibo e migração v4 somente para fixtures. O perfil normal continua v3.
+- P01.4 implementada, testada tecnicamente e inspecionada em 1280 × 720. Aguarda aceite do desenvolvedor. [Localização, playtest isolado e benchmark](P01_FOUNDATION.md).
+- P01 e P02 aguardam a aprovação da fundação integrada. A P02 terá a resolução de atributos como escopo.
+
+## Enemy System 2.0 · E11
+
+O runtime leve de comuns atende **Batalhar**, Survival, Skill Test, Sandbox, combate e stress do Hero Lab. Os experimentos de hordas, status negativos de comuns e variantes de caminhada foram removidos. Recursos usados pelo Minimal Enemy Benchmark, buffs aliados, efeitos e regras do chefe permanecem. Nature's Grasp conserva os pulsos próprios do chefe para manter o comportamento da E10. [Hero Lab](HERO_LAB.md) · [Especificação](https://github.com/patrck-dev/codex-game-studio/blob/main/ashen-souls/enemy-system-2.md)
+
+A validação headless confirmou importação, `GODOT_SMOKE_OK` e `GODOT_ENEMY_AI_OK`. A checagem focada cobriu spawn, pausa e passo único, colisão e retomada, morte e fade, cristal único, respawn, combate do chefe, cura, invocação, Survival, maestria em partida e integridade do save após sair do Lab. A E11 foi aprovada pelo desenvolvedor em 12/12/2026. A abertura direta de `enemy.tscn` voltou a funcionar após a correção da referência ao script removido. [Plano Operacional 1.0](https://github.com/patrck-dev/codex-game-studio/blob/main/ashen-souls/operational-development-plan.md) · [Validação da cena legada](https://github.com/patrck-dev/codex-game-studio/blob/main/ashen-souls/relatorios/p01-2-evento-baixa-logica-deltas.md)
+
+## Enemy System 2.0 · E10
+
+As 56 maestrias individuais foram auditadas. Sete entradas foram atualizadas para o combate leve e as outras 49 mantêm seus efeitos. O mesmo resolver aplica as melhorias em **Batalhar**, no Survival e no cenário **E06 — Combate com leves**. A árvore mantém IDs, topologia, custos e aquisições. [Catálogo de efeitos](HERO_MASTERIES_SPEC.md#4-catálogo-completo-e-testes-focais) · [Teste no Hero Lab](HERO_LAB.md#combate-com-inimigos-comuns)
+
+A checagem headless passou na importação, na inicialização e no fluxo focado da E10. Cobriu carregamento de save anterior, compra repetida, isolamento do Lab, alcance e dano do Mage, cone do Guardian, raio e pulsos do Druid, duração e pulsos do Alchemist e resolução dos bônus em uma partida real. O responsável aprovou a E10 em playtest.
+
+## Enemy System 2.0 · E09
+
+**Batalhar** usa os comuns leves para playtest nas partidas reais, com colisão física e E08.1 ligadas. O Survival do Hero Lab compartilha as ondas da partida e contabiliza cristais localmente. Os cenários de diagnóstico mantêm suas opções. [Hero Lab](HERO_LAB.md) · [Enemy System 2.0](https://github.com/patrck-dev/codex-game-studio/blob/main/ashen-souls/enemy-system-2.md)
+
+As duas hordas mantêm uma tentativa de spawn a cada 2,10 s e 1,45 s, respectivamente, fora da câmera. Os 30 spritesheets compartilham o perfil da etapa. A primeira horda usa 2 HP, 40 px/s e intervalo de ataque de 1,0 s, conforme o baseline aprovado dos leves. A segunda usa os valores do recurso de nível 2 existente, 3 HP, 50 px/s e 1,2 s. ATK 1 e alcance de ataque de 32 px valem para ambas. A horda de nível 2 entra aos 20 pontos ponderados e o boss entra aos 50, com o runtime próprio. Baixas de comuns e boss usam a mesma sequência de IDs e o mesmo registro de cristais. [Cristais](CRYSTAL_COLLECTION.md)
+
+| Maestria sinalizada na E09 | ID | Custo | Efeito anterior à E10 |
+| --- | --- | ---: | --- |
+| Lingering Magic | `hero.mage.lingering_magic` | 18 | Duração da lentidão de Arcane Bolt |
+| Reinforced Shield | `hero.guardian.reinforced_shield` | 40 | Empurrão de Shield Bash |
+| Advanced Corrosion | `hero.alchemist.advanced_corrosion` | 85 | Vulnerabilidade de Corrosive Flask |
+
+IDs, custos e aquisições foram preservados. O bônus de dano por pulso de **Ancient Roots** e **Concentrated Acid** continua aplicável às áreas da E07. [Migração das maestrias](#enemy-system-20--e10)
+
+A checagem headless passou pela importação, pelo `GODOT_SMOKE_OK` e pelo fluxo Santuário → Batalhar. Verificou as duas cadências, spawn fora da câmera, nível no spawn, boss com ID próprio, vitória, precedência da derrota, reconciliação e crédito único de cristais e Survival isolado. O responsável aprovou a E09 após o playtest.
+
+## Enemy System 2.0 · E08.1
+
+Locomoção BLOCKED opcional quando a colisão mútua está ligada. Três tentativas seguidas contra outros comuns com menos de 15% do deslocamento solicitado suspendem o movimento por cerca de 200 ms, com tentativas escalonadas. Alvo, alcance, ataques e dano continuam ativos. Os cenários E05 e E06 exibem bloqueados e tentativas por segundo de simulação. [Hero Lab](HERO_LAB.md#combate-com-inimigos-comuns) · [Enemy System 2.0](https://github.com/patrck-dev/codex-game-studio/blob/main/ashen-souls/enemy-system-2.md)
+
+Importação, `GODOT_SMOKE_OK` e checagem headless passaram. A verificação cobriu A/B, entrada em BLOCKED, dano e pausa durante a espera, renovação da espera, retomada após morte do bloqueador, mudança de direção, troca de alvo e ataque em alcance. O responsável aprovou a configuração com 60 FPS durante quase todo o teste manual.
+
+## Enemy System 2.0 · E08
+
+Colisão mútua convencional opcional nos inimigos leves dos cenários E05 e E06. A máscara alterna nos vivos e nos novos spawns. O círculo compartilhado mantém 7 px. Com colisão ativa, spawn e respawn consultam o espaço físico e pulam pontos ocupados.
+
+A checagem headless confirmou a alternância A/B, bloqueio por comuns, heróis e torre, retomada após uma morte, perseguição, ataques, respawn e cristais. O responsável confirmou o funcionamento das colisões e observou queda de FPS no cerco à torre, motivando a E08.1. [Hero Lab](HERO_LAB.md#combate-com-inimigos-comuns) · [Enemy System 2.0](https://github.com/patrck-dev/codex-game-studio/blob/main/ashen-souls/enemy-system-2.md)
+
+## Enemy System 2.0 · E07
+
+Corrosive Flask e Nature’s Grasp usam uma lista de áreas persistentes com ATK capturado no cast e seleção de até oito alvos no impacto e em cada pulso. A poça dura 5 s, os espinhos duram 2 s e ambos pulsam a cada 1 s. O [Hero Lab](HERO_LAB.md#combate-com-inimigos-comuns) mostra áreas ativas no cenário E06.
+
+Importação, `GODOT_SMOKE_OK` e validação headless passaram. A checagem verificou impactos, 5 e 2 pulsos, limite e desempate, entrada e saída, sobreposição, passo longo, morte do alvo e do conjurador, pausa, respawn, expiração, reset e isolamento do save. O responsável aprovou as etapas E01 a E07 após os testes manuais. [Áreas persistentes](https://github.com/patrck-dev/codex-game-studio/blob/main/ashen-souls/damage-area-system.md) · [Hero Skills 1.2](https://codex-game-studio.vercel.app/ashen-souls/hero-skills.html)
+
+## Enemy System 2.0 · E06
+
+A [arena do Hero Lab](HERO_LAB.md#combate-com-inimigos-comuns) usa o runtime compartilhado da arena com inimigos leves. O contrato `CombatTarget` liga seleção, básicos, habilidades e projéteis à API de hit da E02. Os alvos aliados usam a vida e a geometria da torre, dos heróis e das invocações reais. O registro da E05 fornece morte, fade, cristais temporários e respawn.
+
+As rotinas legadas de status e áreas continuam disponíveis para o sistema antigo. A E06 integrou Arcane Bolt e Shield Bash com as regras de dano direto 1.2 e o impacto inicial de Nature’s Grasp e Corrosive Flask. O responsável aprovou a E06 após o teste manual. [Enemy System 2.0](https://github.com/patrck-dev/codex-game-studio/blob/main/ashen-souls/enemy-system-2.md) · [Hero Skills 1.2](https://codex-game-studio.vercel.app/ashen-souls/hero-skills.html) · [Basic Attacks](https://codex-game-studio.vercel.app/ashen-souls/hero-basic-attacks.html)
+
+A validação headless passou na importação, no `GODOT_SMOKE_OK` e na checagem da E06. A checagem cobriu seleção, reposicionamento, básicos melee e em área, projéteis, torre, suporte, invocação, morte, cristais, pausa, respawn e reinício. O cenário E05 continuou acessível e o save permaneceu intacto. Visual e FPS aguardam playtest.
+
+## Enemy System 2.0 · E05
+
+O golpe fatal retira o inimigo da simulação e inicia o frame Dead e o Ashen Fade de 0,30 s. O drop usa o nível do spawn e o coletor de cristais existente. O [Hero Lab](HERO_LAB.md#e05--inimigos-leves) oferece pulsos em área, respawn, opções de fade e drop, e taxas agregadas. Os cristais do cenário são temporários.
+
+Importação, `GODOT_SMOKE_OK` e checagem headless da E05 passaram. A checagem cobriu morte em ataque, frame Dead, fade em 18 passos, drop único por nível, coleta na porta após 1 s, pausa, pulsos, reposição de 100 inimigos, limpeza e isolamento do save. O responsável aprovou E01–E05 com 60 FPS nos cenários manuais avaliados. [Especificação](https://github.com/patrck-dev/codex-game-studio/blob/main/ashen-souls/enemy-system-2.md) · [Cristais](https://github.com/patrck-dev/codex-game-studio/blob/main/ashen-souls/crystal-system.html)
+
+## Enemy System 2.0 · E04
+
+Ataque único de 1 HP no início da ação, com alcance pela geometria da E03, cooldown de 1,0 s e pose Attack de 0,15 s. O [Hero Lab](HERO_LAB.md#e05--inimigos-leves) oferece HP inicial, invulnerabilidade e taxa agregada de hits.
+
+Importação, `GODOT_SMOKE_OK` e checagem headless da E04 passaram. A checagem abriu o cenário com 100 inimigos e verificou em um atacante dano único, cooldown na troca de alvo, alcance, prioridade de Attack sobre Hit, pausa, morte e limpeza. O responsável aprovou a E04 com 1.000 inimigos a 60 FPS e relatou quedas pontuais sob sobreposição extrema. [Especificação](https://github.com/patrck-dev/codex-game-studio/blob/main/ashen-souls/enemy-system-2.md) · [Animações](https://github.com/patrck-dev/codex-game-studio/blob/main/ashen-souls/enemy-animations.md)
+
+## Enemy System 2.0 · E03
+
+Perseguição com torre como objetivo padrão e registro compartilhado de aliados. Busca escalonada a 5 Hz, retenção dentro dos 120 px de detecção e parada a 32 px do contorno. O [Hero Lab](HERO_LAB.md#e05--inimigos-leves) permite criar, mover e remover alvos de diagnóstico e mantém os controles de dano.
+
+Importação, `GODOT_SMOKE_OK` e checagem headless da E03 passaram. A checagem abriu o cenário com 100 inimigos e verificou seleção mais próxima, escalonamento, retenção e troca de alvo, contorno da torre, parada, Hit em repouso, pausa, passo único e limpeza. O responsável aprovou a E03 e confirmou 60 FPS durante a perseguição. [Especificação](https://github.com/patrck-dev/codex-game-studio/blob/main/ashen-souls/enemy-system-2.md)
+
+## Enemy System 2.0 · E02
+
+Perfil compartilhado derivado do Skeleton de nível 1. HP 2, ATK 1, MOVE SPD 40 px/s, intervalo 1,0 s, alcance de ataque 32 px e alcance de detecção 120 px. O [Hero Lab](HERO_LAB.md#e05--inimigos-leves) permite aplicar dano diagnóstico à referência ou a todo o grupo. O Hit dura 0,10 s de simulação e o dano fatal remove a entidade.
+
+A validação headless passou na importação, no `GODOT_SMOKE_OK` e na checagem da E02 com 100 inimigos. A checagem cobriu hits consecutivos, duração com pausa e passo único, golpe fatal durante uma notificação de física, dano em grupo e limpeza ao reiniciar. O responsável aprovou a E02 e confirmou 60 FPS no teste manual de hits simultâneos. [Especificação](https://github.com/patrck-dev/codex-game-studio/blob/main/ashen-souls/enemy-system-2.md) · [Animações](https://github.com/patrck-dev/codex-game-studio/blob/main/ashen-souls/enemy-animations.md)
+
+## Enemy System 2.0 · E01
+
+Fundação dos comuns implementada no [Hero Lab](HERO_LAB.md#e05--inimigos-leves). O runtime usa corpo físico, círculo compartilhado e um Sprite2D com caminhada Original. Os 30 spritesheets na raiz de `assets/runtime/enemies/` atendem à grade de 160 × 160 px. Os três PNGs em subpastas são texturas legadas de quadro único.
+
+A validação headless passou pela importação, inicialização com `GODOT_SMOKE_OK` e abertura da E01 com 100 inimigos. A checagem cobriu as 30 texturas, movimento, orientação, pausa, passo único, remoção e retorno à arena do Lab. O responsável confirmou 1.000 inimigos a 60 FPS no teste manual da E01. [Especificação](https://github.com/patrck-dev/codex-game-studio/blob/main/ashen-souls/enemy-system-2.md)
+
+## Horde Simulation & Performance 1.0 · P01
+
+Contador de FPS integrado e experimentos reproduzíveis no Hero Lab. Baseline e auditoria em [Horde Performance P01](HORDE_PERFORMANCE_P01.md). O responsável encerrou o diagnóstico prolongado e autorizou a [P02](HORDE_PERFORMANCE_P02.md).
+
+## Horde Simulation & Performance 1.0 · P03
+
+Experimento de movimento bloqueado no Hero Lab. Comparação rápida e aceite manual em [Horde Performance P03](HORDE_PERFORMANCE_P03.md).
+
+## Filtragem Linear global · 11/12/2026
+
+O filtro aprovado é Linear para mundo e interface. A alternância experimental saiu de Settings, e a antiga preferência de filtro perdeu efeito. Os atlas de heróis e de ícones de maestria preservam os recortes. [Resultados](TEXTURE_FILTERING.md)
+
+## Experimento de assets 2× encerrado · 11/12/2026
+
+O jogo voltou aos recursos 1× na partida e no Hero Lab. A comparação em Full HD e QHD mostrou pixels visíveis equivalentes e cerca de 33 MiB a mais em texturas com 2×. A limpeza manual dos arquivos está pendente. [Resultados](ASSET_SCALE_PROFILES.md)
+
+## Settings · Display · 11/12/2026
+
+O Santuário abre Settings pelo menu Opções. A pausa oferece acesso direto. Display aplica modos e tamanhos via Godot, reverte após 15 segundos sem confirmação e persiste apenas a configuração confirmada. O teste gráfico deve rodar em janela independente, pois o painel Game do editor controla o tamanho quando o jogo está incorporado.
+
+A automação gráfica confirmou os três modos em um monitor de 1920 × 1080, alternou entre 1280 × 720 e 1600 × 900 em janela, reverteu com o jogo pausado e recuperou os padrões após testar preferências corruptas e incompatíveis. A matriz gráfica verificou 14 tamanhos de cliente, HUD, seleção, reposicionamento, spawn, ausência de bordas pretas e Hero Lab. O B04 reproduziu derrota na seed 704 e vitórias nas seeds 21 e 88.
+
+Na amostra gráfica de 120 frames a 1280 × 720 na Radeon RX 580, a run teve média de 43,04 ms e P95 de 57,03 ms com 197 a 200 inimigos. O Hero Lab teve média de 53,49 ms e P95 de 62,29 ms com 200 inimigos. A amostra ficou acima do orçamento de 16,67 ms por frame da meta de 60 FPS. Reprodução com `godot --path . --script res://tests/display_settings.gd -- --measure-load` a partir de um perfil de teste sem preferências de vídeo.
+
+Próxima tarefa de validação: mover a janela entre dois monitores físicos de resoluções e escalas diferentes e repetir Apply, Revert e maximização, incluindo um monitor ultrawide. [Especificação de Display & Rendering](https://github.com/patrck-dev/codex-game-studio/blob/main/ashen-souls/display-rendering.md)
+
+## Resolução da arena e do Hero Lab · 11/12/2026
+
+A arena mantém o enquadramento de 1280 × 720 em 16:9, com expansão por aspecto, janela inicial de 1920 × 1080 e movimento subpixel. A matriz gráfica passou nas sete resoluções requeridas, incluindo HUD, arraste, seleção no Lab, Survival, maximização e fullscreen. Os novos spawns de horda nascem fora da câmera e a aproximação em ultrawide mantém a velocidade nominal. A próxima conferência é observar a aproximação lateral e a HUD em um monitor físico ultrawide. [Auditoria, decisões e medições](ADAPTIVE_VIEWPORT.md)
+
+## Enemy Movement Animation System 1.0 · 11/12/2026
+
+Caminhada procedural compartilhada por Goblin, Skeleton e Zombie na arena e no Hero Lab. A validação inclui o ciclo gráfico B04, inspeção em três resoluções e comparação com 100, 300 e 500 inimigos. [Parâmetros, resultados e reprodução](ENEMY_ANIMATIONS.md)
+
 ## Hero Animation System 1.1 · 10/12/2026
 
 Animações para as 14 classes, Hit e proteção no mesmo combate da run e do Lab. Quadros de atlas substituem os retratos legados. A suíte de 19 etapas, a comparação de 0% e 25% no Lab e o playtest gráfico B04 passaram. [Parâmetros, carga e resultados](HERO_ANIMATIONS.md)

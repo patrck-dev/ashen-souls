@@ -1,5 +1,36 @@
 # Decisões
 
+## 11/12/2026 — Enemy System 2.0 definitivo
+
+- **Batalhar** e **Survival** usam a mesma simulação de comuns com colisão física e E08.1. O Hero Lab preserva a comparação de colisão e congestionamento nos cenários de stress e combate. [Instruções](HERO_LAB.md#performance)
+- Os experimentos P02 e P03.x pertencem ao histórico. As regras e a apresentação do chefe permanecem na cena dedicada.
+
+## 11/12/2026 — Desempenho da horda
+
+- **F3** alterna o FPS e **F4** alterna a inspeção da IA na arena. O Hero Lab exporta medidas de contagem fixa e combate em um arquivo local. [Baseline P01](HORDE_PERFORMANCE_P01.md)
+- O experimento P02 fica disponível na aba **Performance**. A colisão entre comuns permanece ativa nas partidas. A sobreposição e o aumento do número de atacantes condicionam a adoção da máscara experimental. [Comparação P02](HORDE_PERFORMANCE_P02.md)
+
+## 11/12/2026 — Filtragem Linear global
+
+- Linear é o padrão definitivo de todas as texturas 2D. Settings mantém os controles de janela e resolução. A chave de filtragem legada é ignorada e sai do arquivo ao confirmar uma configuração de vídeo.
+- Os atlas dos heróis e dos ícones de maestria limitam a amostragem ao recorte. Os assets continuam em 1×, com as escalas, a câmera e o stretch vigentes. [Validação gráfica e desempenho](TEXTURE_FILTERING.md)
+
+## 11/12/2026 — Encerramento do experimento de assets 2×
+
+- A partida e o Hero Lab usam os assets originais em 1×. O seletor, a resolução de variantes e a compensação experimental foram retirados. Os arquivos permanecem no disco para remoção manual pelo responsável. [Resultados do experimento](ASSET_SCALE_PROFILES.md)
+
+## 11/12/2026 — Settings · Display
+
+- Settings abre pelo menu Opções do Santuário e pelo menu de pausa. Restore Defaults prepara Borderless Fullscreen na resolução do monitor atual. Apply inicia uma prévia de 15 segundos e somente Keep Changes grava a preferência em `user://ashen-souls-settings.cfg`. F11 permanece um atalho temporário fora de Settings.
+- Windowed filtra os tamanhos pela área útil e pelas decorações da janela. Os modos de tela cheia usam a resolução do monitor. Fullscreen solicita o modo exclusivo da Godot, cuja API mantém o modo de vídeo vigente no desktop.
+
+## 11/12/2026 — Resolução lógica da arena e do Hero Lab
+
+- A raiz usa 1280 × 720, janela inicial de 1920 × 1080 e stretch `canvas_items / expand / 1.0 / fractional`. A câmera mantém zoom de 1× e centro na base da torre. O filtro nearest é aplicado no canvas com snapping de transformações desativado.
+- O enquadramento 16:9 é fixo. Outros formatos expandem o terreno no eixo necessário. A HUD usa `CanvasLayer` com controles ancorados. O Godot converte a entrada para o viewport lógico e a arena aplica a inversa do canvas para chegar ao mundo.
+- O spawn automático prolonga a rota de referência para fora da câmera no instante da geração. O ponto de entrada, a velocidade, o tempo de espera e a área de combate continuam sendo os de referência. Ultrawide pode aumentar a duração da aproximação. O resize conserva as rotas já iniciadas. As formações manuais e os alvos de demonstração do Hero Lab mantêm seus pontos de teste.
+- **F11** usa fullscreen exclusivo em janela independente e restaura o modo anterior ao sair. [Auditoria e matriz de validação](ADAPTIVE_VIEWPORT.md)
+
 ## Escala inteira da pixel art
 
 - Usar câmera fixa em 1×, com renderização na resolução física da janela. Em tamanhos ímpares, compensar meio pixel para alinhar a origem da câmera.

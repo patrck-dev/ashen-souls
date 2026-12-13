@@ -4,6 +4,8 @@ const CARD: PackedScene = preload("res://scenes/pack_card.tscn")
 const OVERLAY := preload("res://scenes/ui/run_overlay.tscn")
 const PIXEL_CURSOR := preload("res://scripts/ui/pixel_cursor.gd")
 const SHOP_VIEW := preload("res://scripts/ui/iron_shop.gd")
+const PAUSE_VIEW := preload("res://scripts/ui/run_pause.gd")
+const SETTINGS_VIEW := preload("res://scripts/ui/settings_screen.gd")
 
 @export var anticipation: float = 0.10
 @export var opening: float = 0.25
@@ -12,6 +14,8 @@ const SHOP_VIEW := preload("res://scripts/ui/iron_shop.gd")
 
 @onready var session: GameSession = $"../.."
 @onready var menu: SHOP_VIEW = $"../Menu"
+@onready var pause_menu: PAUSE_VIEW = $"../Pause"
+@onready var settings: SETTINGS_VIEW = $"../Settings"
 
 var overlay: Control
 var packs: HFlowContainer
@@ -32,12 +36,35 @@ func _ready() -> void:
 	fight = overlay.get_node("%Fight")
 	menu.bind_session(session)
 	menu.begin.pressed.connect(session.start_preparation)
+	menu.settings_requested.connect(_open_menu_settings)
+	pause_menu.settings_requested.connect(_open_pause_settings)
+	settings.closed.connect(_return_from_settings)
 	fight.pressed.connect(_fight)
 	overlay.get_node("%OpenAll").pressed.connect(_open_all)
 	overlay.get_node("%Return").pressed.connect(_return)
 	overlay.get_node("%Back").pressed.connect(session.return_to_menu)
 	session.changed.connect(_render)
+	var manager: AshenSettings = $"/root/SettingsManager"
+	manager.locale_changed.connect(_render)
 	_render()
+
+
+func _open_menu_settings() -> void:
+	menu.hide()
+	settings.open(false)
+
+
+func _open_pause_settings() -> void:
+	pause_menu.set_settings_open(true)
+	settings.open(true)
+
+
+func _return_from_settings() -> void:
+	if session.phase == GameSession.Phase.MENU:
+		menu.show()
+		menu.focus_options()
+	elif pause_menu.visible:
+		pause_menu.set_settings_open(false)
 
 
 func _fit_recruitment() -> void:
@@ -114,7 +141,7 @@ func _render() -> void:
 	var entering := phase != _last_phase
 	visible = phase == GameSession.Phase.PREPARATION or phase == GameSession.Phase.RESULTS
 	overlay.visible = visible
-	menu.visible = phase == GameSession.Phase.MENU
+	menu.visible = phase == GameSession.Phase.MENU and not settings.visible
 	overlay.get_node("Recruitment").visible = phase == GameSession.Phase.PREPARATION
 	overlay.get_node("Results").visible = phase == GameSession.Phase.RESULTS
 	match phase:
@@ -143,7 +170,7 @@ func _render_preparation() -> void:
 	var notice: Label = overlay.get_node("%Notice")
 	notice.text = session.save_notice
 	notice.visible = not notice.text.is_empty()
-	overlay.get_node("%Count").text = "%d/%d abertos" % [shown, count]
+	overlay.get_node("%Count").text = tr("UI_PACKS_OPENED").format({"opened": shown, "total": count})
 	overlay.get_node("%OpenAll").disabled = busy or shown == count
 	overlay.get_node("%Return").disabled = busy
 	fight.disabled = busy or shown != count
@@ -163,26 +190,36 @@ func _render_preparation() -> void:
 		var setup := session.revealed_pack(index)
 		if session.opening_index == index and not _hero_visible:
 			setup = null
-		card.show_pack(reservations[index], setup, session.starting_hp_for(setup), session.starting_attack_for(setup))
+		var preview := session.mastery.effective_hero(setup) if setup != null else null
+		card.show_pack(reservations[index], setup, int(preview.max_hp) if preview else 0,
+			roundi(preview.attack_damage) if preview else 0)
 		if session.opening_index == index and not _hero_visible:
-			card.rank.text = "Abrindo…"
+			card.rank.text = "UI_PACK_OPENING"
 		card.disabled = card.disabled or busy
 
 
 func _render_result(snapshot: RunResult) -> void:
 	var victory := snapshot.outcome == RunProgress.Outcome.VICTORY
 	var headline: Label = overlay.get_node("%Headline")
-	headline.text = "Vitória" if victory else "Derrota"
+	headline.text = "RESULT_VICTORY" if victory else "RESULT_DEFEAT"
 	headline.modulate = Color("#ead0a0") if victory else Color("#e99587")
-	overlay.get_node("%Summary").text = "Nível %d  ·  +%d PM%s" % [
-		snapshot.level, snapshot.mastery_awarded, "  ·  Novo recorde" if snapshot.new_record else ""]
+	overlay.get_node("%Summary").text = tr("RESULT_SUMMARY").format({
+		"level": snapshot.level, "points": snapshot.mastery_awarded,
+		"record": tr("RESULT_NEW_RECORD") if snapshot.new_record else "",
+	})
+	if session.has_pending_terminal_save():
+		overlay.get_node("%Summary").text = session.save_notice
 	var names := PackedStringArray()
 	for key in snapshot.discoveries:
 		var pair := key.split("/")
-		names.append("%s (%s)" % [pair[0].capitalize(), HeroLoadout.RARITY_NAMES[int(pair[1])]])
-	overlay.get_node("%Discoveries").text = "Descobertas · %s" % ", ".join(names) if not names.is_empty() else "Coleção · nenhuma variante nova"
+		names.append("%s (%s)" % [tr(HeroConfig.name_key(pair[0])), HeroLoadout.RARITY_NAMES[int(pair[1])]])
+	overlay.get_node("%Discoveries").text = tr("RESULT_DISCOVERIES").format({"heroes": ", ".join(names)}) \
+		if not names.is_empty() else tr("RESULT_NO_DISCOVERIES")
 	var seconds := int(snapshot.elapsed_seconds)
-	overlay.get_node("%Stats").text = "%02d:%02d  ·  %d inimigos  ·  %d cristais\n%d sobreviventes  ·  %d baixas  ·  %d HP da torre\nChefe %s  ·  Saldo de maestria %d PM" % [
-		floori(seconds / 60.0), seconds % 60, snapshot.enemy_kills, snapshot.crystals,
-		snapshot.hero_survivors, snapshot.hero_deaths, snapshot.tower_hp,
-		"derrotado" if snapshot.boss_defeated else "invicto", session.mastery_crystals]
+	overlay.get_node("%Stats").text = tr("RESULT_STATS").format({
+		"time": "%02d:%02d" % [floori(seconds / 60.0), seconds % 60],
+		"enemies": snapshot.enemy_kills, "crystals": snapshot.crystals,
+		"survivors": snapshot.hero_survivors, "losses": snapshot.hero_deaths, "tower_hp": snapshot.tower_hp,
+		"boss": tr("RESULT_BOSS_DEFEATED") if snapshot.boss_defeated else tr("RESULT_BOSS_UNDEFEATED"),
+		"balance": session.mastery_crystals,
+	})

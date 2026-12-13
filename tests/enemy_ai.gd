@@ -1,148 +1,187 @@
 extends SceneTree
 
-const ARENA := preload("res://scenes/arena.tscn")
+const SESSION := preload("res://scenes/session.tscn")
+const COMMON := preload("res://data/packs/common.tres")
+const Enemy := preload("res://scripts/combat/lightweight_enemy.gd")
+const CATALOG: EnemySpeciesCatalog = preload("res://data/enemies/species_catalog.tres")
 const STEP := 1.0 / 60.0
+const ARCANE := &"hero.mage.lingering_magic"
 
 
 func _initialize() -> void:
-	call_deferred("_test")
+	_run.call_deferred()
 
 
-func _test() -> void:
-	var arena: AshenArena = ARENA.instantiate()
-	root.add_child(arena)
-	var combat := arena.combat
-	combat.set_physics_process(false)
-	var tower := arena.tower
-	var footprint := tower.get_footprint()
-	var config: EnemyConfig = combat.enemy_configs[0]
-	var enemy := combat._spawn_enemy(config, combat.level_two_stats)
-	if enemy == null or enemy.detection_radius != config.detection_radius:
-		_fail("A horda 2 deve preservar o raio do tipo de inimigo.")
-		return
-	var heroes: Array[CombatHero] = []
-	for hero: CombatHero in combat.heroes_layer.get_children():
-		heroes.append(hero)
-	var first := heroes[0]
-	var second := heroes[1]
-	var third := heroes[2]
+func _run() -> void:
+	_check_catalog()
+	var game: GameSession = SESSION.instantiate()
+	game.save_path = ""
+	root.add_child(game)
+	var ids: Array[StringName] = [&"capacity_1", &"heroes_atk", &"hero.mage.arcane_knowledge",
+		&"hero.mage.mana_flow", ARCANE, &"hero.mage.arcane_empowerment"]
+	var snapshot := game._snapshot()
+	var saved_mastery := MasteryProgress.new(game.mastery.catalog)
+	assert(saved_mastery.restore_acquired(ids))
+	var saved_shop := ShopStock.new()
+	saved_shop.apply_mastery(saved_mastery)
+	snapshot.acquired = ids
+	snapshot.mastery = 17
+	snapshot.coins = saved_shop.coins
+	game.save_path = "user://e11-fixture-%d.json" % OS.get_process_id()
+	assert(ProgressSave.store(game.save_path, snapshot) == OK)
+	game._load_progress()
+	assert(game.mastery.owns(ARCANE) and game.mastery_crystals == 17 and not game.buy_upgrade(ARCANE))
+	var previous_save := FileAccess.get_file_as_string(game.save_path)
+	game.open_hero_lab()
+	var lab := game.hero_lab
+	var first_combat := lab.combat
+	assert(lab.session_context() == ArenaCombat.Context.HERO_LAB and not first_combat.allows_profile_progress())
+	lab.set_paused(true)
+	lab._lightweight_collisions.button_pressed = true
+	lab._lightweight_congestion.button_pressed = true
+	lab._start_enemy_foundation(100)
+	lab.set_paused(true)
+	var stress = lab._foundation
+	assert(first_combat.session_context() == ArenaCombat.Context.INACTIVE)
+	assert(lab.session_context() == ArenaCombat.Context.DIAGNOSTIC)
+	assert(stress.count() > 0 and stress.enemy_group().congestion_aware)
+	var victim: Enemy = stress.enemy_group().live_targets()[0]
+	assert(victim.species == CATALOG.lightweight_pool[0])
+	var drops: int = stress.active_crystals()
+	assert(victim.take_damage(999) > 0.0 and victim.take_damage(999) == 0.0)
+	assert(not victim.is_targetable() and victim.collision_layer == 0)
+	assert(stress.active_crystals() == drops + 1 and stress.active_fades() == 1)
+	assert(victim.visual_sprite().frame == Enemy.Frame.DEAD)
+	stress.automatic_respawn = true
+	stress.advance(0.31)
+	assert(stress.active_fades() == 0 and stress.count() == 100)
+	lab.reset()
+	lab._start_minimal_benchmark(100, 0)
+	assert(lab.session_context() == ArenaCombat.Context.DIAGNOSTIC)
+	lab.reset()
+	assert(lab.session_context() == ArenaCombat.Context.HERO_LAB)
+	lab._start_lightweight_combat(100)
+	lab.set_paused(true)
+	assert(lab.combat.lightweight_enemies.count() > 0)
+	var combat := lab.combat
+	assert(combat.session_context() == ArenaCombat.Context.DIAGNOSTIC and not combat.allows_profile_progress())
+	combat.clear_enemies()
+	combat.hero_ai = false
+	combat.enemy_ai = false
+	var group := combat.lightweight_enemies
+	group.common_collisions = false
+	var p := lab.arena.tower.global_position + Vector2(190, 100)
+	var enemy: Enemy = group.spawn_diagnostic(p, null, combat._next_spawn_id)
+	var blocker: Enemy = group.spawn_diagnostic(p + Vector2(14.0, 0), null, combat._next_spawn_id)
+	assert(combat.enemy_targets().size() == 2)
+	group.common_collisions = true
+	await physics_frame
+	assert(enemy.get_collision_mask_value(2) and group.congestion_aware)
+	for tick in 3:
+		enemy.advance(Vector2.RIGHT, STEP, 40.0, tick * STEP)
+	assert(enemy.locomotion == Enemy.Locomotion.BLOCKED)
+	assert(not enemy.advance(Vector2.RIGHT, STEP, 40.0, 0.10))
+	blocker.take_damage(999)
+	assert(combat.progress.species_kill_snapshot().is_empty())
+	assert(enemy.advance(Vector2.RIGHT, STEP, 40.0, 0.30))
+	assert(enemy.locomotion == Enemy.Locomotion.MOVING and enemy.global_position.x > p.x)
+	assert(absf(enemy.visual_sprite().rotation) <= deg_to_rad(3.0))
+	combat.clear_enemies()
+	assert(combat.enemy_targets().is_empty())
+	var druid_setup := HeroLoadout.new()
+	druid_setup.hero_class = game.pack_pool.find_class(&"druid")
+	var druid := combat.add_hero(druid_setup, p)
+	var boss := combat.add_boss(p + Vector2(60, 0))
+	assert(boss.species == CATALOG.provisional_boss)
+	assert(boss.get_collision_layer_value(4) and not boss.get_collision_layer_value(2))
+	assert(combat.skills.cast(druid, combat, true))
+	combat.advance(druid.skill_apply_remaining)
+	assert(boss.statuses.has(&"grasp") and combat.skills.persistent_areas.active.size() == 1)
+	var after_impact := boss.health.current
+	combat.advance(1.0)
+	assert(is_equal_approx(after_impact - boss.health.current, druid.effective_attack()))
+	var cleric_setup := HeroLoadout.new()
+	cleric_setup.hero_class = game.pack_pool.find_class(&"cleric")
+	var cleric := combat.add_hero(cleric_setup, p + Vector2(0, 24))
+	druid.health.current *= 0.5
+	var wounded := druid.health.current
+	assert(combat.skills.cast(cleric, combat, true))
+	combat.advance(cleric.skill_apply_remaining)
+	assert(druid.health.current > wounded and druid.statuses.has(&"blessing"))
+	var necro_setup := HeroLoadout.new()
+	necro_setup.hero_class = game.pack_pool.find_class(&"necromancer")
+	var necro := combat.add_hero(necro_setup, p + Vector2(-40, 0))
+	assert(combat.skills.cast(necro, combat, true))
+	var summon: CombatHero = combat._heroes.back()
+	assert(summon.summoner_id == necro.spawn_id and combat._lightweight_allies.has(summon))
+	lab._survival()
+	lab.set_paused(true)
+	assert(lab.combat.lab_survival and lab.combat.lightweight_enemies.common_collisions)
+	assert(lab.session_context() == ArenaCombat.Context.HERO_LAB and not lab.combat.allows_profile_progress())
+	var time := lab.combat.elapsed_seconds
+	lab._advance_lab_step()
+	assert(is_equal_approx(lab.combat.elapsed_seconds - time, STEP))
+	lab.combat.advance(lab.combat.spawn_interval)
+	assert(lab.combat.lightweight_enemies.count() == 1)
+	var survivor_enemy := lab.combat.lightweight_enemies.live_targets()[0]
+	survivor_enemy.approaching = false
+	survivor_enemy.take_damage(999)
+	assert(lab.combat.progress.enemy_kills == 1 and lab.combat.progress.species_kill_snapshot().is_empty())
+	game._close_hero_lab()
+	assert(lab.session_context() == ArenaCombat.Context.INACTIVE)
+	assert(FileAccess.get_file_as_string(game.save_path) == previous_save)
 
-	var spawn_rect := enemy.get_sprite_rect()
-	spawn_rect.position += enemy.global_position
-	first.global_position = enemy.global_position + Vector2(24, 0)
-	enemy.advance(STEP, tower, footprint, heroes)
-	if arena.get_visible_world_rect().intersects(spawn_rect) or enemy.is_targetable() \
-		or enemy.get_target(tower) != tower or first.health.current != first.health.maximum:
-		_fail("A aproximação fora da câmera deve preservar o spawn e adiar o combate.")
-		return
-	enemy.advance(enemy.approach_duration - enemy.approach_elapsed, tower, footprint)
-
-	var start := tower.global_position + Vector2(0, 135)
-	enemy.global_position = start
-	first.global_position = start + Vector2(-90, 0)
-	second.global_position = start + Vector2(90, 0)
-	third.global_position = start + Vector2(0, -enemy.detection_radius - 1.0)
-	enemy.advance(0.0, tower, footprint, [second, first, third])
-	if enemy.state != CombatEnemy.State.CHASE_HERO or enemy.get_target(tower) != first \
-		or first.health.current != first.health.maximum:
-		_fail("Detectar além do alcance de ataque e resolver empate pelo menor ID.")
-		return
-
-	first.global_position = start + Vector2(-enemy.detection_radius - 30.0, 0)
-	second.global_position = start + Vector2(20, 0)
-	enemy.advance(0.2, tower, footprint, heroes)
-	if enemy.get_target(tower) != first or enemy.global_position.x >= start.x \
-		or second.health.current != second.health.maximum:
-		_fail("Perseguir o alvo adquirido além do raio, mesmo com outro herói ao alcance.")
-		return
-
-	var overlay: Node2D = arena.get_node("EnemyAIOverlay")
-	if overlay.visible:
-		_fail("A visualização de IA deve iniciar oculta.")
-		return
-	_press_f3()
-	if not overlay.visible or not await _capture(root):
-		_fail("F3 deve mostrar o raio e o alvo na arena.")
-		return
-	_press_f3()
-	if overlay.visible:
-		_fail("F3 deve ocultar novamente a visualização de IA.")
-		return
-
-	var chase_position := enemy.global_position
-	enemy.global_position = footprint.get_center() - Vector2(75, 0)
-	first.global_position = footprint.get_center() + Vector2(75, 0)
-	for frame in 360:
-		await physics_frame
-		enemy.advance(STEP, tower, footprint, heroes)
-		if enemy.state == CombatEnemy.State.ATTACK_HERO:
+	var packs: Array[PackDefinition] = [COMMON]
+	var seed_value := -1
+	for candidate in 100:
+		if game.pack_pool.draw_for_packs(candidate, packs)[0].hero_class.id == &"mage":
+			seed_value = candidate
 			break
-	if enemy.state != CombatEnemy.State.ATTACK_HERO or enemy.get_target(tower) != first:
-		_fail("O inimigo deve contornar a torre para alcançar o herói em foco.")
-		return
-	enemy.global_position = chase_position
-	first.health.take_damage(first.health.current)
-	enemy.advance(combat.level_two_stats.attack_interval, tower, footprint, heroes)
-	if enemy.state != CombatEnemy.State.ATTACK_HERO or enemy.get_target(tower) != second \
-		or second.health.current != second.health.maximum - combat.level_two_stats.attack_damage:
-		_fail("Reavaliar após a morte e atacar o novo alvo mais próximo.")
-		return
-	var health_after_hit := second.health.current
-	enemy.advance(combat.level_two_stats.attack_interval - STEP, tower, footprint, [second, third])
-	if second.health.current != health_after_hit:
-		_fail("Respeitar o cooldown do ataque ao herói.")
-		return
-	second.global_position = enemy.global_position + Vector2(85, 0)
-	enemy.advance(STEP, tower, footprint, [second, third])
-	if enemy.state != CombatEnemy.State.CHASE_HERO or enemy.get_target(tower) != second:
-		_fail("Voltar a perseguir o mesmo herói quando ele sair do alcance de ataque.")
-		return
-
-	second.queue_free()
-	third.global_position = enemy.global_position + Vector2(0, enemy.detection_radius + 1.0)
-	var tower_distance := enemy.global_position.distance_to(tower.global_position)
-	enemy.advance(STEP, tower, footprint, [second, third])
-	combat._heroes.erase(second)
-	if enemy.state != CombatEnemy.State.ADVANCE_TO_TOWER or enemy.get_target(tower) != tower \
-		or enemy.global_position.distance_to(tower.global_position) >= tower_distance:
-		_fail("Após invalidar o alvo, ignorar heróis fora do raio e retomar a marcha.")
-		return
-
-	third.global_position = enemy.global_position + Vector2(enemy.detection_radius, 0)
-	enemy.advance(0.0, tower, footprint, [third])
-	if enemy.get_target(tower) != third:
-		_fail("O limite do raio de detecção deve estar incluído.")
-		return
-
-	# A torre deve continuar recebendo ataques quando é o alvo e está ao alcance.
-	third.health.take_damage(third.health.current)
-	enemy.global_position = Vector2(footprint.get_center().x, footprint.end.y + 22.0)
-	var tower_hp := tower.health.current
-	enemy.advance(0.0, tower, footprint)
-	if enemy.state != CombatEnemy.State.ATTACK_TOWER \
-		or tower.health.current != tower_hp - combat.level_two_stats.attack_damage:
-		_fail("Preservar o ataque à torre com os atributos da horda.")
-		return
+	assert(seed_value >= 0 and game.buy_offer(0) and game.start_preparation(seed_value))
+	assert(game.arena.combat.session_context() == ArenaCombat.Context.INACTIVE)
+	assert(game.open_pack(0) and game.launch_combat())
+	combat = game.arena.combat
+	assert(combat.session_context() == ArenaCombat.Context.RUN and combat.allows_profile_progress())
+	combat.set_physics_process(false)
+	assert(combat.lightweight_enemies.sheet_count() == 30)
+	assert(combat.lightweight_enemies.common_collisions and combat.lightweight_enemies.congestion_aware)
+	assert(is_equal_approx(combat._heroes[0].skill.damage, 1.90))
+	assert(is_equal_approx(combat._heroes[0].skill.attack_reach(combat._heroes[0].loadout),
+		combat._heroes[0].effective_reach() * 1.10))
+	combat.advance(combat.spawn_interval)
+	enemy = combat.lightweight_enemies.live_targets()[0]
+	var spawn_rng := RandomNumberGenerator.new()
+	spawn_rng.seed = seed_value
+	assert(enemy.species == CATALOG.lightweight_pool[spawn_rng.randi_range(0, 29)])
+	assert(enemy.approaching and not enemy.is_targetable())
+	assert(not game.arena.get_visible_world_rect().intersects(
+		Rect2(enemy.global_position + enemy.get_sprite_rect().position, enemy.get_sprite_rect().size)))
+	game.arena.tower.health.take_damage(999)
+	assert(combat.session_context() == ArenaCombat.Context.INACTIVE and not combat.allows_profile_progress())
 	print("GODOT_ENEMY_AI_OK")
+	game.queue_free()
+	await process_frame
 	quit()
 
 
-func _press_f3() -> void:
-	for pressed: bool in [true, false]:
-		var event := InputEventKey.new()
-		event.keycode = KEY_F3
-		event.pressed = pressed
-		root.push_input(event)
-
-
-func _capture(viewport: Viewport) -> bool:
-	if DisplayServer.get_name() == "headless":
-		return true
-	await RenderingServer.frame_post_draw
-	var capture := OS.get_environment("ASHEN_ENEMY_AI_CAPTURE")
-	return capture.is_empty() or viewport.get_texture().get_image().save_png(capture) == OK
-
-
-func _fail(message: String) -> void:
-	push_error(message)
-	quit(1)
+func _check_catalog() -> void:
+	assert(CATALOG.lightweight_pool.size() == 30 and CATALOG.planned_bosses.size() == 9)
+	var ids: Dictionary[StringName, bool] = {}
+	var paths := PackedStringArray()
+	for species in CATALOG.lightweight_pool:
+		assert(species.kind == EnemySpecies.Kind.COMMON and species.runtime == EnemySpecies.Runtime.LIGHTWEIGHT_E11)
+		assert(species.legacy_sheet.get_size() == Vector2(160, 160))
+		paths.append(species.legacy_sheet.resource_path.get_file())
+	for species in CATALOG.planned_bosses:
+		assert(species.kind == EnemySpecies.Kind.BOSS and species.runtime == EnemySpecies.Runtime.CATALOG_ONLY)
+	var entries := CATALOG.lightweight_pool + CATALOG.planned_bosses + [CATALOG.provisional_boss]
+	for species in entries:
+		assert(not species.id.is_empty() and not ids.has(species.id))
+		ids[species.id] = true
+	var legacy_paths := ResourceLoader.list_directory("res://assets/runtime/enemies/")
+	var pngs := PackedStringArray()
+	for path in legacy_paths:
+		if path.get_extension() == "png":
+			pngs.append(path)
+	pngs.sort()
+	assert(paths == pngs)

@@ -17,7 +17,7 @@ const SPAWN_DIRECTIONS: Array[Vector2] = [Vector2.LEFT, Vector2.RIGHT, Vector2.U
 @onready var hero_spawns: Node2D = $HeroSpawns
 @onready var combat: ArenaCombat = $Combat
 
-## Enquadramento de referência para spawn inimigo e reposicionamento manual.
+## Enquadramento de referência para entrada em combate e reposicionamento manual.
 @onready var combat_bounds: Rect2 = _build_combat_bounds()
 
 
@@ -36,8 +36,6 @@ func _build_combat_bounds() -> Rect2:
 
 
 func _update_framing() -> void:
-	var half := get_viewport_rect().size * 0.5
-	camera.offset = half - half.floor()
 	camera.force_update_scroll()
 	framing_changed.emit()
 
@@ -48,6 +46,15 @@ func get_visible_world_rect() -> Rect2:
 
 func viewport_to_world(point: Vector2) -> Vector2:
 	return get_canvas_transform().affine_inverse() * point
+
+
+## Prolonga a rota de referência pelo lado do spawn até ficar fora do enquadramento.
+func extend_spawn_route(anchor: Vector2, entry: Vector2, side: Vector2) -> Vector2:
+	var frame_edge := get_visible_world_rect().get_support(side)
+	var combat_edge := combat_bounds.get_support(side)
+	var extra := maxf(0.0, (frame_edge - combat_edge).dot(side))
+	var route := anchor - entry
+	return anchor + route * (extra / route.dot(side))
 
 
 func get_hero_spawn_points() -> PackedVector2Array:

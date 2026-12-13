@@ -12,7 +12,6 @@ anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 mouse_filter = 2
-texture_filter = 1
 theme = ExtResource("3")
 script = ExtResource("1")
 
@@ -56,7 +55,8 @@ unique_name_in_owner = true
 
 [node name="Options" type="MenuButton" parent="Margins/Layout/Header/Bar"]
 unique_name_in_owner = true
-text = "Opções"
+text = "UI_OPTIONS"
+focus_mode = 2
 mouse_default_cursor_shape = 2
 
 [node name="Split" type="HBoxContainer" parent="Margins/Layout"]
@@ -193,7 +193,7 @@ unique_name_in_owner = true
 custom_minimum_size = Vector2(192, 38)
 theme_type_variation = &"PrimaryButton"
 mouse_default_cursor_shape = 2
-text = "Ir para a arena"
+text = "UI_ENTER_ARENA"
 
 [node name="RestartDialog" type="ConfirmationDialog" parent="."]
 unique_name_in_owner = true

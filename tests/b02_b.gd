@@ -190,8 +190,8 @@ func _test_session() -> bool:
 	if hero.sprite.flip_h:
 		return _fail("O deslocamento à direita deve atualizar o espelhamento.")
 	combat.advance(combat.spawn_interval)
-	var enemy: CombatEnemy = combat.enemies_layer.get_child(0)
-	enemy.advance(enemy.approach_duration, combat.arena.tower, combat.arena.tower.get_footprint())
+	var enemy := combat.lightweight_enemies.live_targets()[0]
+	enemy.advance_approach(enemy.approach_duration, -1.0)
 	enemy.global_position = hero.global_position + Vector2(0, 146)
 	combat.advance(0.0)
 	var hit := false

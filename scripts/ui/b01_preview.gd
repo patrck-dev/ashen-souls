@@ -196,7 +196,10 @@ func _render_preparation() -> void:
 	_prep_title.text = "Formação de exemplo" if _formation else "Preparação"
 	_prep_detail.text = "Knight · herói de exemplo" if _formation else "Pacotes reservados  ·  0"
 	_prep_button.text = "Voltar à preparação" if _formation else "Ver formação"
-	_reserved_icon.texture = KNIGHT if _formation else CHESTS[0]
+	var reserved_texture: Texture2D = CHESTS[0]
+	if _formation:
+		reserved_texture = KNIGHT
+	_reserved_icon.texture = reserved_texture
 	_reserved_icon.modulate = Color.WHITE if _formation else Color("#756e76")
 	_reserved_label.text = "Knight" if _formation else "Vazio"
 
@@ -227,7 +230,11 @@ func _icon(parent: Container, texture: Texture2D, dimension: int) -> TextureRect
 
 
 func _box(parent: Control, vertical: bool, separation: int) -> BoxContainer:
-	var box: BoxContainer = VBoxContainer.new() if vertical else HBoxContainer.new()
+	var box: BoxContainer
+	if vertical:
+		box = VBoxContainer.new()
+	else:
+		box = HBoxContainer.new()
 	box.add_theme_constant_override(&"separation", separation)
 	parent.add_child(box)
 	return box

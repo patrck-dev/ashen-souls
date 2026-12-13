@@ -17,8 +17,10 @@ var damage := 1.0
 var cooldown := 0.0
 var radius := 0.0
 var reach := 0.0
+var reach_multiplier := 1.0
 var width := 0.0
 var limit := 1
+var pulse_limit_bonus := 0
 var duration := 0.0
 var magnitude := 0.0
 var blessing_power := 0.15
@@ -26,8 +28,6 @@ var secondary := 0.0
 var interval := 0.0
 var hits := 1
 var angle := 0.0
-var knockback := 0.0
-var vulnerability := 0.0
 var tick_interval := 1.0
 var color: Color
 
@@ -59,9 +59,13 @@ func type_label() -> String:
 
 
 func attack_reach(setup: HeroLoadout) -> float:
+	return attack_reach_for(setup.attack_reach, setup.hero_class.attack_reach)
+
+
+func attack_reach_for(reach_value: float, baseline: float) -> float:
 	if action == Action.CIRCLE:
 		return radius
-	return setup.attack_reach * reach / setup.hero_class.attack_reach if reach > 0.0 else setup.attack_reach
+	return AttributeResolver.attack_reach(reach_value, baseline, reach, reach_multiplier)
 
 
 
@@ -72,3 +76,7 @@ func copy() -> HeroSkill:
 		if property.usage & PROPERTY_USAGE_SCRIPT_VARIABLE:
 			result.set(property.name, get(property.name))
 	return result
+
+
+func leaves_damage_area() -> bool:
+	return action == Action.GRASP or (action == Action.FLASK and duration > 0.0)

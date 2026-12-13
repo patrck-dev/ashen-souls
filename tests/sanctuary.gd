@@ -144,7 +144,7 @@ func _test() -> void:
 	for _index in 50:
 		game.arena.combat.progress.collect_crystal(1)
 	game.arena.combat.advance(0.0)
-	var boss: CombatEnemy = game.arena.combat.enemies_layer.get_child(0)
+	var boss: CombatBoss = game.arena.combat._bosses[0]
 	boss.health.take_damage(boss.health.current)
 	await _layout()
 	if not _check(game.result and game.result.new_record and game.best_level == 3

@@ -6,6 +6,7 @@
 [ext_resource type="Theme" path="res://data/ui/b01_iron.tres" id="12"]
 [ext_resource type="PackedScene" path="res://scenes/ui/iron_shop.tscn" id="18"]
 [ext_resource type="Script" path="res://scripts/ui/run_pause.gd" id="20"]
+[ext_resource type="PackedScene" path="res://scenes/ui/settings_screen.tscn" id="21"]
 
 [node name="GameSession" type="Node"]
 script = ExtResource("1")
@@ -21,7 +22,6 @@ anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 mouse_filter = 2
-texture_filter = 1
 theme = ExtResource("12")
 script = ExtResource("2")
 
@@ -54,7 +54,7 @@ theme_override_constants/separation = 14
 [node name="Title" type="Label" parent="SessionUI/Pause/Center/Panel/Actions"]
 layout_mode = 2
 theme_type_variation = &"Heading"
-text = "Pausa"
+text = "UI_PAUSE"
 horizontal_alignment = 1
 
 [node name="Resume" type="Button" parent="SessionUI/Pause/Center/Panel/Actions"]
@@ -62,11 +62,20 @@ unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 46)
 layout_mode = 2
 mouse_default_cursor_shape = 2
-text = "Resume"
+text = "UI_RESUME"
 
 [node name="Leave" type="Button" parent="SessionUI/Pause/Center/Panel/Actions"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 46)
 layout_mode = 2
 mouse_default_cursor_shape = 2
-text = "Sair"
+text = "UI_LEAVE_RUN"
+
+[node name="PauseSettings" type="Button" parent="SessionUI/Pause/Center/Panel/Actions" index="2"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 46)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+text = "UI_SETTINGS"
+
+[node name="Settings" parent="SessionUI" instance=ExtResource("21")]

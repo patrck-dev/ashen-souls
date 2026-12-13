@@ -108,6 +108,10 @@ func _refresh_preview() -> void:
 	status.text = "%s   ·   %s" % [picked, _message(result)]
 
 
+func cancel_for_choice() -> void:
+	_cancel()
+
+
 func _cancel() -> void:
 	_hero = null
 	preview.hide()

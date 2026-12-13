@@ -3,13 +3,15 @@ extends SceneTree
 const SETTINGS: Dictionary[String, Variant] = {
 	"display/window/size/viewport_width": 1280,
 	"display/window/size/viewport_height": 720,
-	"display/window/size/window_width_override": 1600,
-	"display/window/size/window_height_override": 900,
-	"display/window/stretch/mode": "disabled",
+	"display/window/stretch/mode": "canvas_items",
+	"display/window/stretch/aspect": "expand",
+	"display/window/stretch/scale": 1.0,
+	"display/window/stretch/scale_mode": "fractional",
 	"rendering/renderer/rendering_method": "gl_compatibility",
 	"rendering/renderer/rendering_method.mobile": "gl_compatibility",
-	"rendering/textures/canvas_textures/default_texture_filter": 0,
-	"rendering/2d/snap/snap_2d_transforms_to_pixel": true,
+	"rendering/textures/canvas_textures/default_texture_filter": 1,
+	"rendering/2d/snap/snap_2d_transforms_to_pixel": false,
+	"rendering/2d/snap/snap_2d_vertices_to_pixel": false,
 }
 
 

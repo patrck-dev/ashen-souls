@@ -1,35 +1,20 @@
-class_name CombatEnemy
+class_name CombatBoss
 extends CombatUnit
-
-var spawn_level: int = 1
 
 enum State { APPROACH, ADVANCE_TO_TOWER, CHASE_HERO, ATTACK_HERO, ATTACK_TOWER, REASSESS }
 
 const SPAWN_WAIT := 1.0
+const CATALOG: EnemySpeciesCatalog = preload("res://data/enemies/species_catalog.tres")
+
+var spawn_level: int = 1
+var species: EnemySpecies
+var special: BossSpecial
+var special_bounds: Rect2
+var special_combat: ArenaCombat
+var _pose_remaining: float
 
 var state: State = State.ADVANCE_TO_TOWER
 var detection_radius: float
-var stationary: bool
-var passive: bool
-var no_attack: bool
-var regeneration: float
-var boss: bool
-var profile_label: String
-var vulnerability_source: int
-var last_corrosion_tick := -INF
-var last_corrosion_center: Vector2
-var last_corrosion_radius: float
-var knockback_scale: float
-var root_immune: bool
-var vulnerability_remaining: float
-
-
-func move_multiplier() -> float:
-	if stationary or (not root_immune and statuses.has(&"grasp")):
-		return 0.0
-	var slow: SkillStatus = statuses.get(&"slow")
-	return 1.0 - slow.magnitude if slow else 1.0
-
 var approach_origin: Vector2
 var approach_entry: Vector2
 var approach_duration: float
@@ -42,12 +27,13 @@ var _cooldown: float
 var _hero_target: CombatHero
 
 
-func configure(config: EnemyConfig, id: int, stats_override: EnemyStats = null) -> void:
-	_stats = config.stats if stats_override == null else stats_override
+func configure(config: EnemyConfig, id: int, lesser: LesserBossSpec = null) -> void:
+	if lesser != null:
+		config = lesser.config
+		special = BossSpecial.new(lesser)
+	species = CATALOG.provisional_boss
+	_stats = config.stats
 	detection_radius = config.detection_radius
-	knockback_scale = config.knockback_scale
-	root_immune = config.root_immune
-	profile_label = config.resource_path.get_file().get_basename().capitalize()
 	spawn_id = id
 	var health_node: CombatHealth = $Health
 	health_node.maximum = _stats.max_hp
@@ -55,6 +41,43 @@ func configure(config: EnemyConfig, id: int, stats_override: EnemyStats = null) 
 	visual.texture = config.texture
 	visual.offset.y = config.sprite_offset_y
 	visual.self_modulate = config.tint
+	if lesser != null:
+		species = lesser.species
+		visual.hframes = 2
+		visual.vframes = 2
+		# O envelope entre a arena e o limite de spawn acomoda uma célula de 96 px.
+		visual.scale = Vector2(0.75, 0.75)
+
+
+func _ready() -> void:
+	super()
+	if special != null:
+		health.nonfatal_damage.connect(_show_lesser_hit)
+
+
+func get_sprite_rect() -> Rect2:
+	if special == null:
+		return super()
+	var visual: Sprite2D = $Sprite2D
+	var extent := visual.texture.get_size() * visual.scale / 2.0
+	return Rect2(visual.offset * visual.scale - extent * 0.5, extent)
+
+
+func show_lesser_attack() -> void:
+	if special != null:
+		sprite.frame = 1
+		_pose_remaining = 0.25
+
+
+func _show_lesser_hit() -> void:
+	sprite.frame = 2
+	_pose_remaining = 0.12
+
+
+func _on_depleted() -> void:
+	if special != null:
+		special.cancel()
+	super()
 
 
 func plan_approach(origin: Vector2, entry: Vector2) -> void:
@@ -86,26 +109,37 @@ func get_target(tower: CombatTower) -> Node2D:
 func _advance_approach(delta: float) -> float:
 	var consumed := minf(delta, approach_duration - approach_elapsed)
 	approach_elapsed += consumed
-	var previous_x := global_position.x
+	var previous_position := global_position
 	if approach_elapsed > SPAWN_WAIT:
 		var travel_fraction := (approach_elapsed - SPAWN_WAIT) / (approach_duration - SPAWN_WAIT)
 		global_position = approach_origin.lerp(approach_entry, travel_fraction)
-		_face_motion(global_position.x - previous_x)
+		_face_motion(global_position.x - previous_position.x)
 	if approach_elapsed >= approach_duration:
 		state = State.ADVANCE_TO_TOWER
 		collision_layer = _combat_layer
 		collision_mask = _combat_mask
+		visual_indicators_changed.emit(self)
 	return delta - consumed
 
 
 func advance(delta: float, tower: CombatTower, footprint: Rect2, heroes: Array[CombatHero] = []) -> void:
-	if passive or not health.is_alive() or not tower.health.is_alive():
+	if not health.is_alive() or not tower.health.is_alive():
 		return
 	if state == State.APPROACH:
+		var before := delta
 		delta = _advance_approach(delta)
+		if special != null:
+			special.elapse_approach(before - delta)
 		if delta <= 0.0:
 			return
 	_cooldown = maxf(0.0, _cooldown - delta)
+	if special != null:
+		if _pose_remaining > 0.0:
+			_pose_remaining -= delta
+			if _pose_remaining <= 0.0:
+				sprite.frame = 0
+		if special.advance(self, delta, heroes):
+			return
 
 	if _get_live_hero_target() == null:
 		state = State.REASSESS
@@ -123,7 +157,7 @@ func advance(delta: float, tower: CombatTower, footprint: Rect2, heroes: Array[C
 		return
 
 	state = State.ADVANCE_TO_TOWER
-	var step: float = minf(_stats.move_speed * delta * move_multiplier(), distance - _stats.attack_reach)
+	var step: float = minf(_stats.move_speed * delta, distance - _stats.attack_reach)
 	move_on_ground(nearest, step)
 
 
@@ -168,7 +202,7 @@ func _advance_against_hero(delta: float, hero: CombatHero, footprint: Rect2) -> 
 		return
 
 	state = State.CHASE_HERO
-	var step: float = minf(_stats.move_speed * delta * move_multiplier(), distance - _stats.attack_reach)
+	var step: float = minf(_stats.move_speed * delta, distance - _stats.attack_reach)
 	var route_bounds := Rect2(global_position, Vector2.ZERO).expand(destination)
 	if route_bounds.intersects(footprint.grow(_body_radius() + 1.0), true):
 		destination = _route_to(destination, footprint)
@@ -176,6 +210,7 @@ func _advance_against_hero(delta: float, hero: CombatHero, footprint: Rect2) -> 
 
 
 func _attack(target_health: CombatHealth) -> void:
-	if not no_attack and _cooldown <= 0.000001:
+	if _cooldown <= 0.000001:
 		_cooldown = _stats.attack_interval
+		show_lesser_attack()
 		target_health.take_damage(_stats.attack_damage, -spawn_id)

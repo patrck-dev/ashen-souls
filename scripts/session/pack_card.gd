@@ -22,7 +22,7 @@ func show_pack(pack: PackDefinition, setup: HeroLoadout, starting_hp: int, start
 
 	portrait.texture = setup.hero_class.texture
 	portrait.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	heading.text = String(setup.hero_class.id).capitalize()
+	heading.text = HeroConfig.name_key(setup.hero_class.id)
 	rank.text = setup.rank_label()
 	rank.add_theme_color_override("font_color", setup.rank_color())
 	stats.text = "%d HP  ·  %d ATK" % [starting_hp, starting_attack]

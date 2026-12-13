@@ -1,6 +1,5 @@
 extends SceneTree
 
-const GOBLIN := preload("res://data/enemies/goblin.tres")
 const STEP: float = 1.0 / 60.0
 
 
@@ -50,57 +49,60 @@ func _load_arena() -> AshenArena:
 func _test_spawning_and_movement(arena: AshenArena) -> bool:
 	var combat: ArenaCombat = arena.combat
 	combat.advance(combat.spawn_interval - STEP)
-	if combat.enemies_layer.get_child_count() != 0 or _active_arrow(combat) != null:
+	if combat.lightweight_enemies.count() != 0 or _active_arrow(combat) != null:
 		return _fail("O primeiro spawn deve esperar o intervalo e a torre não dispara sozinha.")
 	combat.advance(STEP)
-	if combat.enemies_layer.get_child_count() != 1:
+	if combat.lightweight_enemies.count() != 1:
 		return _fail("O intervalo deve produzir exatamente um inimigo.")
-	var enemy: CombatEnemy = combat.enemies_layer.get_child(0)
+	var enemy := combat.lightweight_enemies.live_targets()[0]
 	var sprite_rect: Rect2 = enemy.get_sprite_rect()
 	sprite_rect.position += enemy.global_position
 	if sprite_rect.intersects(arena.get_visible_world_rect().grow(arena.enemy_spawn_gap)) \
 		or not arena.world_bounds.encloses(sprite_rect):
 		return _fail("O inimigo precisa surgir inteiro fora da câmera e dentro do mundo.")
 
-	enemy.advance(enemy.approach_duration, arena.tower, arena.tower.get_footprint())
+	enemy.advance_approach(enemy.approach_duration, -1.0)
 	enemy.global_position = Vector2(580, 180)
 	combat.advance(STEP)
-	if enemy.global_position.x >= 580.0 or not enemy.sprite.flip_h:
+	if enemy.global_position.x >= 580.0 or not enemy.visual_sprite().flip_h:
 		return _fail("O avanço à esquerda precisa mover e espelhar o sprite.")
 	enemy.global_position = Vector2(320, 390)
 	combat.advance(STEP)
-	if enemy.global_position.y >= 390.0 or not enemy.sprite.flip_h:
+	if enemy.global_position.y >= 390.0 or not enemy.visual_sprite().flip_h:
 		return _fail("O avanço vertical precisa conservar a última orientação.")
 	enemy.global_position = Vector2(50, 180)
 	combat.advance(STEP)
-	if enemy.global_position.x <= 50.0 or enemy.sprite.flip_h:
+	if enemy.global_position.x <= 50.0 or enemy.visual_sprite().flip_h:
 		return _fail("O avanço à direita precisa restaurar a orientação original.")
 
 	enemy.global_position = Vector2(249, 180)
-	var tower: CombatTower = arena.tower
-	var footprint: Rect2 = tower.get_footprint()
-	var initial_hp: int = tower.health.current
-	enemy.advance(0.0, tower, footprint)
-	enemy.advance(1.49, tower, footprint)
-	if tower.health.current != initial_hp - 1 or enemy.global_position != Vector2(249, 180):
-		return _fail("O inimigo deve parar no alcance da base e respeitar o cooldown.")
-	enemy.advance(0.01, tower, footprint)
-	if tower.health.current != initial_hp - 2:
-		return _fail("O inimigo precisa atacar novamente após completar 1,5 s.")
+	var tower := arena.tower
+	var footprint := tower.get_footprint()
+	enemy.global_position = Vector2(footprint.position.x - 20.0, footprint.get_center().y)
+	var hp := tower.health.current
+	var stopped := enemy.global_position
+	combat.lightweight_enemies.advance(STEP)
+	combat.lightweight_enemies.advance(0.95)
+	if tower.health.current != hp - 1 or enemy.global_position != stopped:
+		return _fail("O comum para no alcance da base e respeita o cooldown.")
+	combat.lightweight_enemies.advance(0.05)
+	if tower.health.current != hp - 2:
+		return _fail("O comum ataca novamente depois de um segundo.")
 	return true
 
 
 func _test_shots_and_enemy_death(arena: AshenArena) -> bool:
 	var combat: ArenaCombat = arena.combat
-	var first: CombatEnemy = combat.enemies_layer.get_child(0)
+	combat.enemy_ai = false
+	var first := combat.lightweight_enemies.live_targets()[0]
 	first.global_position = Vector2(-70, 180)
 	combat.advance(combat.spawn_interval)
-	var second: CombatEnemy = combat.enemies_layer.get_child(1)
-	second.advance(second.approach_duration, arena.tower, arena.tower.get_footprint())
+	var second := combat.lightweight_enemies.live_targets()[1]
+	second.advance_approach(second.approach_duration, -1.0)
 	second.global_position = Vector2(700, 180)
 	combat.advance(combat.spawn_interval)
-	var third: CombatEnemy = combat.enemies_layer.get_child(2)
-	third.advance(third.approach_duration, arena.tower, arena.tower.get_footprint())
+	var third := combat.lightweight_enemies.live_targets()[2]
+	third.advance_approach(third.approach_duration, -1.0)
 	third.global_position = Vector2(320, -45)
 	combat.advance(0.0)
 	if _active_arrow(combat) != null:
@@ -109,7 +111,7 @@ func _test_shots_and_enemy_death(arena: AshenArena) -> bool:
 	first.global_position = Vector2(420, 180)
 	second.global_position = Vector2(220, 180)
 	third.global_position = Vector2(440, 180)
-	var reversed_targets: Array[CombatEnemy] = [third, second, first]
+	var reversed_targets: Array[CombatTarget] = [third, second, first]
 	if arena.tower.aim_shot(0.0, reversed_targets) != first:
 		return _fail("O desempate deve usar o menor ID mesmo com a lista em outra ordem.")
 	arena.tower.aim_shot(arena.tower.attack_interval, [])
@@ -121,17 +123,17 @@ func _test_shots_and_enemy_death(arena: AshenArena) -> bool:
 		return _fail("A torre deve priorizar o alvo mais próximo mesmo com ID maior.")
 	var origin: Vector2 = arrow.global_position
 	combat.advance(0.1)
-	if second.health.current != 2 or arrow.global_position == origin:
+	if second.current_hp() != 2 or arrow.global_position == origin:
 		return _fail("A flecha deve viajar antes de aplicar dano.")
 	combat.advance(0.6)
-	if second.health.current != 1 or _active_arrow(combat) != null:
+	if second.current_hp() != 1 or _active_arrow(combat) != null:
 		return _fail("O impacto deve causar um único ponto de dano.")
 	arrow.advance(0.6)
-	if second.health.current != 1:
+	if second.current_hp() != 1:
 		return _fail("A mesma flecha reaplicou dano.")
 
 	first.global_position = Vector2(415, 180)
-	first.health.take_damage(1)
+	first.take_damage(1)
 	second.global_position = Vector2(160, 180)
 	third.global_position = Vector2(540, 180)
 	combat.advance(1.29)
@@ -146,7 +148,7 @@ func _test_shots_and_enemy_death(arena: AshenArena) -> bool:
 	var record_death: Callable = func(id: int) -> void: deaths.append(id)
 	combat.enemy_defeated.connect(record_death)
 	arrow.advance(1.0)
-	var repeated_damage: bool = first.health.take_damage(1)
+	var repeated_damage := first.take_damage(1) > 0.0
 	if first.visible or first.collision_layer != 0 or first.collision_mask != 0 \
 		or not first.is_queued_for_deletion() or repeated_damage or deaths != [first.spawn_id]:
 		return _fail("A morte deve retirar sprite e colisões imediatamente e emitir um único evento.")
@@ -157,9 +159,9 @@ func _test_shots_and_enemy_death(arena: AshenArena) -> bool:
 	arrow = _active_arrow(combat)
 	if arrow == null or arrow.target != second:
 		return _fail("A torre precisa ignorar inimigos que morreram no mesmo quadro.")
-	second.health.take_damage(2)
+	second.take_damage(2)
 	arrow.advance(1.0)
-	if not arrow.is_queued_for_deletion() or third.health.current != 2 or deaths.size() != 2:
+	if not arrow.is_queued_for_deletion() or third.current_hp() != 2 or deaths.size() != 2:
 		return _fail("Uma flecha sem alvo vivo deve desaparecer sem redirecionar nem causar novo dano.")
 	combat.enemy_defeated.disconnect(record_death)
 	return true
@@ -167,9 +169,9 @@ func _test_shots_and_enemy_death(arena: AshenArena) -> bool:
 
 func _test_enemy_health_bar(arena: AshenArena) -> bool:
 	var combat := arena.combat
-	var stats: EnemyStats = GOBLIN.stats.duplicate()
-	stats.max_hp = 8
-	var enemy := combat.add_enemy(GOBLIN, arena.tower.global_position + Vector2(218, 130), stats)
+	var enemy := combat.add_boss(arena.tower.global_position + Vector2(218, 130))
+	enemy.health.maximum = 8
+	enemy.health.current = 8
 	var sample_point := enemy.global_position + Vector2(-9, enemy.get_sprite_rect().position.y - 4)
 	if await _red_bar_pixels(combat, sample_point) != 0:
 		return _fail("Inimigo com vida cheia não deve exibir barra.")
@@ -220,17 +222,16 @@ func _test_defeat(arena: AshenArena) -> bool:
 	if _active_arrow(combat) != null:
 		return _fail("Projéteis ativos precisam desaparecer no momento da derrota.")
 
-	var actors: Array[Node] = combat.enemies_layer.get_children()
+	var actors := combat.enemy_targets().duplicate()
 	var positions: PackedVector2Array = []
-	for child: Node in actors:
-		var enemy: CombatEnemy = child as CombatEnemy
+	for enemy: CombatTarget in actors:
 		positions.append(enemy.global_position)
 	for wait_frame: int in range(180):
 		await physics_frame
-	if combat.enemies_layer.get_children() != actors or outcome.size() != 1:
+	if combat.enemy_targets() != actors or outcome.size() != 1:
 		return _fail("Nenhum spawn ou novo resultado deve ocorrer após a derrota.")
 	for index: int in range(actors.size()):
-		var enemy: CombatEnemy = actors[index] as CombatEnemy
+		var enemy: CombatTarget = actors[index]
 		if enemy.global_position != positions[index]:
 			return _fail("Os inimigos precisam parar quando a torre é destruída.")
 	print("Derrota observada em %.2f s de física com a seed %d." % [frame * STEP, combat.spawn_seed])

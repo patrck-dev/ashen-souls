@@ -1,13 +1,11 @@
 [gd_scene format=3]
 
+[ext_resource type="PackedScene" path="res://scenes/ui/fps_overlay.tscn" id="24_fps"]
+
 [ext_resource type="Script" path="res://scripts/arena.gd" id="1"]
 [ext_resource type="PackedScene" path="res://scenes/tower.tscn" id="2"]
 [ext_resource type="Script" path="res://scripts/arena_inspection.gd" id="3"]
 [ext_resource type="Script" path="res://scripts/combat/arena_combat.gd" id="4"]
-[ext_resource type="Script" path="res://scripts/combat/enemy_config.gd" id="5"]
-[ext_resource type="Resource" path="res://data/enemies/goblin.tres" id="6"]
-[ext_resource type="Resource" path="res://data/enemies/skeleton.tres" id="7"]
-[ext_resource type="Resource" path="res://data/enemies/zombie.tres" id="8"]
 [ext_resource type="Script" path="res://scripts/combat/combat_feedback.gd" id="9"]
 [ext_resource type="Script" path="res://scripts/combat/hero_loadout.gd" id="10"]
 [ext_resource type="Resource" path="res://data/heroes/knight.tres" id="11"]
@@ -23,6 +21,7 @@
 [ext_resource type="Script" path="res://scripts/ui/run_speed_button.gd" id="23"]
 [ext_resource type="Script" path="res://scripts/arena_ground.gd" id="24"]
 [ext_resource type="Script" path="res://scripts/combat/death_effects.gd" id="26"]
+[ext_resource type="PackedScene" path="res://scenes/boss.tscn" id="27_boss"]
 
 [sub_resource type="Resource" id="Knight"]
 script = ExtResource("10")
@@ -66,6 +65,7 @@ polygon = PackedVector2Array(-83, 428, 126, 329, 188, 312, 245, 340, 315, 312, 3
 
 [node name="FixedCamera" type="Camera2D" parent="."]
 position = Vector2(320, 180)
+zoom = Vector2(1, 1)
 
 [node name="Tower" parent="." instance=ExtResource("2")]
 position = Vector2(320, 180)
@@ -93,9 +93,9 @@ config = ExtResource("25")
 
 [node name="Combat" type="Node" parent="."]
 script = ExtResource("4")
-enemy_configs = Array[ExtResource("5")]([ExtResource("6"), ExtResource("7"), ExtResource("8")])
 level_two_stats = ExtResource("20")
 boss_config = ExtResource("21")
+boss_scene = ExtResource("27_boss")
 spawn_interval = 2.1
 level_two_interval = 1.45
 starting_team = Array[ExtResource("10")]([SubResource("Knight"), SubResource("Mage"), SubResource("Archer")])
@@ -171,3 +171,5 @@ offset_bottom = 54.0
 theme = ExtResource("22")
 theme_override_constants/separation = 5
 script = ExtResource("23")
+
+[node name="FPSOverlay" parent="." instance=ExtResource("24_fps")]
