@@ -3,10 +3,8 @@ extends Control
 signal closed
 
 const Canvas := preload("res://scripts/ui/global_mastery_canvas.gd")
-const DISPLAY := preload("res://assets/runtime/ui/fonts/Cinzel.ttf")
 const HERO_TREE := MasteryProgress.HeroTree
 const GLOBAL_TREE := MasteryProgress.GlobalTree
-const EMBER := Color("#f2a16b")
 
 var profile: SoulContractProfile
 var show_heroes := false
@@ -19,6 +17,9 @@ var _roster: VBoxContainer
 var _balance: Label
 var _tier := 0
 var _query := ""
+var tree_pan := Vector2.ZERO
+var tree_zoom := 1.0
+var _tier_buttons: Array[Button] = []
 var _selected: StringName
 var _dialog: ConfirmationDialog
 
@@ -26,7 +27,7 @@ var _dialog: ConfirmationDialog
 func _ready() -> void:
 	set_anchors_and_offsets_preset(PRESET_FULL_RECT)
 	var background := ColorRect.new()
-	background.color = Color("#101011")
+	background.color = get_theme_color(&"background_color", &"Label")
 	background.set_anchors_and_offsets_preset(PRESET_FULL_RECT)
 	add_child(background)
 	var margin := MarginContainer.new()
@@ -42,7 +43,7 @@ func _ready() -> void:
 	var back := _button(header, tr("P04_BACK"), closed.emit)
 	back.grab_focus()
 	var heading := _label(header, tr("P06_HEROES" if show_heroes else "P092_TREE"), 28)
-	heading.add_theme_font_override("font", DISPLAY)
+	heading.theme_type_variation = &"Heading"
 	heading.autowrap_mode = TextServer.AUTOWRAP_OFF
 	heading.size_flags_horizontal = SIZE_EXPAND_FILL
 	_balance = _label(header, "", 21)
@@ -56,9 +57,11 @@ func _ready() -> void:
 	else:
 		_build_mastery(split)
 	_dialog = ConfirmationDialog.new()
+	_dialog.theme = theme
 	_dialog.title = tr("P093_CONFIRM")
 	_dialog.ok_button_text = tr("P093_CONFIRM")
 	_dialog.cancel_button_text = tr("P093_CANCEL")
+	_dialog.get_ok_button().theme_type_variation = &"PrimaryButton"
 	add_child(_dialog)
 	_dialog.confirmed.connect(_commit)
 	_update_details()
@@ -85,6 +88,8 @@ func _build_mastery(split: HBoxContainer) -> void:
 	_canvas.profile = profile
 	_canvas.filter = tree_filter
 	_canvas.focus_id = tree_focus
+	_canvas.pan = tree_pan
+	_canvas.zoom = tree_zoom
 	_canvas.size_flags_vertical = SIZE_EXPAND_FILL
 	tree.add_child(_canvas)
 	regions.item_selected.connect(func(index: int) -> void:
@@ -108,12 +113,16 @@ func _build_gallery(split: HBoxContainer) -> void:
 	var filters := HBoxContainer.new()
 	left.add_child(filters)
 	for tier in 4:
-		_button(filters, tr("P094_ALL") if tier == 0 else "T%d" % tier, _filter_tier.bind(tier))
+		var filter := _button(filters, tr("P094_ALL") if tier == 0 else "T%d" % tier, _filter_tier.bind(tier))
+		filter.theme_type_variation = &"ChoiceButton"
+		filter.toggle_mode = true
+		_tier_buttons.append(filter)
 	var search := LineEdit.new()
 	search.placeholder_text = tr("P094_SEARCH")
+	search.text = _query
 	left.add_child(search)
 	search.text_changed.connect(func(value: String) -> void:
-		_query = value.strip_edges().to_lower()
+		_query = value
 		_refresh_roster()
 	)
 	_roster = _scroll(left)
@@ -130,14 +139,17 @@ func _filter_tier(tier: int) -> void:
 
 func _refresh_roster() -> void:
 	_clear(_roster)
+	for index in _tier_buttons.size():
+		_tier_buttons[index].set_pressed_no_signal(index == _tier)
 	var entries := 0
+	var search := _query.strip_edges().to_lower()
 	for tier in range(1, 4):
 		if _tier != 0 and _tier != tier:
 			continue
 		var heading_added := false
 		for config in SoulRecruitment.CATALOG.classes:
 			var name_label := tr(HeroConfig.name_key(config.id))
-			if config.tier != tier or not name_label.to_lower().contains(_query):
+			if config.tier != tier or (not search.is_empty() and not name_label.to_lower().contains(search)):
 				continue
 			if not heading_added:
 				_label(_roster, "Tier %d" % tier, 18)
@@ -149,8 +161,10 @@ func _refresh_roster() -> void:
 			row.expand_icon = true
 			row.add_theme_constant_override("icon_max_width", 36)
 			row.custom_minimum_size.y = 54
-			if config.id == class_id:
-				row.add_theme_color_override("font_color", EMBER)
+			row.set_meta(&"hero_id", config.id)
+			row.theme_type_variation = &"ChoiceButton"
+			row.toggle_mode = true
+			row.set_pressed_no_signal(config.id == class_id)
 			entries += 1
 	if entries == 0:
 		_label(_roster, tr("P094_EMPTY"))
@@ -158,7 +172,9 @@ func _refresh_roster() -> void:
 
 func _select_class(id: StringName) -> void:
 	class_id = id
-	_refresh_roster()
+	for child in _roster.get_children():
+		if child is Button:
+			child.set_pressed_no_signal(child.get_meta(&"hero_id", &"") == id)
 	_update_details()
 
 
@@ -174,7 +190,8 @@ func _portrait(config: HeroConfig) -> Texture2D:
 
 func _update_details() -> void:
 	_clear(_details)
-	_balance.text = tr("P084_SOUL_BALANCE") % profile.hero_souls if show_heroes else tr("P05_BALANCE") % profile.ashes
+	_balance.text = tr("P084_SOUL_BALANCE").format({"amount": profile.hero_souls}) if show_heroes \
+		else tr("P05_BALANCE").format({"amount": profile.ashes})
 	if show_heroes:
 		_hero_details()
 	else:
@@ -298,7 +315,7 @@ func _action(parent: Control, skill: HeroSkill, heading: String, seconds: float,
 	var panel := _panel(parent, 0)
 	panel.get_parent().size_flags_horizontal = SIZE_EXPAND_FILL
 	_label(panel, tr(heading), 16)
-	_label(panel, skill.title, 21)
+	_label(panel, skill.display_title(), 21)
 	var key := "P094_ACTION_" + String(HeroSkill.Action.keys()[skill.action])
 	_label(panel, tr(key), 16)
 	_label(panel, tr("P094_TIMING") % seconds, 16)
@@ -324,8 +341,9 @@ func _purchase_details(parent: VBoxContainer, id: StringName, title: String, cos
 	var price := tr("P093_COST" if hero else "P092_COST") % cost
 	var label := _label(parent, price if enough else price + " · " + tr("P094_NO_FUNDS"), 17)
 	if eligible and enough:
-		label.add_theme_color_override("font_color", EMBER)
-	_button(parent, tr("P093_BUY"), _confirm.bind(id, title, price), not eligible or not enough)
+		label.add_theme_color_override("font_color", get_theme_color(&"accent_color", &"Label"))
+	_button(parent, tr("P093_BUY"), _confirm.bind(id, title, price), not eligible or not enough) \
+		.theme_type_variation = &"PrimaryButton"
 
 
 var _pending: StringName
@@ -350,12 +368,6 @@ func _commit() -> void:
 
 func _panel(parent: Control, width: int) -> VBoxContainer:
 	var frame := PanelContainer.new()
-	var style := StyleBoxFlat.new()
-	style.bg_color = Color("#19191a")
-	style.border_color = Color("#524b46")
-	style.set_border_width_all(1)
-	style.set_content_margin_all(12)
-	frame.add_theme_stylebox_override("panel", style)
 	frame.custom_minimum_size.x = width
 	parent.add_child(frame)
 	var box := VBoxContainer.new()
@@ -367,6 +379,7 @@ func _panel(parent: Control, width: int) -> VBoxContainer:
 func _scroll(parent: Control) -> VBoxContainer:
 	var scroll := ScrollContainer.new()
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	scroll.follow_focus = true
 	scroll.size_flags_vertical = SIZE_EXPAND_FILL
 	parent.add_child(scroll)
 	var list := VBoxContainer.new()

@@ -3,8 +3,6 @@ extends Control
 signal closed
 
 const Catalog := preload("res://scripts/session/relic_catalog.gd")
-const DISPLAY := preload("res://assets/runtime/ui/fonts/Cinzel.ttf")
-const EMBER := Color("#efa16d")
 const ICONS := {
 	&"war": preload("res://data/mastery/icons/heroes_atk.tres"),
 	&"protection": preload("res://data/mastery/icons/heroes_hp.tres"),
@@ -32,7 +30,7 @@ var _action: Button
 func _ready() -> void:
 	set_anchors_and_offsets_preset(PRESET_FULL_RECT)
 	var background := ColorRect.new()
-	background.color = Color("#101011")
+	background.color = get_theme_color(&"background_color", &"Label")
 	background.set_anchors_and_offsets_preset(PRESET_FULL_RECT)
 	add_child(background)
 
@@ -53,7 +51,7 @@ func _ready() -> void:
 	back.pressed.connect(closed.emit)
 	header.add_child(back)
 	var heading := _label(header, tr("P112_RELIC_TAB"), 30)
-	heading.add_theme_font_override("font", DISPLAY)
+	heading.set_theme_type_variation(&"Heading")
 	heading.size_flags_horizontal = SIZE_EXPAND_FILL
 	_count = _label(header, "", 20)
 	_count.autowrap_mode = TextServer.AUTOWRAP_OFF
@@ -101,12 +99,13 @@ func _ready() -> void:
 	_icon.size_flags_horizontal = SIZE_SHRINK_BEGIN
 	details.add_child(_icon)
 	_title = _label(details, "", 24)
-	_title.add_theme_font_override("font", DISPLAY)
+	_title.set_theme_type_variation(&"Heading")
 	_specialty = _label(details, "", 16)
-	_specialty.add_theme_color_override("font_color", EMBER)
+	_specialty.add_theme_color_override("font_color", get_theme_color(&"accent_color", &"Label"))
 	_effect = _label(details, "", 19)
 	_state = _label(details, "", 16)
 	_action = Button.new()
+	_action.theme_type_variation = &"PrimaryButton"
 	_action.pressed.connect(_change_equipment)
 	details.add_child(_action)
 	_notice = _label(details, "", 16)
@@ -128,8 +127,8 @@ func _refresh() -> void:
 	var owned := profile.relic_collection()
 	var equipped := profile.equipped_relics()
 	var capacity := profile.relic_capacity()
-	_count.text = tr("P113_COUNT") % [owned.size(), _tiles.size()]
-	_capacity.text = tr("P113_LOADOUT") % [equipped.size(), capacity]
+	_count.text = tr("P113_COUNT").format({"count": owned.size(), "total": _tiles.size()})
+	_capacity.text = tr("P113_LOADOUT").format({"count": equipped.size(), "capacity": capacity})
 	for index in _slots.size():
 		var slot := _slots[index]
 		var id: StringName = equipped[index] if index < equipped.size() else &""
@@ -140,7 +139,6 @@ func _refresh() -> void:
 		var tile := _tiles[id]
 		tile.text = "◆  " + Catalog.localized(id, "name") if id in equipped else 			(Catalog.localized(id, "name") if id in owned else tr("P113_UNKNOWN"))
 		tile.icon = _texture(id) if id in owned else null
-		tile.modulate = Color.WHITE if id in owned else Color("#aaa6a0")
 		tile.tooltip_text = tr("P113_EQUIPPED") if id in equipped else tile.text
 		tile.set_pressed_no_signal(id == selected)
 	var known := selected in owned
@@ -186,6 +184,7 @@ static func _texture(id: StringName) -> Texture2D:
 
 func _item_button(parent: Container, height: float) -> Button:
 	var button := Button.new()
+	button.theme_type_variation = &"ChoiceButton"
 	button.custom_minimum_size.y = height
 	button.size_flags_horizontal = SIZE_EXPAND_FILL
 	button.expand_icon = true
@@ -206,12 +205,6 @@ func _label(parent: Container, value: String, font_size: int) -> Label:
 
 func _panel(parent: Container) -> VBoxContainer:
 	var frame := PanelContainer.new()
-	var style := StyleBoxFlat.new()
-	style.bg_color = Color("#19191a")
-	style.border_color = Color("#524b46")
-	style.set_border_width_all(1)
-	style.set_content_margin_all(12)
-	frame.add_theme_stylebox_override("panel", style)
 	parent.add_child(frame)
 	var body := VBoxContainer.new()
 	body.add_theme_constant_override("separation", 8)

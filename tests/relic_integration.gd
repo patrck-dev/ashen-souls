@@ -48,7 +48,7 @@ func _check_slots() -> void:
 		tree._dialog.confirmed.emit()
 		tree._dialog.hide()
 		_check(_profile.ashes == balance and _profile.relic_capacity() == index + 2
-			and tree._balance.text == tr("P05_BALANCE") % balance and not _profile.buy_upgrade(Slots[index]),
+			and tree._balance.text == tr("P05_BALANCE").format({"amount": balance}) and not _profile.buy_upgrade(Slots[index]),
 			"preço, saldo exibido, capacidade e unicidade")
 	tree.closed.emit()
 	var total := 0

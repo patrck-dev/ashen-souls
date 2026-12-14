@@ -30,4 +30,4 @@ func show_pack(pack: PackDefinition, setup: HeroLoadout, starting_hp: int, start
 	if skill:
 		var basic := HeroSkill.basic_for_class(setup.hero_class.id)
 		tooltip_text = "Básico · %s\nEspecial · %s (%.0f s)\n%s" % [
-			basic.title, skill.title, skill.cooldown, skill.description]
+			basic.display_title(), skill.display_title(), skill.cooldown, skill.display_description()]

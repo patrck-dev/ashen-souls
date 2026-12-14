@@ -272,6 +272,10 @@ func _draw_cue(cue: Cue) -> void:
 					draw_line(shard, shard + Vector2.from_angle(angle + 0.8) * 5.0, ink, 2.0)
 		&"summon_expire":
 			draw_arc(from, cue.radius * fraction, 0, TAU, 20, ink, 1.5)
+		&"phoenix":
+			draw_arc(from, cue.radius * lerpf(0.6, 1.35, 1.0 - fraction), 0, TAU, 32, ink, 2.0, true)
+			for index in 4:
+				_cross(from + Vector2.from_angle(index * TAU / 4) * cue.radius, 3.0 * fraction, ink)
 		&"heal":
 			draw_line(from, cue.end, Color(ink, ink.a * 0.5), 2.0)
 			draw_arc(cue.end, 11.0 + 8.0 * (1.0 - fraction), 0, TAU, 20, ink, 1.0)
@@ -417,4 +421,3 @@ func _bar(point: Vector2, height: float, fraction: float, ink: Color, width: flo
 func _cross(point: Vector2, width: float, ink: Color) -> void:
 	draw_line(point - Vector2(width, 0), point + Vector2(width, 0), ink, 1.5)
 	draw_line(point - Vector2(0, width), point + Vector2(0, width), ink, 1.5)
-

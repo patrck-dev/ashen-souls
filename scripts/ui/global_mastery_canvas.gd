@@ -163,7 +163,7 @@ func _place_board() -> void:
 
 
 func _draw() -> void:
-	draw_rect(Rect2(Vector2.ZERO, size), Color("#141415"))
+	draw_rect(Rect2(Vector2.ZERO, size), get_theme_color(&"background_color", &"Label"))
 
 
 func _draw_links() -> void:
@@ -171,17 +171,30 @@ func _draw_links() -> void:
 		if not buttons[edge[1]].visible:
 			continue
 		var segment := endpoints(edge)
-		board.draw_line(segment[0], segment[1], EMBER if focus_id in edge else Color("#74675f"), 2.0, true)
+		board.draw_line(segment[0], segment[1], EMBER if focus_id in edge else Color("#74716e"), 2.0, true)
 	for id: StringName in buttons:
 		if buttons[id].visible:
-			board.draw_circle(centers[id], RADIUS, EMBER if focus_id == id else Color("#817068"), true, -1.0, true)
-			board.draw_circle(centers[id], RADIUS - 2, Color("#211b18"), true, -1.0, true)
+			board.draw_circle(centers[id], RADIUS, EMBER if focus_id == id else Color("#74716e"), true, -1.0, true)
+			board.draw_circle(centers[id], RADIUS - 2, Color("#202021"), true, -1.0, true)
 
 
 func _select(id: StringName) -> void:
 	focus_id = id
 	refresh()
 	selected.emit(id)
+
+
+func _node_at(local_point: Vector2) -> StringName:
+	var point: Vector2 = (local_point - board.position) / board.scale
+	for id: StringName in buttons:
+		if buttons[id].visible and point.distance_to(centers[id]) <= RADIUS:
+			return id
+	return &""
+
+
+func _get_tooltip(at_position: Vector2) -> String:
+	var id := _node_at(at_position)
+	return "" if id.is_empty() else buttons[id].tooltip_text
 
 
 func _gui_input(event: InputEvent) -> void:
@@ -193,13 +206,10 @@ func _gui_input(event: InputEvent) -> void:
 				_drag_start = pan
 				_dragging = false
 			elif not _dragging:
-				for id: StringName in buttons:
-					var button: Button = buttons[id]
-					var point: Vector2 = (event.position - board.position) / board.scale
-					if button.visible and point.distance_to(centers[id]) <= RADIUS:
-						button.grab_focus()
-						_select(id)
-						break
+				var id := _node_at(event.position)
+				if not id.is_empty():
+					buttons[id].grab_focus()
+					_select(id)
 		elif event.pressed and event.button_index in [MOUSE_BUTTON_WHEEL_UP, MOUSE_BUTTON_WHEEL_DOWN]:
 			var anchor: Vector2 = (event.position - board.position) / board.scale
 			zoom = clampf(zoom * (1.16 if event.button_index == MOUSE_BUTTON_WHEEL_UP else 1.0 / 1.16), 0.75, 3.0)

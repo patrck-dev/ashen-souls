@@ -7,7 +7,10 @@ signal locale_changed
 enum DisplayMode { WINDOWED, BORDERLESS, FULLSCREEN }
 
 const SAVE_PATH := "user://ashen-souls-settings.cfg"
-const LOCALES: Array[String] = ["en", "pt_BR"]
+const LOCALES: Array[String] = ["en", "pt_BR", "es_ES", "es_MX", "fr", "zh_Hans", "zh_Hant",
+	"de", "ru", "it", "pl", "tr"]
+const LANGUAGE_NAMES: Array[String] = ["English", "Português (Brasil)", "Español (España)",
+	"Español (Latinoamérica)", "Français", "简体中文", "繁體中文", "Deutsch", "Русский", "Italiano", "Polski", "Türkçe"]
 const MINIMUM_CLIENT_SIZE := Vector2i(960, 540)
 const CONFIRM_SECONDS := 15
 const RESOLUTIONS: Array[Vector2i] = [
@@ -26,6 +29,8 @@ class WindowState:
 var _previous: WindowState
 var _shortcut_previous: WindowState
 var _deadline := 0
+var _requested_mode: int
+var _requested_size: Vector2i
 var _decorations := Vector2i.ZERO
 var native_window_available := false
 var _locale := "en"
@@ -38,7 +43,7 @@ func _ready() -> void:
 	if config.load(SAVE_PATH) != OK:
 		config.clear()
 	_locale = supported_locale(config.get_value("language", "locale", "en"))
-	TranslationServer.set_locale(_locale)
+	_apply_locale(_locale)
 	var window := get_window()
 	var arguments := OS.get_cmdline_args()
 	var embedded := Engine.is_embedded_in_editor() or "--wid" in arguments or "--embedded" in arguments
@@ -63,8 +68,36 @@ func _ready() -> void:
 
 
 static func supported_locale(value: Variant) -> String:
-	var locale := TranslationServer.standardize_locale(value) if value is String else "en"
-	return locale if locale in LOCALES else "en"
+	var requested := String(value).replace("-", "_") if value is String else "en"
+	if requested.to_lower() == "es_419":
+		return "es_MX"
+	var locale := TranslationServer.standardize_locale(requested)
+	if locale in LOCALES:
+		return locale
+	var language := locale.get_slice("_", 0)
+	match language:
+		"es":
+			return "es_ES" if locale == "es" or locale.ends_with("_ES") else "es_MX"
+		"zh":
+			return "zh_Hant" if locale.ends_with("_TW") or locale.ends_with("_HK") \
+				or locale.ends_with("_MO") or locale.begins_with("zh_Hant") else "zh_Hans"
+	return language if language in LOCALES else "en"
+
+
+func _apply_locale(locale: String) -> void:
+	TranslationServer.set_locale(locale)
+	var system := SystemFont.new()
+	if locale == "zh_Hant":
+		system.font_names = PackedStringArray(["Noto Sans CJK TC", "Microsoft JhengHei", "PingFang TC", "MingLiU"])
+	elif locale == "zh_Hans":
+		system.font_names = PackedStringArray(["Noto Sans CJK SC", "Microsoft YaHei", "PingFang SC", "SimSun", "Microsoft JhengHei"])
+	else:
+		system.font_names = PackedStringArray(["Noto Sans", "Segoe UI", "Arial", "DejaVu Sans"])
+	var body := preload("res://assets/runtime/ui/fonts/Alegreya.ttf")
+	var heading := preload("res://assets/runtime/ui/fonts/Cinzel.ttf")
+	body.fallbacks = [system]
+	heading.fallbacks = [body]
+
 
 
 func current_locale() -> String:
@@ -73,19 +106,27 @@ func current_locale() -> String:
 
 func select_locale(value: String) -> bool:
 	var locale := supported_locale(value)
-	if locale == _locale:
+	if locale == _locale and TranslationServer.get_locale() == locale:
 		return true
 	var config := ConfigFile.new()
 	var error := config.load(SAVE_PATH)
-	if error not in [OK, ERR_FILE_NOT_FOUND]:
-		return false
+	if error != OK:
+		config.clear()
 	config.set_value("language", "locale", locale)
 	if _store_config(config) != OK:
 		return false
 	_locale = locale
-	TranslationServer.set_locale(locale)
+	_apply_locale(locale)
 	locale_changed.emit()
 	return true
+
+
+func preview_locale(value: String) -> void:
+	_apply_locale(supported_locale(value))
+
+
+func exclusive_available() -> bool:
+	return native_window_available and DisplayServer.get_name().to_lower() in ["windows", "macos", "x11"]
 
 
 func current_mode() -> DisplayMode:
@@ -138,6 +179,8 @@ func begin_preview(mode: int, resolution: Vector2i) -> bool:
 	if not native_window_available or preview_active() or not _compatible(mode, resolution):
 		return false
 	_previous = _snapshot()
+	_requested_mode = mode
+	_requested_size = resolution
 	_deadline = Time.get_ticks_msec() + CONFIRM_SECONDS * 1000
 	_apply(mode, resolution)
 	set_process(true)
@@ -150,7 +193,8 @@ func confirm_preview() -> void:
 		return
 	var mode := current_mode()
 	var resolution := get_window().size if mode == DisplayMode.WINDOWED else monitor_resolution()
-	if not _compatible(mode, resolution):
+	if mode != _requested_mode or (mode == DisplayMode.WINDOWED and resolution != _requested_size) \
+			or not _compatible(mode, resolution):
 		revert_preview("UI_DISPLAY_MODE_LOST")
 		return
 	var config := ConfigFile.new()
@@ -204,8 +248,10 @@ func _fits(resolution: Vector2i, area: Rect2i) -> bool:
 func _compatible(mode: int, resolution: Vector2i) -> bool:
 	match mode:
 		DisplayMode.WINDOWED: return _fits(resolution, windowed_area())
-		DisplayMode.BORDERLESS, DisplayMode.FULLSCREEN:
+		DisplayMode.BORDERLESS:
 			return resolution.x > 0 and resolution.y > 0 and monitor_resolution().x > 0
+		DisplayMode.FULLSCREEN:
+			return exclusive_available() and resolution == monitor_resolution()
 		_: return false
 
 
@@ -273,8 +319,8 @@ func _unhandled_key_input(event: InputEvent) -> void:
 	if _shortcut_previous != null:
 		_restore(_shortcut_previous)
 		_shortcut_previous = null
-	elif window.mode != Window.MODE_EXCLUSIVE_FULLSCREEN:
+	elif window.mode in [Window.MODE_WINDOWED, Window.MODE_MAXIMIZED, Window.MODE_MINIMIZED]:
 		_shortcut_previous = _snapshot()
-		window.mode = Window.MODE_EXCLUSIVE_FULLSCREEN
+		window.mode = Window.MODE_EXCLUSIVE_FULLSCREEN if exclusive_available() else Window.MODE_FULLSCREEN
 	else:
 		window.mode = Window.MODE_FULLSCREEN

@@ -1,0 +1,596 @@
+msgid ""
+msgstr ""
+"Language: tr\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+msgid "UI_RESERVED_PACK"
+msgid_plural "UI_RESERVED_PACKS"
+msgstr[0] "{count} ayrılmış paket"
+msgstr[1] "{count} ayrılmış paket"
+
+msgid "UI_SETTINGS"
+msgstr "Ayarlar"
+
+msgid "UI_DISPLAY"
+msgstr "Görüntü"
+
+msgid "UI_LANGUAGE"
+msgstr "Dil"
+
+msgid "UI_DISPLAY_MODE"
+msgstr "Ekran modu"
+
+msgid "UI_RESOLUTION"
+msgstr "Çözünürlük"
+
+msgid "UI_CURRENT_MONITOR_RESOLUTION"
+msgstr "Monitörün geçerli çözünürlüğü."
+
+msgid "UI_BACK"
+msgstr "Geri"
+
+msgid "UI_RESTORE_DEFAULTS"
+msgstr "Varsayılanları geri yükle"
+
+msgid "UI_APPLY"
+msgstr "Uygula"
+
+msgid "UI_KEEP_DISPLAY_QUESTION"
+msgstr "Bu görüntü ayarları korunsun mu?"
+
+msgid "UI_REVERT"
+msgstr "Geri al"
+
+msgid "UI_KEEP_CHANGES"
+msgstr "Değişiklikleri koru"
+
+msgid "UI_WINDOWED"
+msgstr "Pencereli"
+
+msgid "UI_BORDERLESS"
+msgstr "Kenarlıksız tam ekran"
+
+msgid "UI_FULLSCREEN"
+msgstr "Tam ekran"
+
+msgid "UI_DISPLAY_STANDALONE"
+msgstr "Ekran modunu ve çözünürlüğü değiştirmek için oyunu ayrı bir pencerede çalıştır."
+
+msgid "UI_DISPLAY_COUNTDOWN"
+msgstr "{seconds} sn içinde otomatik olarak geri alınacak."
+
+msgid "UI_DISPLAY_UNAVAILABLE"
+msgstr "Bu ekran modu veya çözünürlük kullanılamıyor."
+
+msgid "UI_DISPLAY_RESTORED"
+msgstr "Önceki ayarlar geri yüklendi."
+
+msgid "UI_DISPLAY_MODE_LOST"
+msgstr "Ekran modu artık kullanılamıyor."
+
+msgid "UI_SETTINGS_SAVE_FAILED"
+msgstr "Ayarlar kaydedilemedi."
+
+msgid "UI_DISPLAY_CURRENT"
+msgstr "{width} × {height} · geçerli"
+
+msgid "UI_SANCTUARY"
+msgstr "Sığınak"
+
+msgid "UI_BATTLE"
+msgstr "Savaş"
+
+msgid "UI_PAUSE"
+msgstr "Duraklatıldı"
+
+msgid "UI_RESUME"
+msgstr "Sürdür"
+
+msgid "UI_LEAVE_RUN"
+msgstr "Seferi terk et"
+
+msgid "P094_ROOT"
+msgstr "Sığınak"
+
+msgid "P092_TREE"
+msgstr "Genel ustalık"
+
+msgid "P092_LAB"
+msgstr "Kahraman laboratuvarı"
+
+msgid "P06_HEROES"
+msgstr "Kahramanlar"
+
+msgid "P112_RELIC_TAB"
+msgstr "Kutsal emanetler"
+
+msgid "P12_BESTIARY"
+msgstr "Yaratık rehberi"
+
+msgid "P04_SHOP"
+msgstr "Ruh sözleşmeleri"
+
+msgid "P04_TEAM"
+msgstr "Yeniden doğan kahramanlar"
+
+msgid "P04_FIGHT"
+msgstr "Savaş"
+
+msgid "P04_BACK"
+msgstr "Dükkâna dön"
+
+msgid "P04_PREPARE"
+msgstr "Savaşa hazırlan"
+
+msgid "P05_SOUL_BAR"
+msgstr "Ruh çubuğu"
+
+msgid "P12_MONSTERS"
+msgstr "Canavarlar"
+
+msgid "P12_BOSSES"
+msgstr "Bosslar"
+
+msgid "P12_UNKNOWN"
+msgstr "Keşfedilmedi"
+
+msgid "P113_LOCKED"
+msgstr "Yuva kilitli"
+
+msgid "P112_RELIC_NONE"
+msgstr "Boş yuva"
+
+msgid "P113_EQUIP"
+msgstr "Kuşan"
+
+msgid "P113_REMOVE"
+msgstr "Çıkar"
+
+msgid "P05_CHOOSE"
+msgstr "Bir kart seç"
+
+msgid "UI_TRANSLATION_PARTIAL"
+msgstr "Çeviri sürüyor. Bazı içerikler İngilizce gösteriliyor."
+
+
+msgid "JOURNEY_PREPARATION"
+msgstr "Hazırlık"
+
+msgid "JOURNEY_HORDE"
+msgstr "Sürü"
+
+msgid "JOURNEY_BOSS"
+msgstr "Boss savaşı"
+
+msgid "JOURNEY_REWARD"
+msgstr "Boss yenildi"
+
+msgid "JOURNEY_TRANSITION"
+msgstr "Geçiş"
+
+msgid "JOURNEY_DEFEAT"
+msgstr "Kule yıkıldı"
+
+msgid "JOURNEY_START"
+msgstr "Başlat"
+
+msgid "JOURNEY_CONFIRM"
+msgstr "Devam"
+
+msgid "JOURNEY_PAUSE"
+msgstr "Duraklat"
+
+msgid "JOURNEY_RESUME"
+msgstr "Sürdür"
+
+msgid "P05_ABANDON"
+msgstr "Terk et"
+
+msgid "P05_OFFENSIVE"
+msgstr "Saldırı"
+
+msgid "P05_SUPPORT"
+msgstr "Destek"
+
+msgid "P05_PASSIVE"
+msgstr "Pasif"
+
+msgid "P05_RECRUIT"
+msgstr "İşe alım"
+
+msgid "P05_CONTRACT"
+msgstr "Sözleşme"
+
+msgid "P04_COMMON"
+msgstr "Yaygın"
+
+msgid "P04_RARE"
+msgstr "Nadir"
+
+msgid "P04_EPIC"
+msgstr "Destansı"
+
+msgid "P04_RESERVED"
+msgstr "Ayrıldı"
+
+msgid "P04_LOCKED"
+msgstr "Kilitli"
+
+msgid "P04_BUY"
+msgstr "Sözleşme satın al"
+
+msgid "P094_ALL"
+msgstr "Tümü"
+
+msgid "P094_SEARCH"
+msgstr "Sınıf ara"
+
+msgid "P093_BUY"
+msgstr "Yükseltme satın al"
+
+msgid "P093_CANCEL"
+msgstr "İptal"
+
+msgid "P132_PAUSED"
+msgstr "Duraklatıldı"
+
+msgid "P132_REPOSITION_READY"
+msgstr "Konum değiştirme hazır · Bir kahramanı sürükle"
+
+
+msgid "SKILL_SWORD_SLASH_NAME"
+msgstr "Kılıç Kesmesi"
+
+msgid "SKILL_PRECISE_SHOT_NAME"
+msgstr "İsabetli Atış"
+
+msgid "SKILL_ARCANE_BOLT_NAME"
+msgstr "Arkan Atış"
+
+msgid "SKILL_TWIN_STRIKE_NAME"
+msgstr "Çifte Darbe"
+
+msgid "SKILL_SHIELD_BASH_NAME"
+msgstr "Kalkan Darbesi"
+
+msgid "SKILL_WHIRLWIND_NAME"
+msgstr "Kasırga"
+
+msgid "SKILL_DIVINE_BLESSING_NAME"
+msgstr "İlahi Kutsama"
+
+msgid "SKILL_FIREBALL_NAME"
+msgstr "Ateş Topu"
+
+msgid "SKILL_WAR_ANTHEM_NAME"
+msgstr "Savaş Marşı"
+
+msgid "SKILL_DIVINE_JUDGMENT_NAME"
+msgstr "İlahi Yargı"
+
+msgid "SKILL_PIERCING_LANCE_NAME"
+msgstr "Delici Mızrak"
+
+msgid "SKILL_NATURES_GRASP_NAME"
+msgstr "Doğanın Pençesi"
+
+msgid "SKILL_RAISE_THE_DEAD_NAME"
+msgstr "Ölüleri Kaldır"
+
+msgid "SKILL_CORROSIVE_FLASK_NAME"
+msgstr "Aşındırıcı Şişe"
+
+msgid "SKILL_SWORD_STRIKE_NAME"
+msgstr "Kılıç Darbesi"
+
+msgid "SKILL_ARROW_SHOT_NAME"
+msgstr "Ok Atışı"
+
+msgid "SKILL_MAGIC_ORB_NAME"
+msgstr "Büyü Küresi"
+
+msgid "SKILL_DAGGER_STRIKE_NAME"
+msgstr "Hançer Darbesi"
+
+msgid "SKILL_HEAVY_SWING_NAME"
+msgstr "Ağır Savuruş"
+
+msgid "SKILL_AXE_SWEEP_NAME"
+msgstr "Balta Süpürüşü"
+
+msgid "SKILL_HOLY_BOLT_NAME"
+msgstr "Kutsal Atış"
+
+msgid "SKILL_EMBER_SHOT_NAME"
+msgstr "Kor Atışı"
+
+msgid "SKILL_SOUND_WAVE_NAME"
+msgstr "Ses Dalgası"
+
+msgid "SKILL_HOLY_CLEAVE_NAME"
+msgstr "Kutsal Kesik"
+
+msgid "SKILL_SPEAR_THRUST_NAME"
+msgstr "Mızrak Saplaması"
+
+msgid "SKILL_THORN_BURST_NAME"
+msgstr "Diken Patlaması"
+
+msgid "SKILL_SHADOW_BOLT_NAME"
+msgstr "Gölge Atışı"
+
+msgid "SKILL_VOLATILE_FLASK_NAME"
+msgstr "Uçucu Şişe"
+
+msgid "HERO_KNIGHT_NAME"
+msgstr "Şövalye"
+
+msgid "HERO_ARCHER_NAME"
+msgstr "Okçu"
+
+msgid "HERO_MAGE_NAME"
+msgstr "Büyücü"
+
+msgid "HERO_ASSASSIN_NAME"
+msgstr "Suikastçı"
+
+msgid "HERO_GUARDIAN_NAME"
+msgstr "Muhafız"
+
+msgid "HERO_BARBARIAN_NAME"
+msgstr "Barbar"
+
+msgid "HERO_CLERIC_NAME"
+msgstr "Rahibe"
+
+msgid "HERO_FIREMAGE_NAME"
+msgstr "Ateş büyücüsü"
+
+msgid "HERO_BARD_NAME"
+msgstr "Ozan"
+
+msgid "HERO_PALADIN_NAME"
+msgstr "Paladin"
+
+msgid "HERO_LANCER_NAME"
+msgstr "Mızrakçı"
+
+msgid "HERO_DRUID_NAME"
+msgstr "Druid"
+
+msgid "HERO_NECROMANCER_NAME"
+msgstr "Nekromant"
+
+msgid "HERO_ALCHEMIST_NAME"
+msgstr "Simyacı"
+
+msgid "P12_NAME_MUSHROOM_MONSTER"
+msgstr "Mantar canavarı"
+
+msgid "P12_NAME_GOBLIN_WARRIOR"
+msgstr "Goblin savaşçı"
+
+msgid "P12_NAME_ORC_WARRIOR"
+msgstr "Ork savaşçı"
+
+msgid "P12_NAME_GOBLIN_ARCHER"
+msgstr "Goblin okçu"
+
+msgid "P12_NAME_SKELETON_WARRIOR"
+msgstr "İskelet savaşçı"
+
+msgid "P12_NAME_WEREWOLF"
+msgstr "Kurt adam"
+
+msgid "P12_NAME_GOBLIN_ASSASSIN"
+msgstr "Goblin suikastçı"
+
+msgid "P12_NAME_KOBOLD_ARCHER"
+msgstr "Kobold okçu"
+
+msgid "P12_NAME_BONE_SPIDER"
+msgstr "Kemik örümceği"
+
+msgid "P12_NAME_GOBLIN_MAGE"
+msgstr "Goblin büyücü"
+
+msgid "P12_NAME_SKELETON_DAGGER_THROWER"
+msgstr "Hançer atan iskelet"
+
+msgid "P12_NAME_SPIKED_TOAD"
+msgstr "Dikenli kara kurbağası"
+
+msgid "P12_NAME_SKELETON_CRAWLER"
+msgstr "Sürünen iskelet"
+
+msgid "P12_NAME_SKULL_CRAB"
+msgstr "Kafatası yengeci"
+
+msgid "P12_NAME_CURSED_SCARECROW"
+msgstr "Lanetli korkuluk"
+
+msgid "P12_NAME_SKELETON_CHAIN_WHIPPER"
+msgstr "Zincirli iskelet"
+
+msgid "P12_NAME_COFFIN_SLUG"
+msgstr "Tabut sümüklüböceği"
+
+msgid "P12_NAME_SPECTRAL_JELLYFISH"
+msgstr "Hayalet denizanası"
+
+msgid "P12_NAME_HEADLESS_WARRIOR"
+msgstr "Başsız savaşçı"
+
+msgid "P12_NAME_BRANCH_GOLEM"
+msgstr "Dal golemi"
+
+msgid "P12_NAME_PLAGUE_DOCTOR"
+msgstr "Veba doktoru"
+
+msgid "P12_NAME_UNDEAD_HOUND"
+msgstr "Ölü av köpeği"
+
+msgid "P12_NAME_EVIL_TREANT"
+msgstr "Kötücül ent"
+
+msgid "P12_NAME_SORCERER"
+msgstr "Sihirbaz"
+
+msgid "P12_NAME_FROST_WRAITH"
+msgstr "Ayaz hayaleti"
+
+msgid "P12_NAME_LANTERN_WRAITH"
+msgstr "Fener hayaleti"
+
+msgid "P12_NAME_CRYSTAL_BEAST"
+msgstr "Kristal canavarı"
+
+msgid "P12_NAME_SKELETON_BUTCHER"
+msgstr "İskelet kasap"
+
+msgid "P12_NAME_PURPLE_INSECT_DEMON"
+msgstr "Mor böcek iblisi"
+
+msgid "P12_NAME_SKELETAL_BISHOP"
+msgstr "İskelet piskopos"
+
+msgid "P12_NAME_DEMON_LORD"
+msgstr "İblis lordu"
+
+
+msgid "P092_COINS"
+msgstr "Sikkeler {coins}/{capacity}"
+
+msgid "P05_BALANCE"
+msgstr "Kül bakiyesi · {amount}"
+
+msgid "P084_SOUL_BALANCE"
+msgstr "Kahraman ruhu bakiyesi · {amount}"
+
+msgid "P04_RESERVATIONS"
+msgstr "Sonraki savaş için ayrılanlar · {count}"
+
+msgid "P113_COUNT"
+msgstr "Keşfedilen {count}/{total}"
+
+msgid "P113_LOADOUT"
+msgstr "Kuşanılan emanetler {count}/{capacity}"
+
+msgid "P05_RUN_TOTAL"
+msgstr "Seferdeki küller · {amount}"
+
+msgid "P084_RUN_SOULS"
+msgstr "Seferdeki kahraman ruhları · {amount}"
+
+msgid "JOURNEY_HUD"
+msgstr "Derinlik {depth}/V · Savaş {clock} · {phase}"
+
+msgid "JOURNEY_HORDE_CLOCK"
+msgstr "Sürü için kalan süre {clock}"
+
+msgid "P12_LEVEL"
+msgstr "Seviye {level}"
+
+msgid "P12_MASTERED_COUNT"
+msgstr "Ustalaşılan {count}/30"
+
+msgid "P12_KILLS"
+msgstr "Yenilen {count}"
+
+msgid "P132_TRANSITION"
+msgstr "Sonraki derinlik {seconds} sn sonra"
+
+msgid "P132_TEAM"
+msgstr "Kule {hp}/{maximum} CP · Hayattaki kahraman {heroes}"
+
+msgid "P132_LOSSES"
+msgstr "Kaybedilen kahraman {count}"
+
+msgid "P132_REPOSITION_TIMER"
+msgstr "Konum değiştirme {seconds} sn"
+
+msgid "P132_EFFECTIVE"
+msgstr "Geçerli değerler: {details}"
+
+
+msgid "P05_METEOR"
+msgstr "Meteor yağmuru"
+
+msgid "P05_INFERNO"
+msgstr "Cehennem ateşi"
+
+msgid "P05_DIVINE"
+msgstr "İlahi şifa"
+
+msgid "P05_RESTORATION"
+msgstr "Kuleyi onarma"
+
+msgid "P05_REPAIRS"
+msgstr "Kutsal onarımlar"
+
+msgid "P05_COMMON"
+msgstr "Yaygın ruh sözleşmesi"
+
+msgid "P05_RARE"
+msgstr "Nadir ruh sözleşmesi"
+
+msgid "P05_EPIC"
+msgstr "Destansı ruh sözleşmesi"
+
+msgid "P071_THUNDERSTRIKE"
+msgstr "Yıldırım darbesi"
+
+msgid "P071_JUDGMENT"
+msgstr "İlahi yargı"
+
+msgid "P071_RIFT"
+msgstr "Uçurum yarığı"
+
+msgid "P071_ARROW_RAIN"
+msgstr "Ok yağmuru"
+
+msgid "P071_SACRED_GROUND"
+msgstr "Kutsal zemin"
+
+msgid "P071_BATTLE_FURY"
+msgstr "Savaş öfkesi"
+
+msgid "P071_GUARDIAN"
+msgstr "Muhafızın kutsaması"
+
+msgid "P071_RENEWAL"
+msgstr "Arkan yenilenme"
+
+msgid "P101_ALTAR"
+msgstr "Lanetli sunak"
+
+msgid "P101_TREASURE"
+msgstr "Unutulmuş hazine"
+
+msgid "P102_GOBLIN"
+msgstr "Hazine goblini"
+
+msgid "P102_PORTAL"
+msgstr "Uçurum geçidi"
+
+msgid "P101_BREAK"
+msgstr "Sunağı yok et"
+
+msgid "P101_OPEN"
+msgstr "Sandığın yakınında 5 sn kal"
+
+msgid "P102_STOP_GOBLIN"
+msgstr "Goblin kaçmadan onu yen"
+
+msgid "P102_CLOSE_PORTAL"
+msgstr "Geçitten gelen grubun tamamını yok et"
+
+msgid "P101_FAILED"
+msgstr "Etkinlik başarısız"
+
+msgid "P101_CANCELLED"
+msgstr "Etkinlik iptal edildi"
+
+msgid "P102_ESCAPED"
+msgstr "Goblin kaçtı"

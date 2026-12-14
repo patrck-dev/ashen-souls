@@ -1,0 +1,597 @@
+msgid ""
+msgstr ""
+"Language: ru\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<12 || n%100>14) ? 1 : 2);\n"
+
+msgid "UI_RESERVED_PACK"
+msgid_plural "UI_RESERVED_PACKS"
+msgstr[0] "{count} зарезервированный пакет"
+msgstr[1] "{count} зарезервированных пакета"
+msgstr[2] "{count} зарезервированных пакетов"
+
+msgid "UI_SETTINGS"
+msgstr "Настройки"
+
+msgid "UI_DISPLAY"
+msgstr "Экран"
+
+msgid "UI_LANGUAGE"
+msgstr "Язык"
+
+msgid "UI_DISPLAY_MODE"
+msgstr "Режим экрана"
+
+msgid "UI_RESOLUTION"
+msgstr "Разрешение"
+
+msgid "UI_CURRENT_MONITOR_RESOLUTION"
+msgstr "Текущее разрешение монитора."
+
+msgid "UI_BACK"
+msgstr "Назад"
+
+msgid "UI_RESTORE_DEFAULTS"
+msgstr "Восстановить по умолчанию"
+
+msgid "UI_APPLY"
+msgstr "Применить"
+
+msgid "UI_KEEP_DISPLAY_QUESTION"
+msgstr "Сохранить эти настройки экрана?"
+
+msgid "UI_REVERT"
+msgstr "Отменить"
+
+msgid "UI_KEEP_CHANGES"
+msgstr "Сохранить изменения"
+
+msgid "UI_WINDOWED"
+msgstr "В окне"
+
+msgid "UI_BORDERLESS"
+msgstr "Полноэкранный без рамки"
+
+msgid "UI_FULLSCREEN"
+msgstr "Полноэкранный"
+
+msgid "UI_DISPLAY_STANDALONE"
+msgstr "Запустите игру в отдельном окне, чтобы изменить режим и разрешение."
+
+msgid "UI_DISPLAY_COUNTDOWN"
+msgstr "Автоматический возврат через {seconds} с."
+
+msgid "UI_DISPLAY_UNAVAILABLE"
+msgstr "Этот режим экрана или разрешение недоступны."
+
+msgid "UI_DISPLAY_RESTORED"
+msgstr "Предыдущие настройки восстановлены."
+
+msgid "UI_DISPLAY_MODE_LOST"
+msgstr "Этот режим экрана больше недоступен."
+
+msgid "UI_SETTINGS_SAVE_FAILED"
+msgstr "Не удалось сохранить настройки."
+
+msgid "UI_DISPLAY_CURRENT"
+msgstr "{width} × {height} · текущее"
+
+msgid "UI_SANCTUARY"
+msgstr "Святилище"
+
+msgid "UI_BATTLE"
+msgstr "В бой"
+
+msgid "UI_PAUSE"
+msgstr "Пауза"
+
+msgid "UI_RESUME"
+msgstr "Продолжить"
+
+msgid "UI_LEAVE_RUN"
+msgstr "Покинуть поход"
+
+msgid "P094_ROOT"
+msgstr "Святилище"
+
+msgid "P092_TREE"
+msgstr "Общее мастерство"
+
+msgid "P092_LAB"
+msgstr "Лаборатория героев"
+
+msgid "P06_HEROES"
+msgstr "Герои"
+
+msgid "P112_RELIC_TAB"
+msgstr "Реликвии"
+
+msgid "P12_BESTIARY"
+msgstr "Бестиарий"
+
+msgid "P04_SHOP"
+msgstr "Контракты душ"
+
+msgid "P04_TEAM"
+msgstr "Перерождённые герои"
+
+msgid "P04_FIGHT"
+msgstr "В бой"
+
+msgid "P04_BACK"
+msgstr "Вернуться в магазин"
+
+msgid "P04_PREPARE"
+msgstr "Подготовить бой"
+
+msgid "P05_SOUL_BAR"
+msgstr "Шкала души"
+
+msgid "P12_MONSTERS"
+msgstr "Монстры"
+
+msgid "P12_BOSSES"
+msgstr "Боссы"
+
+msgid "P12_UNKNOWN"
+msgstr "Не обнаружено"
+
+msgid "P113_LOCKED"
+msgstr "Ячейка закрыта"
+
+msgid "P112_RELIC_NONE"
+msgstr "Пустая ячейка"
+
+msgid "P113_EQUIP"
+msgstr "Выбрать"
+
+msgid "P113_REMOVE"
+msgstr "Снять"
+
+msgid "P05_CHOOSE"
+msgstr "Выберите карту"
+
+msgid "UI_TRANSLATION_PARTIAL"
+msgstr "Перевод ещё не завершён. Часть текста отображается на английском."
+
+
+msgid "JOURNEY_PREPARATION"
+msgstr "Подготовка"
+
+msgid "JOURNEY_HORDE"
+msgstr "Орда"
+
+msgid "JOURNEY_BOSS"
+msgstr "Бой с боссом"
+
+msgid "JOURNEY_REWARD"
+msgstr "Босс повержен"
+
+msgid "JOURNEY_TRANSITION"
+msgstr "Переход"
+
+msgid "JOURNEY_DEFEAT"
+msgstr "Башня разрушена"
+
+msgid "JOURNEY_START"
+msgstr "Начать"
+
+msgid "JOURNEY_CONFIRM"
+msgstr "Продолжить"
+
+msgid "JOURNEY_PAUSE"
+msgstr "Пауза"
+
+msgid "JOURNEY_RESUME"
+msgstr "Продолжить"
+
+msgid "P05_ABANDON"
+msgstr "Покинуть"
+
+msgid "P05_OFFENSIVE"
+msgstr "Атака"
+
+msgid "P05_SUPPORT"
+msgstr "Поддержка"
+
+msgid "P05_PASSIVE"
+msgstr "Пассивное"
+
+msgid "P05_RECRUIT"
+msgstr "Найм"
+
+msgid "P05_CONTRACT"
+msgstr "Контракт"
+
+msgid "P04_COMMON"
+msgstr "Обычный"
+
+msgid "P04_RARE"
+msgstr "Редкий"
+
+msgid "P04_EPIC"
+msgstr "Эпический"
+
+msgid "P04_RESERVED"
+msgstr "Зарезервирован"
+
+msgid "P04_LOCKED"
+msgstr "Заблокирован"
+
+msgid "P04_BUY"
+msgstr "Купить контракт"
+
+msgid "P094_ALL"
+msgstr "Все"
+
+msgid "P094_SEARCH"
+msgstr "Поиск классов"
+
+msgid "P093_BUY"
+msgstr "Купить улучшение"
+
+msgid "P093_CANCEL"
+msgstr "Отмена"
+
+msgid "P132_PAUSED"
+msgstr "Пауза"
+
+msgid "P132_REPOSITION_READY"
+msgstr "Перемещение готово · Перетащите героя"
+
+
+msgid "SKILL_SWORD_SLASH_NAME"
+msgstr "Рубящий удар"
+
+msgid "SKILL_PRECISE_SHOT_NAME"
+msgstr "Точный выстрел"
+
+msgid "SKILL_ARCANE_BOLT_NAME"
+msgstr "Чародейский заряд"
+
+msgid "SKILL_TWIN_STRIKE_NAME"
+msgstr "Двойной удар"
+
+msgid "SKILL_SHIELD_BASH_NAME"
+msgstr "Удар щитом"
+
+msgid "SKILL_WHIRLWIND_NAME"
+msgstr "Вихрь"
+
+msgid "SKILL_DIVINE_BLESSING_NAME"
+msgstr "Божественное благословение"
+
+msgid "SKILL_FIREBALL_NAME"
+msgstr "Огненный шар"
+
+msgid "SKILL_WAR_ANTHEM_NAME"
+msgstr "Боевой гимн"
+
+msgid "SKILL_DIVINE_JUDGMENT_NAME"
+msgstr "Божественный суд"
+
+msgid "SKILL_PIERCING_LANCE_NAME"
+msgstr "Пронзающее копьё"
+
+msgid "SKILL_NATURES_GRASP_NAME"
+msgstr "Хватка природы"
+
+msgid "SKILL_RAISE_THE_DEAD_NAME"
+msgstr "Поднять мёртвых"
+
+msgid "SKILL_CORROSIVE_FLASK_NAME"
+msgstr "Едкая склянка"
+
+msgid "SKILL_SWORD_STRIKE_NAME"
+msgstr "Удар мечом"
+
+msgid "SKILL_ARROW_SHOT_NAME"
+msgstr "Выстрел из лука"
+
+msgid "SKILL_MAGIC_ORB_NAME"
+msgstr "Магическая сфера"
+
+msgid "SKILL_DAGGER_STRIKE_NAME"
+msgstr "Удар кинжалом"
+
+msgid "SKILL_HEAVY_SWING_NAME"
+msgstr "Тяжёлый взмах"
+
+msgid "SKILL_AXE_SWEEP_NAME"
+msgstr "Взмах топором"
+
+msgid "SKILL_HOLY_BOLT_NAME"
+msgstr "Священный заряд"
+
+msgid "SKILL_EMBER_SHOT_NAME"
+msgstr "Выстрел углём"
+
+msgid "SKILL_SOUND_WAVE_NAME"
+msgstr "Звуковая волна"
+
+msgid "SKILL_HOLY_CLEAVE_NAME"
+msgstr "Священный взмах"
+
+msgid "SKILL_SPEAR_THRUST_NAME"
+msgstr "Выпад копьём"
+
+msgid "SKILL_THORN_BURST_NAME"
+msgstr "Всплеск шипов"
+
+msgid "SKILL_SHADOW_BOLT_NAME"
+msgstr "Теневой заряд"
+
+msgid "SKILL_VOLATILE_FLASK_NAME"
+msgstr "Летучая склянка"
+
+msgid "HERO_KNIGHT_NAME"
+msgstr "Рыцарь"
+
+msgid "HERO_ARCHER_NAME"
+msgstr "Лучница"
+
+msgid "HERO_MAGE_NAME"
+msgstr "Маг"
+
+msgid "HERO_ASSASSIN_NAME"
+msgstr "Убийца"
+
+msgid "HERO_GUARDIAN_NAME"
+msgstr "Страж"
+
+msgid "HERO_BARBARIAN_NAME"
+msgstr "Варвар"
+
+msgid "HERO_CLERIC_NAME"
+msgstr "Жрица"
+
+msgid "HERO_FIREMAGE_NAME"
+msgstr "Пиромантка"
+
+msgid "HERO_BARD_NAME"
+msgstr "Бард"
+
+msgid "HERO_PALADIN_NAME"
+msgstr "Паладин"
+
+msgid "HERO_LANCER_NAME"
+msgstr "Копейщик"
+
+msgid "HERO_DRUID_NAME"
+msgstr "Друид"
+
+msgid "HERO_NECROMANCER_NAME"
+msgstr "Некромант"
+
+msgid "HERO_ALCHEMIST_NAME"
+msgstr "Алхимик"
+
+msgid "P12_NAME_MUSHROOM_MONSTER"
+msgstr "Грибной монстр"
+
+msgid "P12_NAME_GOBLIN_WARRIOR"
+msgstr "Гоблин-воин"
+
+msgid "P12_NAME_ORC_WARRIOR"
+msgstr "Орк-воин"
+
+msgid "P12_NAME_GOBLIN_ARCHER"
+msgstr "Гоблин-лучник"
+
+msgid "P12_NAME_SKELETON_WARRIOR"
+msgstr "Скелет-воин"
+
+msgid "P12_NAME_WEREWOLF"
+msgstr "Оборотень"
+
+msgid "P12_NAME_GOBLIN_ASSASSIN"
+msgstr "Гоблин-убийца"
+
+msgid "P12_NAME_KOBOLD_ARCHER"
+msgstr "Кобольд-лучник"
+
+msgid "P12_NAME_BONE_SPIDER"
+msgstr "Костяной паук"
+
+msgid "P12_NAME_GOBLIN_MAGE"
+msgstr "Гоблин-маг"
+
+msgid "P12_NAME_SKELETON_DAGGER_THROWER"
+msgstr "Скелет-метатель кинжалов"
+
+msgid "P12_NAME_SPIKED_TOAD"
+msgstr "Шипастая жаба"
+
+msgid "P12_NAME_SKELETON_CRAWLER"
+msgstr "Ползучий скелет"
+
+msgid "P12_NAME_SKULL_CRAB"
+msgstr "Краб-череп"
+
+msgid "P12_NAME_CURSED_SCARECROW"
+msgstr "Проклятое пугало"
+
+msgid "P12_NAME_SKELETON_CHAIN_WHIPPER"
+msgstr "Скелет с цепным кнутом"
+
+msgid "P12_NAME_COFFIN_SLUG"
+msgstr "Гробовой слизень"
+
+msgid "P12_NAME_SPECTRAL_JELLYFISH"
+msgstr "Призрачная медуза"
+
+msgid "P12_NAME_HEADLESS_WARRIOR"
+msgstr "Безголовый воин"
+
+msgid "P12_NAME_BRANCH_GOLEM"
+msgstr "Голем из ветвей"
+
+msgid "P12_NAME_PLAGUE_DOCTOR"
+msgstr "Чумной доктор"
+
+msgid "P12_NAME_UNDEAD_HOUND"
+msgstr "Гончая-нежить"
+
+msgid "P12_NAME_EVIL_TREANT"
+msgstr "Злой энт"
+
+msgid "P12_NAME_SORCERER"
+msgstr "Колдун"
+
+msgid "P12_NAME_FROST_WRAITH"
+msgstr "Морозный призрак"
+
+msgid "P12_NAME_LANTERN_WRAITH"
+msgstr "Фонарный призрак"
+
+msgid "P12_NAME_CRYSTAL_BEAST"
+msgstr "Кристальный зверь"
+
+msgid "P12_NAME_SKELETON_BUTCHER"
+msgstr "Скелет-мясник"
+
+msgid "P12_NAME_PURPLE_INSECT_DEMON"
+msgstr "Пурпурный демон-насекомое"
+
+msgid "P12_NAME_SKELETAL_BISHOP"
+msgstr "Скелет-епископ"
+
+msgid "P12_NAME_DEMON_LORD"
+msgstr "Владыка демонов"
+
+
+msgid "P092_COINS"
+msgstr "Монеты {coins}/{capacity}"
+
+msgid "P05_BALANCE"
+msgstr "Запас пепла · {amount}"
+
+msgid "P084_SOUL_BALANCE"
+msgstr "Запас душ героев · {amount}"
+
+msgid "P04_RESERVATIONS"
+msgstr "Зарезервировано к следующей битве · {count}"
+
+msgid "P113_COUNT"
+msgstr "Открыто {count}/{total}"
+
+msgid "P113_LOADOUT"
+msgstr "Выбрано реликвий {count}/{capacity}"
+
+msgid "P05_RUN_TOTAL"
+msgstr "Пепел в этом походе · {amount}"
+
+msgid "P084_RUN_SOULS"
+msgstr "Души героев в этом походе · {amount}"
+
+msgid "JOURNEY_HUD"
+msgstr "Глубина {depth}/V · Бой {clock} · {phase}"
+
+msgid "JOURNEY_HORDE_CLOCK"
+msgstr "До конца натиска {clock}"
+
+msgid "P12_LEVEL"
+msgstr "Уровень {level}"
+
+msgid "P12_MASTERED_COUNT"
+msgstr "Освоено {count}/30"
+
+msgid "P12_KILLS"
+msgstr "Побеждено {count}"
+
+msgid "P132_TRANSITION"
+msgstr "Следующая глубина через {seconds} с"
+
+msgid "P132_TEAM"
+msgstr "Башня {hp}/{maximum} ОЗ · Живые герои {heroes}"
+
+msgid "P132_LOSSES"
+msgstr "Пало героев {count}"
+
+msgid "P132_REPOSITION_TIMER"
+msgstr "Перемещение {seconds} с"
+
+msgid "P132_EFFECTIVE"
+msgstr "Итоговые параметры: {details}"
+
+
+msgid "P05_METEOR"
+msgstr "Метеоритный дождь"
+
+msgid "P05_INFERNO"
+msgstr "Инферно"
+
+msgid "P05_DIVINE"
+msgstr "Божественное исцеление"
+
+msgid "P05_RESTORATION"
+msgstr "Восстановление башни"
+
+msgid "P05_REPAIRS"
+msgstr "Священный ремонт"
+
+msgid "P05_COMMON"
+msgstr "Обычный контракт души"
+
+msgid "P05_RARE"
+msgstr "Редкий контракт души"
+
+msgid "P05_EPIC"
+msgstr "Эпический контракт души"
+
+msgid "P071_THUNDERSTRIKE"
+msgstr "Удар грома"
+
+msgid "P071_JUDGMENT"
+msgstr "Божественный суд"
+
+msgid "P071_RIFT"
+msgstr "Разлом бездны"
+
+msgid "P071_ARROW_RAIN"
+msgstr "Дождь из стрел"
+
+msgid "P071_SACRED_GROUND"
+msgstr "Священная земля"
+
+msgid "P071_BATTLE_FURY"
+msgstr "Боевая ярость"
+
+msgid "P071_GUARDIAN"
+msgstr "Благословение стража"
+
+msgid "P071_RENEWAL"
+msgstr "Чародейское обновление"
+
+msgid "P101_ALTAR"
+msgstr "Проклятый алтарь"
+
+msgid "P101_TREASURE"
+msgstr "Забытое сокровище"
+
+msgid "P102_GOBLIN"
+msgstr "Гоблин с сокровищем"
+
+msgid "P102_PORTAL"
+msgstr "Портал бездны"
+
+msgid "P101_BREAK"
+msgstr "Разрушьте алтарь"
+
+msgid "P101_OPEN"
+msgstr "Оставайтесь рядом с сундуком 5 с"
+
+msgid "P102_STOP_GOBLIN"
+msgstr "Победите гоблина, пока он не сбежал"
+
+msgid "P102_CLOSE_PORTAL"
+msgstr "Уничтожьте всю группу из портала"
+
+msgid "P101_FAILED"
+msgstr "Событие провалено"
+
+msgid "P101_CANCELLED"
+msgstr "Событие отменено"
+
+msgid "P102_ESCAPED"
+msgstr "Гоблин сбежал"

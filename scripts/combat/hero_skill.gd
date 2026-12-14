@@ -54,8 +54,16 @@ static func _find(class_id: StringName, catalog: JSON, entries: Dictionary[Strin
 	return entries.get(class_id)
 
 
+func display_title() -> String:
+	return tr("SKILL_" + id.to_upper() + "_NAME") if not id.is_empty() else title
+
+
+func display_description() -> String:
+	return tr("SKILL_" + id.to_upper() + "_DESCRIPTION") if not description.is_empty() else ""
+
+
 func type_label() -> String:
-	return "Habilidade periódica" if cooldown > 0.0 else "Ataque básico"
+	return tr("P094_SKILL" if cooldown > 0.0 else "P094_BASIC")
 
 
 func attack_reach(setup: HeroLoadout) -> float:

@@ -72,9 +72,7 @@ static func ids() -> Array[StringName]:
 
 
 static func localized(id: StringName, field: String) -> String:
-	var translations: Dictionary = ENTRIES[id][field]
-	var language := "pt_BR" if TranslationServer.get_locale().begins_with("pt") else "en"
-	return translations.get(language, translations.get("en", ""))
+	return TranslationServer.translate("RELIC_" + id.to_upper() + "_" + field.to_upper())
 
 
 static func metadata(id: StringName) -> Dictionary:

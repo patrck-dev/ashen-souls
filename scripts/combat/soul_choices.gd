@@ -102,6 +102,7 @@ var _offer_repaired := false
 const RelicEffects := preload("res://scripts/combat/run_relic_effects.gd")
 const GlobalMastery := preload("res://scripts/session/global_mastery.gd")
 var relics: RelicEffects
+var monster_bonuses: Dictionary[StringName, float] = {}
 const RelicLedger := preload("res://scripts/session/relic_run_ledger.gd")
 var relic_chests: RelicLedger
 var chest_relic: StringName
@@ -109,8 +110,9 @@ var confirmed_relic: StringName
 
 
 func _init(mastery: MasteryProgress, seed_value: int, initial_threshold := 10, step := 10,
-		relic_loadout: Array = []) -> void:
+		relic_loadout: Array = [], monster_masteries: Array = []) -> void:
 	relics = RelicEffects.new(relic_loadout)
+	monster_bonuses = SoulContractProfile.Bestiary.bonuses_for(monster_masteries)
 	_mastery = mastery
 	_rng.seed = seed_value ^ 0x534F554C
 	_chest_rng.seed = seed_value ^ 0x43484553

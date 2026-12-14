@@ -211,7 +211,7 @@ msgid "COMBAT_INVALID_ATTRIBUTES"
 msgstr "Invalid combat attributes."
 
 msgid "JOURNEY_HUD"
-msgstr "Depth %s / V  ·  Combat %s  ·  %s"
+msgstr "Depth {depth} / V  ·  Combat {clock}  ·  {phase}"
 
 msgid "JOURNEY_PREPARATION"
 msgstr "Preparation"
@@ -238,7 +238,7 @@ msgid "JOURNEY_DEFEAT"
 msgstr "Tower destroyed"
 
 msgid "JOURNEY_HORDE_CLOCK"
-msgstr "Horde remaining %s"
+msgstr "Horde remaining {clock}"
 
 msgid "JOURNEY_START"
 msgstr "Start combat"
@@ -253,10 +253,10 @@ msgid "P084_CHEST"
 msgstr "Boss chest · %d Ashes · %d Hero Souls · %s"
 
 msgid "P084_SOUL_BALANCE"
-msgstr "Hero Souls balance · %d"
+msgstr "Hero Souls balance · {amount}"
 
 msgid "P084_RUN_SOULS"
-msgstr "Hero Souls this run · %d"
+msgstr "Hero Souls this run · {amount}"
 
 msgid "P084_PENDING_RECRUITS"
 msgstr "Pending recruits · %d"
@@ -1105,7 +1105,7 @@ msgid "P092_LAB"
 msgstr "Hero Lab"
 
 msgid "P092_COINS"
-msgstr "Coins %d / %d"
+msgstr "Coins {coins} / {capacity}"
 
 msgid "P092_LATER"
 msgstr "Unavailable until P11"
@@ -1264,7 +1264,7 @@ msgid "P04_BUY_SELECTED"
 msgstr "Acquire %s contract"
 
 msgid "P04_RESERVATIONS"
-msgstr "Reserved for next battle · %d"
+msgstr "Reserved for next battle · {count}"
 
 msgid "P04_PREPARE"
 msgstr "Prepare battle"
@@ -1297,10 +1297,10 @@ msgid "P04_FIGHT"
 msgstr "Battle"
 
 msgid "P05_BALANCE"
-msgstr "Ashes balance · %d"
+msgstr "Ashes balance · {amount}"
 
 msgid "P05_RUN_TOTAL"
-msgstr "Run Ashes · %d"
+msgstr "Run Ashes · {amount}"
 
 msgid "P05_SOUL_BAR"
 msgstr "Soul Bar"
@@ -1637,10 +1637,10 @@ msgid "P113_COLLECTION"
 msgstr "Collection"
 
 msgid "P113_COUNT"
-msgstr "Discovered %d/%d"
+msgstr "Discovered {count}/{total}"
 
 msgid "P113_LOADOUT"
-msgstr "Equipped relics  %d/%d"
+msgstr "Equipped relics  {count}/{capacity}"
 
 msgid "P113_LOCKED"
 msgstr "Locked slot"
@@ -1698,3 +1698,473 @@ msgstr "Unlock a third relic slot."
 
 msgid "P092_RELIC_SLOT_4_EFFECT"
 msgstr "Unlock a fourth relic slot."
+
+msgid "P12_BESTIARY"
+msgstr "Bestiary"
+
+msgid "P12_MONSTERS"
+msgstr "Monsters"
+
+msgid "P12_BOSSES"
+msgstr "Bosses"
+
+msgid "P12_LEVEL"
+msgstr "Level {level}"
+
+msgid "P12_FINAL"
+msgstr "Final boss"
+
+msgid "P12_MASTERED_COUNT"
+msgstr "Mastered {count}/30"
+
+msgid "P12_MASTERED"
+msgstr "Mastery acquired"
+
+msgid "P12_IN_PROGRESS"
+msgstr "Mastery in progress"
+
+msgid "P12_UNKNOWN"
+msgstr "Undiscovered"
+
+msgid "P12_KILLS"
+msgstr "Defeats  {count}"
+
+msgid "P12_SKILLS"
+msgstr "Special attacks  %s"
+
+msgid "P12_RANGED"
+msgstr "Ranged attack"
+
+msgid "P12_MELEE"
+msgstr "Melee attack"
+
+msgid "P12_STATS"
+msgstr "HP  %d    ATK  %.2f\nInterval  %.2f s    Reach  %.0f px    Speed  %.0f px/s"
+
+msgid "P12_RESULTS"
+msgstr "Bestiary  %d discoveries · %d masteries"
+
+msgid "P12_IDS"
+msgstr "Species IDs separated by commas"
+
+msgid "P12_INVALID"
+msgstr "Unknown species mastery ID"
+
+msgid "P12_TOWER_VITALITY"
+msgstr "+2% tower maximum HP"
+
+msgid "P12_TOWER_STRENGTH"
+msgstr "+2% tower ATK"
+
+msgid "P12_TOWER_TEMPO"
+msgstr "+2% tower attack frequency"
+
+msgid "P12_TOWER_REACH"
+msgstr "+2% tower attack reach"
+
+msgid "P12_TOWER_RESISTANCE"
+msgstr "+2 percentage points of tower damage reduction"
+
+msgid "P12_HERO_VITALITY"
+msgstr "+1% maximum hero HP"
+
+msgid "P12_NAME_MUSHROOM_MONSTER"
+msgstr "Mushroom Monster"
+
+msgid "P12_NAME_GOBLIN_WARRIOR"
+msgstr "Goblin Warrior"
+
+msgid "P12_NAME_ORC_WARRIOR"
+msgstr "Orc Warrior"
+
+msgid "P12_NAME_GOBLIN_ARCHER"
+msgstr "Goblin Archer"
+
+msgid "P12_NAME_SKELETON_WARRIOR"
+msgstr "Skeleton Warrior"
+
+msgid "P12_NAME_WEREWOLF"
+msgstr "Werewolf"
+
+msgid "P12_NAME_GOBLIN_ASSASSIN"
+msgstr "Goblin Assassin"
+
+msgid "P12_NAME_KOBOLD_ARCHER"
+msgstr "Kobold Archer"
+
+msgid "P12_NAME_BONE_SPIDER"
+msgstr "Bone Spider"
+
+msgid "P12_NAME_GOBLIN_MAGE"
+msgstr "Goblin Mage"
+
+msgid "P12_NAME_SKELETON_DAGGER_THROWER"
+msgstr "Skeleton Dagger Thrower"
+
+msgid "P12_NAME_SPIKED_TOAD"
+msgstr "Spiked Toad"
+
+msgid "P12_NAME_SKELETON_CRAWLER"
+msgstr "Skeleton Crawler"
+
+msgid "P12_NAME_SKULL_CRAB"
+msgstr "Skull Crab"
+
+msgid "P12_NAME_CURSED_SCARECROW"
+msgstr "Cursed Scarecrow"
+
+msgid "P12_NAME_SKELETON_CHAIN_WHIPPER"
+msgstr "Skeleton Chain Whipper"
+
+msgid "P12_NAME_COFFIN_SLUG"
+msgstr "Coffin Slug"
+
+msgid "P12_NAME_SPECTRAL_JELLYFISH"
+msgstr "Spectral Jellyfish"
+
+msgid "P12_NAME_HEADLESS_WARRIOR"
+msgstr "Headless Warrior"
+
+msgid "P12_NAME_BRANCH_GOLEM"
+msgstr "Branch Golem"
+
+msgid "P12_NAME_PLAGUE_DOCTOR"
+msgstr "Plague Doctor"
+
+msgid "P12_NAME_UNDEAD_HOUND"
+msgstr "Undead Hound"
+
+msgid "P12_NAME_EVIL_TREANT"
+msgstr "Evil Treant"
+
+msgid "P12_NAME_SORCERER"
+msgstr "Sorcerer"
+
+msgid "P12_NAME_FROST_WRAITH"
+msgstr "Frost Wraith"
+
+msgid "P12_NAME_LANTERN_WRAITH"
+msgstr "Lantern Wraith"
+
+msgid "P12_NAME_CRYSTAL_BEAST"
+msgstr "Crystal Beast"
+
+msgid "P12_NAME_SKELETON_BUTCHER"
+msgstr "Skeleton Butcher"
+
+msgid "P12_NAME_PURPLE_INSECT_DEMON"
+msgstr "Purple Insect Demon"
+
+msgid "P12_NAME_SKELETAL_BISHOP"
+msgstr "Skeletal Bishop"
+
+msgid "P12_NAME_DEMON_LORD"
+msgstr "Demon Lord"
+
+
+msgid "P132_PREPARED"
+msgstr "The contracts have reincarnated your heroes. Confirm to enter combat."
+
+msgid "P132_PAUSED"
+msgstr "Paused"
+
+msgid "P132_TRANSITION"
+msgstr "Next depth in {seconds} s"
+
+msgid "P132_TEAM"
+msgstr "Tower  {hp} / {maximum} HP  ·  Heroes alive  {heroes}"
+
+msgid "P132_LOSSES"
+msgstr "Heroes lost  {count}"
+
+msgid "P132_REPOSITION_TIMER"
+msgstr "Reposition   {seconds} s"
+
+msgid "P132_REPOSITION_READY"
+msgstr "Reposition ready · Drag a hero"
+
+msgid "P132_DROP_READY"
+msgstr "Release to move"
+
+msgid "P132_DROP_BOUNDS"
+msgstr "Position outside the arena"
+
+msgid "P132_DROP_OCCUPIED"
+msgstr "Position occupied"
+
+msgid "P132_DROP_UNAVAILABLE"
+msgstr "Hero unavailable"
+
+
+msgid "P132_EFFECTIVE"
+msgstr "Effective: {details}"
+
+msgid "P132_RADIUS"
+msgstr "%.1f px radius"
+
+msgid "P132_PULSE_DAMAGE"
+msgstr "%.2f damage/pulse"
+
+msgid "P132_DAMAGE"
+msgstr "%.2f damage"
+
+msgid "P132_BOSS_DAMAGE"
+msgstr "%.2f vs. bosses"
+
+msgid "P132_DURATION"
+msgstr "%.1f s duration"
+
+
+msgid "UI_TRANSLATION_PARTIAL"
+msgstr "Translation in progress. Some content appears in English."
+
+msgid "UI_DISPLAY_CURRENT"
+msgstr "{width} × {height} · current"
+
+
+msgid "SKILL_SWORD_SLASH_NAME"
+msgstr "Sword Slash"
+
+msgid "SKILL_SWORD_SLASH_DESCRIPTION"
+msgstr "Frontal cone dealing 140% ATK to up to 3 enemies."
+
+msgid "SKILL_PRECISE_SHOT_NAME"
+msgstr "Precise Shot"
+
+msgid "SKILL_PRECISE_SHOT_DESCRIPTION"
+msgstr "Single arrow dealing 200% ATK."
+
+msgid "SKILL_ARCANE_BOLT_NAME"
+msgstr "Arcane Bolt"
+
+msgid "SKILL_ARCANE_BOLT_DESCRIPTION"
+msgstr "Direct-damage projectile."
+
+msgid "SKILL_TWIN_STRIKE_NAME"
+msgstr "Twin Strike"
+
+msgid "SKILL_TWIN_STRIKE_DESCRIPTION"
+msgstr "Two strikes at 100% ATK, 0.12 s apart."
+
+msgid "SKILL_SHIELD_BASH_NAME"
+msgstr "Shield Bash"
+
+msgid "SKILL_SHIELD_BASH_DESCRIPTION"
+msgstr "Direct damage in a cone."
+
+msgid "SKILL_WHIRLWIND_NAME"
+msgstr "Whirlwind"
+
+msgid "SKILL_WHIRLWIND_DESCRIPTION"
+msgstr "Circular attack dealing 100% ATK to up to 5 enemies."
+
+msgid "SKILL_DIVINE_BLESSING_NAME"
+msgstr "Divine Blessing"
+
+msgid "SKILL_DIVINE_BLESSING_DESCRIPTION"
+msgstr "Heals allies for 15% of maximum HP and grants +15% ATK for 3 s."
+
+msgid "SKILL_FIREBALL_NAME"
+msgstr "Fireball"
+
+msgid "SKILL_FIREBALL_DESCRIPTION"
+msgstr "Projectile dealing 100% ATK and exploding for 60% ATK against up to 5 other enemies."
+
+msgid "SKILL_WAR_ANTHEM_NAME"
+msgstr "War Anthem"
+
+msgid "SKILL_WAR_ANTHEM_DESCRIPTION"
+msgstr "Nearby allies gain +25% attack speed for 5 s."
+
+msgid "SKILL_DIVINE_JUDGMENT_NAME"
+msgstr "Divine Judgment"
+
+msgid "SKILL_DIVINE_JUDGMENT_DESCRIPTION"
+msgstr "Area damage of 150% ATK and a shield of 20% maximum HP for 4 s. Cooldown: 6 s."
+
+msgid "SKILL_PIERCING_LANCE_NAME"
+msgstr "Piercing Lance"
+
+msgid "SKILL_PIERCING_LANCE_DESCRIPTION"
+msgstr "Thrust dealing 125% ATK that pierces up to 6 enemies."
+
+msgid "SKILL_NATURES_GRASP_NAME"
+msgstr "Nature’s Grasp"
+
+msgid "SKILL_NATURES_GRASP_DESCRIPTION"
+msgstr "Impact and pulses in a stationary patch of thorns."
+
+msgid "SKILL_RAISE_THE_DEAD_NAME"
+msgstr "Raise the Dead"
+
+msgid "SKILL_RAISE_THE_DEAD_DESCRIPTION"
+msgstr "Summons up to 2 skeletons for 12 s with 40% HP and 50% ATK. Cooldown: 5 s."
+
+msgid "SKILL_CORROSIVE_FLASK_NAME"
+msgstr "Corrosive Flask"
+
+msgid "SKILL_CORROSIVE_FLASK_DESCRIPTION"
+msgstr "Impact and pulses in a stationary pool of acid."
+
+msgid "SKILL_SWORD_STRIKE_NAME"
+msgstr "Sword Strike"
+
+msgid "SKILL_ARROW_SHOT_NAME"
+msgstr "Arrow Shot"
+
+msgid "SKILL_MAGIC_ORB_NAME"
+msgstr "Magic Orb"
+
+msgid "SKILL_DAGGER_STRIKE_NAME"
+msgstr "Dagger Strike"
+
+msgid "SKILL_HEAVY_SWING_NAME"
+msgstr "Heavy Swing"
+
+msgid "SKILL_AXE_SWEEP_NAME"
+msgstr "Axe Sweep"
+
+msgid "SKILL_HOLY_BOLT_NAME"
+msgstr "Holy Bolt"
+
+msgid "SKILL_EMBER_SHOT_NAME"
+msgstr "Ember Shot"
+
+msgid "SKILL_SOUND_WAVE_NAME"
+msgstr "Sound Wave"
+
+msgid "SKILL_HOLY_CLEAVE_NAME"
+msgstr "Holy Cleave"
+
+msgid "SKILL_SPEAR_THRUST_NAME"
+msgstr "Spear Thrust"
+
+msgid "SKILL_THORN_BURST_NAME"
+msgstr "Thorn Burst"
+
+msgid "SKILL_SHADOW_BOLT_NAME"
+msgstr "Shadow Bolt"
+
+msgid "SKILL_VOLATILE_FLASK_NAME"
+msgstr "Volatile Flask"
+
+
+msgid "RELIC_DEMON_HUNTERS_SIGIL_NAME"
+msgstr "Demon Hunter's Sigil"
+
+msgid "RELIC_DEMON_HUNTERS_SIGIL_DESCRIPTION"
+msgstr "+20% hero damage against bosses."
+
+msgid "RELIC_BLADE_OF_THE_FALLEN_NAME"
+msgstr "Blade of the Fallen"
+
+msgid "RELIC_BLADE_OF_THE_FALLEN_DESCRIPTION"
+msgstr "+20% melee hero basic attack damage."
+
+msgid "RELIC_EYE_OF_THE_HUNT_NAME"
+msgstr "Eye of the Hunt"
+
+msgid "RELIC_EYE_OF_THE_HUNT_DESCRIPTION"
+msgstr "+15% ranged hero basic attack frequency and reach."
+
+msgid "RELIC_BLOODSTAINED_BANNER_NAME"
+msgstr "Bloodstained Banner"
+
+msgid "RELIC_BLOODSTAINED_BANNER_DESCRIPTION"
+msgstr "+35% hero ATK while below 40% maximum HP."
+
+msgid "RELIC_ASHEN_CHALICE_NAME"
+msgstr "Ashen Chalice"
+
+msgid "RELIC_ASHEN_CHALICE_DESCRIPTION"
+msgstr "+25% healing received by heroes, excluding full healing on level up."
+
+msgid "RELIC_HEART_OF_THE_PHOENIX_NAME"
+msgstr "Heart of the Phoenix"
+
+msgid "RELIC_HEART_OF_THE_PHOENIX_DESCRIPTION"
+msgstr "Prevent the first hero death each run and restore that hero to 30% maximum HP."
+
+msgid "RELIC_BLACK_IRON_IDOL_NAME"
+msgstr "Black Iron Idol"
+
+msgid "RELIC_BLACK_IRON_IDOL_DESCRIPTION"
+msgstr "15% damage reduction for level 5 heroes."
+
+msgid "RELIC_FORGOTTEN_HOURGLASS_NAME"
+msgstr "Forgotten Hourglass"
+
+msgid "RELIC_FORGOTTEN_HOURGLASS_DESCRIPTION"
+msgstr "−20% global hero reposition cooldown."
+
+msgid "RELIC_CROWN_OF_THE_FALLEN_NAME"
+msgstr "Crown of the Fallen"
+
+msgid "RELIC_CROWN_OF_THE_FALLEN_DESCRIPTION"
+msgstr "+30% initial tower maximum HP."
+
+msgid "RELIC_ETERNAL_EMBER_NAME"
+msgstr "Eternal Ember"
+
+msgid "RELIC_ETERNAL_EMBER_DESCRIPTION"
+msgstr "+30% tower damage while below 50% maximum HP."
+
+msgid "RELIC_SANCTUARY_STONE_NAME"
+msgstr "Sanctuary Stone"
+
+msgid "RELIC_SANCTUARY_STONE_DESCRIPTION"
+msgstr "On boss defeat, heal the living tower for 15% maximum HP."
+
+msgid "RELIC_LAST_BASTION_NAME"
+msgstr "Last Bastion"
+
+msgid "RELIC_LAST_BASTION_DESCRIPTION"
+msgstr "+50% tower attack frequency while no recruited hero is alive."
+
+msgid "RELIC_ANCIENT_GRIMOIRE_NAME"
+msgstr "Ancient Grimoire"
+
+msgid "RELIC_ANCIENT_GRIMOIRE_DESCRIPTION"
+msgstr "+25% damage from active offensive cards, including impacts and pulses."
+
+msgid "RELIC_ASTRAL_PRISM_NAME"
+msgstr "Astral Prism"
+
+msgid "RELIC_ASTRAL_PRISM_DESCRIPTION"
+msgstr "+20% radius of targeted active area cards."
+
+msgid "RELIC_RUNIC_TALISMAN_NAME"
+msgstr "Runic Talisman"
+
+msgid "RELIC_RUNIC_TALISMAN_DESCRIPTION"
+msgstr "+10 percentage points of hero skill cooldown reduction."
+
+msgid "RELIC_ECHO_OF_ETERNITY_NAME"
+msgstr "Echo of Eternity"
+
+msgid "RELIC_ECHO_OF_ETERNITY_DESCRIPTION"
+msgstr "+25% duration of persistent areas and temporary buffs from active cards."
+
+msgid "RELIC_SOULBOUND_RING_NAME"
+msgstr "Soulbound Ring"
+
+msgid "RELIC_SOULBOUND_RING_DESCRIPTION"
+msgstr "+25% shared hero XP."
+
+msgid "RELIC_ASHEN_LANTERN_NAME"
+msgstr "Ashen Lantern"
+
+msgid "RELIC_ASHEN_LANTERN_DESCRIPTION"
+msgstr "−10% of each Soul Bar threshold. Ashes gained remain the same."
+
+msgid "RELIC_PACT_OF_REBIRTH_NAME"
+msgstr "Pact of Rebirth"
+
+msgid "RELIC_PACT_OF_REBIRTH_DESCRIPTION"
+msgstr "+40% weight for Hero Recruitment and Soul Contract cards."
+
+msgid "RELIC_SOUL_OF_THE_ANCIENTS_NAME"
+msgstr "Soul of the Ancients"
+
+msgid "RELIC_SOUL_OF_THE_ANCIENTS_DESCRIPTION"
+msgstr "+15% ATK for living level 5 heroes."

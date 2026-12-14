@@ -49,8 +49,10 @@ func apply_run_passives(passives: SoulChoices) -> void:
 	var vitality := passives.amount(card.FORTIFICATION) + passives.relics.amount(&"crown_of_the_fallen", "initial_max_hp")
 	_ember_threshold = passives.relics.amount(&"eternal_ember", "hp_below")
 	_ember_damage = _run_reference[&"ATTRIBUTE.attack_damage"] * passives.relics.amount(&"eternal_ember", "attack")
-	var strength := passives.amount(card.TOWER_MIGHT)
-	var tempo := passives.amount(card.RAPID_FIRE)
+	var monster := passives.monster_bonuses
+	vitality += float(monster.get(&"tower_vitality", 0.0))
+	var strength := passives.amount(card.TOWER_MIGHT) + float(monster.get(&"tower_strength", 0.0))
+	var tempo := passives.amount(card.RAPID_FIRE) + float(monster.get(&"tower_tempo", 0.0))
 	if _last_bastion:
 		tempo += passives.relics.amount(&"last_bastion", "frequency")
 	if _ember_threshold > 0.0 and not health.changed.is_connected(_update_ember):
@@ -63,7 +65,7 @@ func apply_run_passives(passives: SoulChoices) -> void:
 		&"max_hp": 1.0 + vitality,
 		&"attack_damage": 1.0 + strength,
 		&"attack_interval": 1.0 / (1.0 + tempo),
-		&"attack_reach": 1.0 + passives.amount(card.WATCHTOWER),
+		&"attack_reach": 1.0 + passives.amount(card.WATCHTOWER) + float(monster.get(&"tower_reach", 0.0)),
 	}
 	var resolved := ADAPTER.resolve_diagnostic_factors(_run_reference, factors)
 	if not resolved.errors.is_empty():
@@ -75,7 +77,7 @@ func apply_run_passives(passives: SoulChoices) -> void:
 	_update_ember(health.current, health.maximum)
 	attack_interval = maxf(passives.basic_interval_floor, resolved.values[&"ATTRIBUTE.attack_interval"])
 	attack_radius = resolved.values[&"ATTRIBUTE.attack_reach"]
-	health.passive_reduction = passives.amount(card.REINFORCED_WALLS)
+	health.passive_reduction = passives.amount(card.REINFORCED_WALLS) + float(monster.get(&"tower_resistance", 0.0))
 	health.damage_reduction_cap = passives.damage_reduction_cap
 
 

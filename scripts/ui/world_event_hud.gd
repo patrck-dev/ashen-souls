@@ -23,13 +23,13 @@ func _ready() -> void:
 	layer = 6
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	panel = PanelContainer.new()
-	panel.theme = THEME
+	panel.theme = preload("res://data/ui/sanctuary_theme.tres") if director.combat.journey != null else THEME
 	panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(panel)
 	panel.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT)
 	panel.offset_left = -330
 	panel.offset_right = -16
-	panel.offset_top = 135
+	panel.offset_top = 16 if director.combat.journey != null else 135
 	var body := VBoxContainer.new()
 	body.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	panel.add_child(body)
@@ -43,6 +43,8 @@ func _ready() -> void:
 	icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	heading.add_child(icon)
 	title = Label.new()
+	if director.combat.journey != null:
+		title.theme_type_variation = &"Heading"
 	heading.add_child(title)
 	detail = Label.new()
 	detail.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -51,6 +53,7 @@ func _ready() -> void:
 	progress.max_value = 1.0
 	progress.step = 0.0
 	progress.show_percentage = false
+	progress.custom_minimum_size.y = 8
 	progress.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	body.add_child(progress)
 	panel.hide()
@@ -58,7 +61,9 @@ func _ready() -> void:
 
 func _process(_delta: float) -> void:
 	var active: bool = director.state == director.State.ACTIVE
-	panel.visible = active or director.notice_remaining > 0.0
+	var journey: CombatJourney = director.combat.journey
+	panel.visible = (journey == null or journey.state != CombatJourney.State.ENDED) \
+		and (active or director.notice_remaining > 0.0)
 	if not panel.visible:
 		return
 	var event: StringName = director.event_id

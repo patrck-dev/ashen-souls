@@ -144,7 +144,8 @@ func _ranged_relic_bonus(field: String) -> float:
 func _resolve_run_attributes(level: int, full_heal: bool) -> bool:
 	var extra: Dictionary[StringName, float] = {}
 	if run_passives != null:
-		var hp_bonus := run_passives.amount(SoulChoices.Card.VITALITY)
+		var hp_bonus := run_passives.amount(SoulChoices.Card.VITALITY) \
+			+ float(run_passives.monster_bonuses.get(&"hero_vitality", 0.0))
 		if loadout.hero_class.attack == HeroConfig.Attack.MELEE:
 			hp_bonus += run_passives.amount(SoulChoices.Card.VANGUARD)
 		extra[&"max_hp"] = hp_bonus

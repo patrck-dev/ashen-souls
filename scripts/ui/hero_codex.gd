@@ -191,7 +191,7 @@ func _render_detail() -> void:
 		cooldown_text += " (base %.2f s)" % base_skill.cooldown
 	var basic_detail := ("\n" + basic.description) if not basic.description.is_empty() else ""
 	_abilities.text = "Básico · %s%s\nEspecial · %s · %s\n%s" % [
-		basic.title, basic_detail, skill.title, cooldown_text, skill.description]
+		basic.display_title(), basic_detail, skill.display_title(), cooldown_text, skill.display_description()]
 	var sources := PackedStringArray()
 	for pack in ShopStock.PACK_DEFINITIONS:
 		if pack.allows(id, _rarity):

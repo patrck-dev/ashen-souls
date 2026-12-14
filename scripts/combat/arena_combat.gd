@@ -48,7 +48,8 @@ var world_events: WorldEvents
 var _lab_event_enemies: Dictionary[int, bool] = {}
 var run_passives: SoulChoices
 var _pending_sanctuary_heals := 0
-signal phoenix_saved
+var capture_isolated_bestiary := false
+signal phoenix_saved(hero: CombatHero)
 var hero_progression: HeroProgression
 var lab_mode: bool
 var lab_survival: bool
@@ -446,7 +447,7 @@ func add_hero(setup: HeroLoadout, position: Vector2, owner_id: int = 0,
 	if run_passives != null and owner_id == 0:
 		hero.apply_run_passives(run_passives)
 		if hero.health.intercept_fatal_damage.is_valid():
-			hero.health.fatal_damage_intercepted.connect(phoenix_saved.emit)
+			hero.health.fatal_damage_intercepted.connect(phoenix_saved.emit.bind(hero))
 		arena.tower.update_recruited_presence(run_passives, true)
 	if hero_progression != null and owner_id == 0:
 		hero_progression.track(hero)
@@ -765,7 +766,8 @@ func _record_enemy_defeat(enemy: CombatTarget, species: EnemySpecies, level: int
 	var context := session_context()
 	if context == Context.INACTIVE:
 		return
-	var eligible_species := species.id if allows_profile_progress() and species.bestiary_eligible else &""
+	var isolated_run := capture_isolated_bestiary and context == Context.DIAGNOSTIC and journey != null
+	var eligible_species := species.id if (context == Context.RUN or isolated_run) and species.bestiary_eligible else &""
 	if not progress.record_kill(enemy.spawn_id, eligible_species, counts_for_run):
 		return
 	if soul_choices != null and species.kind == EnemySpecies.Kind.COMMON:

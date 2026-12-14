@@ -57,7 +57,7 @@ func _process(delta: float) -> void:
 		status.hide()
 		return
 
-	status.show()
+	status.visible = combat.soul_choices == null or preview.visible or (_feedback_left > 0.0 and not _feedback.is_empty())
 	_feedback_left = maxf(0.0, _feedback_left - delta / maxf(Engine.time_scale, 0.01))
 	if preview.visible:
 		_refresh_preview()
@@ -137,9 +137,9 @@ func _on_hero_defeated(id: int) -> void:
 
 func _message(result: ArenaCombat.Drop) -> String:
 	match result:
-		ArenaCombat.Drop.READY: return "Solte para mover"
-		ArenaCombat.Drop.BOUNDS: return "Posição fora da arena"
-		ArenaCombat.Drop.OCCUPIED: return "Posição ocupada"
-		ArenaCombat.Drop.COOLDOWN: return "Reposicionamento · %.1f s" % combat.reposition_remaining
-		ArenaCombat.Drop.UNAVAILABLE: return "Herói indisponível"
+		ArenaCombat.Drop.READY: return tr("P132_DROP_READY")
+		ArenaCombat.Drop.BOUNDS: return tr("P132_DROP_BOUNDS")
+		ArenaCombat.Drop.OCCUPIED: return tr("P132_DROP_OCCUPIED")
+		ArenaCombat.Drop.COOLDOWN: return tr("P132_REPOSITION_TIMER").format({"seconds": "%.1f" % combat.reposition_remaining})
+		ArenaCombat.Drop.UNAVAILABLE: return tr("P132_DROP_UNAVAILABLE")
 		_: return ""

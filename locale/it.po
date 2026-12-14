@@ -1,0 +1,596 @@
+msgid ""
+msgstr ""
+"Language: it\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "UI_RESERVED_PACK"
+msgid_plural "UI_RESERVED_PACKS"
+msgstr[0] "{count} pacchetto riservato"
+msgstr[1] "{count} pacchetti riservati"
+
+msgid "UI_SETTINGS"
+msgstr "Impostazioni"
+
+msgid "UI_DISPLAY"
+msgstr "Schermo"
+
+msgid "UI_LANGUAGE"
+msgstr "Lingua"
+
+msgid "UI_DISPLAY_MODE"
+msgstr "Modalità schermo"
+
+msgid "UI_RESOLUTION"
+msgstr "Risoluzione"
+
+msgid "UI_CURRENT_MONITOR_RESOLUTION"
+msgstr "Risoluzione attuale del monitor."
+
+msgid "UI_BACK"
+msgstr "Indietro"
+
+msgid "UI_RESTORE_DEFAULTS"
+msgstr "Ripristina i valori predefiniti"
+
+msgid "UI_APPLY"
+msgstr "Applica"
+
+msgid "UI_KEEP_DISPLAY_QUESTION"
+msgstr "Mantenere queste impostazioni dello schermo?"
+
+msgid "UI_REVERT"
+msgstr "Ripristina"
+
+msgid "UI_KEEP_CHANGES"
+msgstr "Mantieni le modifiche"
+
+msgid "UI_WINDOWED"
+msgstr "In finestra"
+
+msgid "UI_BORDERLESS"
+msgstr "Schermo intero senza bordi"
+
+msgid "UI_FULLSCREEN"
+msgstr "Schermo intero"
+
+msgid "UI_DISPLAY_STANDALONE"
+msgstr "Avvia il gioco in una finestra separata per modificare modalità e risoluzione."
+
+msgid "UI_DISPLAY_COUNTDOWN"
+msgstr "Ripristino automatico tra {seconds} s."
+
+msgid "UI_DISPLAY_UNAVAILABLE"
+msgstr "Questa modalità o risoluzione non è disponibile."
+
+msgid "UI_DISPLAY_RESTORED"
+msgstr "Impostazioni precedenti ripristinate."
+
+msgid "UI_DISPLAY_MODE_LOST"
+msgstr "La modalità schermo non è più disponibile."
+
+msgid "UI_SETTINGS_SAVE_FAILED"
+msgstr "Impossibile salvare le impostazioni."
+
+msgid "UI_DISPLAY_CURRENT"
+msgstr "{width} × {height} · attuale"
+
+msgid "UI_SANCTUARY"
+msgstr "Santuario"
+
+msgid "UI_BATTLE"
+msgstr "Combatti"
+
+msgid "UI_PAUSE"
+msgstr "In pausa"
+
+msgid "UI_RESUME"
+msgstr "Riprendi"
+
+msgid "UI_LEAVE_RUN"
+msgstr "Abbandona la spedizione"
+
+msgid "P094_ROOT"
+msgstr "Santuario"
+
+msgid "P092_TREE"
+msgstr "Maestria globale"
+
+msgid "P092_LAB"
+msgstr "Laboratorio degli eroi"
+
+msgid "P06_HEROES"
+msgstr "Eroi"
+
+msgid "P112_RELIC_TAB"
+msgstr "Reliquie"
+
+msgid "P12_BESTIARY"
+msgstr "Bestiario"
+
+msgid "P04_SHOP"
+msgstr "Contratti dell’anima"
+
+msgid "P04_TEAM"
+msgstr "Eroi reincarnati"
+
+msgid "P04_FIGHT"
+msgstr "Combatti"
+
+msgid "P04_BACK"
+msgstr "Torna al negozio"
+
+msgid "P04_PREPARE"
+msgstr "Prepara la battaglia"
+
+msgid "P05_SOUL_BAR"
+msgstr "Barra dell’anima"
+
+msgid "P12_MONSTERS"
+msgstr "Mostri"
+
+msgid "P12_BOSSES"
+msgstr "Boss"
+
+msgid "P12_UNKNOWN"
+msgstr "Non scoperto"
+
+msgid "P113_LOCKED"
+msgstr "Slot bloccato"
+
+msgid "P112_RELIC_NONE"
+msgstr "Slot vuoto"
+
+msgid "P113_EQUIP"
+msgstr "Equipaggia"
+
+msgid "P113_REMOVE"
+msgstr "Rimuovi"
+
+msgid "P05_CHOOSE"
+msgstr "Scegli una carta"
+
+msgid "UI_TRANSLATION_PARTIAL"
+msgstr "Traduzione in corso. Alcuni contenuti sono in inglese."
+
+
+msgid "JOURNEY_PREPARATION"
+msgstr "Preparazione"
+
+msgid "JOURNEY_HORDE"
+msgstr "Orda"
+
+msgid "JOURNEY_BOSS"
+msgstr "Scontro con il boss"
+
+msgid "JOURNEY_REWARD"
+msgstr "Boss sconfitto"
+
+msgid "JOURNEY_TRANSITION"
+msgstr "Transizione"
+
+msgid "JOURNEY_DEFEAT"
+msgstr "Torre distrutta"
+
+msgid "JOURNEY_START"
+msgstr "Inizia"
+
+msgid "JOURNEY_CONFIRM"
+msgstr "Continua"
+
+msgid "JOURNEY_PAUSE"
+msgstr "Pausa"
+
+msgid "JOURNEY_RESUME"
+msgstr "Riprendi"
+
+msgid "P05_ABANDON"
+msgstr "Abbandona"
+
+msgid "P05_OFFENSIVE"
+msgstr "Offensiva"
+
+msgid "P05_SUPPORT"
+msgstr "Supporto"
+
+msgid "P05_PASSIVE"
+msgstr "Passiva"
+
+msgid "P05_RECRUIT"
+msgstr "Reclutamento"
+
+msgid "P05_CONTRACT"
+msgstr "Contratto"
+
+msgid "P04_COMMON"
+msgstr "Comune"
+
+msgid "P04_RARE"
+msgstr "Raro"
+
+msgid "P04_EPIC"
+msgstr "Epico"
+
+msgid "P04_RESERVED"
+msgstr "Riservato"
+
+msgid "P04_LOCKED"
+msgstr "Bloccato"
+
+msgid "P04_BUY"
+msgstr "Acquista contratto"
+
+msgid "P094_ALL"
+msgstr "Tutte"
+
+msgid "P094_SEARCH"
+msgstr "Cerca classi"
+
+msgid "P093_BUY"
+msgstr "Acquista potenziamento"
+
+msgid "P093_CANCEL"
+msgstr "Annulla"
+
+msgid "P132_PAUSED"
+msgstr "In pausa"
+
+msgid "P132_REPOSITION_READY"
+msgstr "Riposizionamento pronto · Trascina un eroe"
+
+
+msgid "SKILL_SWORD_SLASH_NAME"
+msgstr "Fendente di spada"
+
+msgid "SKILL_PRECISE_SHOT_NAME"
+msgstr "Tiro preciso"
+
+msgid "SKILL_ARCANE_BOLT_NAME"
+msgstr "Dardo arcano"
+
+msgid "SKILL_TWIN_STRIKE_NAME"
+msgstr "Doppio colpo"
+
+msgid "SKILL_SHIELD_BASH_NAME"
+msgstr "Colpo di scudo"
+
+msgid "SKILL_WHIRLWIND_NAME"
+msgstr "Vortice"
+
+msgid "SKILL_DIVINE_BLESSING_NAME"
+msgstr "Benedizione divina"
+
+msgid "SKILL_FIREBALL_NAME"
+msgstr "Palla di fuoco"
+
+msgid "SKILL_WAR_ANTHEM_NAME"
+msgstr "Inno di guerra"
+
+msgid "SKILL_DIVINE_JUDGMENT_NAME"
+msgstr "Giudizio divino"
+
+msgid "SKILL_PIERCING_LANCE_NAME"
+msgstr "Lancia perforante"
+
+msgid "SKILL_NATURES_GRASP_NAME"
+msgstr "Presa della natura"
+
+msgid "SKILL_RAISE_THE_DEAD_NAME"
+msgstr "Risveglia i morti"
+
+msgid "SKILL_CORROSIVE_FLASK_NAME"
+msgstr "Fiala corrosiva"
+
+msgid "SKILL_SWORD_STRIKE_NAME"
+msgstr "Colpo di spada"
+
+msgid "SKILL_ARROW_SHOT_NAME"
+msgstr "Tiro di freccia"
+
+msgid "SKILL_MAGIC_ORB_NAME"
+msgstr "Sfera magica"
+
+msgid "SKILL_DAGGER_STRIKE_NAME"
+msgstr "Colpo di pugnale"
+
+msgid "SKILL_HEAVY_SWING_NAME"
+msgstr "Colpo pesante"
+
+msgid "SKILL_AXE_SWEEP_NAME"
+msgstr "Spazzata d’ascia"
+
+msgid "SKILL_HOLY_BOLT_NAME"
+msgstr "Dardo sacro"
+
+msgid "SKILL_EMBER_SHOT_NAME"
+msgstr "Tiro di brace"
+
+msgid "SKILL_SOUND_WAVE_NAME"
+msgstr "Onda sonora"
+
+msgid "SKILL_HOLY_CLEAVE_NAME"
+msgstr "Fendente sacro"
+
+msgid "SKILL_SPEAR_THRUST_NAME"
+msgstr "Affondo di lancia"
+
+msgid "SKILL_THORN_BURST_NAME"
+msgstr "Esplosione di spine"
+
+msgid "SKILL_SHADOW_BOLT_NAME"
+msgstr "Dardo d’ombra"
+
+msgid "SKILL_VOLATILE_FLASK_NAME"
+msgstr "Fiala volatile"
+
+msgid "HERO_KNIGHT_NAME"
+msgstr "Cavaliere"
+
+msgid "HERO_ARCHER_NAME"
+msgstr "Arciera"
+
+msgid "HERO_MAGE_NAME"
+msgstr "Mago"
+
+msgid "HERO_ASSASSIN_NAME"
+msgstr "Assassino"
+
+msgid "HERO_GUARDIAN_NAME"
+msgstr "Guardiano"
+
+msgid "HERO_BARBARIAN_NAME"
+msgstr "Barbaro"
+
+msgid "HERO_CLERIC_NAME"
+msgstr "Chierica"
+
+msgid "HERO_FIREMAGE_NAME"
+msgstr "Maga del fuoco"
+
+msgid "HERO_BARD_NAME"
+msgstr "Bardo"
+
+msgid "HERO_PALADIN_NAME"
+msgstr "Paladino"
+
+msgid "HERO_LANCER_NAME"
+msgstr "Lanciere"
+
+msgid "HERO_DRUID_NAME"
+msgstr "Druido"
+
+msgid "HERO_NECROMANCER_NAME"
+msgstr "Necromante"
+
+msgid "HERO_ALCHEMIST_NAME"
+msgstr "Alchimista"
+
+msgid "P12_NAME_MUSHROOM_MONSTER"
+msgstr "Mostro fungo"
+
+msgid "P12_NAME_GOBLIN_WARRIOR"
+msgstr "Goblin guerriero"
+
+msgid "P12_NAME_ORC_WARRIOR"
+msgstr "Orco guerriero"
+
+msgid "P12_NAME_GOBLIN_ARCHER"
+msgstr "Goblin arciere"
+
+msgid "P12_NAME_SKELETON_WARRIOR"
+msgstr "Scheletro guerriero"
+
+msgid "P12_NAME_WEREWOLF"
+msgstr "Licantropo"
+
+msgid "P12_NAME_GOBLIN_ASSASSIN"
+msgstr "Goblin assassino"
+
+msgid "P12_NAME_KOBOLD_ARCHER"
+msgstr "Coboldo arciere"
+
+msgid "P12_NAME_BONE_SPIDER"
+msgstr "Ragno d’ossa"
+
+msgid "P12_NAME_GOBLIN_MAGE"
+msgstr "Goblin mago"
+
+msgid "P12_NAME_SKELETON_DAGGER_THROWER"
+msgstr "Scheletro lanciatore di pugnali"
+
+msgid "P12_NAME_SPIKED_TOAD"
+msgstr "Rospo spinoso"
+
+msgid "P12_NAME_SKELETON_CRAWLER"
+msgstr "Scheletro strisciante"
+
+msgid "P12_NAME_SKULL_CRAB"
+msgstr "Granchio teschio"
+
+msgid "P12_NAME_CURSED_SCARECROW"
+msgstr "Spaventapasseri maledetto"
+
+msgid "P12_NAME_SKELETON_CHAIN_WHIPPER"
+msgstr "Scheletro con catena"
+
+msgid "P12_NAME_COFFIN_SLUG"
+msgstr "Lumaca della bara"
+
+msgid "P12_NAME_SPECTRAL_JELLYFISH"
+msgstr "Medusa spettrale"
+
+msgid "P12_NAME_HEADLESS_WARRIOR"
+msgstr "Guerriero senza testa"
+
+msgid "P12_NAME_BRANCH_GOLEM"
+msgstr "Golem di rami"
+
+msgid "P12_NAME_PLAGUE_DOCTOR"
+msgstr "Medico della peste"
+
+msgid "P12_NAME_UNDEAD_HOUND"
+msgstr "Segugio non morto"
+
+msgid "P12_NAME_EVIL_TREANT"
+msgstr "Ent malvagio"
+
+msgid "P12_NAME_SORCERER"
+msgstr "Stregone"
+
+msgid "P12_NAME_FROST_WRAITH"
+msgstr "Spettro del gelo"
+
+msgid "P12_NAME_LANTERN_WRAITH"
+msgstr "Spettro della lanterna"
+
+msgid "P12_NAME_CRYSTAL_BEAST"
+msgstr "Bestia di cristallo"
+
+msgid "P12_NAME_SKELETON_BUTCHER"
+msgstr "Scheletro macellaio"
+
+msgid "P12_NAME_PURPLE_INSECT_DEMON"
+msgstr "Demone insetto purpureo"
+
+msgid "P12_NAME_SKELETAL_BISHOP"
+msgstr "Vescovo scheletro"
+
+msgid "P12_NAME_DEMON_LORD"
+msgstr "Signore dei demoni"
+
+
+msgid "P092_COINS"
+msgstr "Monete {coins}/{capacity}"
+
+msgid "P05_BALANCE"
+msgstr "Saldo ceneri · {amount}"
+
+msgid "P084_SOUL_BALANCE"
+msgstr "Saldo anime degli eroi · {amount}"
+
+msgid "P04_RESERVATIONS"
+msgstr "Riservati per la prossima battaglia · {count}"
+
+msgid "P113_COUNT"
+msgstr "Scoperte {count}/{total}"
+
+msgid "P113_LOADOUT"
+msgstr "Reliquie equipaggiate {count}/{capacity}"
+
+msgid "P05_RUN_TOTAL"
+msgstr "Ceneri della spedizione · {amount}"
+
+msgid "P084_RUN_SOULS"
+msgstr "Anime degli eroi della spedizione · {amount}"
+
+msgid "JOURNEY_HUD"
+msgstr "Profondità {depth}/V · Battaglia {clock} · {phase}"
+
+msgid "JOURNEY_HORDE_CLOCK"
+msgstr "Tempo residuo dell’orda {clock}"
+
+msgid "P12_LEVEL"
+msgstr "Livello {level}"
+
+msgid "P12_MASTERED_COUNT"
+msgstr "Padroneggiati {count}/30"
+
+msgid "P12_KILLS"
+msgstr "Sconfitti {count}"
+
+msgid "P132_TRANSITION"
+msgstr "Prossima profondità tra {seconds} s"
+
+msgid "P132_TEAM"
+msgstr "Torre {hp}/{maximum} PV · Eroi vivi {heroes}"
+
+msgid "P132_LOSSES"
+msgstr "Eroi caduti {count}"
+
+msgid "P132_REPOSITION_TIMER"
+msgstr "Riposizionamento {seconds} s"
+
+msgid "P132_EFFECTIVE"
+msgstr "Valori effettivi: {details}"
+
+
+msgid "P05_METEOR"
+msgstr "Pioggia di meteore"
+
+msgid "P05_INFERNO"
+msgstr "Inferno"
+
+msgid "P05_DIVINE"
+msgstr "Guarigione divina"
+
+msgid "P05_RESTORATION"
+msgstr "Ripristino della torre"
+
+msgid "P05_REPAIRS"
+msgstr "Riparazioni sacre"
+
+msgid "P05_COMMON"
+msgstr "Contratto dell’anima comune"
+
+msgid "P05_RARE"
+msgstr "Contratto dell’anima raro"
+
+msgid "P05_EPIC"
+msgstr "Contratto dell’anima epico"
+
+msgid "P071_THUNDERSTRIKE"
+msgstr "Colpo di tuono"
+
+msgid "P071_JUDGMENT"
+msgstr "Giudizio divino"
+
+msgid "P071_RIFT"
+msgstr "Fenditura abissale"
+
+msgid "P071_ARROW_RAIN"
+msgstr "Pioggia di frecce"
+
+msgid "P071_SACRED_GROUND"
+msgstr "Terreno sacro"
+
+msgid "P071_BATTLE_FURY"
+msgstr "Furia di battaglia"
+
+msgid "P071_GUARDIAN"
+msgstr "Benedizione del guardiano"
+
+msgid "P071_RENEWAL"
+msgstr "Rinnovamento arcano"
+
+msgid "P101_ALTAR"
+msgstr "Altare maledetto"
+
+msgid "P101_TREASURE"
+msgstr "Tesoro dimenticato"
+
+msgid "P102_GOBLIN"
+msgstr "Goblin del tesoro"
+
+msgid "P102_PORTAL"
+msgstr "Portale abissale"
+
+msgid "P101_BREAK"
+msgstr "Distruggi l’altare"
+
+msgid "P101_OPEN"
+msgstr "Resta vicino al forziere per 5 s"
+
+msgid "P102_STOP_GOBLIN"
+msgstr "Sconfiggi il goblin prima che fugga"
+
+msgid "P102_CLOSE_PORTAL"
+msgstr "Elimina l’intero gruppo del portale"
+
+msgid "P101_FAILED"
+msgstr "Evento fallito"
+
+msgid "P101_CANCELLED"
+msgstr "Evento annullato"
+
+msgid "P102_ESCAPED"
+msgstr "Il goblin è fuggito"

@@ -211,7 +211,7 @@ msgid "COMBAT_INVALID_ATTRIBUTES"
 msgstr "Atributos de combate inválidos."
 
 msgid "JOURNEY_HUD"
-msgstr "Profundidade %s / V  ·  Combate %s  ·  %s"
+msgstr "Profundidade {depth} / V  ·  Combate {clock}  ·  {phase}"
 
 msgid "JOURNEY_PREPARATION"
 msgstr "Preparação"
@@ -238,7 +238,7 @@ msgid "JOURNEY_DEFEAT"
 msgstr "Torre destruída"
 
 msgid "JOURNEY_HORDE_CLOCK"
-msgstr "Tempo restante de horda %s"
+msgstr "Tempo restante de horda {clock}"
 
 msgid "JOURNEY_START"
 msgstr "Iniciar combate"
@@ -253,10 +253,10 @@ msgid "P084_CHEST"
 msgstr "Baú do chefe · %d Cinzas · %d Almas de Herói · %s"
 
 msgid "P084_SOUL_BALANCE"
-msgstr "Saldo de Almas de Herói · %d"
+msgstr "Saldo de Almas de Herói · {amount}"
 
 msgid "P084_RUN_SOULS"
-msgstr "Almas de Herói nesta jornada · %d"
+msgstr "Almas de Herói nesta jornada · {amount}"
 
 msgid "P084_PENDING_RECRUITS"
 msgstr "Recrutamentos pendentes · %d"
@@ -1105,7 +1105,7 @@ msgid "P092_LAB"
 msgstr "Laboratório de Heróis"
 
 msgid "P092_COINS"
-msgstr "Moedas %d / %d"
+msgstr "Moedas {coins} / {capacity}"
 
 msgid "P092_LATER"
 msgstr "Indisponível até P11"
@@ -1264,7 +1264,7 @@ msgid "P04_BUY_SELECTED"
 msgstr "Adquirir contrato %s"
 
 msgid "P04_RESERVATIONS"
-msgstr "Reservados para a próxima batalha · %d"
+msgstr "Reservados para a próxima batalha · {count}"
 
 msgid "P04_PREPARE"
 msgstr "Preparar batalha"
@@ -1297,10 +1297,10 @@ msgid "P04_FIGHT"
 msgstr "Batalhar"
 
 msgid "P05_BALANCE"
-msgstr "Saldo de Cinzas · %d"
+msgstr "Saldo de Cinzas · {amount}"
 
 msgid "P05_RUN_TOTAL"
-msgstr "Cinzas da jornada · %d"
+msgstr "Cinzas da jornada · {amount}"
 
 msgid "P05_SOUL_BAR"
 msgstr "Barra de Almas"
@@ -1637,10 +1637,10 @@ msgid "P113_COLLECTION"
 msgstr "Coleção"
 
 msgid "P113_COUNT"
-msgstr "Descobertas %d/%d"
+msgstr "Descobertas {count}/{total}"
 
 msgid "P113_LOADOUT"
-msgstr "Relíquias equipadas  %d/%d"
+msgstr "Relíquias equipadas  {count}/{capacity}"
 
 msgid "P113_LOCKED"
 msgstr "Slot bloqueado"
@@ -1698,3 +1698,473 @@ msgstr "Desbloqueia o terceiro slot de relíquia."
 
 msgid "P092_RELIC_SLOT_4_EFFECT"
 msgstr "Desbloqueia o quarto slot de relíquia."
+
+msgid "P12_BESTIARY"
+msgstr "Bestiário"
+
+msgid "P12_MONSTERS"
+msgstr "Monstros"
+
+msgid "P12_BOSSES"
+msgstr "Chefes"
+
+msgid "P12_LEVEL"
+msgstr "Nível {level}"
+
+msgid "P12_FINAL"
+msgstr "Chefe final"
+
+msgid "P12_MASTERED_COUNT"
+msgstr "Dominados {count}/30"
+
+msgid "P12_MASTERED"
+msgstr "Maestria adquirida"
+
+msgid "P12_IN_PROGRESS"
+msgstr "Maestria em andamento"
+
+msgid "P12_UNKNOWN"
+msgstr "Não descoberto"
+
+msgid "P12_KILLS"
+msgstr "Eliminações  {count}"
+
+msgid "P12_SKILLS"
+msgstr "Ataques especiais  %s"
+
+msgid "P12_RANGED"
+msgstr "Ataque à distância"
+
+msgid "P12_MELEE"
+msgstr "Ataque corpo a corpo"
+
+msgid "P12_STATS"
+msgstr "HP  %d    ATK  %.2f\nIntervalo  %.2f s    Alcance  %.0f px    Velocidade  %.0f px/s"
+
+msgid "P12_RESULTS"
+msgstr "Bestiário  %d descobertas · %d maestrias"
+
+msgid "P12_IDS"
+msgstr "IDs de espécies separados por vírgula"
+
+msgid "P12_INVALID"
+msgstr "ID de maestria desconhecido"
+
+msgid "P12_TOWER_VITALITY"
+msgstr "+2% HP máximo da torre"
+
+msgid "P12_TOWER_STRENGTH"
+msgstr "+2% ATK da torre"
+
+msgid "P12_TOWER_TEMPO"
+msgstr "+2% frequência de ataque da torre"
+
+msgid "P12_TOWER_REACH"
+msgstr "+2% alcance da torre"
+
+msgid "P12_TOWER_RESISTANCE"
+msgstr "+2 pontos percentuais de redução de dano da torre"
+
+msgid "P12_HERO_VITALITY"
+msgstr "+1% HP máximo dos heróis"
+
+msgid "P12_NAME_MUSHROOM_MONSTER"
+msgstr "Monstro Cogumelo"
+
+msgid "P12_NAME_GOBLIN_WARRIOR"
+msgstr "Guerreiro Goblin"
+
+msgid "P12_NAME_ORC_WARRIOR"
+msgstr "Guerreiro Orc"
+
+msgid "P12_NAME_GOBLIN_ARCHER"
+msgstr "Arqueiro Goblin"
+
+msgid "P12_NAME_SKELETON_WARRIOR"
+msgstr "Guerreiro Esqueleto"
+
+msgid "P12_NAME_WEREWOLF"
+msgstr "Lobisomem"
+
+msgid "P12_NAME_GOBLIN_ASSASSIN"
+msgstr "Assassino Goblin"
+
+msgid "P12_NAME_KOBOLD_ARCHER"
+msgstr "Arqueiro Kobold"
+
+msgid "P12_NAME_BONE_SPIDER"
+msgstr "Aranha de Ossos"
+
+msgid "P12_NAME_GOBLIN_MAGE"
+msgstr "Mago Goblin"
+
+msgid "P12_NAME_SKELETON_DAGGER_THROWER"
+msgstr "Arremessador de Adagas Esqueleto"
+
+msgid "P12_NAME_SPIKED_TOAD"
+msgstr "Sapo Espinhoso"
+
+msgid "P12_NAME_SKELETON_CRAWLER"
+msgstr "Esqueleto Rastejante"
+
+msgid "P12_NAME_SKULL_CRAB"
+msgstr "Caranguejo Caveira"
+
+msgid "P12_NAME_CURSED_SCARECROW"
+msgstr "Espantalho Amaldiçoado"
+
+msgid "P12_NAME_SKELETON_CHAIN_WHIPPER"
+msgstr "Esqueleto de Correntes"
+
+msgid "P12_NAME_COFFIN_SLUG"
+msgstr "Lesma de Caixão"
+
+msgid "P12_NAME_SPECTRAL_JELLYFISH"
+msgstr "Água-viva Espectral"
+
+msgid "P12_NAME_HEADLESS_WARRIOR"
+msgstr "Guerreiro Sem Cabeça"
+
+msgid "P12_NAME_BRANCH_GOLEM"
+msgstr "Golem de Galhos"
+
+msgid "P12_NAME_PLAGUE_DOCTOR"
+msgstr "Médico da Peste"
+
+msgid "P12_NAME_UNDEAD_HOUND"
+msgstr "Cão Morto-vivo"
+
+msgid "P12_NAME_EVIL_TREANT"
+msgstr "Ent Maligno"
+
+msgid "P12_NAME_SORCERER"
+msgstr "Feiticeiro"
+
+msgid "P12_NAME_FROST_WRAITH"
+msgstr "Espectro Gélido"
+
+msgid "P12_NAME_LANTERN_WRAITH"
+msgstr "Espectro da Lanterna"
+
+msgid "P12_NAME_CRYSTAL_BEAST"
+msgstr "Fera de Cristal"
+
+msgid "P12_NAME_SKELETON_BUTCHER"
+msgstr "Açougueiro Esqueleto"
+
+msgid "P12_NAME_PURPLE_INSECT_DEMON"
+msgstr "Demônio Inseto Púrpura"
+
+msgid "P12_NAME_SKELETAL_BISHOP"
+msgstr "Bispo Esquelético"
+
+msgid "P12_NAME_DEMON_LORD"
+msgstr "Lorde Demônio"
+
+
+msgid "P132_PREPARED"
+msgstr "Os contratos reencarnaram seus heróis. Confirme para iniciar o combate."
+
+msgid "P132_PAUSED"
+msgstr "Pausado"
+
+msgid "P132_TRANSITION"
+msgstr "Próxima profundidade em {seconds} s"
+
+msgid "P132_TEAM"
+msgstr "Torre  {hp} / {maximum} PV  ·  Heróis vivos  {heroes}"
+
+msgid "P132_LOSSES"
+msgstr "Heróis perdidos  {count}"
+
+msgid "P132_REPOSITION_TIMER"
+msgstr "Reposicionamento   {seconds} s"
+
+msgid "P132_REPOSITION_READY"
+msgstr "Reposicionamento pronto · Arraste um herói"
+
+msgid "P132_DROP_READY"
+msgstr "Solte para mover"
+
+msgid "P132_DROP_BOUNDS"
+msgstr "Posição fora da arena"
+
+msgid "P132_DROP_OCCUPIED"
+msgstr "Posição ocupada"
+
+msgid "P132_DROP_UNAVAILABLE"
+msgstr "Herói indisponível"
+
+
+msgid "P132_EFFECTIVE"
+msgstr "Efetivo: {details}"
+
+msgid "P132_RADIUS"
+msgstr "%.1f px de raio"
+
+msgid "P132_PULSE_DAMAGE"
+msgstr "%.2f dano por pulso"
+
+msgid "P132_DAMAGE"
+msgstr "%.2f dano"
+
+msgid "P132_BOSS_DAMAGE"
+msgstr "%.2f contra chefes"
+
+msgid "P132_DURATION"
+msgstr "%.1f s de duração"
+
+
+msgid "UI_TRANSLATION_PARTIAL"
+msgstr "Tradução em andamento. Parte do conteúdo aparece em inglês."
+
+msgid "UI_DISPLAY_CURRENT"
+msgstr "{width} × {height} · atual"
+
+
+msgid "SKILL_SWORD_SLASH_NAME"
+msgstr "Corte de Espada"
+
+msgid "SKILL_SWORD_SLASH_DESCRIPTION"
+msgstr "Cone frontal com 140% do ATK em até 3 inimigos."
+
+msgid "SKILL_PRECISE_SHOT_NAME"
+msgstr "Tiro Preciso"
+
+msgid "SKILL_PRECISE_SHOT_DESCRIPTION"
+msgstr "Flecha individual de 200% do ATK."
+
+msgid "SKILL_ARCANE_BOLT_NAME"
+msgstr "Disparo Arcano"
+
+msgid "SKILL_ARCANE_BOLT_DESCRIPTION"
+msgstr "Projétil de dano direto."
+
+msgid "SKILL_TWIN_STRIKE_NAME"
+msgstr "Golpe Duplo"
+
+msgid "SKILL_TWIN_STRIKE_DESCRIPTION"
+msgstr "Dois cortes de 100% do ATK, separados por 0,12 s."
+
+msgid "SKILL_SHIELD_BASH_NAME"
+msgstr "Golpe de Escudo"
+
+msgid "SKILL_SHIELD_BASH_DESCRIPTION"
+msgstr "Dano direto em cone."
+
+msgid "SKILL_WHIRLWIND_NAME"
+msgstr "Turbilhão"
+
+msgid "SKILL_WHIRLWIND_DESCRIPTION"
+msgstr "Ataque circular de 100% do ATK contra até 5 inimigos."
+
+msgid "SKILL_DIVINE_BLESSING_NAME"
+msgstr "Bênção Divina"
+
+msgid "SKILL_DIVINE_BLESSING_DESCRIPTION"
+msgstr "Cura coletiva de 15% do HP máximo e +15% ATK por 3 s."
+
+msgid "SKILL_FIREBALL_NAME"
+msgstr "Bola de Fogo"
+
+msgid "SKILL_FIREBALL_DESCRIPTION"
+msgstr "Projétil de 100% do ATK que explode e causa 60% a até 5 outros inimigos."
+
+msgid "SKILL_WAR_ANTHEM_NAME"
+msgstr "Hino de Guerra"
+
+msgid "SKILL_WAR_ANTHEM_DESCRIPTION"
+msgstr "+25% ATK SPD por 5 s para aliados próximos."
+
+msgid "SKILL_DIVINE_JUDGMENT_NAME"
+msgstr "Julgamento Divino"
+
+msgid "SKILL_DIVINE_JUDGMENT_DESCRIPTION"
+msgstr "150% do ATK em área e escudo de 20% do HP máximo por 4 s. Recarga de 6 s."
+
+msgid "SKILL_PIERCING_LANCE_NAME"
+msgstr "Lança Perfurante"
+
+msgid "SKILL_PIERCING_LANCE_DESCRIPTION"
+msgstr "Estocada de 125% do ATK que perfura até 6 inimigos."
+
+msgid "SKILL_NATURES_GRASP_NAME"
+msgstr "Garras da Natureza"
+
+msgid "SKILL_NATURES_GRASP_DESCRIPTION"
+msgstr "Impacto e pulsos em uma área fixa de espinhos."
+
+msgid "SKILL_RAISE_THE_DEAD_NAME"
+msgstr "Erguer os Mortos"
+
+msgid "SKILL_RAISE_THE_DEAD_DESCRIPTION"
+msgstr "Invoca até 2 esqueletos por 12 s, com 40% do HP e 50% do ATK. Recarga de 5 s."
+
+msgid "SKILL_CORROSIVE_FLASK_NAME"
+msgstr "Frasco Corrosivo"
+
+msgid "SKILL_CORROSIVE_FLASK_DESCRIPTION"
+msgstr "Impacto e pulsos em uma poça fixa de ácido."
+
+msgid "SKILL_SWORD_STRIKE_NAME"
+msgstr "Golpe de Espada"
+
+msgid "SKILL_ARROW_SHOT_NAME"
+msgstr "Disparo de Flecha"
+
+msgid "SKILL_MAGIC_ORB_NAME"
+msgstr "Orbe Mágico"
+
+msgid "SKILL_DAGGER_STRIKE_NAME"
+msgstr "Golpe de Adaga"
+
+msgid "SKILL_HEAVY_SWING_NAME"
+msgstr "Golpe Pesado"
+
+msgid "SKILL_AXE_SWEEP_NAME"
+msgstr "Varredura de Machado"
+
+msgid "SKILL_HOLY_BOLT_NAME"
+msgstr "Raio Sagrado"
+
+msgid "SKILL_EMBER_SHOT_NAME"
+msgstr "Disparo de Brasa"
+
+msgid "SKILL_SOUND_WAVE_NAME"
+msgstr "Onda Sonora"
+
+msgid "SKILL_HOLY_CLEAVE_NAME"
+msgstr "Corte Sagrado"
+
+msgid "SKILL_SPEAR_THRUST_NAME"
+msgstr "Estocada de Lança"
+
+msgid "SKILL_THORN_BURST_NAME"
+msgstr "Rajada de Espinhos"
+
+msgid "SKILL_SHADOW_BOLT_NAME"
+msgstr "Raio Sombrio"
+
+msgid "SKILL_VOLATILE_FLASK_NAME"
+msgstr "Frasco Volátil"
+
+
+msgid "RELIC_DEMON_HUNTERS_SIGIL_NAME"
+msgstr "Sigilo do Caçador de Demônios"
+
+msgid "RELIC_DEMON_HUNTERS_SIGIL_DESCRIPTION"
+msgstr "+20% dano causado por heróis contra chefes."
+
+msgid "RELIC_BLADE_OF_THE_FALLEN_NAME"
+msgstr "Lâmina dos Caídos"
+
+msgid "RELIC_BLADE_OF_THE_FALLEN_DESCRIPTION"
+msgstr "+20% dano de ataques básicos de heróis melee."
+
+msgid "RELIC_EYE_OF_THE_HUNT_NAME"
+msgstr "Olho da Caçada"
+
+msgid "RELIC_EYE_OF_THE_HUNT_DESCRIPTION"
+msgstr "+15% frequência e +15% alcance de ataques básicos de heróis ranged."
+
+msgid "RELIC_BLOODSTAINED_BANNER_NAME"
+msgstr "Estandarte Ensanguentado"
+
+msgid "RELIC_BLOODSTAINED_BANNER_DESCRIPTION"
+msgstr "+35% ATK enquanto o herói vivo estiver abaixo de 40% do HP máximo."
+
+msgid "RELIC_ASHEN_CHALICE_NAME"
+msgstr "Cálice das Cinzas"
+
+msgid "RELIC_ASHEN_CHALICE_DESCRIPTION"
+msgstr "+25% cura recebida pelos heróis, exceto restauração integral por level up."
+
+msgid "RELIC_HEART_OF_THE_PHOENIX_NAME"
+msgstr "Coração da Fênix"
+
+msgid "RELIC_HEART_OF_THE_PHOENIX_DESCRIPTION"
+msgstr "Intercepta a primeira morte de um herói da run e restaura 30% do HP máximo; uma ativação global por partida."
+
+msgid "RELIC_BLACK_IRON_IDOL_NAME"
+msgstr "Ídolo de Ferro Negro"
+
+msgid "RELIC_BLACK_IRON_IDOL_DESCRIPTION"
+msgstr "15% de redução de dano recebido por heróis no nível 5."
+
+msgid "RELIC_FORGOTTEN_HOURGLASS_NAME"
+msgstr "Ampulheta Esquecida"
+
+msgid "RELIC_FORGOTTEN_HOURGLASS_DESCRIPTION"
+msgstr "Reduz em 20% o cooldown global de reposicionamento dos heróis."
+
+msgid "RELIC_CROWN_OF_THE_FALLEN_NAME"
+msgstr "Coroa dos Caídos"
+
+msgid "RELIC_CROWN_OF_THE_FALLEN_DESCRIPTION"
+msgstr "+30% HP máximo inicial da torre."
+
+msgid "RELIC_ETERNAL_EMBER_NAME"
+msgstr "Brasa Eterna"
+
+msgid "RELIC_ETERNAL_EMBER_DESCRIPTION"
+msgstr "+30% dano da torre enquanto estiver abaixo de 50% do HP máximo."
+
+msgid "RELIC_SANCTUARY_STONE_NAME"
+msgstr "Pedra do Santuário"
+
+msgid "RELIC_SANCTUARY_STONE_DESCRIPTION"
+msgstr "Ao derrotar um chefe, restaura 15% do HP máximo da torre viva."
+
+msgid "RELIC_LAST_BASTION_NAME"
+msgstr "Último Bastião"
+
+msgid "RELIC_LAST_BASTION_DESCRIPTION"
+msgstr "+50% frequência de ataque da torre enquanto não houver herói recrutado vivo."
+
+msgid "RELIC_ANCIENT_GRIMOIRE_NAME"
+msgstr "Grimório Ancestral"
+
+msgid "RELIC_ANCIENT_GRIMOIRE_DESCRIPTION"
+msgstr "+25% dano de cartas Active Offensive, impactos e pulsos."
+
+msgid "RELIC_ASTRAL_PRISM_NAME"
+msgstr "Prisma Astral"
+
+msgid "RELIC_ASTRAL_PRISM_DESCRIPTION"
+msgstr "+20% raio de cartas ativas direcionadas por área."
+
+msgid "RELIC_RUNIC_TALISMAN_NAME"
+msgstr "Talismã Rúnico"
+
+msgid "RELIC_RUNIC_TALISMAN_DESCRIPTION"
+msgstr "+10 pontos percentuais de Skill CDR de todos os heróis."
+
+msgid "RELIC_ECHO_OF_ETERNITY_NAME"
+msgstr "Eco da Eternidade"
+
+msgid "RELIC_ECHO_OF_ETERNITY_DESCRIPTION"
+msgstr "+25% duração de áreas persistentes e buffs temporários de cartas ativas."
+
+msgid "RELIC_SOULBOUND_RING_NAME"
+msgstr "Anel das Almas Vinculadas"
+
+msgid "RELIC_SOULBOUND_RING_DESCRIPTION"
+msgstr "+25% XP coletiva recebida pelos heróis."
+
+msgid "RELIC_ASHEN_LANTERN_NAME"
+msgstr "Lanterna das Cinzas"
+
+msgid "RELIC_ASHEN_LANTERN_DESCRIPTION"
+msgstr "−10% capacidade necessária de cada Soul Bar, sem modificar Ashes obtidas."
+
+msgid "RELIC_PACT_OF_REBIRTH_NAME"
+msgstr "Pacto do Renascimento"
+
+msgid "RELIC_PACT_OF_REBIRTH_DESCRIPTION"
+msgstr "+40% peso das categorias Hero Recruitment e Soul Contract."
+
+msgid "RELIC_SOUL_OF_THE_ANCIENTS_NAME"
+msgstr "Alma dos Ancestrais"
+
+msgid "RELIC_SOUL_OF_THE_ANCIENTS_DESCRIPTION"
+msgstr "+15% ATK adicional dos heróis vivos no nível 5."

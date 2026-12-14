@@ -42,6 +42,7 @@ var classes: Array[HeroConfig]
 var mastery: MasteryProgress
 const RelicPreview := preload("res://scripts/session/relic_progress.gd")
 var _diagnostic_relics: Array[StringName] = []
+var _diagnostic_monster_masteries: Array[String] = []
 var arena: AshenArena
 var combat: ArenaCombat
 var metrics: LabMetrics
@@ -201,9 +202,10 @@ func reset(team: Array[HeroLoadout] = [], lightweight_count := 0, lightweight_wa
 		var reposition := mastery.resolve_reposition(ArenaCombat.REPOSITION_INTERVAL)
 		combat.reposition_interval = reposition.values[&"ATTRIBUTE.reposition_interval"]
 	var relics := _diagnostic_relics if lightweight_count == 0 else []
-	if use_global or not relics.is_empty():
+	var monster_masteries := _diagnostic_monster_masteries if lightweight_count == 0 else []
+	if use_global or not relics.is_empty() or not monster_masteries.is_empty():
 		var source := mastery if _mastery.button_pressed else MasteryProgress.new(mastery.catalog)
-		_diagnostic_choices = SoulChoices.new(source, combat.spawn_seed, 10, 10, relics)
+		_diagnostic_choices = SoulChoices.new(source, combat.spawn_seed, 10, 10, relics, monster_masteries)
 		combat.apply_run_passives(_diagnostic_choices)
 		combat.enable_hero_progression()
 	combat.start(ArenaCombat.Context.DIAGNOSTIC if lightweight_count > 0 else ArenaCombat.Context.HERO_LAB)
@@ -434,10 +436,9 @@ func _build_ui() -> void:
 	var relic_tab := _tab(_tabs, tr("P112_RELIC_TAB"))
 	var selectors: Array[OptionButton] = []
 	var catalog := RelicPreview.Catalog
-	var relic_locale := "pt_BR" if TranslationServer.get_locale().begins_with("pt") else "en"
 	var options := PackedStringArray([tr("P112_RELIC_NONE")])
 	for id in catalog.ids():
-		options.append(catalog.ENTRIES[id]["name"][relic_locale])
+		options.append(catalog.localized(id, "name"))
 	for slot in range(4):
 		selectors.append(_option(relic_tab, options))
 	_button(relic_tab, tr("P112_RELIC_APPLY"), func() -> void:
@@ -449,6 +450,19 @@ func _build_ui() -> void:
 			reset(_resolve_team())
 		else:
 			_notice.text = tr("P112_RELIC_INVALID")
+	)
+	var bestiary_tab := _tab(_tabs, tr("P12_BESTIARY"))
+	var mastery_ids := LineEdit.new()
+	mastery_ids.placeholder_text = tr("P12_IDS")
+	bestiary_tab.add_child(mastery_ids)
+	_button(bestiary_tab, tr("P112_RELIC_APPLY"), func() -> void:
+		var ids := Array(mastery_ids.text.replace(" ", "").split(",", false))
+		for id in ids:
+			if not SoulContractProfile.Bestiary.REWARDS.has(id):
+				_notice.text = tr("P12_INVALID")
+				return
+		_diagnostic_monster_masteries.assign(ids)
+		reset(_resolve_team())
 	)
 	var debug := _tab(_tabs, "Debug")
 	var cards_tab := _tab(_tabs, tr("P071_LAB_CARDS"))
@@ -781,7 +795,7 @@ func _apply_and_demonstrate_masteries() -> void:
 		selected.special_remaining = 0.0
 		_refresh_picker()
 		_show_comparison(selected)
-		_notice.text = "Demonstração · " + selected.skill.title
+		_notice.text = "Demonstração · " + selected.skill.display_title()
 		_render_inspection()
 
 
@@ -924,7 +938,7 @@ func demo() -> void:
 	_refresh_picker()
 	selected.special_remaining = 0.0
 	_show_comparison(selected)
-	_notice.text = "Demonstração · " + selected.skill.title
+	_notice.text = "Demonstração · " + selected.skill.display_title()
 	_render_inspection()
 	set_paused(false)
 
@@ -1039,7 +1053,7 @@ func _render_inspection() -> void:
 			combat.skills.interval(selected), selected.movement_speed()])
 		if combat.hero_progression != null:
 			rows.append(tr("P06_LEVEL") % selected.run_level + " · " + combat.hero_progression.xp_tooltip(selected))
-		var basic_name := selected.basic.title if selected.basic else "Melee"
+		var basic_name := selected.basic.display_title() if selected.basic else "Melee"
 		rows.append("%s · alcance %.1f" % [basic_name, selected.effective_reach()])
 		rows.append(AI_LABELS[selected.state])
 		if selected.animation_player.profile:
@@ -1055,10 +1069,10 @@ func _render_inspection() -> void:
 		rows.append("Alvo · %s" % ("#%d" % target.spawn_id if is_instance_valid(target) and target.is_targetable() else "nenhum"))
 		if skill:
 			rows.append("")
-			rows.append(skill.title + " · " + skill.type_label())
+			rows.append(skill.display_title() + " · " + skill.type_label())
 			var note: String = LIGHTWEIGHT_SKILL_NOTES.get(selected.loadout.hero_class.id, "")
 			if note.is_empty():
-				note = "Base · " + skill.description if selected.loadout.has_individual_upgrades else skill.description
+				note = "Base · " + skill.display_description() if selected.loadout.has_individual_upgrades else skill.display_description()
 			rows.append(note)
 			rows.append("Carga %.0f%% · %.2f s restantes" % [selected.skill_charge() * 100.0, selected.special_remaining])
 		for key: StringName in selected.statuses:

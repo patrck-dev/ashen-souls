@@ -11,6 +11,7 @@ const DEPTH_LABELS := ["I", "II", "III", "IV", "V"]
 
 var _journey: CombatJourney
 var _hud: VBoxContainer
+var _hud_arena: AshenArena
 var _status: Label
 var _continue: Button
 var _pause: Button
@@ -82,23 +83,41 @@ func _attach_journey_hud(arena: AshenArena) -> void:
 	overlay.layer = 5
 	overlay.process_mode = Node.PROCESS_MODE_ALWAYS
 	arena.add_child(overlay)
+	_hud_arena = arena
 	_hud = VBoxContainer.new()
-	_hud.position = Vector2(224, 16)
-	overlay.add_child(_hud)
+	if arena.combat.soul_choices == null:
+		_hud.position = Vector2(224, 16)
+		overlay.add_child(_hud)
+	else:
+		var plate := PanelContainer.new()
+		plate.theme = preload("res://data/ui/sanctuary_theme.tres")
+		plate.position = Vector2(16, 16)
+		plate.custom_minimum_size.x = 345
+		plate.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		overlay.add_child(plate)
+		plate.add_child(_hud)
+		_hud.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_status = Label.new()
-	_status.add_theme_constant_override(&"outline_size", 5)
+	if arena.combat.soul_choices == null:
+		_status.add_theme_constant_override(&"outline_size", 5)
+	else:
+		_status.custom_minimum_size.x = 315
+		_status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_hud.add_child(_status)
 	_boss_hp = ProgressBar.new()
 	_boss_hp.custom_minimum_size = Vector2(280, 12)
 	_boss_hp.show_percentage = false
-	var hp_fill := StyleBoxFlat.new()
-	hp_fill.bg_color = Color("#d36a56")
-	var hp_track := StyleBoxFlat.new()
-	hp_track.bg_color = Color("#432c2b")
-	_boss_hp.add_theme_stylebox_override(&"fill", hp_fill)
-	_boss_hp.add_theme_stylebox_override(&"background", hp_track)
+	if arena.combat.soul_choices == null:
+		var hp_fill := StyleBoxFlat.new()
+		hp_fill.bg_color = Color("#d36a56")
+		var hp_track := StyleBoxFlat.new()
+		hp_track.bg_color = Color("#432c2b")
+		_boss_hp.add_theme_stylebox_override(&"fill", hp_fill)
+		_boss_hp.add_theme_stylebox_override(&"background", hp_track)
 	_hud.add_child(_boss_hp)
 	_continue = Button.new()
+	if arena.combat.soul_choices != null:
+		_continue.theme_type_variation = &"PrimaryButton"
 	_continue.pressed.connect(_proceed)
 	_hud.add_child(_continue)
 	_pause = Button.new()
@@ -131,15 +150,14 @@ func _refresh() -> void:
 		phase_key = &"JOURNEY_DEFEAT"
 	elif phase == CombatJourney.State.TRANSITION and _journey.depth_index == CombatJourney.DEPTH_COUNT - 1:
 		phase_key = &"JOURNEY_FINAL_TRANSITION"
-	var status_text := tr(&"JOURNEY_HUD") % [
-		DEPTH_LABELS[_journey.depth_index], _clock(_journey.combat_seconds), tr(phase_key)]
+	var status_text := tr(&"JOURNEY_HUD").format({
+		"depth": DEPTH_LABELS[_journey.depth_index], "clock": _clock(_journey.combat_seconds), "phase": tr(phase_key)})
 	if phase == CombatJourney.State.HORDE:
-		status_text += "\n" + tr(&"JOURNEY_HORDE_CLOCK") % _clock(ceilf(
-			_journey.current_depth().horde_seconds - _journey.horde_seconds))
+		status_text += "\n" + tr(&"JOURNEY_HORDE_CLOCK").format({"clock": _clock(ceilf(
+			_journey.current_depth().horde_seconds - _journey.horde_seconds))})
 	_boss_hp.hide()
 	if phase == CombatJourney.State.BOSS:
-		var boss_meter_arena := _hud.get_parent().get_parent() as AshenArena
-		var bosses := boss_meter_arena.combat._bosses
+		var bosses := _hud_arena.combat._bosses
 		if _journey.lesser_index >= 0:
 			var boss_name := tr("P081_" + String(LesserBossSpec.IDS[_journey.lesser_index]).to_upper())
 			status_text += "\n" + (tr("P081_ARRIVAL") % boss_name if bosses.is_empty() else "☠ " + boss_name)

@@ -15,6 +15,7 @@ signal closed
 @onready var _notice: Label = %Notice
 
 var _choices: Array[Vector2i] = []
+var _offered_locales: Array[String] = []
 var _mode: int
 var _resolution: Vector2i
 var _native_size := Vector2i.ZERO
@@ -29,10 +30,10 @@ func _ready() -> void:
 	_modes.add_item("UI_WINDOWED", AshenSettings.DisplayMode.WINDOWED)
 	_modes.add_item("UI_BORDERLESS", AshenSettings.DisplayMode.BORDERLESS)
 	_modes.add_item("UI_FULLSCREEN", AshenSettings.DisplayMode.FULLSCREEN)
-	_languages.add_item("English")
-	_languages.add_item("Português (Brasil)")
-	for selector in [_modes, _resolutions, _languages]:
-		selector.get_popup().add_theme_stylebox_override("panel", theme.get_stylebox("panel", "OverlaySurface"))
+	var catalog_size := AshenSettings.LOCALES.size() if SoulContractProfile.has_isolated_root() else 2
+	_offered_locales.assign(AshenSettings.LOCALES.slice(0, catalog_size))
+	for index in catalog_size:
+		_languages.add_item(AshenSettings.LANGUAGE_NAMES[index])
 	_modes.item_selected.connect(_select_mode)
 	_resolutions.item_selected.connect(_select_resolution)
 	_languages.item_selected.connect(_select_language)
@@ -47,8 +48,9 @@ func _ready() -> void:
 func open(from_pause: bool) -> void:
 	color = Color(0, 0, 0, 0) if from_pause else Color(0.068, 0.064, 0.062, 1)
 	_notice.hide()
-	_languages.select(AshenSettings.LOCALES.find(_manager.current_locale()))
+	_languages.select(maxi(0, _offered_locales.find(AshenSettings.supported_locale(TranslationServer.get_locale()))))
 	_load_current()
+	_refresh_translation_notice()
 	show()
 	set_process(true)
 	if _manager.native_window_available:
@@ -56,7 +58,7 @@ func open(from_pause: bool) -> void:
 	else:
 		_notice.text = "UI_DISPLAY_STANDALONE"
 		_notice.show()
-		%Back.grab_focus()
+		_languages.grab_focus()
 
 
 func _process(_delta: float) -> void:
@@ -113,13 +115,14 @@ func _refresh() -> void:
 		_resolution = _choices[0]
 	_modes.select(_modes.get_item_index(_mode))
 	_modes.disabled = not _manager.native_window_available
+	_modes.set_item_disabled(_modes.get_item_index(AshenSettings.DisplayMode.FULLSCREEN), not _manager.exclusive_available())
 	_resolutions.clear()
 	for choice in _choices:
 		_resolutions.add_item("%d × %d" % [choice.x, choice.y])
 	var selected := _choices.find(_resolution)
 	if show_current:
 		selected = _resolutions.item_count
-		_resolutions.add_item("%d × %d · atual" % [live_window_size.x, live_window_size.y])
+		_resolutions.add_item(tr("UI_DISPLAY_CURRENT").format({"width": live_window_size.x, "height": live_window_size.y}))
 		_resolutions.set_item_disabled(selected, true)
 	_resolutions.select(selected)
 	_resolutions.disabled = not _manager.native_window_available or not windowed or _choices.is_empty()
@@ -143,12 +146,18 @@ func _select_resolution(index: int) -> void:
 
 
 func _select_language(index: int) -> void:
-	if not _manager.select_locale(AshenSettings.LOCALES[index]):
-		_languages.select(AshenSettings.LOCALES.find(_manager.current_locale()))
+	if not _manager.select_locale(_offered_locales[index]):
+		_languages.select(maxi(0, _offered_locales.find(_manager.current_locale())))
 		_notice.text = "UI_SETTINGS_SAVE_FAILED"
 		_notice.show()
-	elif _notice.text == "UI_SETTINGS_SAVE_FAILED":
-		_notice.hide()
+	else:
+		_refresh_translation_notice()
+
+
+func _refresh_translation_notice() -> void:
+	var incomplete := TranslationServer.get_locale() not in ["en", "pt_BR"]
+	_notice.text = &"UI_TRANSLATION_PARTIAL" if incomplete else &""
+	_notice.visible = incomplete
 
 
 func _update_apply() -> void:
@@ -157,7 +166,7 @@ func _update_apply() -> void:
 
 
 func _restore_defaults() -> void:
-	_notice.hide()
+	_refresh_translation_notice()
 	_mode = AshenSettings.DisplayMode.BORDERLESS
 	_resolution = _manager.monitor_resolution()
 	_refresh()
@@ -184,8 +193,11 @@ func _preview_finished(message: String) -> void:
 	_confirmation.hide()
 	_pages.show()
 	_actions.show()
-	_notice.text = message
-	_notice.visible = not message.is_empty()
+	if message.is_empty():
+		_refresh_translation_notice()
+	else:
+		_notice.text = message
+		_notice.show()
 	_load_current()
 	_modes.grab_focus()
 
@@ -194,6 +206,7 @@ func _back() -> void:
 	if _manager.preview_active():
 		_manager.revert_preview()
 		return
+	_load_current()
 	hide()
 	set_process(false)
 	closed.emit()

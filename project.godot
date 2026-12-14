@@ -59,7 +59,8 @@ move_down={
 
 [internationalization]
 
-locale/translations=PackedStringArray("res://locale/en.po", "res://locale/pt_BR.po")
+locale/translations=PackedStringArray("res://locale/en.po", "res://locale/pt_BR.po", "res://locale/es_ES.po", "res://locale/es_419.po", "res://locale/fr.po", "res://locale/zh_Hans.po", "res://locale/zh_Hant.po", "res://locale/de.po", "res://locale/ru.po", "res://locale/it.po", "res://locale/pl.po", "res://locale/tr.po")
+locale/fallback="en"
 
 [layer_names]
 

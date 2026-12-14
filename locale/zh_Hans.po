@@ -1,0 +1,595 @@
+msgid ""
+msgstr ""
+"Language: zh_Hans\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "UI_RESERVED_PACK"
+msgid_plural "UI_RESERVED_PACKS"
+msgstr[0] "已预留 {count} 个礼包"
+
+msgid "UI_SETTINGS"
+msgstr "设置"
+
+msgid "UI_DISPLAY"
+msgstr "显示"
+
+msgid "UI_LANGUAGE"
+msgstr "语言"
+
+msgid "UI_DISPLAY_MODE"
+msgstr "显示模式"
+
+msgid "UI_RESOLUTION"
+msgstr "分辨率"
+
+msgid "UI_CURRENT_MONITOR_RESOLUTION"
+msgstr "当前显示器分辨率。"
+
+msgid "UI_BACK"
+msgstr "返回"
+
+msgid "UI_RESTORE_DEFAULTS"
+msgstr "恢复默认设置"
+
+msgid "UI_APPLY"
+msgstr "应用"
+
+msgid "UI_KEEP_DISPLAY_QUESTION"
+msgstr "保留这些显示设置吗？"
+
+msgid "UI_REVERT"
+msgstr "还原"
+
+msgid "UI_KEEP_CHANGES"
+msgstr "保留更改"
+
+msgid "UI_WINDOWED"
+msgstr "窗口模式"
+
+msgid "UI_BORDERLESS"
+msgstr "无边框全屏"
+
+msgid "UI_FULLSCREEN"
+msgstr "全屏"
+
+msgid "UI_DISPLAY_STANDALONE"
+msgstr "请在独立窗口中运行游戏以更改显示模式和分辨率。"
+
+msgid "UI_DISPLAY_COUNTDOWN"
+msgstr "将在 {seconds} 秒后自动还原。"
+
+msgid "UI_DISPLAY_UNAVAILABLE"
+msgstr "此显示模式或分辨率不可用。"
+
+msgid "UI_DISPLAY_RESTORED"
+msgstr "已恢复之前的设置。"
+
+msgid "UI_DISPLAY_MODE_LOST"
+msgstr "该显示模式已不可用。"
+
+msgid "UI_SETTINGS_SAVE_FAILED"
+msgstr "无法保存设置。"
+
+msgid "UI_DISPLAY_CURRENT"
+msgstr "{width} × {height} · 当前"
+
+msgid "UI_SANCTUARY"
+msgstr "圣所"
+
+msgid "UI_BATTLE"
+msgstr "战斗"
+
+msgid "UI_PAUSE"
+msgstr "已暂停"
+
+msgid "UI_RESUME"
+msgstr "继续"
+
+msgid "UI_LEAVE_RUN"
+msgstr "放弃本次远征"
+
+msgid "P094_ROOT"
+msgstr "圣所"
+
+msgid "P092_TREE"
+msgstr "全局精通"
+
+msgid "P092_LAB"
+msgstr "英雄实验室"
+
+msgid "P06_HEROES"
+msgstr "英雄"
+
+msgid "P112_RELIC_TAB"
+msgstr "遗物"
+
+msgid "P12_BESTIARY"
+msgstr "怪物图鉴"
+
+msgid "P04_SHOP"
+msgstr "灵魂契约"
+
+msgid "P04_TEAM"
+msgstr "转生英雄"
+
+msgid "P04_FIGHT"
+msgstr "开始战斗"
+
+msgid "P04_BACK"
+msgstr "返回商店"
+
+msgid "P04_PREPARE"
+msgstr "准备战斗"
+
+msgid "P05_SOUL_BAR"
+msgstr "灵魂槽"
+
+msgid "P12_MONSTERS"
+msgstr "怪物"
+
+msgid "P12_BOSSES"
+msgstr "首领"
+
+msgid "P12_UNKNOWN"
+msgstr "未发现"
+
+msgid "P113_LOCKED"
+msgstr "栏位已锁定"
+
+msgid "P112_RELIC_NONE"
+msgstr "空栏位"
+
+msgid "P113_EQUIP"
+msgstr "装备"
+
+msgid "P113_REMOVE"
+msgstr "卸下"
+
+msgid "P05_CHOOSE"
+msgstr "选择一张卡牌"
+
+msgid "UI_TRANSLATION_PARTIAL"
+msgstr "翻译尚未完成，部分内容将以英文显示。"
+
+
+msgid "JOURNEY_PREPARATION"
+msgstr "准备"
+
+msgid "JOURNEY_HORDE"
+msgstr "敌潮"
+
+msgid "JOURNEY_BOSS"
+msgstr "首领战"
+
+msgid "JOURNEY_REWARD"
+msgstr "首领已击败"
+
+msgid "JOURNEY_TRANSITION"
+msgstr "前往下一层"
+
+msgid "JOURNEY_DEFEAT"
+msgstr "防御塔已摧毁"
+
+msgid "JOURNEY_START"
+msgstr "开始"
+
+msgid "JOURNEY_CONFIRM"
+msgstr "继续"
+
+msgid "JOURNEY_PAUSE"
+msgstr "暂停"
+
+msgid "JOURNEY_RESUME"
+msgstr "继续"
+
+msgid "P05_ABANDON"
+msgstr "放弃"
+
+msgid "P05_OFFENSIVE"
+msgstr "攻击"
+
+msgid "P05_SUPPORT"
+msgstr "支援"
+
+msgid "P05_PASSIVE"
+msgstr "被动"
+
+msgid "P05_RECRUIT"
+msgstr "招募"
+
+msgid "P05_CONTRACT"
+msgstr "契约"
+
+msgid "P04_COMMON"
+msgstr "普通"
+
+msgid "P04_RARE"
+msgstr "稀有"
+
+msgid "P04_EPIC"
+msgstr "史诗"
+
+msgid "P04_RESERVED"
+msgstr "已预留"
+
+msgid "P04_LOCKED"
+msgstr "已锁定"
+
+msgid "P04_BUY"
+msgstr "购买契约"
+
+msgid "P094_ALL"
+msgstr "全部"
+
+msgid "P094_SEARCH"
+msgstr "搜索职业"
+
+msgid "P093_BUY"
+msgstr "购买升级"
+
+msgid "P093_CANCEL"
+msgstr "取消"
+
+msgid "P132_PAUSED"
+msgstr "已暂停"
+
+msgid "P132_REPOSITION_READY"
+msgstr "可重新部署 · 拖动英雄"
+
+
+msgid "SKILL_SWORD_SLASH_NAME"
+msgstr "挥剑斩击"
+
+msgid "SKILL_PRECISE_SHOT_NAME"
+msgstr "精准射击"
+
+msgid "SKILL_ARCANE_BOLT_NAME"
+msgstr "奥术飞弹"
+
+msgid "SKILL_TWIN_STRIKE_NAME"
+msgstr "双重打击"
+
+msgid "SKILL_SHIELD_BASH_NAME"
+msgstr "盾牌猛击"
+
+msgid "SKILL_WHIRLWIND_NAME"
+msgstr "旋风斩"
+
+msgid "SKILL_DIVINE_BLESSING_NAME"
+msgstr "神圣祝福"
+
+msgid "SKILL_FIREBALL_NAME"
+msgstr "火球术"
+
+msgid "SKILL_WAR_ANTHEM_NAME"
+msgstr "战争颂歌"
+
+msgid "SKILL_DIVINE_JUDGMENT_NAME"
+msgstr "神圣审判"
+
+msgid "SKILL_PIERCING_LANCE_NAME"
+msgstr "贯穿长枪"
+
+msgid "SKILL_NATURES_GRASP_NAME"
+msgstr "自然之握"
+
+msgid "SKILL_RAISE_THE_DEAD_NAME"
+msgstr "唤起亡者"
+
+msgid "SKILL_CORROSIVE_FLASK_NAME"
+msgstr "腐蚀药瓶"
+
+msgid "SKILL_SWORD_STRIKE_NAME"
+msgstr "剑击"
+
+msgid "SKILL_ARROW_SHOT_NAME"
+msgstr "射箭"
+
+msgid "SKILL_MAGIC_ORB_NAME"
+msgstr "魔法球"
+
+msgid "SKILL_DAGGER_STRIKE_NAME"
+msgstr "匕首突刺"
+
+msgid "SKILL_HEAVY_SWING_NAME"
+msgstr "重击"
+
+msgid "SKILL_AXE_SWEEP_NAME"
+msgstr "斧刃横扫"
+
+msgid "SKILL_HOLY_BOLT_NAME"
+msgstr "圣光弹"
+
+msgid "SKILL_EMBER_SHOT_NAME"
+msgstr "余烬射击"
+
+msgid "SKILL_SOUND_WAVE_NAME"
+msgstr "声波"
+
+msgid "SKILL_HOLY_CLEAVE_NAME"
+msgstr "神圣劈斩"
+
+msgid "SKILL_SPEAR_THRUST_NAME"
+msgstr "长矛突刺"
+
+msgid "SKILL_THORN_BURST_NAME"
+msgstr "荆棘爆发"
+
+msgid "SKILL_SHADOW_BOLT_NAME"
+msgstr "暗影飞弹"
+
+msgid "SKILL_VOLATILE_FLASK_NAME"
+msgstr "易爆药瓶"
+
+msgid "HERO_KNIGHT_NAME"
+msgstr "骑士"
+
+msgid "HERO_ARCHER_NAME"
+msgstr "弓箭手"
+
+msgid "HERO_MAGE_NAME"
+msgstr "法师"
+
+msgid "HERO_ASSASSIN_NAME"
+msgstr "刺客"
+
+msgid "HERO_GUARDIAN_NAME"
+msgstr "守卫"
+
+msgid "HERO_BARBARIAN_NAME"
+msgstr "野蛮人"
+
+msgid "HERO_CLERIC_NAME"
+msgstr "牧师"
+
+msgid "HERO_FIREMAGE_NAME"
+msgstr "火焰法师"
+
+msgid "HERO_BARD_NAME"
+msgstr "吟游诗人"
+
+msgid "HERO_PALADIN_NAME"
+msgstr "圣骑士"
+
+msgid "HERO_LANCER_NAME"
+msgstr "枪兵"
+
+msgid "HERO_DRUID_NAME"
+msgstr "德鲁伊"
+
+msgid "HERO_NECROMANCER_NAME"
+msgstr "死灵法师"
+
+msgid "HERO_ALCHEMIST_NAME"
+msgstr "炼金术士"
+
+msgid "P12_NAME_MUSHROOM_MONSTER"
+msgstr "蘑菇怪"
+
+msgid "P12_NAME_GOBLIN_WARRIOR"
+msgstr "哥布林战士"
+
+msgid "P12_NAME_ORC_WARRIOR"
+msgstr "兽人战士"
+
+msgid "P12_NAME_GOBLIN_ARCHER"
+msgstr "哥布林弓手"
+
+msgid "P12_NAME_SKELETON_WARRIOR"
+msgstr "骷髅战士"
+
+msgid "P12_NAME_WEREWOLF"
+msgstr "狼人"
+
+msgid "P12_NAME_GOBLIN_ASSASSIN"
+msgstr "哥布林刺客"
+
+msgid "P12_NAME_KOBOLD_ARCHER"
+msgstr "狗头人弓手"
+
+msgid "P12_NAME_BONE_SPIDER"
+msgstr "骨蛛"
+
+msgid "P12_NAME_GOBLIN_MAGE"
+msgstr "哥布林法师"
+
+msgid "P12_NAME_SKELETON_DAGGER_THROWER"
+msgstr "投匕骷髅"
+
+msgid "P12_NAME_SPIKED_TOAD"
+msgstr "尖刺蟾蜍"
+
+msgid "P12_NAME_SKELETON_CRAWLER"
+msgstr "爬行骷髅"
+
+msgid "P12_NAME_SKULL_CRAB"
+msgstr "骷髅蟹"
+
+msgid "P12_NAME_CURSED_SCARECROW"
+msgstr "诅咒稻草人"
+
+msgid "P12_NAME_SKELETON_CHAIN_WHIPPER"
+msgstr "链鞭骷髅"
+
+msgid "P12_NAME_COFFIN_SLUG"
+msgstr "棺材蛞蝓"
+
+msgid "P12_NAME_SPECTRAL_JELLYFISH"
+msgstr "幽灵水母"
+
+msgid "P12_NAME_HEADLESS_WARRIOR"
+msgstr "无头战士"
+
+msgid "P12_NAME_BRANCH_GOLEM"
+msgstr "树枝魔像"
+
+msgid "P12_NAME_PLAGUE_DOCTOR"
+msgstr "瘟疫医生"
+
+msgid "P12_NAME_UNDEAD_HOUND"
+msgstr "亡灵猎犬"
+
+msgid "P12_NAME_EVIL_TREANT"
+msgstr "邪恶树人"
+
+msgid "P12_NAME_SORCERER"
+msgstr "术士"
+
+msgid "P12_NAME_FROST_WRAITH"
+msgstr "寒霜怨灵"
+
+msgid "P12_NAME_LANTERN_WRAITH"
+msgstr "提灯怨灵"
+
+msgid "P12_NAME_CRYSTAL_BEAST"
+msgstr "水晶兽"
+
+msgid "P12_NAME_SKELETON_BUTCHER"
+msgstr "骷髅屠夫"
+
+msgid "P12_NAME_PURPLE_INSECT_DEMON"
+msgstr "紫色虫魔"
+
+msgid "P12_NAME_SKELETAL_BISHOP"
+msgstr "骷髅主教"
+
+msgid "P12_NAME_DEMON_LORD"
+msgstr "魔王"
+
+
+msgid "P092_COINS"
+msgstr "金币 {coins}/{capacity}"
+
+msgid "P05_BALANCE"
+msgstr "灰烬余额 · {amount}"
+
+msgid "P084_SOUL_BALANCE"
+msgstr "英雄之魂余额 · {amount}"
+
+msgid "P04_RESERVATIONS"
+msgstr "为下一场战斗预留 · {count}"
+
+msgid "P113_COUNT"
+msgstr "已发现 {count}/{total}"
+
+msgid "P113_LOADOUT"
+msgstr "已装备遗物 {count}/{capacity}"
+
+msgid "P05_RUN_TOTAL"
+msgstr "本次远征的灰烬 · {amount}"
+
+msgid "P084_RUN_SOULS"
+msgstr "本次远征的英雄之魂 · {amount}"
+
+msgid "JOURNEY_HUD"
+msgstr "深度 {depth}/V · 战斗 {clock} · {phase}"
+
+msgid "JOURNEY_HORDE_CLOCK"
+msgstr "敌潮剩余 {clock}"
+
+msgid "P12_LEVEL"
+msgstr "等级 {level}"
+
+msgid "P12_MASTERED_COUNT"
+msgstr "已精通 {count}/30"
+
+msgid "P12_KILLS"
+msgstr "击败 {count}"
+
+msgid "P132_TRANSITION"
+msgstr "{seconds} 秒后前往下一层"
+
+msgid "P132_TEAM"
+msgstr "防御塔生命 {hp}/{maximum} · 存活英雄 {heroes}"
+
+msgid "P132_LOSSES"
+msgstr "阵亡英雄 {count}"
+
+msgid "P132_REPOSITION_TIMER"
+msgstr "重新部署 {seconds} 秒"
+
+msgid "P132_EFFECTIVE"
+msgstr "实际效果：{details}"
+
+
+msgid "P05_METEOR"
+msgstr "流星雨"
+
+msgid "P05_INFERNO"
+msgstr "炼狱"
+
+msgid "P05_DIVINE"
+msgstr "神圣治疗"
+
+msgid "P05_RESTORATION"
+msgstr "防御塔修复"
+
+msgid "P05_REPAIRS"
+msgstr "神圣修缮"
+
+msgid "P05_COMMON"
+msgstr "普通灵魂契约"
+
+msgid "P05_RARE"
+msgstr "稀有灵魂契约"
+
+msgid "P05_EPIC"
+msgstr "史诗灵魂契约"
+
+msgid "P071_THUNDERSTRIKE"
+msgstr "雷击"
+
+msgid "P071_JUDGMENT"
+msgstr "神圣审判"
+
+msgid "P071_RIFT"
+msgstr "深渊裂隙"
+
+msgid "P071_ARROW_RAIN"
+msgstr "箭雨"
+
+msgid "P071_SACRED_GROUND"
+msgstr "圣地"
+
+msgid "P071_BATTLE_FURY"
+msgstr "战斗狂怒"
+
+msgid "P071_GUARDIAN"
+msgstr "守卫祝福"
+
+msgid "P071_RENEWAL"
+msgstr "奥术复苏"
+
+msgid "P101_ALTAR"
+msgstr "诅咒祭坛"
+
+msgid "P101_TREASURE"
+msgstr "遗忘宝藏"
+
+msgid "P102_GOBLIN"
+msgstr "寻宝哥布林"
+
+msgid "P102_PORTAL"
+msgstr "深渊传送门"
+
+msgid "P101_BREAK"
+msgstr "摧毁祭坛"
+
+msgid "P101_OPEN"
+msgstr "在宝箱附近停留 5 秒"
+
+msgid "P102_STOP_GOBLIN"
+msgstr "在哥布林逃走前击败它"
+
+msgid "P102_CLOSE_PORTAL"
+msgstr "消灭传送门的所有敌人"
+
+msgid "P101_FAILED"
+msgstr "事件失败"
+
+msgid "P101_CANCELLED"
+msgstr "事件已取消"
+
+msgid "P102_ESCAPED"
+msgstr "哥布林逃走了"

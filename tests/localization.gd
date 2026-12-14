@@ -27,7 +27,9 @@ func _check_locale(manager: AshenSettings) -> bool:
 	assert("en" in TranslationServer.get_loaded_locales() and "pt_BR" in TranslationServer.get_loaded_locales())
 	assert(TranslationServer.translate(&"UI_BATTLE") == &"Battle")
 	assert(AshenSettings.supported_locale("pt-BR") == "pt_BR")
-	assert(AshenSettings.supported_locale("de-DE") == "en")
+	assert(AshenSettings.supported_locale("de-DE") == "de")
+	assert(AshenSettings.supported_locale("es-419") == "es_MX")
+	assert(AshenSettings.supported_locale("zh-TW") == "zh_Hant")
 	var config := ConfigFile.new()
 	config.set_value("display", "mode", AshenSettings.DisplayMode.WINDOWED)
 	config.set_value("display", "resolution", Vector2i(1280, 720))
@@ -46,7 +48,7 @@ func _check_locale(manager: AshenSettings) -> bool:
 		root.size = Vector2i(1280, 720)
 		await _capture(screenshot_root.path_join("settings-en.png"))
 	var selector: OptionButton = settings.get_node("%Language")
-	assert(selector.item_count == 2 and selector.selected == 0)
+	assert(selector.item_count == AshenSettings.LOCALES.size() and selector.selected == 0)
 	selector.select(1)
 	selector.item_selected.emit(1)
 	await process_frame
@@ -115,4 +117,3 @@ func _require(condition: bool, message: String) -> bool:
 		push_error(message)
 		quit(1)
 	return condition
-

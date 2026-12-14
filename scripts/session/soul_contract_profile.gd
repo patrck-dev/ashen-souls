@@ -6,6 +6,9 @@ const DIRECTORY := "user://p04-contract-fixtures"
 const MASTERY_CATALOG: MasteryCatalog = preload("res://data/mastery/tree.tres")
 const GlobalTree := MasteryProgress.GlobalTree
 const HeroTree := MasteryProgress.HeroTree
+const Bestiary := preload("res://scripts/session/bestiary.gd")
+var bestiary := Bestiary.new()
+var _prepared_masteries: Array[String] = []
 const Relics := preload("res://scripts/session/relic_progress.gd")
 const RelicRun := preload("res://scripts/session/relic_run_ledger.gd")
 var in_combat := false
@@ -48,7 +51,7 @@ static func has_isolated_root() -> bool:
 ## Os nomes fixos impedem usar um caminho de save legado ou arbitrário.
 func open(fixture: String, writer := Callable()) -> bool:
 	if _opened or not OS.is_debug_build() or fixture not in ["default", "stock", "test", "leveling",
-			"global", "hero-souls", "migration", "relics", "relic-playtest"]:
+			"global", "hero-souls", "migration", "relics", "relic-playtest", "bestiary"]:
 		return false
 	if not has_isolated_root():
 		notice = "P04_ISOLATION"
@@ -76,6 +79,8 @@ func open(fixture: String, writer := Callable()) -> bool:
 	elif fixture in ["stock", "global"]:
 		mastery_crystals = 1000
 		ashes = 7955
+	elif fixture == "bestiary":
+		bestiary.totals["mushroom_monster"] = Bestiary.DEFAULT_MILESTONE - 1
 	elif fixture == "relic-playtest":
 		ashes = 1950
 	elif fixture == "hero-souls":
@@ -112,6 +117,7 @@ func track_run_recruit(unit: CombatUnit) -> void:
 func leave_run() -> void:
 	_run_recruits.clear()
 	_relic_run = null
+	_prepared_masteries.clear()
 	in_combat = false
 
 
@@ -211,10 +217,15 @@ func buy_hero_upgrade(id: StringName) -> bool:
 func prepare(seed_value: int) -> bool:
 	if not _opened or in_combat or _writing or shop.reservation_count() == 0:
 		return false
+	var previous := snapshot()
+	bestiary.reconcile()
+	if bestiary.unlocked != previous.bestiary.unlocked and not _commit(previous):
+		return false
 	if not _prepare_contracts(seed_value):
 		return false
 	if _relic_run == null:
 		_relic_run = RelicRun.new(_relics, cycle, _seed)
+		_prepared_masteries = bestiary.unlocked.duplicate()
 	return true
 
 
@@ -284,6 +295,10 @@ func team() -> Array[HeroLoadout]:
 	return lineup
 
 
+func prepared_monster_masteries() -> Array[String]:
+	return _prepared_masteries.duplicate()
+
+
 func configure_arena(arena: AshenArena) -> bool:
 	var lineup := team()
 	# A arena legada tem cinco marcadores e a loja atual só financia até cinco reservas.
@@ -295,6 +310,7 @@ func configure_arena(arena: AshenArena) -> bool:
 	var reposition := mastery.resolve_reposition(ArenaCombat.REPOSITION_INTERVAL)
 	if not reposition.errors.is_empty() or not mastery.apply_tower(arena.tower, true):
 		return false
+	arena.combat.capture_isolated_bestiary = arena.combat.journey != null
 	arena.combat.starting_team = lineup
 	arena.combat.spawn_seed = _seed
 	arena.combat.reposition_interval = reposition.values[&"ATTRIBUTE.reposition_interval"]
@@ -303,17 +319,20 @@ func configure_arena(arena: AshenArena) -> bool:
 
 
 func finish(completed_cycle: int, journey: CombatJourney, choices: SoulChoices = null,
-		progression: HeroProgression = null) -> bool:
-	if not _opened or journey.state != CombatJourney.State.ENDED or completed_cycle != cycle or _prepared.is_empty() \
+		progression: HeroProgression = null, species_kills: Dictionary = {}) -> bool:
+	if not _opened or journey.state != CombatJourney.State.ENDED or journey.ending == CombatJourney.Ending.NONE \
+			or completed_cycle != cycle or _prepared.is_empty() \
 			or _prepared.size() != shop.reservation_count():
 		return false
 	if choices != null and not choices.closed:
 		return false
 	var previous := snapshot()
+	if not bestiary.consolidate(species_kills):
+		return false
 	if _relic_run != null:
 		var receipt := _relic_run.confirmed_receipt()
-		if not receipt.is_empty() and (journey.ending == CombatJourney.Ending.NONE
-				or not _relics.apply_confirmed(receipt, completed_cycle)):
+		if not receipt.is_empty() and not _relics.apply_confirmed(receipt, completed_cycle):
+			_restore(previous)
 			return false
 	for id: String in _run_recruits:
 		_history[id] = int(_history.get(id, 0)) + _run_recruits[id]
@@ -355,6 +374,7 @@ func snapshot() -> Dictionary:
 		"legacy_slots": _legacy_remaining_slots,
 		"legacy_revealed": _legacy_revealed,
 		"relics": _relics.snapshot(),
+		"bestiary": bestiary.snapshot(),
 	}
 
 
@@ -506,7 +526,13 @@ func _restore(payload: Dictionary, apply := true) -> bool:
 			return false
 	elif not state.is_valid_int() and (old_slots == 0 or not state.is_empty()):
 		return false
+	var restored_bestiary := Bestiary.new()
+	var source: Dictionary = receipt.get("source", {})
+	var historical := {"version": 1, "totals": source.get("species_totals", {}), "unlocked": []}
+	if not restored_bestiary.restore(payload.get("bestiary", historical)):
+		return false
 	if apply:
+		bestiary = restored_bestiary
 		shop = stock
 		mastery = learned
 		mastery_crystals = crystals
