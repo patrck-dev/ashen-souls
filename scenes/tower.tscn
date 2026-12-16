@@ -1,6 +1,6 @@
 [gd_scene format=3]
 
-[ext_resource type="Texture2D" path="res://assets/runtime/tower/tower_idle.png" id="1"]
+[ext_resource type="Texture2D" path="res://assets/runtime/tower/tower_1.png" id="1"]
 [ext_resource type="Script" path="res://scripts/combat/tower.gd" id="2"]
 [ext_resource type="Script" path="res://scripts/combat/health.gd" id="3"]
 [ext_resource type="Script" path="res://scripts/ui/tower_health_bar.gd" id="4"]
@@ -8,17 +8,6 @@
 
 [sub_resource type="RectangleShape2D" id="Footprint"]
 size = Vector2(80, 30)
-
-[sub_resource type="Animation" id="Idle"]
-resource_name = "idle"
-length = 0.875
-loop_mode = 1
-tracks/0/type = "value"
-tracks/0/path = NodePath("Sprite2D:frame")
-tracks/0/keys = {"times": PackedFloat32Array(0, 0.125, 0.25, 0.375, 0.5, 0.625, 0.75), "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1), "update": 1, "values": [0, 1, 2, 3, 4, 5, 6]}
-
-[sub_resource type="AnimationLibrary" id="Animations"]
-_data = {&"idle": SubResource("Idle")}
 
 [node name="Tower" type="StaticBody2D"]
 collision_mask = 0
@@ -37,13 +26,9 @@ polygon = PackedVector2Array(-44, -2, -30, -12, 29, -12, 44, -2, 34, 10, 0, 19, 
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 texture = ExtResource("1")
-offset = Vector2(0, -46)
-hframes = 4
-vframes = 2
+offset = Vector2(0, -47)
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
-libraries = {&"": SubResource("Animations")}
-autoplay = "idle"
 
 [node name="ArrowOrigin" type="Marker2D" parent="."]
 position = Vector2(0, -77)

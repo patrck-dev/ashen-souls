@@ -1,0 +1,3 @@
+# Tower visual update — 2026-12-16
+
+The default tower now uses `assets/runtime/tower/tower_1.png` (128 × 160, static), replacing the animated `tower_idle.png` sheet (128 × 128 frames). Removed idle frame playback, retained the AnimationPlayer node for existing destruction logic, and adjusted the sprite Y offset from -46 to -47 to approximately preserve the visible base alignment. Existing destroyed texture, collision footprint, attack origin, health bar, stats and combat remain unchanged. The other tower assets remain unused. Tower upgrade progression is not implemented; design decision pending. Runtime visual validation in Godot is pending.
