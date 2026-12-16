@@ -77,9 +77,7 @@ func _process(delta: float) -> void:
 	if preview.visible:
 		_refresh_preview()
 		return
-	var can_pick := capture_enabled and combat.reposition_remaining <= 0.000001 \
-		and combat.pick_hero(get_global_mouse_position()) != null
-	_set_cursor(Input.CURSOR_POINTING_HAND if can_pick else Input.CURSOR_ARROW)
+	_update_hover_cursor()
 	if _feedback_left > 0.0 and not _feedback.is_empty():
 		status.text = _feedback
 		status.add_theme_color_override(&"font_color", BLOCKED_COLOR)
@@ -89,6 +87,20 @@ func _process(delta: float) -> void:
 	else:
 		status.text = "Reposicionamento pronto   ·   Arraste um herói"
 		status.add_theme_color_override(&"font_color", READY_COLOR)
+
+
+func _update_hover_cursor() -> void:
+	# GUI controls own their cursor and receive clicks before arena input.
+	if not capture_enabled or get_viewport().gui_get_hovered_control() != null:
+		_set_cursor(Input.CURSOR_ARROW)
+		return
+	var hero := combat.pick_hero(get_global_mouse_position())
+	if not is_instance_valid(hero):
+		_set_cursor(Input.CURSOR_ARROW)
+	elif combat.can_begin_reposition(hero):
+		_set_cursor(Input.CURSOR_CAN_DROP)
+	else:
+		_set_cursor(Input.CURSOR_BUSY)
 
 
 func _update_preview(world_pointer: Vector2) -> void:
@@ -150,7 +162,7 @@ func _exit_tree() -> void:
 
 
 func _notification(what: int) -> void:
-	if what == NOTIFICATION_PAUSED and is_node_ready() and preview.visible:
+	if what == NOTIFICATION_PAUSED and is_node_ready():
 		_cancel()
 
 

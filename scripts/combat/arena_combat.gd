@@ -578,9 +578,13 @@ func try_reposition(hero: CombatHero, destination: Vector2) -> Drop:
 	return result
 
 
+func can_begin_reposition(hero: CombatHero) -> bool:
+	return not is_instance_valid(_held_hero) and is_instance_valid(hero) \
+		and check_drop(hero, hero.global_position) == Drop.READY
+
+
 func begin_reposition(hero: CombatHero) -> bool:
-	if is_instance_valid(_held_hero) or not is_instance_valid(hero) \
-			or check_drop(hero, hero.global_position) != Drop.READY:
+	if not can_begin_reposition(hero):
 		return false
 	_held_hero = hero
 	if is_instance_valid(hero._target) and tower_defender_for(hero._target) == hero:

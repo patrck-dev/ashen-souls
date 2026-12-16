@@ -3,7 +3,6 @@ extends "res://scripts/session/sanctuary_flow.gd"
 
 const MENU_SCENE := preload("res://scenes/ui/main_menu.tscn")
 const LOADING_SCENE := preload("res://scenes/ui/sanctuary_loading.tscn")
-const CURSORS := preload("res://scripts/ui/pixel_cursor.gd")
 const Reveal := preload("res://scripts/ui/cinematic_reveal.gd")
 
 var _boot_host: Node
@@ -20,8 +19,6 @@ func enter_sanctuary(host: Node) -> void:
 	_run_context = ArenaCombat.Context.RUN
 	DirAccess.make_dir_recursive_absolute(SoulContractProfile.GAME_DIRECTORY)
 	(root.get_node("SettingsManager") as AshenSettings).use_game_preferences()
-	CURSORS.apply()
-	host.tree_exiting.connect(CURSORS.restore, CONNECT_ONE_SHOT)
 	_mount_settings(host)
 	_loading = LOADING_SCENE.instantiate() as SanctuaryLoading
 	host.add_child(_loading)

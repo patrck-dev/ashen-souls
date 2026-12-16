@@ -215,6 +215,7 @@ func _draw_links() -> void:
 
 
 func _update_hover(id: StringName) -> void:
+	mouse_default_cursor_shape = Control.CURSOR_ARROW if id.is_empty() else Control.CURSOR_POINTING_HAND
 	if id != _hover_id:
 		_hover_id = id
 		board.queue_redraw()
