@@ -348,9 +348,13 @@ func _mastery_purchase(id: StringName, title: String, cost: int, eligible: bool)
 	var price := tr("P092_COST") % cost
 	var price_row := HBoxContainer.new()
 	price_row.add_theme_constant_override("separation", 8)
+	price_row.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_details.add_child(price_row)
 	_picture(price_row, ASH_ICON, Vector2(24, 24))
 	var label := _label(price_row, price, 19)
+	label.autowrap_mode = TextServer.AUTOWRAP_OFF
+	label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	label.add_theme_color_override("font_color", MasteryLook.GOLD if eligible and enough else MasteryLook.MUTED)
 	var buy := _button(_details, tr("CINEMATIC_UNLOCK"), _confirm.bind(id, title, price), not eligible or not enough)
 	buy.theme_type_variation = &"Primary"
