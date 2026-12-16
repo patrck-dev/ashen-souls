@@ -54,7 +54,7 @@ func _geometry() -> void:
 			for id in board.stages(node):
 				_check(id not in mapped, "ID visual duplicado")
 				mapped.append(id)
-	_check(mapped.size() == 42 and board.centers.size() == board.edges.size() + 1, "42 compras e árvore completa")
+	_check(mapped.size() == 42 and board.centers.size() == 42 and board.edges.size() == 23, "42 compras e 23 dependências reais")
 	_check(crossings == 0 and traversals == 0, "geometria sem cruzamentos ou travessias")
 	print("P094_GEOMETRY ", board.centers.size(), " ", board.edges.size(), " ", crossings, " ", traversals)
 	board.free()

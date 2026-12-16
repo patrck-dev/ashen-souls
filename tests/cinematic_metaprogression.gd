@@ -66,9 +66,9 @@ func _run() -> void:
 
 	view = await _open(&"P092_TREE")
 	var canvas := view._canvas
-	var regions := view.find_children("*", "OptionButton", true, false)[0] as OptionButton
-	_check(regions.item_count == 7 and canvas.centers.size() == 26 and canvas.edges.size() == 25,
-		"As seis regiões e a topologia aprovada estão presentes.")
+	_check(view._mastery_tabs.size() == 6 and canvas.centers.size() == 42 and canvas.edges.size() == 23,
+		"Seis abas, 42 nós compráveis e 23 dependências reais, sem raízes decorativas.")
+	_check(canvas.filter == 0 and canvas.focus_id == &"capacity_1", "Economia inicial selecionada.")
 	var anchor := canvas.size * 0.5 + Vector2(33, 18)
 	var before := (anchor - canvas.board.position) / canvas.board.scale
 	var wheel := InputEventMouseButton.new()
@@ -78,12 +78,14 @@ func _run() -> void:
 	canvas._gui_input(wheel)
 	_check(before.is_equal_approx((anchor - canvas.board.position) / canvas.board.scale),
 		"Zoom mantém o ponto ancorado ao cursor.")
-	regions.select(1)
-	regions.item_selected.emit(1)
-	_check(not (canvas.buttons[&"heroes_hp"] as Button).visible and (canvas.buttons[&"capacity_1"] as Button).visible,
-		"O filtro preserva posições e mostra a região selecionada.")
-	regions.select(0)
-	regions.item_selected.emit(0)
+	_click(view._mastery_tabs[2])
+	_check((canvas.buttons[&"heroes_hp"] as Button).visible and not (canvas.buttons[&"capacity_1"] as Button).visible,
+		"A aba Heróis mostra apenas suas oito melhorias.")
+	_click(view._mastery_tabs[0])
+	_check((canvas.buttons[&"capacity_1"] as Button).visible and not (canvas.buttons[&"heroes_hp"] as Button).visible,
+		"A aba Economia restaura a sua própria árvore.")
+	canvas._select(&"capacity_2")
+	_check((view._details.get_child(-1) as Button).disabled, "Etapa futura mantém compra bloqueada.")
 	canvas.reset_view()
 	snapshot = _profile.snapshot()
 	canvas._select(&"capacity_1")
@@ -93,7 +95,9 @@ func _run() -> void:
 	view._dialog.get_ok_button().pressed.emit()
 	await _settle()
 	_check(_profile.ashes == 65 and _profile.mastery.global_tree.owns(&"capacity_1")
-		and canvas.purchase_state(&"capacity_1") == canvas.Purchase.NO_FUNDS,
+		and canvas.purchase_state(&"capacity_1") == canvas.Purchase.COMPLETE
+		and canvas.purchase_state(&"capacity_2") == canvas.Purchase.NO_FUNDS
+		and view.tree_focus == &"capacity_2",
 		"Compra global atualiza saldo, próxima etapa e estado sem saldo.")
 	await _capture("mastery-en-1280x720")
 	_click(view.settings_button)
@@ -104,7 +108,7 @@ func _run() -> void:
 	_settings.closed.emit()
 	await _settle()
 	view = _interface_layer.get_child(-1) as MetaView
-	_check(view.tree_focus == &"capacity_1" and view.settings_button.has_focus()
+	_check(view.tree_focus == &"capacity_2" and view.settings_button.has_focus()
 		and view.tr(&"CINEMATIC_UNLOCK") == "Desbloquear", "Retorno, foco e strings PT-BR.")
 	await _sizes(view, "mastery-pt_BR")
 	await _return(&"P092_TREE")

@@ -39,6 +39,7 @@ var _query := ""
 var tree_pan := Vector2.ZERO
 var tree_zoom := 1.0
 var _tier_buttons: Array[Button] = []
+var _mastery_tabs: Array[Button] = []
 var _selected: StringName
 var _dialog: ConfirmationDialog
 
@@ -80,20 +81,28 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _build_mastery(split: HBoxContainer) -> void:
+	var tabs := HBoxContainer.new()
+	tabs.name = "MasteryCategories"
+	tabs.add_theme_constant_override("separation", 8)
+	%Page.add_child(tabs)
+	%Page.move_child(tabs, split.get_index())
+	var tab_group := ButtonGroup.new()
+	tab_group.allow_unpress = false
+	tree_filter = clampi(tree_filter, 0, Canvas.SECTORS.size() - 1)
+	for index in Canvas.SECTORS.size():
+		var tab := _button(tabs, tr("P094_REGION_%d" % index), _select_mastery_region.bind(index))
+		tab.name = "Category%d" % index
+		tab.theme_type_variation = &"NavButton"
+		tab.size_flags_horizontal = SIZE_EXPAND_FILL
+		tab.custom_minimum_size.y = 46
+		tab.toggle_mode = true
+		tab.button_group = tab_group
+		_mastery_tabs.append(tab)
+	_mastery_tabs[tree_filter].set_pressed_no_signal(true)
 	var tree := VBoxContainer.new()
 	tree.size_flags_horizontal = SIZE_EXPAND_FILL
 	tree.size_flags_stretch_ratio = 1.0 - mastery_detail_ratio
 	split.add_child(tree)
-	var filters := HBoxContainer.new()
-	tree.add_child(filters)
-	var regions := OptionButton.new()
-	regions.theme_type_variation = &"CinematicSelect"
-	regions.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-	regions.add_item(tr("P094_ALL"))
-	for index in Canvas.SECTORS.size():
-		regions.add_item(tr("P094_REGION_%d" % index))
-	filters.add_child(regions)
-	regions.select(tree_filter + 1)
 	_canvas = Canvas.new()
 	_canvas.profile = profile
 	_canvas.filter = tree_filter
@@ -102,29 +111,40 @@ func _build_mastery(split: HBoxContainer) -> void:
 	_canvas.zoom = tree_zoom
 	_canvas.size_flags_vertical = SIZE_EXPAND_FILL
 	tree.add_child(_canvas)
-	regions.item_selected.connect(func(index: int) -> void:
-		tree_filter = index - 1
-		_canvas.filter = tree_filter
-		_canvas._select(Canvas.ROOT if index == 0 else Canvas.region_id(index - 1))
-	)
+	tree_focus = _canvas.focus_id
 	_canvas.selected.connect(func(id: StringName) -> void:
 		_selected = id
 		tree_focus = id
 		_update_details()
 	)
-	_button(filters, tr("P094_CENTER"), _canvas.reset_view)
 	var legend := HFlowContainer.new()
 	tree.add_child(legend)
 	for state: int in Canvas.PURCHASE_STATES:
 		var entry := _label(legend, Canvas.state_caption(state), 13)
 		entry.theme_type_variation = &"Footnote"
 		entry.autowrap_mode = TextServer.AUTOWRAP_OFF
+	var center_button := _button(legend, tr("P094_CENTER"), _canvas.reset_view)
+	center_button.theme_type_variation = &"NavButton"
 	var sidebar := _panel(split, 304)
 	var frame := sidebar.get_parent() as PanelContainer
 	frame.size_flags_horizontal = SIZE_EXPAND_FILL
 	frame.size_flags_stretch_ratio = mastery_detail_ratio
 	_details = _scroll(sidebar)
 	_selected = tree_focus
+	_refresh_mastery_tabs()
+
+
+func _select_mastery_region(index: int) -> void:
+	tree_filter = index
+	_mastery_tabs[index].set_pressed_no_signal(true)
+	_canvas.set_region(index)
+	_refresh_mastery_tabs()
+
+
+func _refresh_mastery_tabs() -> void:
+	for index in _mastery_tabs.size():
+		var progress := _canvas.region_progress(index)
+		_mastery_tabs[index].text = "%s  %d/%d" % [tr("P094_REGION_%d" % index), progress.x, progress.y]
 
 
 func _build_gallery(split: HBoxContainer) -> void:
@@ -232,38 +252,31 @@ func _update_details() -> void:
 func _mastery_details() -> void:
 	var icon := _canvas.icon_for(_selected)
 	if icon != null:
-		_picture(_details, icon, Vector2(56, 56))
-	if not GLOBAL_TREE.NODES.has(_selected):
-		_section(_details, tr("P094_ROOT" if _selected == Canvas.ROOT else "P094_" + _selected.to_upper()))
-		_label(_details, tr("P094_FREE" if _selected == Canvas.ROOT else "P094_SELECT_NODE"), 17)
-		return
-	var steps := _canvas.stages(_selected)
-	var next: StringName
+		_picture(_details, icon, Vector2(72, 72))
+	var steps := _canvas.chain_for(_selected)
 	var count := 0
 	for id in steps:
-		if profile.mastery.global_tree.owns(id):
-			count += 1
-		elif next.is_empty():
-			next = id
+		count += int(profile.mastery.global_tree.owns(id))
 	_section(_details, tr("P094_REGION_%d" % int(_canvas.groups[_selected])), &"AccentText")
 	_section(_details, tr("P092_" + _selected.to_upper()))
 	_label(_details, tr("P094_PROGRESS") % [count, steps.size()], 16)
-	_section(_details, Canvas.state_caption(_canvas.purchase_state(_selected)), &"AccentText")
+	var state := _canvas.purchase_state(_selected)
+	_section(_details, Canvas.state_caption(state), &"AccentText")
 	_details.add_child(HSeparator.new())
-	if _selected in profile.mastery.global_tree.legacy and _selected in [&"tower_hp", &"tower_atk"]:
-		var adjustment := tr("UI_LEGACY_TOWER_HP") if _selected == &"tower_hp" else tr("UI_LEGACY_TOWER_ATK")
+	var first: StringName = steps[0]
+	if first in profile.mastery.global_tree.legacy and first in [&"tower_hp", &"tower_atk"]:
+		var adjustment := tr("UI_LEGACY_TOWER_HP") if first == &"tower_hp" else tr("UI_LEGACY_TOWER_ATK")
 		_label(_details, tr("P094_LEGACY") % adjustment, 16)
-	var shown: StringName = steps.back() if next.is_empty() else next
-	if next != _selected and not next.is_empty():
-		_label(_details, tr("P094_NEXT") % tr("P092_" + next.to_upper()), 17)
-	_label(_details, tr("P092_" + shown.to_upper() + "_EFFECT"), 17)
-	if next.is_empty():
+	# Locked future stages expose their rank, price and prerequisite, not their effect.
+	if state != Canvas.Purchase.LOCKED:
+		_label(_details, tr("P092_" + _selected.to_upper() + "_EFFECT"), 17)
+	if state == Canvas.Purchase.COMPLETE:
 		return
-	var row: Array = GLOBAL_TREE.NODES[next]
-	if row[1] != &"":
+	var row: Array = GLOBAL_TREE.NODES[_selected]
+	if row[1] != &"" and not profile.mastery.global_tree.owns(row[1]):
 		_label(_details, tr("P092_LOCK") % tr("P092_" + String(row[1]).to_upper()), 16)
-	_purchase_details(next, tr("P092_" + next.to_upper()), row[0],
-		profile.mastery.global_tree.available(next))
+	_purchase_details(_selected, tr("P092_" + _selected.to_upper()), row[0],
+		profile.mastery.global_tree.available(_selected))
 
 
 func _hero_details() -> void:
@@ -488,8 +501,15 @@ func _commit() -> void:
 			_hero_rank = &""
 		_refresh_roster()
 	else:
-		profile.buy_upgrade(_pending)
+		if profile.buy_upgrade(_pending):
+			var chain := _canvas.chain_for(_pending)
+			var index := chain.find(_pending)
+			if index >= 0 and index + 1 < chain.size():
+				_canvas.focus_id = chain[index + 1]
+				_selected = chain[index + 1]
+				tree_focus = _selected
 		_canvas.refresh()
+		_refresh_mastery_tabs()
 	_pending = &""
 	_update_details()
 	if show_heroes:
