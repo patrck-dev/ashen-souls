@@ -645,6 +645,15 @@ func _draw_unit(unit: CombatUnit) -> void:
 					Color("#b1ceffaf"), 1.0)
 	if enemy and (not combat.lab_mode or enabled(&"hp")):
 		_draw_enemy_hp(enemy, unit.health.current, unit.health.maximum)
+	if enemy and enemy.sprite.is_visible_in_tree():
+		var rank := enemy.skull_rank()
+		if rank > 0:
+			var skulls := "☠".repeat(rank)
+			var top := origin.y + enemy.visual_sprite_rect().position.y
+			var width := font.get_string_size(skulls, HORIZONTAL_ALIGNMENT_LEFT, -1, 15).x
+			var anchor := Vector2(origin.x - width * 0.5, top - 13.0)
+			draw_string_outline(font, anchor, skulls, HORIZONTAL_ALIGNMENT_LEFT, -1, 15, 2, Color("#20191b"))
+			draw_string(font, anchor, skulls, HORIZONTAL_ALIGNMENT_LEFT, -1, 15, Color("#f3d8bb"))
 	if hero and hero.life_maximum > 0.0 and enabled(&"vfx"):
 		draw_line(point + Vector2(-13, -14), point + Vector2(-13 + 26 * hero.life_remaining / hero.life_maximum, -14),
 			Color("#d7abff"), 2.0)
@@ -671,7 +680,8 @@ func _draw_enemy_hp(unit: CombatTarget, current: float, maximum: float) -> void:
 	if current <= 0.0 or current >= maximum:
 		return
 	var origin := unit.global_position
-	var top := origin.y + unit.get_sprite_rect().position.y
+	var boss := unit as CombatBoss
+	var top := origin.y + (boss.visual_sprite_rect() if boss != null else unit.get_sprite_rect()).position.y
 	var fraction := maxf(current / maximum, 1.0 / ENEMY_HP_WIDTH)
 	_bar(Vector2(origin.x - ENEMY_HP_WIDTH * 0.5, top - 4), ENEMY_HP_HEIGHT,
 		fraction, ENEMY_HP_COLOR, ENEMY_HP_WIDTH)
