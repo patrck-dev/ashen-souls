@@ -34,7 +34,7 @@ static func make(legacy: EnemyConfig) -> LesserBossSpec:
 	spec.config.tint = Color.WHITE
 	spec.config.sprite_offset_y = -112
 	var stats := EnemyStats.new()
-	stats.max_hp = 200
+	stats.max_hp = 1200
 	stats.attack_damage = 3.5
 	stats.move_speed = 35.0
 	stats.attack_interval = 1.5
