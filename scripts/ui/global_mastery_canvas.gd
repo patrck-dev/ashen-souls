@@ -13,7 +13,8 @@ const SECTORS := [
 	[&"soul_attunement", &"spell_power", &"blessed_recovery", &"expanded_magic"],
 	[&"relic_slot_2"],
 ]
-const RADIUS := 27.0
+const RADIUS := 29.0
+const Look := preload("res://scripts/ui/mastery_visual_style.gd")
 const PAGE_SIZE := Vector2(840, 480)
 const PAGE_STRIDE := 1000.0
 const ROMAN := ["I", "II", "III", "IV", "V", "VI", "VII", "VIII"]
@@ -45,6 +46,9 @@ var _row_controls := {}
 var _transition: Tween
 var _pulse: Tween
 var _pulse_amount := 0.0
+var _acquired_id: StringName
+var _acquired_amount := 0.0
+var _acquired_tween: Tween
 
 
 func build_layout() -> void:
@@ -92,6 +96,7 @@ func _ready() -> void:
 	mouse_filter = MOUSE_FILTER_STOP
 	add_child(board)
 	board.mouse_filter = MOUSE_FILTER_IGNORE
+	board.size = PAGE_SIZE
 	board.draw.connect(_draw_links)
 	build_layout()
 	filter = clampi(filter, 0, SECTORS.size() - 1)
@@ -111,13 +116,15 @@ func _make_row(first: StringName) -> void:
 	var sector: int = groups[first]
 	var chain := stages(first)
 	var row := Control.new()
-	row.position = origin
+	row.position = origin - Vector2(sector * PAGE_STRIDE, 0.0)
 	row.mouse_filter = MOUSE_FILTER_IGNORE
 	board.add_child(row)
 	_row_controls[first] = row
 	var title := Label.new()
 	title.theme_type_variation = &"OfferTitle"
-	title.add_theme_font_size_override("font_size", 18)
+	title.add_theme_font_override("font", Look.DISPLAY)
+	title.add_theme_font_size_override("font_size", 17 if sector == 2 else 19)
+	title.add_theme_color_override("font_color", Look.PARCHMENT)
 	title.text = _chain_title(first)
 	title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	title.position = Vector2(18, -31)
@@ -125,16 +132,24 @@ func _make_row(first: StringName) -> void:
 	title.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	title.mouse_filter = MOUSE_FILTER_IGNORE
 	if sector != 2 and chain.size() > 1:
+		var seal := TextureRect.new()
+		seal.texture = Look.node_box(Purchase.AVAILABLE, false).texture
+		seal.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		seal.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		seal.position = Vector2(8, -32)
+		seal.size = Vector2(64, 64)
+		seal.mouse_filter = MOUSE_FILTER_IGNORE
+		row.add_child(seal)
 		var art := TextureRect.new()
 		art.texture = icon_for(first)
 		art.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		art.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-		art.position = Vector2(12, -24)
-		art.size = Vector2(48, 48)
+		art.position = Vector2(18, -22)
+		art.size = Vector2(44, 44)
 		art.mouse_filter = MOUSE_FILTER_IGNORE
 		row.add_child(art)
-		title.position.x = 72
-		title.size.x = 160 if sector == 0 else 280
+		title.position.x = 83
+		title.size.x = 148 if sector == 0 else 260
 	row.add_child(title)
 
 
@@ -149,17 +164,16 @@ func _chain_title(first: StringName) -> String:
 
 func _make_node(id: StringName) -> void:
 	var button := Button.new()
-	button.position = centers[id] - Vector2.ONE * RADIUS
+	button.position = _local_center(id) - Vector2.ONE * RADIUS
 	button.size = Vector2.ONE * RADIUS * 2.0
 	button.mouse_filter = MOUSE_FILTER_IGNORE
-	button.flat = true
-	var empty := StyleBoxEmpty.new()
-	for state in ["normal", "hover", "pressed", "hover_pressed", "focus"]:
-		button.add_theme_stylebox_override(state, empty)
+	button.flat = false
+	button.add_theme_font_override("font", Look.DISPLAY)
 	button.add_theme_font_size_override("font_size", 23)
+	button.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
 	button.pressed.connect(_select.bind(id))
 	button.focus_entered.connect(_ensure_in_view.bind(id))
-	button.focus_exited.connect(board.queue_redraw)
+	button.focus_exited.connect(_style_node.bind(id))
 	board.add_child(button)
 	buttons[id] = button
 	var first: StringName = _chain_roots[id]
@@ -189,7 +203,8 @@ func _make_node(id: StringName) -> void:
 	ash.mouse_filter = MOUSE_FILTER_IGNORE
 	price.add_child(ash)
 	var rank := Label.new()
-	rank.add_theme_font_size_override("font_size", 15)
+	rank.add_theme_font_override("font", Look.SERIF)
+	rank.add_theme_font_size_override("font_size", 17)
 	rank.mouse_filter = MOUSE_FILTER_IGNORE
 	price.add_child(rank)
 	ranks[id] = rank
@@ -203,7 +218,22 @@ func icon_for(id: StringName) -> Texture2D:
 	node = profile.mastery.find(first)
 	if node != null and node.icon != null:
 		return node.icon
-	# Preserve the previous catalog's fallback for new global upgrades.
+	# Semantically distinct official icons for upgrades absent in the legacy atlas.
+	var replacements := {
+		&"combat_mastery": "cards/passive-hero/battle-tempo.png",
+		&"arcane_knowledge": "cards/passive-hero/arcane-mastery.png",
+		&"soul_wisdom": "cards/passive-hero/soul-growth.png",
+		&"soul_attunement": "relics/soul/ashen-lantern.png",
+		&"spell_power": "relics/arcane/ancient-grimoire.png",
+		&"blessed_recovery": "cards/active-support/divine-healing.png",
+		&"expanded_magic": "relics/arcane/astral-prism.png",
+		&"relic_slot_2": "relics/soul/soulbound-ring.png",
+	}
+	if replacements.has(first):
+		var path: String = "res://assets/runtime/ui/" + replacements[first]
+		if ResourceLoader.exists(path, "Texture2D"):
+			return load(path) as Texture2D
+	# Preserve the previous catalog's fallback for other new global upgrades.
 	var icons := [&"capacity_1", &"tower_hp", &"heroes_atk", &"drag_1", &"heroes_projectile_speed", &"offer_8"]
 	node = profile.mastery.find(icons[clampi(int(groups.get(id, filter)), 0, icons.size() - 1)])
 	return node.icon if node != null else null
@@ -265,11 +295,12 @@ func refresh() -> void:
 		_purchase_states[id] = state
 		var cost: int = MasteryProgress.GlobalTree.NODES[id][0]
 		ranks[id].text = "%s %d" % [PURCHASE_MARKS[state], cost]
-		button.modulate = Color(0.69, 0.66, 0.63) if state == Purchase.LOCKED else Color.WHITE
+		_style_node(id)
 		button.tooltip_text = "%s · %s" % [tr("P092_" + id.to_upper()), state_caption(state)]
 		button.accessibility_name = button.tooltip_text
 	board.queue_redraw()
 	_place_board()
+	board.queue_redraw.call_deferred()
 
 
 func set_region(index: int) -> void:
@@ -279,6 +310,7 @@ func set_region(index: int) -> void:
 	_held = false
 	_dragging = false
 	_hover_id = &""
+	mouse_default_cursor_shape = Control.CURSOR_ARROW
 	reset_view()
 	_select(first_focus(filter))
 	if _transition != null and _transition.is_valid():
@@ -295,7 +327,47 @@ func reset_view() -> void:
 
 
 func _page_center() -> Vector2:
-	return Vector2(filter * PAGE_STRIDE, 0.0) + PAGE_SIZE * 0.5
+	return PAGE_SIZE * 0.5
+
+
+func _local_center(id: StringName) -> Vector2:
+	return Vector2(centers[id]) - Vector2(int(groups[id]) * PAGE_STRIDE, 0.0)
+
+
+func _style_node(id: StringName) -> void:
+	if not buttons.has(id) or not ranks.has(id) or not is_instance_valid(buttons[id]):
+		return
+	var button: Button = buttons[id]
+	var state := purchase_state(id)
+	var highlighted := id == focus_id or id == _hover_id or button.has_focus()
+	var frame := Look.node_box(state, highlighted)
+	button.add_theme_stylebox_override("normal", frame)
+	button.add_theme_stylebox_override("hover", Look.node_box(state, true))
+	button.add_theme_stylebox_override("pressed", Look.node_box(state, true))
+	button.add_theme_stylebox_override("hover_pressed", Look.node_box(state, true))
+	var ink := Look.MUTED if state == Purchase.LOCKED else Look.PARCHMENT
+	if state == Purchase.NO_FUNDS:
+		ink = Color("#d49a91")
+	elif state == Purchase.COMPLETE or highlighted:
+		ink = Look.GOLD if state != Purchase.LOCKED else Look.PARCHMENT
+	for key in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color", "font_hover_pressed_color"]:
+		button.add_theme_color_override(key, ink)
+	var rank: Label = ranks[id]
+	rank.add_theme_color_override("font_color", ink)
+
+
+func play_acquired(id: StringName) -> void:
+	if _acquired_tween != null and _acquired_tween.is_valid():
+		_acquired_tween.kill()
+	_acquired_id = id
+	_acquired_amount = 1.0
+	_acquired_tween = create_tween()
+	_acquired_tween.tween_method(_set_acquired_amount, 1.0, 0.0, 0.55).set_trans(Tween.TRANS_CUBIC)
+
+
+func _set_acquired_amount(value: float) -> void:
+	_acquired_amount = value
+	board.queue_redraw()
 
 
 func _place_board() -> void:
@@ -305,55 +377,79 @@ func _place_board() -> void:
 
 
 func _draw_links() -> void:
-	var accent := get_theme_color(&"font_color", &"AccentText")
-	var parchment := get_theme_color(&"font_color", &"Value")
-	var branch := get_theme_color(&"mastery_link", &"Control")
-	var seal := get_theme_color(&"mastery_seal", &"Control")
+	# Board and all visible children use page-local coordinates. Keep the
+	# catalog geometry in centers for dependency validation, not rendering.
+	var offset := Vector2(filter * PAGE_STRIDE, 0.0)
+	var rows: int = 4 if filter == 2 else SECTORS[filter].size()
+	for index in range(1, rows):
+		var y := float(index) * PAGE_SIZE.y / rows + 8.0
+		_draw_rule(Vector2(16, y), Vector2(PAGE_SIZE.x - 16, y), 0.32)
+	for first: StringName in _row_origins:
+		if groups[first] != filter:
+			continue
+		var point: Vector2 = _row_origins[first] - offset
+		var multi := stages(first).size() > 1
+		var left := point.x + (83.0 if multi else 18.0)
+		var right := point.x + (230.0 if filter == 0 else 287.0)
+		_draw_rule(Vector2(left, point.y + 24.0), Vector2(right, point.y + 24.0), 0.45)
 	for edge in edges:
 		if groups[edge[1]] != filter:
 			continue
 		var segment := endpoints(edge)
+		# The textured bevel sits just inside the logical footprint.
+		# Extend the drawn link behind the frame, not the hit area.
+		var direction := segment[0].direction_to(segment[1])
+		var a := segment[0] - offset - direction * 5.0
+		var b := segment[1] - offset + direction * 5.0
 		var completed := purchase_state(edge[0]) == Purchase.COMPLETE
-		var tint := accent if completed else Color(branch, 0.4)
-		board.draw_line(segment[0], segment[1], tint, 2.0, true)
+		var available := purchase_state(edge[1]) == Purchase.AVAILABLE
+		var tint := Look.GOLD if completed else Color("#6d604f")
+		if completed or available:
+			board.draw_line(a, b, Color(Look.EMBER, 0.18), 6.0, true)
+		board.draw_line(a, b, tint, 2.2, true)
+		board.draw_line(a + Vector2(0, -1), b + Vector2(0, -1), Color(tint, 0.45), 1.0, true)
 	for id: StringName in buttons:
-		if not buttons[id].visible:
+		if groups[id] != filter:
 			continue
-		var point: Vector2 = centers[id]
-		var state := purchase_state(id)
-		var tint := Color(branch, 0.55) if state == Purchase.LOCKED else branch
+		var point := _local_center(id)
 		var active: bool = id == focus_id or id == _hover_id or buttons[id].has_focus()
-		if id == focus_id or state == Purchase.COMPLETE:
-			tint = accent
-		elif active:
-			tint = parchment
 		if active:
-			board.draw_circle(point, RADIUS + 7.0 + (4.0 * _pulse_amount if id == focus_id else 0.0),
-				Color(accent, 0.13), true, -1.0, true)
-		var shape := PackedVector2Array()
-		for i in 8:
-			shape.append(point + Vector2.from_angle(PI / 8.0 + TAU * i / 8.0) * RADIUS)
-		board.draw_colored_polygon(shape, seal)
-		shape.append(shape[0])
-		board.draw_polyline(shape, tint, 3.0 if active else 2.0, true)
-		if state == Purchase.COMPLETE:
-			board.draw_arc(point, RADIUS + 3.0, 0.0, TAU, 32, Color(accent, 0.5), 1.5, true)
+			var strength := 1.0 if id == focus_id else 0.6
+			var pulse := _pulse_amount if id == focus_id else 0.0
+			for layer in 5:
+				var radius := RADIUS + 2.0 + layer * 2.8 + pulse * 3.0
+				board.draw_circle(point, radius, Color(Look.EMBER, 0.045 * strength), true, -1.0, true)
+		if id == _acquired_id and _acquired_amount > 0.0:
+			var radius := RADIUS + 3.0 + (1.0 - _acquired_amount) * 22.0
+			board.draw_arc(point, radius, 0.0, TAU, 40, Color(Look.GOLD, _acquired_amount * 0.8), 2.0, true)
+
+
+func _draw_rule(a: Vector2, b: Vector2, opacity: float) -> void:
+	var middle := (a + b) * 0.5
+	board.draw_line(a, middle - Vector2(4, 0), Color(Look.BRONZE, opacity), 1.0, true)
+	board.draw_line(middle + Vector2(4, 0), b, Color(Look.BRONZE, opacity), 1.0, true)
+	var diamond := PackedVector2Array([middle + Vector2(0, -3), middle + Vector2(3, 0), middle + Vector2(0, 3), middle + Vector2(-3, 0), middle + Vector2(0, -3)])
+	board.draw_polyline(diamond, Color(Look.GOLD, opacity), 1.0, true)
 
 
 func _update_hover(id: StringName) -> void:
 	if id != _hover_id:
+		var previous := _hover_id
 		_hover_id = id
+		_style_node(previous)
+		_style_node(id)
 		mouse_default_cursor_shape = Control.CURSOR_ARROW if id.is_empty() else Control.CURSOR_POINTING_HAND
 		board.queue_redraw()
 
 
 func _ensure_in_view(id: StringName) -> void:
-	var location: Vector2 = board.position + centers[id] * board.scale
+	var location: Vector2 = board.position + _local_center(id) * board.scale
 	var margin := (RADIUS + 28.0) * board.scale.x
 	var safe := Rect2(Vector2.ONE * margin, (size - Vector2.ONE * margin * 2.0).max(Vector2.ZERO))
 	if not safe.has_point(location):
 		pan += location.clamp(safe.position, safe.end) - location
 		_place_board()
+	_style_node(id)
 	board.queue_redraw()
 
 
@@ -379,7 +475,7 @@ func _node_at(local_point: Vector2) -> StringName:
 	for id: StringName in buttons:
 		if not buttons[id].visible:
 			continue
-		var center: Vector2 = centers[id]
+		var center := _local_center(id)
 		if point.distance_to(center) <= RADIUS or Rect2(center + Vector2(-36, RADIUS), Vector2(72, 27)).has_point(point):
 			return id
 	return &""

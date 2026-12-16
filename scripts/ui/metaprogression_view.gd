@@ -20,6 +20,7 @@ const ROMAN_RANKS := ["I", "II", "III", "IV", "V"]
 @onready var settings_button: Button = %Settings
 
 const Canvas := preload("res://scripts/ui/global_mastery_canvas.gd")
+const MasteryLook := preload("res://scripts/ui/mastery_visual_style.gd")
 const HERO_TREE := MasteryProgress.HeroTree
 const GLOBAL_TREE := MasteryProgress.GlobalTree
 
@@ -83,7 +84,7 @@ func _unhandled_input(event: InputEvent) -> void:
 func _build_mastery(split: HBoxContainer) -> void:
 	var tabs := HBoxContainer.new()
 	tabs.name = "MasteryCategories"
-	tabs.add_theme_constant_override("separation", 8)
+	tabs.add_theme_constant_override("separation", 5)
 	%Page.add_child(tabs)
 	%Page.move_child(tabs, split.get_index())
 	var tab_group := ButtonGroup.new()
@@ -94,7 +95,8 @@ func _build_mastery(split: HBoxContainer) -> void:
 		tab.name = "Category%d" % index
 		tab.theme_type_variation = &"NavButton"
 		tab.size_flags_horizontal = SIZE_EXPAND_FILL
-		tab.custom_minimum_size.y = 46
+		tab.custom_minimum_size.y = 48
+		MasteryLook.apply_button(tab, "tab")
 		tab.toggle_mode = true
 		tab.button_group = tab_group
 		_mastery_tabs.append(tab)
@@ -122,14 +124,18 @@ func _build_mastery(split: HBoxContainer) -> void:
 	for state: int in Canvas.PURCHASE_STATES:
 		var entry := _label(legend, Canvas.state_caption(state), 13)
 		entry.theme_type_variation = &"Footnote"
+		entry.add_theme_color_override("font_color", [MasteryLook.GOLD, Color("#d49a91"), MasteryLook.MUTED, MasteryLook.PARCHMENT][state])
 		entry.autowrap_mode = TextServer.AUTOWRAP_OFF
 	var center_button := _button(legend, tr("P094_CENTER"), _canvas.reset_view)
 	center_button.theme_type_variation = &"NavButton"
+	center_button.add_theme_color_override("font_color", MasteryLook.GOLD)
 	var sidebar := _panel(split, 304)
 	var frame := sidebar.get_parent() as PanelContainer
 	frame.size_flags_horizontal = SIZE_EXPAND_FILL
 	frame.size_flags_stretch_ratio = mastery_detail_ratio
+	frame.add_theme_stylebox_override("panel", MasteryLook.frame_box("panel"))
 	_details = _scroll(sidebar)
+	_details.add_theme_constant_override("separation", 10)
 	_selected = tree_focus
 	_refresh_mastery_tabs()
 
@@ -252,31 +258,104 @@ func _update_details() -> void:
 func _mastery_details() -> void:
 	var icon := _canvas.icon_for(_selected)
 	if icon != null:
-		_picture(_details, icon, Vector2(72, 72))
+		_mastery_emblem(icon)
 	var steps := _canvas.chain_for(_selected)
 	var count := 0
 	for id in steps:
 		count += int(profile.mastery.global_tree.owns(id))
-	_section(_details, tr("P094_REGION_%d" % int(_canvas.groups[_selected])), &"AccentText")
-	_section(_details, tr("P092_" + _selected.to_upper()))
-	_label(_details, tr("P094_PROGRESS") % [count, steps.size()], 16)
+	var region := _section(_details, tr("P094_REGION_%d" % int(_canvas.groups[_selected])), &"AccentText")
+	region.add_theme_color_override("font_color", MasteryLook.GOLD)
+	region.add_theme_font_size_override("font_size", 15)
+	var title := _section(_details, tr("P092_" + _selected.to_upper()))
+	title.add_theme_font_size_override("font_size", 24)
+	title.add_theme_color_override("font_color", MasteryLook.PARCHMENT)
+	var progress_caption := _label(_details, tr("P094_PROGRESS") % [count, steps.size()], 16)
+	progress_caption.add_theme_color_override("font_color", MasteryLook.PARCHMENT)
+	var progress := ProgressBar.new()
+	progress.show_percentage = false
+	progress.max_value = steps.size()
+	progress.value = count
+	progress.custom_minimum_size.y = 5
+	var track := StyleBoxFlat.new()
+	track.bg_color = Color("#272129")
+	track.border_color = Color("#69533a")
+	track.set_border_width_all(1)
+	var fill := StyleBoxFlat.new()
+	fill.bg_color = Color("#c9934c")
+	progress.add_theme_stylebox_override("background", track)
+	progress.add_theme_stylebox_override("fill", fill)
+	progress.mouse_filter = MOUSE_FILTER_IGNORE
+	_details.add_child(progress)
 	var state := _canvas.purchase_state(_selected)
-	_section(_details, Canvas.state_caption(state), &"AccentText")
-	_details.add_child(HSeparator.new())
+	var status := _section(_details, Canvas.state_caption(state), &"AccentText")
+	status.add_theme_font_size_override("font_size", 16)
+	status.add_theme_color_override("font_color", [MasteryLook.GOLD, Color("#d49a91"), MasteryLook.MUTED, MasteryLook.GOLD][state])
+	_mastery_divider()
 	var first: StringName = steps[0]
 	if first in profile.mastery.global_tree.legacy and first in [&"tower_hp", &"tower_atk"]:
 		var adjustment := tr("UI_LEGACY_TOWER_HP") if first == &"tower_hp" else tr("UI_LEGACY_TOWER_ATK")
 		_label(_details, tr("P094_LEGACY") % adjustment, 16)
 	# Locked future stages expose their rank, price and prerequisite, not their effect.
 	if state != Canvas.Purchase.LOCKED:
-		_label(_details, tr("P092_" + _selected.to_upper() + "_EFFECT"), 17)
+		var effect := _label(_details, tr("P092_" + _selected.to_upper() + "_EFFECT"), 18)
+		effect.add_theme_color_override("font_color", MasteryLook.PARCHMENT)
 	if state == Canvas.Purchase.COMPLETE:
 		return
 	var row: Array = GLOBAL_TREE.NODES[_selected]
 	if row[1] != &"" and not profile.mastery.global_tree.owns(row[1]):
 		_label(_details, tr("P092_LOCK") % tr("P092_" + String(row[1]).to_upper()), 16)
-	_purchase_details(_selected, tr("P092_" + _selected.to_upper()), row[0],
+	_mastery_purchase(_selected, tr("P092_" + _selected.to_upper()), row[0],
 		profile.mastery.global_tree.available(_selected))
+
+
+func _mastery_emblem(texture: Texture2D) -> void:
+	var stage := Control.new()
+	stage.custom_minimum_size.y = 106
+	stage.mouse_filter = MOUSE_FILTER_IGNORE
+	_details.add_child(stage)
+	var sigil := TextureRect.new()
+	sigil.texture = MasteryLook.sigil()
+	sigil.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	sigil.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	sigil.mouse_filter = MOUSE_FILTER_IGNORE
+	stage.add_child(sigil)
+	sigil.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	var art := TextureRect.new()
+	art.texture = texture
+	art.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	art.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	art.mouse_filter = MOUSE_FILTER_IGNORE
+	stage.add_child(art)
+	art.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
+	art.offset_left = -36
+	art.offset_top = -36
+	art.offset_right = 36
+	art.offset_bottom = 36
+
+
+func _mastery_divider() -> void:
+	var ornament := TextureRect.new()
+	ornament.texture = MasteryLook.divider()
+	ornament.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	ornament.stretch_mode = TextureRect.STRETCH_SCALE
+	ornament.custom_minimum_size.y = 8
+	ornament.mouse_filter = MOUSE_FILTER_IGNORE
+	_details.add_child(ornament)
+
+
+func _mastery_purchase(id: StringName, title: String, cost: int, eligible: bool) -> void:
+	var enough := profile.ashes >= cost
+	var price := tr("P092_COST") % cost
+	var price_row := HBoxContainer.new()
+	price_row.add_theme_constant_override("separation", 8)
+	_details.add_child(price_row)
+	_picture(price_row, ASH_ICON, Vector2(24, 24))
+	var label := _label(price_row, price, 19)
+	label.add_theme_color_override("font_color", MasteryLook.GOLD if eligible and enough else MasteryLook.MUTED)
+	var buy := _button(_details, tr("CINEMATIC_UNLOCK"), _confirm.bind(id, title, price), not eligible or not enough)
+	buy.theme_type_variation = &"Primary"
+	MasteryLook.apply_button(buy, "action")
+	buy.custom_minimum_size.y = 56
 
 
 func _hero_details() -> void:
@@ -502,6 +581,7 @@ func _commit() -> void:
 		_refresh_roster()
 	else:
 		if profile.buy_upgrade(_pending):
+			_canvas.play_acquired(_pending)
 			var chain := _canvas.chain_for(_pending)
 			var index := chain.find(_pending)
 			if index >= 0 and index + 1 < chain.size():

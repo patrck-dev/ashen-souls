@@ -79,8 +79,28 @@ func _run() -> void:
 	_check(before.is_equal_approx((anchor - canvas.board.position) / canvas.board.scale),
 		"Zoom mantém o ponto ancorado ao cursor.")
 	_click(view._mastery_tabs[2])
+	await _settle()
+	var hero_node := canvas.buttons[&"heroes_hp"] as Button
+	_check(hero_node.position.x >= 0 and hero_node.position.x < canvas.PAGE_SIZE.x
+		and hero_node.get_theme_stylebox("normal") is StyleBoxTexture
+		and (hero_node.get_theme_stylebox("normal") as StyleBoxTexture).texture != null,
+		"Nós de outras categorias usam coordenadas locais e moldura própria.")
 	_check((canvas.buttons[&"heroes_hp"] as Button).visible and not (canvas.buttons[&"capacity_1"] as Button).visible,
 		"A aba Heróis mostra apenas suas oito melhorias.")
+	for category in range(1, canvas.SECTORS.size()):
+		_click(view._mastery_tabs[category])
+		await _settle()
+		var visible_count := 0
+		for id: StringName in canvas.buttons:
+			var node: Button = canvas.buttons[id]
+			if not node.visible:
+				continue
+			visible_count += 1
+			_check(canvas.groups[id] == category and Rect2(Vector2.ZERO, canvas.PAGE_SIZE).encloses(node.get_rect()),
+				"Nó visível dentro da página local.")
+			var frame := node.get_theme_stylebox("normal") as StyleBoxTexture
+			_check(frame != null and frame.texture != null, "Moldura renderizável em todas as abas.")
+		_check(visible_count == canvas.region_progress(category).y, "Todos e somente os nós da aba.")
 	_click(view._mastery_tabs[0])
 	_check((canvas.buttons[&"capacity_1"] as Button).visible and not (canvas.buttons[&"heroes_hp"] as Button).visible,
 		"A aba Economia restaura a sua própria árvore.")
