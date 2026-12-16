@@ -6,13 +6,14 @@ const TREASURE := &"forgotten_treasure"
 const GOBLIN := &"treasure_goblin"
 const PORTAL := &"abyssal_portal"
 const EVENTS := {
-	ALTAR: {"duration": 45.0, "hp": 20.0, "clearance": 24.0, "ashes": 5, "souls": 3},
-	TREASURE: {"duration": 40.0, "radius": 65.0, "required": 5.0, "clearance": 65.0},
-	GOBLIN: {"duration": 30.0, "hp": 12.0, "clearance": 18.0, "ashes": 15, "souls": 2, "xp": 1.0},
-	PORTAL: {"duration": 45.0, "clearance": 33.0, "ashes": 5, "souls": 5},
+	ALTAR: {"hp": 20.0, "clearance": 24.0, "ashes": 5, "souls": 3},
+	TREASURE: {"radius": 65.0, "required": 5.0, "clearance": 65.0},
+	GOBLIN: {"hp": 12.0, "clearance": 18.0, "ashes": 15, "souls": 2, "xp": 1.0},
+	PORTAL: {"clearance": 33.0, "ashes": 5, "souls": 5},
 }
 const CATALOG := preload("res://data/enemies/species_catalog.tres")
 const HUD := preload("res://scripts/ui/world_event_hud.gd")
+const HUD_SCENE := preload("res://scenes/ui/world_event_hud.tscn")
 const EPSILON := 0.000001
 const COLORS := {ALTAR: Color("#e48755"), TREASURE: Color("#e9cc83"),
 	GOBLIN: Color("#82cdb2"), PORTAL: Color("#ce9be8")}
@@ -71,15 +72,31 @@ class GoblinTarget extends AltarTarget:
 		return leg == route.size()
 
 
+@export_group("Natural scheduling")
+## Chance per Depth, in order from I to V.
+@export var natural_chances := PackedFloat32Array([0.30, 0.40, 0.50, 0.60, 0.60])
+@export var first_depth_window := Vector2(120.0, 180.0)
+@export var natural_window := Vector2(60.0, 120.0)
+@export_range(0.0, 600.0, 0.1, "suffix:s") var warmup_seconds := 120.0
+@export_range(0.0, 600.0, 0.1, "suffix:s") var closing_buffer := 60.0
+@export_range(0.0, 600.0, 0.1, "suffix:s") var rest_interval := 30.0
+@export_group("Encounter timing and placement")
+@export var event_durations: Dictionary[StringName, float] = {
+	ALTAR: 45.0, TREASURE: 40.0, GOBLIN: 30.0, PORTAL: 45.0,
+}
+@export_range(0.0, 60.0, 0.1, "suffix:s") var warning_lead := 1.5
+@export var spawn_times := PackedFloat32Array([10, 20, 30])
+@export var reinforcement_ring := Vector2(64, 112)
+@export var safe_spawn_distance := 32.0
+@export_group("Treasure Goblin")
+@export_range(1.0, 1000.0, 1.0, "suffix:px/s") var goblin_speed := 65.0
+@export_range(0.0, 60.0, 0.1, "suffix:s") var goblin_stop_duration := 2.0
+@export var goblin_route_length := Vector2(650, 1100)
+@export_group("Abyssal Portal")
+@export_range(0.1, 60.0, 0.1, "suffix:s") var portal_emit_interval := 3.0
+@export_range(0.0, 60.0, 0.1, "suffix:s") var portal_last_emission := 30.0
+
 var combat: ArenaCombat
-var natural_chances := PackedFloat32Array([0.30, 0.40, 0.50, 0.60, 0.60])
-var natural_window := Vector2(60.0, 120.0)
-var cutoff := 180.0
-var rest_interval := 30.0
-var warning_lead := 1.5
-var spawn_times := PackedFloat32Array([10, 20, 30])
-var reinforcement_ring := Vector2(64, 112)
-var safe_spawn_distance := 32.0
 var lab_depth := 0
 var state := State.IDLE
 var event_id: StringName
@@ -93,14 +110,9 @@ var awarded := Vector3i.ZERO
 var emitted_count := 0
 var altar: AltarTarget
 var goblin: GoblinTarget
-var goblin_speed := 65.0
-var goblin_stop_duration := 2.0
-var goblin_route_length := Vector2(650, 1100)
 var escaped := false
 var portal_count := 0
 var portal_kills := 0
-var portal_emit_interval := 3.0
-var portal_last_emission := 30.0
 const PORTAL_TOTALS := [6, 8, 10, 12, 15]
 const PORTAL_LEVELS := [Vector2i(2, 3), Vector2i(4, 5), Vector2i(6, 7), Vector2i(8, 9), Vector2i(9, 10)]
 var warning_positions := PackedVector2Array()
@@ -109,12 +121,13 @@ var _group := 0
 var _warned := false
 var _natural_depth := -1
 var _natural_time := 0.0
-var _attempted := false
+var _attempted_depths: Dictionary[int, bool] = {}
+var _event_counts: Dictionary[StringName, int] = {}
+var _has_repeated_type := false
 var _natural_rng := RandomNumberGenerator.new()
 var _placement_rng := RandomNumberGenerator.new()
 var _loot_rng := RandomNumberGenerator.new()
 var _goblin_preview := PackedVector2Array()
-var _goblin_start := Vector2.INF
 var _portal_queue: Array[EnemySpecies] = []
 var _portal_live: Dictionary[int, bool] = {}
 
@@ -129,7 +142,7 @@ func configure(arena_combat: ArenaCombat, seed_value: int) -> void:
 
 
 func attach_hud() -> void:
-	var hud := HUD.new()
+	var hud := HUD_SCENE.instantiate() as HUD
 	hud.director = self
 	add_child(hud)
 
@@ -138,22 +151,14 @@ func depth() -> int:
 	return combat.journey.depth_index if combat.journey != null else lab_depth
 
 
-func can_activate(id: StringName) -> bool:
-	if not EVENTS.has(id) or not combat.running or not combat.arena.tower.health.is_alive() \
-			or state == State.ACTIVE or remaining_rest > EPSILON:
-		return false
-	if id == TREASURE and combat.living_heroes().is_empty():
-		return false
-	var journey := combat.journey
-	if journey == null:
-		return combat.session_context() == ArenaCombat.Context.HERO_LAB
-	return journey.state == CombatJourney.State.HORDE and not journey.paused and journey.horde_seconds < cutoff
+func _can_start() -> bool:
+	return combat.running and combat.arena.tower.health.is_alive() and state != State.ACTIVE
 
 
-func find_position(id: StringName) -> Vector2:
-	if not can_activate(id):
-		return Vector2.INF
+func _find_position(id: StringName, lab_field: Rect2) -> Vector2:
 	var search := combat.arena.combat_bounds.intersection(combat.arena.get_visible_world_rect())
+	if lab_field.has_area():
+		search = search.intersection(lab_field)
 	search = search.grow(-float(EVENTS[id].clearance))
 	if not search.has_area():
 		return Vector2.INF
@@ -173,7 +178,6 @@ func find_position(id: StringName) -> Vector2:
 			if route.is_empty():
 				continue
 			_goblin_preview = route
-			_goblin_start = point
 		return point
 	return Vector2.INF
 
@@ -192,7 +196,7 @@ func _position_valid(id: StringName, point: Vector2) -> bool:
 	for enemy in combat.enemy_targets():
 		if enemy.is_targetable() and point.distance_squared_to(enemy.global_position) <= 28.0 * 28.0:
 			return false
-	for hero in combat.living_heroes():
+	for hero in combat.living_heroes(false):
 		if point.distance_squared_to(hero.global_position) < 28.0 * 28.0:
 			return false
 	if id == PORTAL:
@@ -212,7 +216,7 @@ func _find_goblin_route(start: Vector2) -> PackedVector2Array:
 	if not field.has_area():
 		return PackedVector2Array()
 	var minimum := minf(goblin_route_length.x, maxf(field.size.x, field.size.y) * 0.76)
-	var maximum := minf(goblin_route_length.y, (float(EVENTS[GOBLIN].duration) - 2.0 * goblin_stop_duration) * goblin_speed)
+	var maximum := minf(goblin_route_length.y, (event_durations[GOBLIN] - 2.0 * goblin_stop_duration) * goblin_speed)
 	var first_side := _placement_rng.randi_range(0, 3)
 	for offset in 4:
 		var side := (first_side + offset) % 4
@@ -271,13 +275,15 @@ func goblin_exit_side() -> int:
 	return distances.find(distances.min())
 
 
-func activate(id: StringName, candidate := Vector2.INF) -> bool:
-	if not can_activate(id):
+func activate_lab(id: StringName, visible_field := Rect2()) -> bool:
+	if combat.session_context() != ArenaCombat.Context.HERO_LAB or not EVENTS.has(id) \
+			or not _can_start() or (id == TREASURE and combat.living_heroes().is_empty()):
 		return false
-	var valid := _position_valid(id, candidate)
-	if id == GOBLIN:
-		valid = valid and candidate == _goblin_start and _goblin_route_valid(candidate, _goblin_preview)
-	var point := candidate if valid else find_position(id)
+	return _activate(id, visible_field)
+
+
+func _activate(id: StringName, lab_field := Rect2()) -> bool:
+	var point := _find_position(id, lab_field)
 	if not point.is_finite():
 		return false
 	serial += 1
@@ -326,20 +332,37 @@ func schedule_natural() -> void:
 	if journey.state != CombatJourney.State.HORDE:
 		cancel()
 		return
-	if _natural_depth != depth():
-		_natural_depth = depth()
-		_natural_time = _natural_rng.randf_range(natural_window.x, natural_window.y)
-		_attempted = false
-	if _attempted or journey.horde_seconds < _natural_time:
+	var index := journey.depth_index
+	if not journey.active() or _attempted_depths.has(index):
 		return
-	_attempted = true
-	if _natural_rng.randf() >= natural_chances[depth()]:
+	var cutoff := journey.current_depth().horde_seconds - closing_buffer
+	if _natural_depth != index:
+		_natural_depth = index
+		var window := first_depth_window if index == 0 else natural_window
+		var end := minf(window.y, cutoff)
+		_natural_time = INF if end < window.x else lerpf(window.x, end, minf(_natural_rng.randf(), 1.0 - EPSILON))
+	if journey.horde_seconds < _natural_time:
 		return
-	var ids: Array = EVENTS.keys()
-	while not ids.is_empty():
-		var id: StringName = ids.pop_at(_natural_rng.randi_range(0, ids.size() - 1))
-		if activate(id):
-			break
+	_attempted_depths[index] = true
+	if journey.horde_seconds >= cutoff or journey.combat_seconds < warmup_seconds \
+			or not journey.has_emitted_horde or not _can_start() or remaining_rest > EPSILON:
+		return
+	var chance := natural_chances[index] if index < natural_chances.size() else 0.0
+	if chance <= 0.0 or (chance < 1.0 and _natural_rng.randf() >= chance):
+		return
+	var eligible: Array[StringName] = []
+	var has_heroes := not combat.living_heroes().is_empty()
+	for id: StringName in EVENTS:
+		var count: int = _event_counts.get(id, 0)
+		if (count == 0 or (count == 1 and not _has_repeated_type)) and (id != TREASURE or has_heroes):
+			eligible.append(id)
+	if eligible.is_empty():
+		return
+	var id := eligible[_natural_rng.randi_range(0, eligible.size() - 1)]
+	if _activate(id):
+		var count: int = _event_counts.get(id, 0) + 1
+		_event_counts[id] = count
+		_has_repeated_type = _has_repeated_type or count == 2
 
 
 func advance(delta: float) -> void:
@@ -355,7 +378,7 @@ func advance(delta: float) -> void:
 	if combat.journey != null and combat.journey.state != CombatJourney.State.HORDE:
 		cancel()
 		return
-	var duration: float = EVENTS[event_id].duration
+	var duration := event_durations[event_id]
 	var step := minf(delta, duration - elapsed)
 	elapsed += step
 	if event_id == ALTAR:
@@ -378,7 +401,7 @@ func advance(delta: float) -> void:
 			return
 		_advance_portal()
 	elif event_id == TREASURE:
-		for hero in combat.living_heroes():
+		for hero in combat.living_heroes(false):
 			if hero.within_reach(center, EVENTS[TREASURE].radius):
 				opening += step
 				break
@@ -515,8 +538,8 @@ func _draw() -> void:
 	var color: Color = COLORS[event_id]
 	var marker := goblin.global_position if is_instance_valid(goblin) else center
 	if event_id == TREASURE:
-		draw_circle(center, EVENTS[TREASURE].radius, Color(color, 0.12))
-		draw_arc(center, EVENTS[TREASURE].radius, 0.0, TAU, 48, Color(color, 0.75), 1.5, true)
+		GroundArea.draw_fill(self, center, EVENTS[TREASURE].radius, Color(color, 0.12))
+		GroundArea.draw_ring(self, center, EVENTS[TREASURE].radius, Color(color, 0.75), 1.5)
 	if event_id == GOBLIN:
 		var exit := goblin.route[-1]
 		var axis := Vector2(0, 16) if goblin_exit_side() < 2 else Vector2(16, 0)

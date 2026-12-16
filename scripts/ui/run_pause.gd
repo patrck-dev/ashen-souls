@@ -15,6 +15,7 @@ func _ready() -> void:
 
 func _input(event: InputEvent) -> void:
 	if not $Center.visible or _session.phase != GameSession.Phase.COMBAT \
+			or _session.arena.tower.showing_destruction() \
 			or not event.is_action_pressed(&"ui_cancel"):
 		return
 	get_viewport().set_input_as_handled()

@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="HeroSkill" format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/hero_skill.gd" id="1_skill"]
+[ext_resource type="Script" path="res://scripts/combat/hero_action_effect.gd" id="2_effect"]
+[ext_resource type="Texture2D" path="res://assets/runtime/vfx/bard/shock-cone.png" id="3_sheet"]
+
+[sub_resource type="Resource" id="Effect_1"]
+script = ExtResource("2_effect")
+resource_name = "shock-cone"
+texture = ExtResource("3_sheet")
+frame_size = Vector2i(84, 68)
+frame_count = 12
+fps = 24.0
+event = 0
+origin = 0
+offset = Vector2(43, -20)
+scale = Vector2(1.15, 1.15)
+aim = true
+
+[resource]
+script = ExtResource("1_skill")
+id = &"sound_wave"
+title = "Sound Wave"
+color = Color(0.4666667, 0.8941176, 0.8862745, 1)
+action = 3
+damage = 0.65
+reach = 70
+angle = 70
+limit = 2
+hit_frames = PackedInt32Array(1)
+animation_fps = 16.0
+effects = Array[ExtResource("2_effect")]([SubResource("Effect_1")])

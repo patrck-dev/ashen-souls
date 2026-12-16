@@ -1,8 +1,10 @@
 class_name CombatJourney
 extends RefCounted
 
+signal depth_changed(previous_index: int)
+
 enum State { PREPARATION, HORDE, BOSS, REWARD, TRANSITION, ENDED, REWARD_CHOICES }
-enum Ending { NONE, DEFEAT, SLICE_COMPLETE }
+enum Ending { NONE, DEFEAT, SLICE_COMPLETE, VICTORY }
 
 const DEPTH_COUNT := 5
 const BOSS_RETRY_INTERVAL := 0.25
@@ -12,12 +14,14 @@ var ending := Ending.NONE
 var depth_index := 0
 var combat_seconds := 0.0
 var horde_seconds := 0.0
+var has_emitted_horde := false
 var transition_seconds := 10.0
 var ranged_projectile_speed := 180.0
 var boss_id := 0
 var boss_fallen := false
 var use_lesser_bosses := false
 var use_boss_chests := false
+var use_demon_lord := false
 var lesser_index := -1
 var greater_index := -1
 var supreme_index := -1
@@ -65,6 +69,14 @@ func has_boss_chest() -> bool:
 	return use_boss_chests and use_lesser_bosses and depth_index < DEPTH_COUNT - 1
 
 
+func is_final_encounter() -> bool:
+	return use_demon_lord and depth_index == DEPTH_COUNT - 1
+
+
+func final_boss_fallen() -> bool:
+	return state == State.BOSS and is_final_encounter() and boss_fallen
+
+
 func finish_reward_choices() -> void:
 	if state == State.REWARD_CHOICES and not choice_blocked:
 		_begin_transition()
@@ -86,7 +98,11 @@ func advance(delta: float, emit_group: Callable, spawn_boss: Callable) -> void:
 		return
 	combat_seconds += delta
 	if state == State.BOSS and boss_fallen:
-		state = State.REWARD
+		if is_final_encounter():
+			state = State.ENDED
+			ending = Ending.VICTORY
+		else:
+			state = State.REWARD
 		return
 	_remaining -= delta
 	match state:
@@ -107,6 +123,8 @@ func advance(delta: float, emit_group: Callable, spawn_boss: Callable) -> void:
 				elif use_lesser_bosses and depth_index == 3:
 					supreme_index = _lesser_rng.randi_range(0, SupremeBossSpec.IDS.size() - 1)
 					_remaining = boss_arrival_seconds
+				elif is_final_encounter():
+					_remaining = boss_arrival_seconds
 				_try_spawn_boss(spawn_boss)
 			elif _remaining <= 0.000001:
 				_remaining = config.interval_at(horde_seconds)
@@ -118,6 +136,7 @@ func advance(delta: float, emit_group: Callable, spawn_boss: Callable) -> void:
 				if depth_index + 1 < depths.size() and depths[depth_index + 1] != null:
 					depth_index += 1
 					_enter_horde()
+					depth_changed.emit(depth_index - 1)
 				else:
 					_complete_slice()
 

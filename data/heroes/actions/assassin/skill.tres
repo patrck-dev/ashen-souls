@@ -1,0 +1,52 @@
+[gd_resource type="Resource" script_class="HeroSkill" format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/hero_skill.gd" id="1_skill"]
+[ext_resource type="Script" path="res://scripts/combat/hero_action_effect.gd" id="2_effect"]
+[ext_resource type="Texture2D" path="res://assets/runtime/vfx/assassin/dagger-slash.png" id="3_sheet"]
+[ext_resource type="Texture2D" path="res://assets/runtime/vfx/assassin/quickdraw-slash.png" id="4_sheet"]
+
+[sub_resource type="Resource" id="Effect_1"]
+script = ExtResource("2_effect")
+resource_name = "dagger-slash"
+texture = ExtResource("3_sheet")
+frame_size = Vector2i(48, 40)
+frame_count = 6
+fps = 24.0
+event = 1
+origin = 0
+repetitions = 2
+offset = Vector2(13, -24)
+
+[sub_resource type="Resource" id="Effect_2"]
+script = ExtResource("2_effect")
+resource_name = "quickdraw-slash"
+texture = ExtResource("4_sheet")
+frame_size = Vector2i(104, 64)
+frame_count = 10
+fps = 24.0
+event = 1
+origin = 0
+delay = 0.5
+offset = Vector2(13, -24)
+
+[resource]
+script = ExtResource("1_skill")
+id = &"twin_strike"
+title = "Shadow Combo"
+description = "Desaparece durante três cortes e atinge inimigos na área a cada 0,3 s."
+localize_metadata = false
+color = Color(0.9529412, 0.6627451, 0.8784314, 1)
+action = 4
+initial_damage_scale = 0.0
+pulse_attack_scale = 0.6666667
+cooldown = 4.0
+radius = 45.0
+area_world_offset = Vector2(0, -21)
+area_uses_impact_point = true
+limit = 3
+duration = 0.9166667
+hits = 3
+tick_interval = 0.3
+execution_duration = 0.9166667
+hide_hero = true
+effects = Array[ExtResource("2_effect")]([SubResource("Effect_1"), SubResource("Effect_2")])

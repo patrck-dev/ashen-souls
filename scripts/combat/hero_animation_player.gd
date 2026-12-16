@@ -11,10 +11,14 @@ var pose := Pose.IDLE
 var frame_index := 0
 var _locomotion := Pose.IDLE
 var _locomotion_time := 0.0
-var _basic_left := 0.0
-var _skill_elapsed := 0.0
-var _skill_duration := 0.0
-var _skill_apply_time := 0.0
+var _action_elapsed := 0.0
+var _action_duration := 0.0
+var _action_fps := 0.0
+var _action_first_index := 0
+var _action_pose := Pose.BASIC
+var _action_loop := false
+var _action_hold := false
+var _action_pinned := false
 var _frame_flip := false
 var _hit_flash_interval := 0.0
 var _hit_flash_elapsed := 0.0
@@ -26,6 +30,8 @@ func setup(config: HeroConfig) -> void:
 	texture = config.texture
 	offset.y = config.sprite_offset_y
 	if profile:
+		if profile.death_frames > 1:
+			texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 		profile.prepare()
 		_show_pose(Pose.IDLE, 0)
 
@@ -33,8 +39,7 @@ func setup(config: HeroConfig) -> void:
 func tick(delta: float, reacting: bool) -> void:
 	if profile == null:
 		return
-	_basic_left = maxf(0.0, _basic_left - delta)
-	_skill_elapsed = minf(_skill_duration, _skill_elapsed + delta)
+	_action_elapsed = minf(_action_duration, _action_elapsed + delta)
 	if _locomotion == Pose.IDLE:
 		_locomotion_time += delta
 	if _hit_flash_interval > 0.0:
@@ -59,21 +64,30 @@ func advance_locomotion(distance: float, reference_speed: float, reacting: bool)
 	_refresh(reacting)
 
 
-func play_action(special: bool, next_hit_in: float = 0.0) -> void:
+func play_timed_action(animated: bool, fps: float, duration: float, loop: bool, hold: bool,
+		first_frame := 1) -> void:
 	if profile == null:
 		return
 	_locomotion = Pose.IDLE
 	_locomotion_time = 0.0
-	if special:
-		_basic_left = 0.0
-		_skill_elapsed = 0.0
-		_skill_apply_time = next_hit_in if profile.skill_apply_frame > 1 else 0.0
-		_skill_duration = _skill_apply_time + (5 - profile.skill_apply_frame) / profile.skill_fps
-	else:
-		_skill_duration = 0.0
-		_skill_elapsed = 0.0
-		_basic_left = profile.basic_duration
+	_action_pose = Pose.SKILL if animated else Pose.BASIC
+	_action_elapsed = 0.0
+	_action_duration = duration if animated else profile.basic_duration
+	_action_fps = fps
+	_action_first_index = clampi(first_frame, 1, 4) - 1
+	_action_loop = loop
+	_action_hold = hold
+	_action_pinned = false
 	_refresh(false)
+
+
+func hold_action_frame() -> void:
+	_action_pinned = true
+	_refresh(false)
+
+
+func stop_timed_action() -> void:
+	_action_duration = 0.0
 
 
 func show_hit(duration: float) -> void:
@@ -98,16 +112,16 @@ func _clear_hit_flash() -> void:
 
 
 func _refresh(reacting: bool) -> void:
-	if reacting:
+	var active := _action_elapsed + TOLERANCE < _action_duration
+	if reacting and not (active and (_action_hold or _action_loop)):
 		_show_pose(Pose.HIT, 0)
-	elif _skill_elapsed + TOLERANCE < _skill_duration:
-		var apply_index := profile.skill_apply_frame - 1
-		var skill_frame := apply_index + floori((_skill_elapsed - _skill_apply_time) * profile.skill_fps + TOLERANCE)
-		if _skill_elapsed + TOLERANCE < _skill_apply_time:
-			skill_frame = floori(_skill_elapsed / _skill_apply_time * apply_index + TOLERANCE)
-		_show_pose(Pose.SKILL, skill_frame)
-	elif _basic_left > TOLERANCE:
-		_show_pose(Pose.BASIC, 0)
+	elif active:
+		var action_frame := _action_first_index + floori(_action_elapsed * _action_fps + TOLERANCE) if _action_pose == Pose.SKILL else 0
+		if _action_pinned:
+			action_frame = 3
+		if _action_loop:
+			action_frame = _action_first_index + posmod(action_frame - _action_first_index, 4 - _action_first_index)
+		_show_pose(_action_pose, mini(action_frame, 3))
 	else:
 		var fps := profile.run_fps if _locomotion == Pose.RUN else profile.idle_fps
 		_show_pose(_locomotion, posmod(floori(_locomotion_time * fps + TOLERANCE), 4))

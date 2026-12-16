@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/world_event_hud.gd" id="script"]
+
+[node name="WorldEventHUD" type="CanvasLayer"]
+layer = 6
+script = ExtResource("script")

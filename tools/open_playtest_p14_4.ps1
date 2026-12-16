@@ -1,0 +1,11 @@
+$ErrorActionPreference = 'Stop'
+$project = Split-Path -Parent $PSScriptRoot
+$studio = [IO.Path]::GetFullPath((Join-Path $project (Get-Content -LiteralPath (Join-Path $project '.studio-path') -Raw).Trim()))
+$config = Get-Content -LiteralPath (Join-Path $studio 'config/tools.local.json') -Raw | ConvertFrom-Json
+$exe = $config.godot -replace '_console.exe$', '.exe'
+if (-not (Test-Path -LiteralPath $exe)) { $exe = $config.godot }
+$fixture = (New-Item -ItemType Directory -Path (Join-Path ([IO.Path]::GetTempPath()) ('ashen-p144-' + [guid]::NewGuid()))).FullName
+$env:APPDATA = $fixture
+$env:LOCALAPPDATA = $fixture
+$env:ASHEN_FIXTURE_ROOT = $fixture
+Start-Process -FilePath $exe -WorkingDirectory $project -ArgumentList '--path . --script res://tools/playtest_p14_4.gd -- --locale=en'

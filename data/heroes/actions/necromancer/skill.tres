@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="HeroSkill" format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/hero_skill.gd" id="1_skill"]
+[ext_resource type="Script" path="res://scripts/combat/hero_action_effect.gd" id="2_effect"]
+[ext_resource type="Texture2D" path="res://assets/runtime/vfx/necromancer/necro-summon-circle.png" id="3_sheet"]
+
+[sub_resource type="Resource" id="Effect_1"]
+script = ExtResource("2_effect")
+resource_name = "necro-summon-circle"
+texture = ExtResource("3_sheet")
+frame_size = Vector2i(96, 80)
+frame_count = 17
+fps = 24.0
+event = 0
+origin = 3
+emission_frame = 10
+offset = Vector2(0, -18)
+z_index = -1
+
+[resource]
+script = ExtResource("1_skill")
+id = &"raise_the_dead"
+title = "Raise the Dead"
+description = "Invoca até 2 esqueletos por 12 s, com 40% do HP e 50% do ATK. Recarga de 5 s."
+color = Color(0.8627451, 0.6235294, 1, 1)
+action = 10
+damage = 0.5
+cooldown = 5.0
+limit = 2
+duration = 12.0
+magnitude = 0.4
+effects = Array[ExtResource("2_effect")]([SubResource("Effect_1")])

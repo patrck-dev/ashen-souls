@@ -1,5 +1,9 @@
 # Contexto de continuidade
 
+UI-R01 a UI-R05 foram aprovadas. O F5 abre o menu principal da UI-R06, com **Jogar/Continuar** para entrar no Santuário e **Configurações** acessível antes de abrir o perfil. UI-R06 aprovada e ciclo Ashen Cinematic UI encerrado em 16/12/2026. [Registro consolidado](ASHEN_CINEMATIC_UI.md)
+
+As áreas circulares de combate no chão têm projeção elíptica compartilhada pela partida e pelo Hero Lab. O Inspector de `res://data/ground_area_settings.tres` controla `ground_area_y_ratio`, com padrão 0,5. A próxima tarefa é o aceite manual pelo F5 com os contornos do F6. [Roteiro do laboratório](HERO_LAB.md#áreas-elípticas)
+
 **Atualizado em 11/12/2026.** Ashen Souls combina defesa de torre, auto battler, abertura de pacotes e reposicionamento tático em pixel art. O Santuário integra Arsenal de Ferro, Maestrias e Ashen Codex na cena inicial. O recrutamento e o combate compartilham a mesma instância da arena. As 14 classes executam um ataque básico e uma habilidade especial periódica, ambos automáticos, tanto nas runs quanto no Hero Lab. [Catálogo técnico](HERO_SKILLS.md) · [Guia do Hero Lab](HERO_LAB.md)
 
 O Lightweight Enemy System atende todos os inimigos comuns da partida e do Hero Lab. Colisão mútua, Congestion-Aware Movement e caminhada Original são o padrão em **Batalhar** e no Survival. [Consolidação E11](TASKS.md#enemy-system-20--e11)
@@ -9,6 +13,10 @@ Guardian é a classe Tier 2 de Heavy Swing e Shield Bash. A demonstração do Cl
 ## Fontes de verdade
 
 A especificação [Sanctuary, UI & Recruitment 1.0](https://github.com/patrck-dev/codex-game-studio/blob/main/ashen-souls/sanctuary-ui-recruitment.md) rege interface, navegação e recrutamento. As demais regras do protótipo vêm da Prototype Specification. Ordem, dependências e entregas vêm do plano. O Master GDD dá contexto de produto e o manual orienta o uso do Studio. Consulte os quatro documentos em [Game Design](GAME_DESIGN.md), o [roadmap e os critérios P01–P11](TASKS.md) e as [decisões do projeto](DECISIONS.md).
+
+## Cartas roguelike
+
+O F5 abre a versão com resolução automática de todas as cartas. A aba **Roguelike Cards** do Hero Lab testa as 13 ativas com o mesmo executor da partida, valores efetivos e toggle dos VFX geométricos. [Parâmetros e validação](ROGUELIKE_CARDS_UI.md)
 
 ## Desempenho da horda
 
@@ -37,6 +45,8 @@ O [catálogo de maestria](../data/mastery/tree.tres) define os 89 nós da Master
 A01–A03 estão concluídas. `data/packs/{common,rare,epic}.tres` define a matriz por classe e raridade. `PackPool` sorteia tier, classe elegível e raridade autorizada separadamente. O save mantém a identidade de pacotes legados já abertos. Rare e Epic são tipos de pacote. Raridade individual aplica +0/+1/+2 de HP e ATK no protótipo. O recrutamento mostra os atributos com os bônus da próxima run.
 
 ## Testar no editor
+
+A torre usa sete quadros de `tower_idle.png` a 8 quadros/s. Ao chegar a zero de vida, troca para `tower_destroyed.png` e o combate para. A derrota e suas estatísticas aparecem após 1 s em tempo real. O playtest renderizado do Santuário confirmou as ruínas e a apresentação do resultado. Na suíte completa, a próxima tarefa de validação é corrigir o enquadramento de um rótulo do Hero Lab na matriz de viewport adaptativo.
 
 Pressione **F5**, reserve um pacote e use **Ir para a arena**. Abra os pacotes, use **Batalhar** e confira a reposição de moedas e a Coleção no retorno. Na árvore, arraste o fundo, use a rodinha para ajustar o zoom e passe o mouse sobre um nó para ver os detalhes. Clique em um nó disponível para comprá-lo. Consulte o [registro de fechamento](TASKS.md#fechamento-a03) e o [guia de maestria](MASTERY.md).
 

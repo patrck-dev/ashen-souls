@@ -2,6 +2,20 @@
 
 Abra o projeto no Godot 4.7.2 e pressione **F5**. Na loja, clique em **Hero Lab**. O acesso também fica disponível na build Windows x64 de desenvolvimento. A build de produção mantém a entrada desabilitada.
 
+## Áreas elípticas
+
+Abra `res://data/ground_area_settings.tres` no painel **FileSystem** e edite **Ground Area Y Ratio** no Inspector. O valor padrão 0,5 mantém o raio no eixo X e usa metade no eixo Y. Rode a cena pelo F5 para testar o valor salvo.
+
+Pressione **F6** no Lab para sobrepor os limites reais dos efeitos, os alcances e as trajetórias existentes. Em **Unidades**, use **Forçar básico**, **Forçar skill** ou **Demonstrar habilidade**. Posicione alvos estacionários dentro e fora das extremidades horizontais e verticais. Na aba **Roguelike Cards**, compare os impactos e pulsos com as áreas desenhadas. Avance **1 frame** se o Lab estiver em pausa. O contorno de depuração continua disponível com **Efeitos visuais das cartas** desligado. Em **Arena**, habilite o ataque da torre para conferir seu alcance.
+
+## Cartas roguelike
+
+Na aba **Cartas**, escolha qualquer carta para visualizar sua frente, simular uma oferta individual ou abrir uma oferta com a carta selecionada e as duas seguintes. As animações e o consumo são os mesmos da partida. Na aba **Roguelike Cards**, selecione e repita qualquer uma das 13 ativas e confira seus valores efetivos. Para testar a unidade compartilhada, ative **Exército de Esqueletos** e depois use **Unidades → Necromancer → Demonstrar habilidade** para repetir **Raise the Dead**. [Controles, parâmetros e detalhes](ROGUELIKE_CARDS_UI.md)
+
+## Batalha com cartas
+
+Em **Arena**, configure **Inimigos simultâneos** e **Heróis aleatórios iniciais**. O sorteio usa a seed da arena e pode repetir classes. **Respawn automático de inimigos** repõe baixas até a população configurada. **Torre invulnerável** protege a torre enquanto a opção estiver marcada. Clique em **Iniciar batalha com cartas**. As cinzas das baixas alimentam a Soul Bar e abrem ofertas reais de três cartas. Durante o confronto, abra **Roguelike Cards** para ativar uma das 12 cartas ativas diretamente ou **Cards / Cartas** para testar uma carta específica com a animação de escolha. As ativações de teste usam o próximo quadro ativo e dispensam cinzas. O confronto usa o perfil isolado do Hero Lab e continua até sair, reiniciar ou perder a torre.
+
 ## Usar o laboratório
 
 - **Skill Test** · Na aba **Unidades**, selecione classe e raridade e clique em **Demonstrar habilidade**. Cada classe tem uma configuração de demonstração. Lancer recebe uma linha de inimigos, Barbarian recebe um círculo, Cleric começa ferido para demonstrar a própria cura e Necromancer recebe inimigos com geração contínua.

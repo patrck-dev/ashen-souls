@@ -21,6 +21,8 @@ filter_clip = true
 [resource]
 script = ExtResource("1")
 id = &"assassin"
+base_max_hp = 16.0
+attack_interval = 1.2
 texture = SubResource("Portrait")
 sprite_offset_y = -31
 animation = SubResource("Animation")

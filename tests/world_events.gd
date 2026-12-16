@@ -9,7 +9,7 @@ func _test() -> void:
 	_check_treasure(mastery)
 	_check_treasure_settlement(mastery)
 	_check_natural(mastery)
-	_check_cards(mastery)
+	_check_natural_limits(mastery)
 	_check_lab_events(mastery)
 	if not _failed:
 		print("GODOT_WORLD_EVENTS_OK")
@@ -37,12 +37,12 @@ func _check_altar(mastery: MasteryProgress) -> void:
 	var arena := _events_arena(mastery)
 	var combat := arena.combat
 	var director := combat.world_events
-	if not director.activate(Events.ALTAR):
+	if not director._activate(Events.ALTAR):
 		_expect(false, "posição do altar")
 		arena.free()
 		return
 	_expect(director.altar.health.current == 20 and combat.enemy_targets().has(director.altar)
-		and not director.can_activate(Events.TREASURE), "alvo de combate único")
+		and not director._can_start(), "alvo de combate único")
 	director.advance(8.49)
 	_expect(director.warning_positions.is_empty(), "sem aviso antecipado")
 	director.advance(0.01)
@@ -78,15 +78,15 @@ func _check_altar(mastery: MasteryProgress) -> void:
 		and combat.soul_choices.bar_ashes == 6 and combat.lightweight_enemies.count() == 4,
 		"sucesso no limite, crédito único, sem XP de altar ou limpeza de reforços")
 	director.advance(29.0)
-	_expect(not director.can_activate(Events.ALTAR), "intervalo mínimo")
+	_expect(director.remaining_rest > 0.0, "intervalo mínimo")
 	director.advance(1.0)
-	_expect(director.activate(Events.ALTAR), "repetição após intervalo")
+	_expect(director._activate(Events.ALTAR), "repetição após intervalo")
 	combat.journey.current_depth().common_capacity = 100
 	director.advance(45.0)
 	_expect(director.state == Events.State.FAILED and director.emitted_count <= 9
 		and combat.soul_choices.total_hero_souls == 3, "expiração e limite de nove")
 	director.advance(30.0)
-	_expect(director.activate(Events.ALTAR), "nova tentativa")
+	_expect(director._activate(Events.ALTAR), "nova tentativa")
 	combat.skills.damage(director.altar, 20, hero.spawn_id)
 	arena.tower.health.take_damage(arena.tower.health.current)
 	_expect(director.state == Events.State.CANCELLED and combat.soul_choices.total_hero_souls == 3,
@@ -103,7 +103,7 @@ func _check_treasure(mastery: MasteryProgress) -> void:
 		and Events.treasure_reward(0.50, 0, 0) == Vector3i(0, 5, 0)
 		and Events.treasure_reward(0.80, 0.3, 4) == Vector3i(0, 0, 2)
 		and Events.treasure_reward(0.99, 0.99, 0) == Vector3i(0, 0, 3), "loot exclusivo e tiers por profundidade")
-	if not director.activate(Events.TREASURE):
+	if not director._activate(Events.TREASURE):
 		_expect(false, "posição do tesouro")
 		arena.free()
 		return
@@ -146,7 +146,7 @@ func _check_treasure(mastery: MasteryProgress) -> void:
 		and new_hero.health.maximum > new_hero.loadout.max_hp,
 		"contrato exato materializado sem novo sorteio")
 	director.advance(30)
-	_expect(director.activate(Events.TREASURE), "segundo tesouro")
+	_expect(director._activate(Events.TREASURE), "segundo tesouro")
 	director.advance(40)
 	_expect(director.state == Events.State.FAILED, "tesouro expira sem presença")
 	arena.free()
@@ -160,7 +160,7 @@ func _check_treasure_settlement(mastery: MasteryProgress) -> void:
 	for hero in combat.living_heroes():
 		hero.global_position = arena.tower.global_position
 	for interval: Vector2 in [Vector2(0.0, 0.5), Vector2(0.5, 0.8)]:
-		if not director.activate(Events.TREASURE):
+		if not director._activate(Events.TREASURE):
 			_expect(false, "posição para validar a entrega")
 			break
 		var hero := combat.living_heroes()[0]
@@ -185,65 +185,116 @@ func _check_treasure_settlement(mastery: MasteryProgress) -> void:
 func _check_natural(mastery: MasteryProgress) -> void:
 	var arena := _events_arena(mastery)
 	var combat := arena.combat
+	var journey := combat.journey
 	var director := combat.world_events
+	_expect(director.natural_chances == PackedFloat32Array([0.30, 0.40, 0.50, 0.60, 0.60]), "chances vigentes")
+	_expect(not director.activate_lab(Events.ALTAR), "diagnóstico indisponível em jornada")
+	combat.advance(119.9)
+	_expect(journey.has_emitted_horde and director.serial == 0 and director._attempted_depths.is_empty(),
+		"horda começou, evento ainda bloqueado pelo aquecimento")
+	_expect(director._natural_time >= 120.0 and director._natural_time < 180.0, "janela inicial")
+	journey.paused = true
+	combat.advance(60)
+	journey.paused = false
+	journey.choice_blocked = true
+	combat.advance(60)
+	journey.choice_blocked = false
+	_expect(is_equal_approx(journey.combat_seconds, 119.9) and director._attempted_depths.is_empty(),
+		"pausa e escolha preservam relógio e tentativa")
 	director.natural_chances[0] = 1.0
+	combat.advance(director._natural_time - journey.horde_seconds + 0.01)
+	_expect(director.state == Events.State.ACTIVE and director.elapsed == 0.0 and journey.active(),
+		"evento natural no relógio real sem pausar a horda")
+	journey.state = CombatJourney.State.BOSS
 	director.schedule_natural()
-	_expect(director._natural_time >= 60.0 and director._natural_time <= 120.0, "janela por profundidade")
-	combat.journey.horde_seconds = director._natural_time
-	var bounds := arena.combat_bounds
-	arena.combat_bounds = Rect2()
+	_expect(director.state == Events.State.CANCELLED and director.serial == 1, "cancela no chefe")
+	journey.state = CombatJourney.State.TRANSITION
 	director.schedule_natural()
-	arena.combat_bounds = bounds
+	_expect(director.serial == 1 and director._attempted_depths.size() == 1, "transição sem novo sorteio")
+	arena.free()
+
+	arena = _events_arena(mastery)
+	combat = arena.combat
+	director = combat.world_events
+	journey = combat.journey
+	_expect(director._event_counts.is_empty() and director._attempted_depths.is_empty(), "estado limpo em nova run")
+	director.first_depth_window = Vector2(120, 120)
+	director.natural_chances[0] = 1
+	journey.combat_seconds = 120
+	journey.horde_seconds = 120
 	director.schedule_natural()
-	_expect(director._attempted and director.state == Events.State.IDLE, "natural bloqueado não tenta novamente")
-	combat.journey.depth_index = 1
-	director.natural_chances[1] = 1.0
-	combat.journey.horde_seconds = 0.0
+	journey.has_emitted_horde = true
 	director.schedule_natural()
-	combat.advance(director._natural_time)
-	_expect(director.state == Events.State.ACTIVE and director.elapsed == 0
-		and combat.lightweight_enemies.count() > 0, "natural sem pausar ou impedir horda")
-	combat.journey.state = CombatJourney.State.BOSS
-	director.schedule_natural()
-	_expect(director.state == Events.State.CANCELLED and not director.can_activate(Events.ALTAR), "cancela no chefe")
+	_expect(director.serial == 0 and director._attempted_depths.has(0) and director._event_counts.is_empty(),
+		"sem primeira horda no instante do sorteio, tentativa descartada")
 	arena.free()
 
 
-func _check_cards(mastery: MasteryProgress) -> void:
+func _check_natural_limits(mastery: MasteryProgress) -> void:
 	var arena := _events_arena(mastery)
 	var combat := arena.combat
+	var journey := combat.journey
 	var director := combat.world_events
-	var choices := combat.soul_choices
-	var eligible := choices._eligible(combat, combat.living_heroes().size())
-	var weights := SoulChoices.weights_for([Card.CURSED_ALTAR, Card.FORGOTTEN_TREASURE], 0, 2, 1, 1)
-	_expect(eligible.size() >= 49 and weights == PackedFloat32Array([2.5, 2.5]),
-		"dois eventos da P10.1, peso conjunto cinco")
-	choices.absorb(10)
-	choices.offer_if_ready(combat)
-	choices.offer.assign([Card.CURSED_ALTAR, Card.METEOR, Card.TOWER_RESTORATION])
-	var id := choices.offer_id
+	journey.has_emitted_horde = true
+	journey.combat_seconds = 120
+	director.first_depth_window = Vector2(120, 120)
+	director.natural_chances[0] = 0.0
+	journey.horde_seconds = 120
+	director.schedule_natural()
+	director.natural_chances[0] = 1.0
+	director.schedule_natural()
+	_expect(director.serial == 0 and director._attempted_depths.has(0), "falha de chance sem segunda tentativa")
+	for index in range(1, 5):
+		director.natural_chances[index] = 1.0
+	journey.depth_index = 1
+	journey.horde_seconds = 0.0
+	director.schedule_natural()
+	_expect(director._natural_time >= 60.0 and director._natural_time <= 120.0, "janela das demais profundidades")
+	journey.horde_seconds = director._natural_time
 	var bounds := arena.combat_bounds
 	arena.combat_bounds = Rect2()
-	_expect(not choices.select(combat, Card.CURSED_ALTAR, id) and choices.offer_id != id
-		and choices.offer.size() == 3 and choices.offer[1] == Card.METEOR and choices.offer[2] == Card.TOWER_RESTORATION
-		and choices.bar_ashes == 10 and choices.threshold == 10 and director.serial == 0,
-		"reparo único mantém escolhas válidas e saldo")
+	director.schedule_natural()
 	arena.combat_bounds = bounds
-	_expect(choices.select(combat, Card.TOWER_RESTORATION, choices.offer_id), "escolha preservada funciona")
-	combat.journey.horde_seconds = 180
-	_expect(not director.can_activate(Events.ALTAR), "bloqueio aos 180 segundos")
-	combat.journey.horde_seconds = 50
-	choices.absorb(20)
-	choices.offer_if_ready(combat)
-	choices.offer.assign([Card.CURSED_ALTAR, Card.METEOR, Card.TOWER_RESTORATION])
-	choices._event_positions[Card.CURSED_ALTAR] = arena.tower.global_position
-	_expect(choices.select(combat, Card.CURSED_ALTAR, choices.offer_id) and director.state == Events.State.ACTIVE
-		and choices.aiming == -1 and director.elapsed == 0, "carta revalida posição e ativa sem mira")
-	choices.absorb(27)
-	combat.skills.damage(director.altar, 20, 0)
-	combat.advance(0.1)
-	_expect(director.state == Events.State.SUCCESS and choices.bar_ashes == 32 and not choices.offer.is_empty(),
-		"recompensa de Ashes do altar enfileira escolha")
+	director.schedule_natural()
+	_expect(director.serial == 0 and director._event_counts.is_empty(), "sem posição, sem ocorrência ou retry")
+
+	journey.depth_index = 2
+	journey.current_depth().horde_seconds = 150.0
+	journey.horde_seconds = 90.0
+	director.schedule_natural()
+	_expect(director.serial == 0, "bloqueio dos últimos 60 s usa a duração configurada da horda")
+	journey.depth_index = 3
+	journey.horde_seconds = 120.0
+	director.remaining_rest = 0.1
+	director.schedule_natural()
+	director.advance(0.1)
+	director.schedule_natural()
+	_expect(director.serial == 0 and director._attempted_depths.has(3), "intervalo mínimo sem reagendamento")
+	arena.free()
+
+	arena = _events_arena(mastery)
+	combat = arena.combat
+	journey = combat.journey
+	director = combat.world_events
+	journey.has_emitted_horde = true
+	journey.combat_seconds = 180.0
+	for hero in combat.living_heroes():
+		hero.global_position = arena.tower.global_position
+	director.first_depth_window = Vector2(120, 120)
+	for index in CombatJourney.DEPTH_COUNT:
+		journey.depth_index = index
+		journey.horde_seconds = 120.0
+		director.natural_chances[index] = 1.0
+		director.schedule_natural()
+		_expect(director.state == Events.State.ACTIVE and director.serial == index + 1, "ocorrência por profundidade")
+		director.advance(45)
+		director.advance(30)
+		director.schedule_natural()
+		_expect(director.state == Events.State.FAILED and director.serial == index + 1, "falha não devolve ocorrência")
+		combat.clear_enemies()
+	var counts := director._event_counts.values()
+	_expect(counts.count(1) == 3 and counts.count(2) == 1 and director._has_repeated_type,
+		"uma repetição global, sem segundo tipo repetido ou terceira ocorrência")
 	arena.free()
 
 
@@ -257,7 +308,8 @@ func _check_lab_events(mastery: MasteryProgress) -> void:
 	combat.hero_ai = false
 	combat.enemy_ai = false
 	combat.spawn_enabled = false
-	if choices.diagnose(combat, Card.CURSED_ALTAR):
+	lab._start_lab_event(Events.ALTAR)
+	if combat.world_events.event_id == Events.ALTAR:
 		combat.skills.damage(combat.world_events.altar, 20, 0)
 		combat.advance(0.1)
 		_expect(combat.world_events.state == Events.State.SUCCESS and choices.total_ashes == 0
@@ -266,7 +318,8 @@ func _check_lab_events(mastery: MasteryProgress) -> void:
 		director.advance(30)
 		var setup := SoulRecruitment.new().loadout_for(&"knight")
 		var hero := combat.add_hero(setup, Vector2(500, 320))
-		_expect(hero != null and choices.diagnose(combat, Card.FORGOTTEN_TREASURE), "Tesouro no Lab")
+		lab._start_lab_event(Events.TREASURE)
+		_expect(hero != null and director.event_id == Events.TREASURE, "Tesouro na aba de eventos")
 		if director.state == Events.State.ACTIVE:
 			hero.global_position = director.center
 			lab.set_paused(true)
@@ -276,5 +329,5 @@ func _check_lab_events(mastery: MasteryProgress) -> void:
 			_expect(director.state == Events.State.SUCCESS and choices.total_ashes == 0
 				and choices.total_hero_souls == 0, "Tesouro sem crédito permanente no Lab")
 	else:
-		_expect(false, "carta de evento no Lab")
+		_expect(false, "altar na aba de eventos")
 	lab.free()

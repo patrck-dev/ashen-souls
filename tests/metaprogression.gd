@@ -9,7 +9,8 @@ var _failures := 0
 
 func _run() -> void:
 	_geometry()
-	_migration()
+	if "--geometry-only" not in OS.get_cmdline_user_args():
+		_migration()
 	if _failures == 0:
 		print("GODOT_METAPROGRESSION_OK")
 	quit(int(_failures != 0))

@@ -46,7 +46,7 @@ func _run() -> void:
 	await _check_lancer_thrust()
 	await _check_skill_application()
 	await _check_hit()
-	_check_twin_strike()
+	_check_shadow_combo()
 	for id: StringName in [&"guardian", &"knight", &"paladin"]:
 		_compare(id)
 		await process_frame
@@ -178,7 +178,7 @@ func _check_lancer_thrust() -> void:
 	enemy.global_position = start + Vector2(-32, 22)
 	var hp := enemy.current_hp()
 	_check(combat.skills.cast(lancer, combat, true), "Lancer executa skill com alvo diagonal")
-	combat.advance(lancer.skill_apply_remaining)
+	combat.advance(lancer.time_to_action_hit())
 	cue = combat.visuals._cues.back()
 	_check(enemy.current_hp() < hp and cue.end.y > cue.origin.y and cue.visual_end.x < cue.visual_origin.x
 		and cue.visual_origin.is_equal_approx(start + Vector2(-18, -28))
@@ -325,38 +325,21 @@ func _check_hit() -> void:
 		"dano residual fatal encerra a proteção")
 
 
-func _check_twin_strike() -> void:
+func _check_shadow_combo() -> void:
 	var combat := _reset()
-	var config := game.pack_pool.find_class(&"assassin").duplicate() as HeroConfig
-	config.animation = config.animation.duplicate() as HeroAnimation
-	config.animation.skill_apply_frame = 3
-	var hero := _hero(config)
+	var hero := _hero(game.pack_pool.find_class(&"assassin"))
 	var enemy := _spawn_enemy(combat, ORIGIN + Vector2(25, 0))
 	enemy._hp = 50.0
-	var interval := hero.skill.interval
-	_check(combat.skills.cast(hero, combat, true), "aceite de skill com segundo golpe no quadro 3")
-	var hp_after_first := enemy.current_hp()
-	_check(hp_after_first < 50.0 and hero.twin_hits == 1 and hero.animation_player.frame_index == 0,
-		"primeiro golpe mantém a aplicação imediata")
-	combat.advance(interval * 0.5)
-	_check(enemy.current_hp() == hp_after_first and hero.animation_player.frame_index == 1,
-		"quadros 1 e 2 antecedem a aplicação do segundo golpe")
-	combat.advance(interval * 0.5)
-	_check(enemy.current_hp() < hp_after_first and hero.twin_hits == 0 and hero.animation_player.frame_index == 2,
-		"quadro 3 acompanha o segundo golpe sem alterar seu intervalo")
-	hero = _hero(config)
-	_check(combat.skills.cast(hero, combat, true), "novo Twin Strike para teste de hit")
-	var hp_before_hit := enemy.current_hp()
+	_check(combat.skills.cast(hero, combat, true), "aceita Shadow Combo")
+	_check(hero.action_hidden and not hero.sprite.visible, "oculta o herói durante a sequência")
+	combat.advance(hero.time_to_action_hit())
+	combat.advance(0.29)
+	_check(enemy.current_hp() == 50.0, "aguarda o primeiro pulso")
 	hero.health.take_damage(0.1)
-	combat.advance(interval)
-	_check(enemy.current_hp() < hp_before_hit and hero.hit_remaining > 0.0 and hero.twin_hits == 0,
-		"Twin Strike conclui uma única vez durante hit")
-	var other := _hero(config)
-	_check(combat.skills.cast(other, combat, true), "nova execução independente")
-	other.health.take_damage(100.0)
-	var hp_after_death := enemy.current_hp()
-	_tick(30)
-	_check(enemy.current_hp() == hp_after_death, "dano fatal cancela aplicação ainda pendente")
+	combat.advance(0.01)
+	_check(enemy.current_hp() < 50.0 and hero.action_hidden, "dano recebido não cancela o pulso")
+	_tick(37)
+	_check(not hero.action_hidden and hero.global_position == ORIGIN, "retorna à posição original")
 
 
 func _compare(id: StringName) -> void:
@@ -400,10 +383,10 @@ func _show_catalog() -> void:
 		hero.animation_player.advance_locomotion(hero.loadout.move_speed * 0.125, hero.loadout.move_speed, false)
 	await _capture("02-run")
 	for hero: CombatHero in lineup:
-		hero.animation_player.play_action(false)
+		hero.animation_player.play_timed_action(false, 24.0, 0.0, false, false)
 	await _capture("03-basic")
 	for hero: CombatHero in lineup:
-		hero.animation_player.play_action(true, hero.animation_player.profile.skill_apply_delay())
+		hero.animation_player.play_timed_action(true, 8.0, 0.5, false, false)
 	for index: int in range(4):
 		await _capture("04-skill-%d" % (index + 1))
 		for hero: CombatHero in lineup:

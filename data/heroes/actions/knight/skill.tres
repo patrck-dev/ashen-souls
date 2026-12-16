@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="HeroSkill" format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/hero_skill.gd" id="1_skill"]
+[ext_resource type="Script" path="res://scripts/combat/hero_action_effect.gd" id="2_effect"]
+[ext_resource type="Texture2D" path="res://assets/runtime/vfx/knight/sonic-boom.png" id="3_sheet"]
+
+[sub_resource type="Resource" id="Effect_1"]
+script = ExtResource("2_effect")
+resource_name = "sonic-boom"
+texture = ExtResource("3_sheet")
+frame_size = Vector2i(128, 96)
+frame_count = 15
+fps = 24.0
+event = 1
+origin = 0
+offset = Vector2(38, -22)
+scale = Vector2(1.15, 1.15)
+aim = true
+
+[resource]
+script = ExtResource("1_skill")
+id = &"sword_slash"
+title = "Sonic Boom"
+description = "Lança uma onda de choque em cone na direção do alvo."
+localize_metadata = false
+color = Color(0.9019608, 0.9254902, 0.9921569, 1)
+action = 3
+damage = 1.4
+cooldown = 5.0
+reach = 52.0
+angle = 110.0
+limit = 3
+effects = Array[ExtResource("2_effect")]([SubResource("Effect_1")])

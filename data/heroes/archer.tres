@@ -18,6 +18,8 @@ attack_pivots = PackedVector2Array(63, 93, 63, 94, 63, 94, 63, 95)
 [resource]
 script = ExtResource("1")
 id = &"archer"
+base_max_hp = 12.0
+attack_interval = 1.2
 texture = ExtResource("5")
 sprite_offset_y = -27
 animation = SubResource("Animation")

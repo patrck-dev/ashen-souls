@@ -7,10 +7,10 @@ func _test() -> void:
 	_check_goblin_rewards(mastery)
 	_check_portal(mastery)
 	_check_portal_limits(mastery)
-	_check_new_cards(mastery)
+	_check_offensive_card_hits_event(mastery)
 	_check_new_lab_events(mastery)
 	if not _failed:
-		print("GODOT_WORLD_EVENTS_P10_2_OK 51")
+		print("GODOT_WORLD_EVENTS_P10_2_OK")
 	quit(int(_failed))
 
 
@@ -20,7 +20,7 @@ func _check_goblin_route(mastery: MasteryProgress) -> void:
 	var director := combat.world_events
 	for hero in combat.living_heroes():
 		hero.global_position = arena.tower.global_position
-	if not director.activate(Events.GOBLIN):
+	if not director._activate(Events.GOBLIN):
 		_expect(false, "rota válida do Goblin")
 		arena.free()
 		return
@@ -45,7 +45,7 @@ func _check_goblin_route(mastery: MasteryProgress) -> void:
 	_expect(combat.soul_choices.total_ashes == 0 and combat.soul_choices.total_hero_souls == 0
 		and combat.living_heroes()[0].run_xp == 0, "fuga sem crédito")
 	director.advance(30)
-	_expect(director.activate(Events.GOBLIN), "novo goblin")
+	_expect(director._activate(Events.GOBLIN), "novo goblin")
 	director.goblin_speed = 1
 	director.advance(30)
 	_expect(director.state == Events.State.FAILED and not director.escaped and director.elapsed == 30, "expiração sem fuga")
@@ -63,7 +63,7 @@ func _check_goblin_rewards(mastery: MasteryProgress) -> void:
 	var setup := SoulRecruitment.new().loadout_for(&"archer")
 	# Usa o reposicionamento real e testa aquisição de alvo e dano sem intervenção.
 	var defender := combat.add_hero(setup, arena.tower.global_position + Vector2(0, 150))
-	if not director.activate(Events.GOBLIN):
+	if not director._activate(Events.GOBLIN):
 		_expect(false, "Goblin para interceptação")
 		arena.free()
 		return
@@ -94,7 +94,7 @@ func _check_portal(mastery: MasteryProgress) -> void:
 		var combat := arena.combat
 		var director := combat.world_events
 		combat.journey.depth_index = depth
-		if not director.activate(Events.PORTAL):
+		if not director._activate(Events.PORTAL):
 			_expect(false, "portal da profundidade " + str(depth + 1))
 			arena.free()
 			continue
@@ -133,7 +133,7 @@ func _check_portal_limits(mastery: MasteryProgress) -> void:
 	var arena := _events_arena(mastery)
 	var combat := arena.combat
 	var director := combat.world_events
-	if not director.activate(Events.PORTAL):
+	if not director._activate(Events.PORTAL):
 		_expect(false, "portal para caso de cap")
 		arena.free()
 		return
@@ -151,7 +151,7 @@ func _check_portal_limits(mastery: MasteryProgress) -> void:
 		and combat.soul_choices.total_hero_souls == 0 and combat.lightweight_enemies.count() == 1,
 		"grupo incompleto, sem rajada após t30 e sobrevivente preservado")
 	director.advance(30)
-	_expect(director.activate(Events.PORTAL), "segundo portal")
+	_expect(director._activate(Events.PORTAL), "segundo portal")
 	director.advance(3)
 	var count := combat.lightweight_enemies.count()
 	combat.journey.state = CombatJourney.State.TRANSITION
@@ -161,41 +161,21 @@ func _check_portal_limits(mastery: MasteryProgress) -> void:
 	arena.free()
 
 
-func _check_new_cards(mastery: MasteryProgress) -> void:
+func _check_offensive_card_hits_event(mastery: MasteryProgress) -> void:
 	var arena := _events_arena(mastery)
 	var combat := arena.combat
 	var choices := combat.soul_choices
-	var eligible := choices._eligible(combat, combat.living_heroes().size())
-	var cards: Array[int] = [Card.CURSED_ALTAR, Card.FORGOTTEN_TREASURE, Card.TREASURE_GOBLIN, Card.ABYSSAL_PORTAL]
-	_expect(eligible.size() == 51 and SoulChoices.Card.size() == 51
-		and SoulChoices.weights_for(cards, 0, 3, 1, 1) == PackedFloat32Array([1.25, 1.25, 1.25, 1.25]),
-		"51 IDs e peso uniforme do evento")
-	choices.absorb(10)
-	choices.offer_if_ready(combat)
-	var bounds := arena.combat_bounds
-	choices.offer.assign([Card.TREASURE_GOBLIN, Card.ABYSSAL_PORTAL, Card.CURSED_ALTAR])
-	arena.combat_bounds = Rect2()
-	_expect(not choices.select(combat, Card.TREASURE_GOBLIN, choices.offer_id)
-		and choices.bar_ashes == 10 and choices.offer.size() == 3
-		and choices.offer.all(func(id: int) -> bool: return not SoulChoices.EVENT_CARDS.has(id)),
-		"oferta só de eventos se recupera sem perder escolha")
-	arena.combat_bounds = bounds
-	choices.offer.assign([Card.TREASURE_GOBLIN, Card.METEOR, Card.TOWER_RESTORATION])
-	_expect(choices.select(combat, Card.TREASURE_GOBLIN, choices.offer_id), "Goblin por carta")
-	choices.absorb(20)
-	choices.offer_if_ready(combat)
-	choices.offer.assign([Card.THUNDERSTRIKE, Card.METEOR, Card.TOWER_RESTORATION])
-	if combat.world_events.goblin != null:
-		_expect(choices.select(combat, Card.THUNDERSTRIKE, choices.offer_id)
-			and choices.confirm_target(combat, combat.world_events.goblin.global_position), "carta ofensiva intercepta")
+	var director := combat.world_events
+	if director._activate(Events.GOBLIN):
+		choices.absorb(15)
+		choices.offer_if_ready(combat)
+		choices.offer.assign([Card.THUNDERSTRIKE, Card.METEOR, Card.TOWER_RESTORATION])
+		_expect(choices.select(combat, Card.THUNDERSTRIKE, choices.offer_id), "carta ofensiva intercepta automaticamente")
 		combat.advance(0.01)
-		_expect(combat.world_events.state == Events.State.SUCCESS, "morte por carta")
-	combat.world_events.advance(30)
-	choices.absorb(15)
-	choices.offer_if_ready(combat)
-	choices.offer.assign([Card.ABYSSAL_PORTAL, Card.METEOR, Card.TOWER_RESTORATION])
-	_expect(choices.select(combat, Card.ABYSSAL_PORTAL, choices.offer_id)
-		and combat.world_events.event_id == Events.PORTAL, "Portal por carta")
+		_expect(director.state == Events.State.SUCCESS and choices.bar_ashes == 20
+			and not choices.offer.is_empty(), "recompensa alimenta a Soul Bar após interceptar o goblin")
+	else:
+		_expect(false, "posição para interceptação")
 	arena.free()
 
 
@@ -208,15 +188,16 @@ func _check_new_lab_events(mastery: MasteryProgress) -> void:
 	var combat := lab.combat
 	var director := combat.world_events
 	combat.hero_ai = false
-	if choices.diagnose(combat, Card.TREASURE_GOBLIN):
+	lab._start_lab_event(Events.GOBLIN)
+	if director.event_id == Events.GOBLIN:
 		combat.skills.damage(director.goblin, 12, 0)
 		combat.advance(0.01)
 		_expect(director.state == Events.State.SUCCESS and choices.total_ashes == 0 and choices.total_hero_souls == 0,
 			"recompensa do Goblin isolada no Lab")
 	else:
 		_expect(false, "Goblin no Lab")
-	director.advance(30)
-	_expect(choices.diagnose(combat, Card.ABYSSAL_PORTAL) and not combat.allows_profile_progress(), "Portal no Lab")
+	lab._start_lab_event(Events.PORTAL)
+	_expect(director.event_id == Events.PORTAL and not combat.allows_profile_progress(), "Portal na aba de eventos")
 	combat.clear_enemies()
 	_expect(director.state == Events.State.CANCELLED, "cancelamento no Lab")
 	lab.free()

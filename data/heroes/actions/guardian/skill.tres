@@ -1,0 +1,50 @@
+[gd_resource type="Resource" script_class="HeroSkill" format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/hero_skill.gd" id="1_skill"]
+[ext_resource type="Script" path="res://scripts/combat/hero_action_effect.gd" id="2_effect"]
+[ext_resource type="Texture2D" path="res://assets/runtime/vfx/guardian/ground-slam.png" id="3_sheet"]
+[ext_resource type="Texture2D" path="res://assets/runtime/vfx/guardian/energy-shield.png" id="4_sheet"]
+
+[sub_resource type="Resource" id="Effect_1"]
+script = ExtResource("2_effect")
+resource_name = "ground-slam"
+texture = ExtResource("3_sheet")
+frame_size = Vector2i(128, 64)
+frame_count = 17
+fps = 24.0
+event = 1
+origin = 3
+scale = Vector2(0.8, 0.8)
+z_index = -1
+
+[sub_resource type="Resource" id="Effect_2"]
+script = ExtResource("2_effect")
+resource_name = "energy-shield"
+texture = ExtResource("4_sheet")
+frame_size = Vector2i(88, 64)
+frame_count = 16
+fps = 24.0
+event = 1
+origin = 0
+use_action_duration = true
+tracked_status = &"shield_bash"
+offset = Vector2(0, -30)
+scale = Vector2(1.4, 1.4)
+follow = true
+
+[resource]
+script = ExtResource("1_skill")
+id = &"shield_bash"
+title = "Shield Bash"
+description = "Golpeia os inimigos ao redor e reduz o dano recebido pela metade durante 5 s."
+localize_metadata = false
+color = Color(0.5058824, 0.8117647, 1, 1)
+action = 4
+damage = 1.2
+cooldown = 6.0
+reach = 48.0
+radius = 48.0
+limit = 3
+duration = 5.0
+damage_reduction = 0.5
+effects = Array[ExtResource("2_effect")]([SubResource("Effect_1"), SubResource("Effect_2")])

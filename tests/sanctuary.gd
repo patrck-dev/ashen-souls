@@ -112,6 +112,7 @@ func _test() -> void:
 	await create_timer(2.2).timeout
 	await _capture("06-combate")
 	arena.tower.health.take_damage(arena.tower.health.current)
+	await arena.tower.destruction_display.timeout
 	if not _check(game.result and game.result.outcome == RunProgress.Outcome.DEFEAT
 		and game.result.run_id == 1 and game.result.new_record and game.result.discoveries == [key], "Resultado e recorde"):
 		return

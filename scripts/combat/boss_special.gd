@@ -31,6 +31,7 @@ var _pool_spec: LesserBossSpec
 var _pool_centers := PackedVector2Array()
 var _priority_target: WeakRef
 var _blast_number := 1
+var _random: RandomNumberGenerator
 
 
 func _init(definition: LesserBossSpec) -> void:
@@ -53,14 +54,19 @@ func elapse_approach(delta: float) -> void:
 	remaining = _next_wait()
 
 
+func seed_random(value: int) -> void:
+	_random = RandomNumberGenerator.new()
+	_random.seed = value
+
+
 func advance(boss: CombatBoss, delta: float, heroes: Array[CombatHero]) -> bool:
 	var busy := phase != Phase.COOLDOWN
 	while boss.is_targetable():
 		if phase == Phase.COOLDOWN:
 			var wait := _next_wait()
-			var step := minf(delta, wait)
-			_tick(boss, heroes, step)
-			delta -= step
+			var cooldown_step := minf(delta, wait)
+			_tick(boss, heroes, cooldown_step)
+			delta -= cooldown_step
 			remaining = _next_wait()
 			if remaining <= EPSILON and _try_prepare(boss, heroes):
 				busy = true
@@ -138,11 +144,12 @@ func _tick(boss: CombatBoss, heroes: Array[CombatHero], delta: float) -> void:
 	var step := minf(pool_remaining, delta)
 	pool_remaining = maxf(0.0, pool_remaining - step)
 	_pool_clock -= step
+	var radius_squared := _pool_spec.radius * _pool_spec.radius
 	while _pool_clock <= EPSILON:
 		_pool_clock += _pool_spec.pool_interval
 		for hero: CombatHero in heroes.duplicate():
 			if hero.summoner_id == 0 and hero.is_targetable() \
-					and _inside_circles(hero.global_position, _pool_centers, _pool_spec.radius):
+					and _inside_areas(hero.global_position, _pool_centers, radius_squared):
 				hero.health.take_damage(_pool_spec.damage, -boss.spawn_id)
 
 
@@ -163,9 +170,10 @@ func _impact(boss: CombatBoss, heroes: Array[CombatHero]) -> void:
 func _blast(boss: CombatBoss, heroes: Array[CombatHero]) -> void:
 	var center := centers[0]
 	centers.remove_at(0)
+	var radius_squared := spec.radius * spec.radius
 	for hero: CombatHero in heroes.duplicate():
 		if hero.summoner_id == 0 and hero.is_targetable() \
-				and center.distance_squared_to(hero.global_position) <= spec.radius ** 2:
+				and GroundArea.contains(hero.global_position, center, radius_squared):
 			hero.health.take_damage(spec.damage, -boss.spawn_id)
 	_blast_number += 1
 	if centers.is_empty():
@@ -192,17 +200,18 @@ func _prepare(boss: CombatBoss, heroes: Array[CombatHero]) -> bool:
 	if targets.is_empty():
 		return false
 	origin = boss.global_position
-	targets.sort_custom(func(a: CombatHero, b: CombatHero) -> bool:
-		var da := origin.distance_squared_to(a.global_position)
-		var db := origin.distance_squared_to(b.global_position)
-		return a.spawn_id < b.spawn_id if da == db else da < db)
 	centers.clear()
 	_priority_target = null
 	_blast_number = 1
-	direction = origin.direction_to(targets[0].global_position)
-	if direction == Vector2.ZERO:
-		direction = Vector2.LEFT if boss.sprite.flip_h else Vector2.RIGHT
-	boss._face_motion(direction.x)
+	if not boss.is_demon_lord():
+		targets.sort_custom(func(a: CombatHero, b: CombatHero) -> bool:
+			var da := origin.distance_squared_to(a.global_position)
+			var db := origin.distance_squared_to(b.global_position)
+			return a.spawn_id < b.spawn_id if da == db else da < db)
+		direction = origin.direction_to(targets[0].global_position)
+		if direction == Vector2.ZERO:
+			direction = Vector2.LEFT if boss.sprite.flip_h else Vector2.RIGHT
+		boss._face_motion(direction.x)
 	length = spec.length
 	traveled = 0.0
 	_hits.clear()
@@ -217,6 +226,14 @@ func _prepare(boss: CombatBoss, heroes: Array[CombatHero]) -> bool:
 					break
 	elif spec.shape in [LesserBossSpec.Shape.SELF_CIRCLE, LesserBossSpec.Shape.ANNULUS]:
 		centers.append(origin)
+	elif spec.shape == LesserBossSpec.Shape.RANDOM_CIRCLE:
+		var bounds := boss.special_bounds
+		if not bounds.has_area():
+			return false
+		if _random == null:
+			_random = RandomNumberGenerator.new()
+		centers.append(Vector2(_random.randf_range(bounds.position.x, bounds.end.x),
+			_random.randf_range(bounds.position.y, bounds.end.y)))
 	elif spec.shape == LesserBossSpec.Shape.PRIORITY:
 		var priority := targets[0]
 		for hero in targets:
@@ -226,10 +243,11 @@ func _prepare(boss: CombatBoss, heroes: Array[CombatHero]) -> bool:
 		centers.append(priority.global_position)
 	elif spec.shape == LesserBossSpec.Shape.CLUSTER_CIRCLE:
 		var best := -1
+		var radius_squared := spec.radius * spec.radius
 		for candidate in targets:
 			var count := 0
 			for target in targets:
-				if candidate.global_position.distance_squared_to(target.global_position) <= spec.radius ** 2:
+				if GroundArea.contains(target.global_position, candidate.global_position, radius_squared):
 					count += 1
 			if count > best:
 				best = count
@@ -280,6 +298,8 @@ func _charge(boss: CombatBoss, delta: float, heroes: Array[CombatHero]) -> void:
 
 
 func _hit(boss: CombatBoss, heroes: Array[CombatHero], start: float, end: float) -> void:
+	var radius_squared := spec.radius * spec.radius
+	var inner_squared := spec.inner_radius * spec.inner_radius
 	for hero: CombatHero in heroes.duplicate():
 		if not hero.is_targetable() or hero.summoner_id != 0 or _hits.has(hero.spawn_id):
 			continue
@@ -290,17 +310,17 @@ func _hit(boss: CombatBoss, heroes: Array[CombatHero], start: float, end: float)
 		var inside := projection >= start - EPSILON and projection <= end + EPSILON \
 			and absf(offset.cross(direction)) <= spec.width * 0.5
 		if not centers.is_empty():
-			inside = _inside_circles(hero.global_position, centers, spec.radius)
+			inside = _inside_areas(hero.global_position, centers, radius_squared)
 		if spec.shape == LesserBossSpec.Shape.ANNULUS:
-			inside = inside and offset.length_squared() >= spec.inner_radius ** 2
+			inside = inside and GroundArea.distance_squared(offset) >= inner_squared
 		if inside:
 			_hits[hero.spawn_id] = true
 			hero.health.take_damage(spec.damage, -boss.spawn_id)
 
 
-static func _inside_circles(position: Vector2, points: PackedVector2Array, radius: float) -> bool:
+static func _inside_areas(position: Vector2, points: PackedVector2Array, radius_squared: float) -> bool:
 	for point in points:
-		if point.distance_squared_to(position) <= radius ** 2:
+		if GroundArea.contains(position, point, radius_squared):
 			return true
 	return false
 
@@ -313,26 +333,30 @@ func _recover() -> void:
 func draw_on(canvas: Node2D) -> void:
 	if pool_remaining > 0.0:
 		for point in _pool_centers:
-			canvas.draw_circle(point, _pool_spec.radius, Color(_pool_spec.pool_ink, 0.31))
-			canvas.draw_arc(point, _pool_spec.radius, 0, TAU, 48, _pool_spec.pool_ink, 1.5, true)
-	if phase == Phase.RECOVERY and spec.shape == LesserBossSpec.Shape.SELF_CIRCLE:
+			GroundArea.draw_fill(canvas, point, _pool_spec.radius, Color(_pool_spec.pool_ink, 0.31))
+			GroundArea.draw_ring(canvas, point, _pool_spec.radius, _pool_spec.pool_ink, 1.5)
+	if phase == Phase.RECOVERY and spec.shape in [LesserBossSpec.Shape.SELF_CIRCLE, LesserBossSpec.Shape.RANDOM_CIRCLE]:
 		var wave := (spec.recovery_seconds - remaining) / 0.35
 		if wave < 1.0:
-			canvas.draw_arc(origin, maxf(1.0, spec.radius * wave), 0, TAU, 48,
-				Color(INK, 1.0 - wave), 2.0, true)
+			GroundArea.draw_ring(canvas, centers[0], maxf(1.0, spec.radius * wave),
+				Color(INK, 1.0 - wave), 2.0)
 	if phase not in [Phase.WARNING, Phase.EXECUTION]:
 		return
 	if spec.shape == LesserBossSpec.Shape.ANNULUS:
-		canvas.draw_arc(origin, (spec.radius + spec.inner_radius) * 0.5, 0, TAU, 64,
-			Color(INK, 0.20), spec.radius - spec.inner_radius, true)
+		GroundArea.draw_ring(canvas, origin, (spec.radius + spec.inner_radius) * 0.5,
+			Color(INK, 0.20), spec.radius - spec.inner_radius)
 		for radius: float in [spec.inner_radius, spec.radius]:
-			canvas.draw_arc(origin, radius, 0, TAU, 56, INK, 1.5, true)
+			GroundArea.draw_ring(canvas, origin, radius, INK, 1.5)
 		return
 	if spec.shape not in [LesserBossSpec.Shape.CLEAVE, LesserBossSpec.Shape.CHARGE]:
 		var reach := 7.0 if spec.shape == LesserBossSpec.Shape.REINFORCEMENTS else spec.radius
 		for point in centers:
-			canvas.draw_circle(point, reach, Color(INK, 0.20))
-			canvas.draw_arc(point, reach, 0, TAU, 48, INK, 1.5, true)
+			if spec.shape == LesserBossSpec.Shape.REINFORCEMENTS:
+				canvas.draw_circle(point, reach, Color(INK, 0.20))
+				canvas.draw_arc(point, reach, 0, TAU, 48, INK, 1.5, true)
+			else:
+				GroundArea.draw_fill(canvas, point, reach, Color(INK, 0.20))
+				GroundArea.draw_ring(canvas, point, reach, INK, 1.5)
 		if spec.shape == LesserBossSpec.Shape.SEQUENCE:
 			for index in centers.size():
 				canvas.draw_string(ThemeDB.fallback_font, centers[index] + Vector2(-4, 6),

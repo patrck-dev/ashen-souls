@@ -22,6 +22,8 @@ filter_clip = true
 [resource]
 script = ExtResource("1")
 id = &"paladin"
+base_max_hp = 50.0
+attack_interval = 1.2
 texture = SubResource("Portrait")
 sprite_offset_y = -31
 animation = SubResource("Animation")

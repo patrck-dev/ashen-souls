@@ -55,7 +55,9 @@ func _check_chests(profile: SoulContractProfile) -> void:
 	combat.hero_progression.grant(hero, 110.0)
 	choices.stacks[Card.VITALITY] = 1
 	combat.apply_run_passives(choices)
-	var survivor := combat.lightweight_enemies.spawn_diagnostic(Vector2(650, 350), null, 1)
+	var survivor_stats := EnemyStats.new()
+	survivor_stats.max_hp = 500
+	var survivor := combat.lightweight_enemies.spawn_diagnostic(Vector2(650, 350), survivor_stats, 1)
 	var starting_snapshot := profile.snapshot()
 	var tiers := [1, 1, 2, 3]
 	var cumulative_souls := [5, 10, 20, 35]
@@ -105,7 +107,7 @@ func _check_chests(profile: SoulContractProfile) -> void:
 			arena.combat_bounds = bounds
 			var eligible := choices._eligible(combat, count)
 			_expect(not eligible.has(Card.KNIGHT) and not eligible.has(Card.COMMON)
-				and not choices._apply(combat, Card.COMMON, Vector2.ZERO),
+				and not choices._queue(combat, Card.COMMON),
 				"recruta pendente tem prioridade sobre cartas mesmo com espaço")
 		else:
 			_check_recruit(combat, setup, count)
@@ -183,7 +185,6 @@ func _check_pending_discard(mastery: MasteryProgress) -> void:
 func _drain_offers(combat: ArenaCombat, first_chest: bool) -> void:
 	var choices := combat.soul_choices
 	var journey := combat.journey
-	var point := combat.arena.tower.global_position
 	var remaining_choices := 0
 	while not choices.offer.is_empty() and remaining_choices < 3:
 		_expect(journey.state == State.REWARD_CHOICES and not journey.active(), "cartas antes da transição")
@@ -193,17 +194,12 @@ func _drain_offers(combat: ArenaCombat, first_chest: bool) -> void:
 		if first_chest and remaining_choices == 0:
 			pick = Card.METEOR
 		var id := choices.offer_id
-		var offer := choices.offer.duplicate()
 		var clock := journey.combat_seconds
-		var horde_clock := journey.horde_seconds
 		_expect(choices.select(combat, pick, id), "seleção da fila")
-		if choices.aiming >= 0:
+		if not choices.offer.is_empty():
 			combat.advance(5.0)
-			choices.cancel_target()
-			_expect(choices.offer == offer and choices.offer_id == id and journey.combat_seconds == clock
-				and journey.horde_seconds == horde_clock, "mira congela relógios e cancelamento mantém oferta")
-			_expect(choices.select(combat, pick, id) and choices.confirm_target(combat, point),
-				"mira válida encerra escolha")
+			_expect(journey.combat_seconds == clock and choices.queued_count() == remaining_choices + 1,
+				"fila congela relógios e guarda ativações")
 		_expect(not choices.select(combat, pick, id), "oferta antiga não reentra")
 		remaining_choices += 1
 	if first_chest:

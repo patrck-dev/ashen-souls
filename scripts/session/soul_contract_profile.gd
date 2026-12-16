@@ -3,6 +3,8 @@ extends RefCounted
 
 const SCHEMA := "p04-contracts-1"
 const DIRECTORY := "user://p04-contract-fixtures"
+const GAME_DIRECTORY := "user://ashen-souls-journey"
+const GAME_PATH := GAME_DIRECTORY + "/profile.json"
 const MASTERY_CATALOG: MasteryCatalog = preload("res://data/mastery/tree.tres")
 const GlobalTree := MasteryProgress.GlobalTree
 const HeroTree := MasteryProgress.HeroTree
@@ -57,9 +59,20 @@ func open(fixture: String, writer := Callable()) -> bool:
 		notice = "P04_ISOLATION"
 		return false
 	var directory := DIRECTORY.path_join(fixture)
-	if DirAccess.make_dir_recursive_absolute(directory) != OK:
+	return _open_at(directory.path_join("profile.json"), fixture, writer)
+
+
+func open_game() -> bool:
+	return _open_at(GAME_PATH, "", Callable())
+
+
+func _open_at(path: String, fixture: String, writer: Callable) -> bool:
+	if _opened:
 		return false
-	_path = directory.path_join("profile.json")
+	if DirAccess.make_dir_recursive_absolute(path.get_base_dir()) != OK:
+		notice = "P04_INVALID_PROFILE"
+		return false
+	_path = path
 	_relic_fixture = fixture == "relics"
 	mastery.restore_isolated([], [])
 	_writer = writer
@@ -232,9 +245,9 @@ func prepare(seed_value: int) -> bool:
 func _prepare_contracts(seed_value: int) -> bool:
 	if _prepared.size() == shop.reservation_count():
 		if _legacy_remaining_slots > 0 and not _legacy_revealed:
-			var previous := snapshot()
+			var before_reveal := snapshot()
 			_legacy_revealed = true
-			return _commit(previous)
+			return _commit(before_reveal)
 		return true
 	if ProgressSave.number(seed_value, 4294967295) < 0:
 		return false

@@ -39,13 +39,21 @@ func _test() -> void:
 		return
 
 	var tower_sprite: Sprite2D = arena.tower.get_node("Sprite2D")
+	var tower_animation := arena.tower.get_node(^"AnimationPlayer") as AnimationPlayer
+	var idle := tower_animation.get_animation(&"idle")
+	if not tower_sprite.texture.resource_path.ends_with("/tower_idle.png") \
+			or not tower_animation.is_playing() or idle.track_get_key_count(0) != 7:
+		_fail("A torre deve reproduzir os sete quadros de idle.")
+		return
 	var tower_frame: Rect2 = tower_sprite.get_rect()
 	var tower_rect: Rect2 = Rect2(tower_sprite.global_position + tower_frame.position,
 		tower_frame.size)
 	if not camera_rect.encloses(tower_rect):
 		_fail("A textura da torre deve caber inteira na câmera.")
 		return
-	var tower_pixels: Rect2 = Rect2(tower_sprite.texture.get_image().get_used_rect())
+	var frame_size := Vector2i(tower_frame.size)
+	var atlas_rect := Rect2i(tower_sprite.frame_coords * frame_size, frame_size)
+	var tower_pixels := Rect2(tower_sprite.texture.get_image().get_region(atlas_rect).get_used_rect())
 	tower_pixels.position += tower_rect.position
 	if not _test_hero_spawns(arena, camera_rect, tower_pixels):
 		return

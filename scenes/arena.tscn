@@ -36,6 +36,7 @@ script = ExtResource("10")
 hero_class = ExtResource("13")
 
 [node name="Arena" type="Node2D"]
+texture_filter = 2
 y_sort_enabled = true
 script = ExtResource("1")
 world_bounds = Rect2(-432, -292, 1504, 944)

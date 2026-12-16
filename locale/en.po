@@ -462,6 +462,12 @@ msgstr "Exit at the bottom edge"
 msgid "P101_CATEGORY"
 msgstr "World event"
 
+msgid "WORLD_EVENTS_LAB"
+msgstr "World Events"
+
+msgid "WORLD_EVENTS_LAB_UNAVAILABLE"
+msgstr "Event unavailable. Check the arena or cancel the current event."
+
 msgid "P101_ALTAR"
 msgstr "Cursed Altar"
 
@@ -2168,3 +2174,564 @@ msgstr "Soul of the Ancients"
 
 msgid "RELIC_SOUL_OF_THE_ANCIENTS_DESCRIPTION"
 msgstr "+15% ATK for living level 5 heroes."
+
+msgid "UI_HERO_TIER"
+msgstr "Tier {tier}"
+
+msgid "UI_HERO_TIER_STATUS"
+msgstr "Tier {tier} · {status}"
+
+msgid "UI_HERO_PREPARATION_STATS"
+msgstr "T{tier} · {hp} HP"
+
+msgid "UI_LEGACY_TOWER_HP"
+msgstr "+5 HP"
+
+msgid "UI_LEGACY_TOWER_ATK"
+msgstr "+1 ATK"
+
+msgid "P142_DEMON_LORD"
+msgstr "Demon Lord"
+
+msgid "P142_ABYSSAL_METEOR"
+msgstr "Abyssal Meteor"
+
+msgid "P142_ABYSSAL_BURST"
+msgstr "Abyssal Burst"
+
+msgid "P142_VICTORY_REWARD"
+msgstr "Victory reward · {ashes} Ashes · {souls} Hero Souls"
+
+msgid "P144_CAPTURE_START"
+msgstr "Start 300-enemy combat capture"
+
+msgid "P144_SIEGE_START"
+msgstr "Start 500-enemy siege capture (invulnerable tower)"
+
+msgid "P144_CAPTURE_RESET"
+msgstr "Reset and check cleanup"
+
+msgid "P144_CAPTURE_REQUIRES_WINDOW"
+msgstr "Open a standalone playtest window with an isolated profile to capture performance."
+
+msgid "P144_CAPTURE_WARMING"
+msgstr "Warming up · Keep this window focused"
+
+msgid "P144_CAPTURE_MEASURING"
+msgstr "Capturing frames · {seconds} s"
+
+msgid "P144_CAPTURE_WRITE_FAILED"
+msgstr "Could not write the performance capture."
+
+msgid "P144_CAPTURE_SAVED"
+msgstr "Capture {status} · Saved to {path}"
+
+msgid "P144_COMBAT_STATS"
+msgstr "FPS {fps} · Common enemies alive {alive}\nDeaths {deaths} · Active Ashes {ashes} · Persistent areas {areas}"
+
+msgid "SANCTUARY_SUBTITLE"
+msgstr "Recruit heroes, equip relics and prepare for the next defense."
+
+msgid "SANCTUARY_COINS"
+msgstr "Coins"
+
+msgid "SANCTUARY_ASHES"
+msgstr "Ashes"
+
+msgid "SANCTUARY_SOULS"
+msgstr "Hero Souls"
+
+msgid "SANCTUARY_PREP_HEADING"
+msgstr "Next battle preparation"
+
+msgid "SANCTUARY_CENTRAL"
+msgstr "The Central Sanctuary"
+
+msgid "SANCTUARY_OBJECTIVE"
+msgstr "Protect the tower. Withstand the hordes."
+
+msgid "SANCTUARY_PREPARED"
+msgstr "Prepared contracts"
+
+msgid "SANCTUARY_ACTIVE_RELICS"
+msgstr "Active relics"
+
+msgid "SANCTUARY_NO_CONTRACTS"
+msgstr "No contracts reserved"
+
+msgid "SANCTUARY_EMPTY_SLOT"
+msgstr "Empty slot"
+
+msgid "SANCTUARY_PREP_GUIDANCE"
+msgstr "Reserved contracts summon your team before combat."
+
+msgid "SANCTUARY_BATTLE"
+msgstr "Battle — Enter the arena"
+
+msgid "SANCTUARY_SHOP_HEADING"
+msgstr "Soul Contract Shop"
+
+msgid "SANCTUARY_OFFER_COUNT"
+msgstr "%d offers"
+
+msgid "SANCTUARY_CONTRACT_NAME"
+msgstr "%s Contract"
+
+msgid "SANCTUARY_CONTRACT_TIER"
+msgstr "Recruit one Tier %d hero."
+
+msgid "SANCTUARY_COIN_PRICE"
+msgstr "%d coins"
+
+msgid "SANCTUARY_CONTRACT_CAPACITY"
+msgstr "Requires room for at least %d coins. Increase coin capacity in Global Mastery."
+
+msgid "SANCTUARY_SELECTED"
+msgstr "Selected"
+
+msgid "SANCTUARY_AVAILABLE"
+msgstr "Available"
+
+msgid "SANCTUARY_SHOP_HELP"
+msgstr "Select an offer and acquire it to reserve a hero for the next battle."
+
+msgid "SANCTUARY_SHORTCUTS"
+msgstr "Tab  Move focus    Enter  Activate"
+
+msgid "CINEMATIC_BACK_HINT"
+msgstr "Esc  Back"
+
+msgid "CINEMATIC_HERO_CLASSES"
+msgstr "Classes by tier"
+
+msgid "CINEMATIC_MASTERY_COMPLETE"
+msgstr "Complete"
+
+msgid "CINEMATIC_ATTRIBUTES"
+msgstr "Permanent attributes"
+
+msgid "CINEMATIC_STAT"
+msgstr "Attribute"
+
+msgid "CINEMATIC_BASE"
+msgstr "Base"
+
+msgid "CINEMATIC_EFFECTIVE"
+msgstr "Effective"
+
+msgid "CINEMATIC_UNLOCK"
+msgstr "Unlock"
+
+msgid "CINEMATIC_RELIC_LOADOUT"
+msgstr "Equipped relics"
+
+msgid "CINEMATIC_RELIC_FILTER"
+msgstr "Filter relics by specialty"
+
+msgid "CINEMATIC_FILTER_EMPTY"
+msgstr "No entries match this filter."
+
+msgid "CINEMATIC_NEW_DISCOVERY"
+msgstr "New discovery"
+
+msgid "CINEMATIC_NEW_MASTERY"
+msgstr "New mastery"
+
+msgid "CINEMATIC_BESTIARY_MASTERY"
+msgstr "Monster mastery"
+
+msgid "CINEMATIC_BESTIARY_DISCOVER"
+msgstr "Defeat this creature to reveal its entry."
+
+msgid "CINEMATIC_BOSS_FILTER"
+msgstr "Filter bosses by rank"
+
+msgid "CINEMATIC_MONSTER_FILTER"
+msgstr "Filter monsters by level"
+
+msgid "CINEMATIC_BOSS_SKILLS_VARKHAN"
+msgstr "Crimson Cleave"
+
+msgid "CINEMATIC_BOSS_SKILLS_GHORVAK"
+msgstr "Ravenous Charge"
+
+msgid "CINEMATIC_BOSS_SKILLS_MORGHAST"
+msgstr "Profane Roots"
+
+msgid "CINEMATIC_BOSS_SKILLS_ZYRAX"
+msgstr "Abyssal Sting · Venom Pool"
+
+msgid "CINEMATIC_BOSS_SKILLS_DOLMORR"
+msgstr "Funeral Bell · Final Toll"
+
+msgid "CINEMATIC_BOSS_SKILLS_NETHRION"
+msgstr "Soul Chains · Prison of the Damned"
+
+msgid "CINEMATIC_BOSS_SKILLS_AURETH"
+msgstr "Fallen Judgment · Sacred Rupture · Broken Halo"
+
+msgid "CINEMATIC_BOSS_SKILLS_THAL_ZERATH"
+msgstr "Profane Flames · Inquisition · Forbidden Ritual"
+
+msgid "ARENA_DEPTH"
+msgstr "Depth"
+
+msgid "ARENA_CLOCK"
+msgstr "Combat time"
+
+msgid "ARENA_ENCOUNTER"
+msgstr "Encounter"
+
+msgid "ARENA_NEXT_BOSS"
+msgstr "Next boss"
+
+msgid "ARENA_MILESTONES"
+msgstr "Depths cleared %d of %d"
+
+msgid "ARENA_TOWER_HP"
+msgstr "Tower HP  %.1f / %.1f"
+
+msgid "ARENA_CHOOSE_CARD"
+msgstr "Choose your fate"
+
+msgid "ARENA_CARD_KEYS"
+msgstr "← / → or Tab  Move focus    Enter  Choose card"
+
+msgid "ARENA_BOSS_FALLEN"
+msgstr "Boss defeated"
+
+msgid "ARENA_BOSS_ENCOUNTER"
+msgstr "Boss encounter"
+
+msgid "ARENA_REWARD_CONTINUE"
+msgstr "Continue"
+
+msgid "ARENA_BACK_SANCTUARY"
+msgstr "Return to Sanctuary"
+
+msgid "ARENA_RESULT_DEPTH"
+msgstr "Depth reached  %s / %s"
+
+msgid "ARENA_RESULT_DURATION"
+msgstr "Duration  %s"
+
+msgid "ARENA_RESULT_KILLS"
+msgstr "Monsters defeated  %d   ·   Bosses  %d"
+
+msgid "ARENA_RESULT_SUMMARY"
+msgstr "Journey summary"
+
+msgid "ARENA_RESULT_TEAM"
+msgstr "Heroes surviving  %d   ·   Lost  %d"
+
+msgid "ARENA_RESULT_SAVED"
+msgstr "Progress saved"
+
+msgid "ARENA_RESULT_PENDING"
+msgstr "Rewards pending confirmation"
+
+msgid "ARENA_EVENT_ACTIVE"
+msgstr "Active"
+
+msgid "ARENA_EVENT_SUCCESS"
+msgstr "Completed"
+
+msgid "ARENA_EVENT_FAILED"
+msgstr "Failed"
+
+msgid "ARENA_EVENT_ENDED"
+msgstr "Ended"
+
+msgid "CARD_TAG_OFFENSIVE"
+msgstr "Offensive"
+
+msgid "CARD_TAG_SUPPORT"
+msgstr "Support"
+
+msgid "CARD_TAG_HERO"
+msgstr "Hero Upgrade"
+
+msgid "CARD_TAG_TOWER"
+msgstr "Tower Upgrade"
+
+msgid "CARD_TAG_RECRUITMENT"
+msgstr "Recruitment"
+
+msgid "CARD_TAG_CONTRACT"
+msgstr "Soul Contract"
+
+msgid "CARD_DESC_METEOR"
+msgstr "Calls down {impacts} meteors at random locations across the battlefield."
+
+msgid "CARD_DESC_THUNDERSTRIKE"
+msgstr "Strikes the largest group of enemies with a powerful lightning bolt."
+
+msgid "CARD_DESC_INFERNO"
+msgstr "Engulfs the largest group of enemies in flames for {duration} seconds."
+
+msgid "CARD_DESC_DIVINE_JUDGMENT"
+msgstr "Freezes enemies around the tower for {duration} seconds. Frozen enemies take {vulnerability}% increased damage."
+
+msgid "CARD_DESC_ABYSSAL_RIFT"
+msgstr "Creates a black hole that pulls nearby enemies toward its center, damaging them every {interval} seconds for {duration} seconds."
+
+msgid "CARD_DESC_ARROW_RAIN"
+msgstr "Showers the largest group of enemies with arrows for {duration} seconds."
+
+msgid "CARD_DESC_DIVINE_HEALING"
+msgstr "All living heroes recover {heal_percent}% of their Max HP every second for {duration} seconds."
+
+msgid "CARD_DESC_SACRED_GROUND"
+msgstr "Fully heals all heroes within an area centered on the largest group of wounded heroes."
+
+msgid "CARD_DESC_BATTLE_FURY"
+msgstr "All living heroes gain +{atk_percent}% ATK and +{atk_speed_percent}% ATK SPD for {duration} seconds."
+
+msgid "CARD_DESC_GUARDIAN_BLESSING"
+msgstr "Grants all living heroes {reduction_percent}% damage reduction for {duration} seconds."
+
+msgid "CARD_DESC_TOWER_RESTORATION"
+msgstr "Instantly restores {heal_percent}% of the tower's Max HP."
+
+msgid "CARD_DESC_ARCANE_RENEWAL"
+msgstr "Instantly recharges all living heroes' special abilities."
+
+msgid "CARD_DESC_VITALITY"
+msgstr "Increases heroes' maximum health by {value}%."
+
+msgid "CARD_DESC_WARRIORS_MIGHT"
+msgstr "Increases heroes' attack damage by {value}%."
+
+msgid "CARD_DESC_BATTLE_TEMPO"
+msgstr "Increases heroes' basic attack speed by {value}%."
+
+msgid "CARD_DESC_SWIFT_SOULS"
+msgstr "Increases heroes' movement speed by {value}%."
+
+msgid "CARD_DESC_EXTENDED_REACH"
+msgstr "Increases heroes' attack range by {value}%."
+
+msgid "CARD_DESC_ARCANE_MASTERY"
+msgstr "Grants +{value}% special ability cooldown reduction."
+
+msgid "CARD_DESC_SOUL_GROWTH"
+msgstr "Increases shared experience gained by heroes by {value}%."
+
+msgid "CARD_DESC_IRON_WILL"
+msgstr "Grants heroes +{value}% damage reduction."
+
+msgid "CARD_DESC_VANGUARD"
+msgstr "Increases melee heroes' maximum health by {value}%."
+
+msgid "CARD_DESC_MARKSMANS_FOCUS"
+msgstr "Increases ranged heroes' basic attack damage by {value}%."
+
+msgid "CARD_DESC_SACRED_DEVOTION"
+msgstr "Increases healing provided by heroes' abilities by {value}%."
+
+msgid "CARD_DESC_GIANT_SLAYER"
+msgstr "Increases damage dealt by heroes against bosses by {value}%."
+
+msgid "CARD_DESC_FORTIFICATION"
+msgstr "Increases the tower's maximum health by {value}%."
+
+msgid "CARD_DESC_TOWER_MIGHT"
+msgstr "Increases the tower's attack damage by {value}%."
+
+msgid "CARD_DESC_RAPID_FIRE"
+msgstr "Increases the tower's attack speed by {value}%."
+
+msgid "CARD_DESC_WATCHTOWER"
+msgstr "Increases the tower's attack range by {value}%."
+
+msgid "CARD_DESC_REINFORCED_WALLS"
+msgstr "Grants the tower +{value}% damage reduction."
+
+msgid "CARD_DESC_SACRED_REPAIRS"
+msgstr "Restores {value}% of the tower's maximum health every second."
+
+msgid "CARD_DESC_RECRUIT"
+msgstr "Reincarnates a Level 1 {hero} to fight alongside your heroes."
+
+msgid "CARD_DESC_CONTRACT"
+msgstr "Reincarnates a random Tier {tier} hero."
+
+msgid "CARD_LAB_PREVIEW"
+msgstr "Preview card"
+
+msgid "CARD_LAB_OFFER"
+msgstr "Simulate three-card offer"
+
+msgid "CARD_LAB_CLOSE"
+msgstr "Close"
+
+msgid "CARD_DESC_DIVINE_HEALING_INTERVAL"
+msgstr "All living heroes recover {heal_percent}% of their Max HP every {interval} seconds for {duration} seconds."
+
+msgid "CARD_DESC_DIVINE_JUDGMENT_CUSTOM"
+msgstr "Unleashes divine judgment, dealing {damage} damage to enemies and {boss_damage} to bosses."
+
+msgid "CARD_DESC_SACRED_GROUND_PARTIAL"
+msgstr "Restores {heal_percent}% of Max HP in the largest group of wounded heroes."
+
+msgid "CARD_MOD_DAMAGE"
+msgstr "Damage per hit: {damage}."
+
+msgid "CARD_MOD_BOSS_DAMAGE"
+msgstr "Damage: {damage}, or {boss_damage} against bosses."
+
+msgid "CARD_STAT_HEAL"
+msgstr "Healing: {value}% of Max HP"
+
+msgid "CARD_STAT_RADIUS"
+msgstr "Area radius: {value} px"
+
+msgid "CARD_STAT_DURATION"
+msgstr "Duration: {value} s"
+
+msgid "CARD_STAT_PULSES"
+msgstr "{count} activations · {interval} s interval"
+
+msgid "CARD_STAT_FURY"
+msgstr "+{atk}% ATK · +{speed}% ATK SPD"
+
+msgid "CARD_STAT_GUARD"
+msgstr "{value}% damage reduction"
+
+msgid "CARD_TARGET_RANDOM_POSITION"
+msgstr "Random battlefield positions"
+
+msgid "CARD_TARGET_ENEMY_CLUSTER"
+msgstr "Largest enemy group"
+
+msgid "CARD_TARGET_BOSS_PRIORITY"
+msgstr "Living boss or largest enemy group"
+
+msgid "CARD_TARGET_WOUNDED_HERO_CLUSTER"
+msgstr "Largest group of wounded heroes"
+
+msgid "CARD_TARGET_ALL_LIVING_HEROES"
+msgstr "All living heroes"
+
+msgid "CARD_TARGET_TOWER"
+msgstr "Tower"
+
+msgid "CARD_LAB_ACTIVE_TAB"
+msgstr "Roguelike Cards"
+
+msgid "CARD_LAB_ACTIVATE"
+msgstr "Activate selected effect"
+
+msgid "CARD_LAB_GEOMETRY"
+msgstr "Card effects (VFX)"
+
+msgid "CARD_LAB_QUEUED"
+msgstr "Card queued for the next simulation tick."
+
+msgid "CARD_LAB_QUEUED_PAUSED"
+msgstr "Card queued. Resume or advance one frame to activate."
+
+msgid "CARD_TITLE_FREEZE"
+msgstr "Freeze"
+
+msgid "CARD_TITLE_BLACK_HOLE"
+msgstr "Black Hole"
+
+msgid "CARD_STAT_VULNERABILITY"
+msgstr "{value}% increased damage received"
+
+msgid "CARD_TITLE_TIME_DISTORTION"
+msgstr "Time Distortion"
+
+msgid "CARD_DESC_TIME_DISTORTION"
+msgstr "Slows all regular enemies to a crawl and halves boss movement speed for {duration} seconds. Heroes are unaffected."
+
+msgid "CARD_DESC_TIME_DISTORTION_COMMON"
+msgstr "Slows all regular enemies to a crawl for {duration} seconds."
+
+msgid "CARD_DESC_TIME_DISTORTION_CUSTOM"
+msgstr "Slows all regular enemies to a crawl and sets boss movement speed to {boss_speed}% for {duration} seconds."
+
+msgid "CARD_TARGET_ARENA"
+msgstr "Entire battlefield"
+
+msgid "CARD_STAT_COMMON_SPEED"
+msgstr "Regular enemy speed: {value} px/s"
+
+msgid "CARD_STAT_BOSS_SPEED"
+msgstr "Boss movement: {value}% of normal speed"
+
+msgid "CARD_LAB_CHROMATIC"
+msgstr "Time Distortion edge color split"
+
+msgid "CARD_TIME_NO_ATTACKS"
+msgstr "Enemies cannot attack during the effect."
+
+msgid "MENU_PLAY"
+msgstr "Play"
+
+msgid "MENU_CONTINUE"
+msgstr "Continue"
+
+msgid "MENU_EXIT"
+msgstr "Exit"
+
+msgid "MENU_LOADING"
+msgstr "Entering the Sanctuary…"
+
+msgid "MENU_LOAD_FAILED"
+msgstr "Could not load the Sanctuary. Please try again."
+
+msgid "MENU_MAIN"
+msgstr "Main Menu"
+
+msgid "MENU_ESC_RESUME"
+msgstr "Esc · Resume"
+
+msgid "CARD_OFFENSIVE_TITLE_METEOR_SHOWER"
+msgstr "Meteor Shower"
+
+msgid "CARD_OFFENSIVE_DESC_METEOR_SHOWER"
+msgstr "Calls down 8 meteors at random locations, 0.75s apart."
+
+msgid "CARD_OFFENSIVE_TITLE_THUNDERSTRIKE"
+msgstr "Thunderstrike"
+
+msgid "CARD_OFFENSIVE_DESC_THUNDERSTRIKE"
+msgstr "Strikes random locations across the battlefield with lightning for 7s."
+
+msgid "CARD_OFFENSIVE_TITLE_FIRE_TORNADO"
+msgstr "Fire Tornado"
+
+msgid "CARD_OFFENSIVE_DESC_FIRE_TORNADO"
+msgstr "Summons a fiery tornado that chases nearby enemies, dealing 3 damage every 0.4s for 5s."
+
+msgid "CARD_OFFENSIVE_TITLE_FREEZE"
+msgstr "Freeze"
+
+msgid "CARD_OFFENSIVE_DESC_FREEZE"
+msgstr "Freezes enemies around the tower for 5s, causing them to take 20% more damage."
+
+msgid "CARD_OFFENSIVE_TITLE_BLACK_HOLE"
+msgstr "Black Hole"
+
+msgid "CARD_OFFENSIVE_DESC_BLACK_HOLE"
+msgstr "Creates a black hole that pulls nearby enemies in, dealing damage every 0.5s for 8s."
+
+msgid "CARD_OFFENSIVE_TITLE_SKELETON_ARMY"
+msgstr "Skeleton Army"
+
+msgid "CARD_OFFENSIVE_DESC_SKELETON_ARMY"
+msgstr "Summons 6 skeletons around the tower to fight alongside your heroes."
+
+msgid "CARD_OFFENSIVE_TITLE_TIME_DISTORTION"
+msgstr "Time Distortion"
+
+msgid "CARD_OFFENSIVE_DESC_TIME_DISTORTION"
+msgstr "Stops time for regular enemies and (almost) for bosses for 7s."
+
+msgid "CARD_STAT_SUMMON_COUNT"
+msgstr "Skeletons: {value}"
+
+msgid "CARD_TARGET_CLOSEST_TO_TOWER"
+msgstr "Starts at the enemy nearest the tower"

@@ -64,7 +64,7 @@ func _test() -> void:
 
 	# A seed de uma preparação já montada é preservada ao reabrir.
 	var first_packs := await _prepare(session, screen, [0])
-	if first_packs.is_empty() or not _test_defeat(session):
+	if first_packs.is_empty() or not await _test_defeat(session):
 		return
 	var first_arena: AshenArena = session.arena
 	_press(screen, "RunOverlay/%Back")
@@ -239,7 +239,7 @@ func _prepare(session: GameSession, screen: Control, order: Array[int]) -> Packe
 	if (
 		session.phase != GameSession.Phase.COMBAT or not combat.running or screen.visible
 		or combat.heroes_layer.get_child_count() != order.size() or combat.progress.collected_crystals != 0
-		or combat.reposition_remaining != 0.0 or session.arena.tower.health.current != 30
+		or combat.reposition_remaining != 0.0 or session.arena.tower.health.current != 120
 		or session.shop.reservation_count() != 0
 	):
 		_fail("Iniciar o combate deve criar um time, esconder a preparação e resetar o estado da run.")
@@ -285,7 +285,8 @@ func _test_defeat(session: GameSession) -> bool:
 	hero.health.take_damage(hero.health.current)
 	if session.mastery_crystals != 0:
 		return _fail("Cristais de run não devem entrar no saldo durante o combate.")
-	session.arena.tower.health.take_damage(30)
+	session.arena.tower.health.take_damage(session.arena.tower.health.current)
+	await session.arena.tower.destruction_display.timeout
 	var snapshot: RunResult = session.result
 	if (
 		session.phase != GameSession.Phase.RESULTS or session.mastery_crystals != 2 or session.shop.coins != session.shop.max_coins
@@ -314,7 +315,7 @@ func _test_victory(session: GameSession) -> bool:
 		session.phase != GameSession.Phase.RESULTS or session.mastery_crystals != 54
 		or snapshot.outcome != RunProgress.Outcome.VICTORY or snapshot.crystals != 51
 		or snapshot.mastery_points != 52
-		or not snapshot.boss_defeated or snapshot.tower_hp != 30 or snapshot.level != 3
+		or not snapshot.boss_defeated or snapshot.tower_hp != 120 or snapshot.level != 3
 	):
 		return _fail("A vitória da nova run deve creditar apenas seus cristais e mostrar o chefe derrotado.")
 	return true

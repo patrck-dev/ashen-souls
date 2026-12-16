@@ -595,3 +595,1590 @@ msgstr "Событие отменено"
 
 msgid "P102_ESCAPED"
 msgstr "Гоблин сбежал"
+
+msgid "UI_OPTIONS"
+msgstr "Настройки"
+
+msgid "UI_ENTER_ARENA"
+msgstr "Войти на арену"
+
+msgid "UI_RECRUITMENT"
+msgstr "Найм"
+
+msgid "UI_OPEN_ALL"
+msgstr "Открыть всё"
+
+msgid "UI_RETURN_TO_SANCTUARY"
+msgstr "Вернуться в Святилище"
+
+msgid "UI_PACKS_OPENED"
+msgstr "Открыто {opened}/{total}"
+
+msgid "UI_PACK_OPENING"
+msgstr "Открытие…"
+
+msgid "RESULT_VICTORY"
+msgstr "Победа"
+
+msgid "RESULT_DEFEAT"
+msgstr "Поражение"
+
+msgid "RESULT_SUMMARY"
+msgstr "Уровень {level} · +{points} ОМ{record}"
+
+msgid "RESULT_NEW_RECORD"
+msgstr "  · Новый рекорд"
+
+msgid "RESULT_DISCOVERIES"
+msgstr "Открытия · {heroes}"
+
+msgid "RESULT_NO_DISCOVERIES"
+msgstr "Коллекция · новых вариантов нет"
+
+msgid "RESULT_STATS"
+msgstr "{time} · Враги: {enemies} · Кристаллы: {crystals}\nВыжило: {survivors} · Потери: {losses} · ОЗ башни: {tower_hp}\nБосс: {boss} · Очки мастерства: {balance} ОМ"
+
+msgid "RESULT_BOSS_DEFEATED"
+msgstr "повержен"
+
+msgid "RESULT_BOSS_UNDEFEATED"
+msgstr "не повержен"
+
+msgid "SAVE_PENDING_RETRY"
+msgstr "Результат ожидает сохранения. Вернитесь в Святилище, чтобы повторить попытку."
+
+msgid "SAVE_INVALID_RESULT"
+msgstr "Недопустимый результат. Прогресс не сохранён."
+
+msgid "SAVE_PROFILE_TEST_FAILED"
+msgstr "Не удалось сохранить тестовый профиль."
+
+msgid "SAVE_PROGRESS_FAILED"
+msgstr "Не удалось сохранить прогресс."
+
+msgid "SAVE_RESTART_FAILED"
+msgstr "Не удалось сбросить прогресс."
+
+msgid "SAVE_PURCHASE_FAILED"
+msgstr "Не удалось сохранить покупку. Средства остались на счёте."
+
+msgid "SAVE_BACKUP_FAILED"
+msgstr "Не удалось сохранить предыдущую запись."
+
+msgid "SAVE_BACKUP_MEMORY"
+msgstr "Резервная копия загружена. Новые изменения остаются в памяти."
+
+msgid "SAVE_BACKUP_RESTORED"
+msgstr "Прогресс восстановлен из резервной копии."
+
+msgid "SAVE_INVALID_PROFILE"
+msgstr "Сохранение повреждено или несовместимо. Прогресс сеанса остаётся в памяти."
+
+msgid "COMBAT_INVALID_ATTRIBUTES"
+msgstr "Недопустимые боевые характеристики."
+
+msgid "JOURNEY_FINAL_TRANSITION"
+msgstr "Завершение тестового забега"
+
+msgid "JOURNEY_ENDED"
+msgstr "Тестовый забег завершён"
+
+msgid "P084_REWARD_CHOICES"
+msgstr "Сундук получен · Выбор по шкале души"
+
+msgid "P084_CHEST"
+msgstr "Сундук босса · Прах: %d · Души героев: %d · %s"
+
+msgid "P084_PENDING_RECRUITS"
+msgstr "Ожидают найма · %d"
+
+msgid "P092_CAPACITY_1_EFFECT"
+msgstr "Лимит и запас монет +2"
+
+msgid "P092_CAPACITY_2_EFFECT"
+msgstr "Лимит и запас монет +2"
+
+msgid "P092_CAPACITY_3_EFFECT"
+msgstr "Лимит и запас монет +2"
+
+msgid "P092_CAPACITY_4_EFFECT"
+msgstr "Лимит и запас монет +2"
+
+msgid "P092_CAPACITY_5_EFFECT"
+msgstr "Лимит и запас монет +2"
+
+msgid "P092_CAPACITY_6_EFFECT"
+msgstr "Лимит и запас монет +2"
+
+msgid "P092_CAPACITY_7_EFFECT"
+msgstr "Лимит и запас монет +3"
+
+msgid "P092_OFFER_1_EFFECT"
+msgstr "+1 платное редкое предложение"
+
+msgid "P092_OFFER_2_EFFECT"
+msgstr "+1 платное обычное предложение"
+
+msgid "P092_OFFER_3_EFFECT"
+msgstr "+1 платное редкое предложение"
+
+msgid "P092_OFFER_4_EFFECT"
+msgstr "+1 платное эпическое предложение"
+
+msgid "P092_OFFER_5_EFFECT"
+msgstr "+1 платное редкое предложение"
+
+msgid "P092_OFFER_6_EFFECT"
+msgstr "+1 платное обычное предложение"
+
+msgid "P092_OFFER_7_EFFECT"
+msgstr "+1 платное редкое предложение"
+
+msgid "P092_OFFER_8_EFFECT"
+msgstr "+1 платное эпическое предложение"
+
+msgid "P092_DRAG_1_EFFECT"
+msgstr "Перезарядка смены позиции −0,3 с"
+
+msgid "P092_DRAG_2_EFFECT"
+msgstr "Перезарядка смены позиции −0,3 с"
+
+msgid "P092_DRAG_3_EFFECT"
+msgstr "Перезарядка смены позиции −0,3 с"
+
+msgid "P092_DRAG_4_EFFECT"
+msgstr "Перезарядка смены позиции −0,3 с"
+
+msgid "P092_TOWER_HP_EFFECT"
+msgstr "+15 % к максимальным ОЗ башни"
+
+msgid "P092_TOWER_HP_2_EFFECT"
+msgstr "+15 % к максимальным ОЗ башни"
+
+msgid "P092_TOWER_ATK_EFFECT"
+msgstr "+10 % к АТК башни"
+
+msgid "P092_TOWER_ATK_2_EFFECT"
+msgstr "+10 % к АТК башни"
+
+msgid "P092_TOWER_ATK_SPD_EFFECT"
+msgstr "+10 % к частоте атак башни"
+
+msgid "P092_TOWER_ATK_SPD_2_EFFECT"
+msgstr "+10 % к частоте атак башни"
+
+msgid "P092_SOUL_ATTUNEMENT_EFFECT"
+msgstr "−5 % к порогу шкалы души"
+
+msgid "P092_SOUL_ATTUNEMENT_2_EFFECT"
+msgstr "−5 % к порогу шкалы души"
+
+msgid "P092_SPELL_POWER_EFFECT"
+msgstr "+10 % к урону активных атакующих карт"
+
+msgid "P092_SPELL_POWER_2_EFFECT"
+msgstr "+10 % к урону активных атакующих карт"
+
+msgid "P092_HEROES_HP_EFFECT"
+msgstr "+1 к максимальным ОЗ"
+
+msgid "P092_HEROES_ATK_EFFECT"
+msgstr "+1 к АТК"
+
+msgid "P092_HEROES_MOVE_EFFECT"
+msgstr "+1 к скорости передвижения"
+
+msgid "P092_HEROES_REACH_EFFECT"
+msgstr "+1 к дальности атаки"
+
+msgid "P092_HEROES_PROJECTILE_SPEED_EFFECT"
+msgstr "+1 к скорости снарядов"
+
+msgid "P092_COMBAT_MASTERY_EFFECT"
+msgstr "+10 % к частоте обычных атак"
+
+msgid "P092_ARCANE_KNOWLEDGE_EFFECT"
+msgstr "+5 процентных пунктов к сокращению перезарядки умений"
+
+msgid "P092_SOUL_WISDOM_EFFECT"
+msgstr "+15 % к общему опыту"
+
+msgid "P092_BLESSED_RECOVERY_EFFECT"
+msgstr "+10 % к лечению активными картами поддержки"
+
+msgid "P092_EXPANDED_MAGIC_EFFECT"
+msgstr "+10 % к радиусу нацеливаемых активных карт"
+
+msgid "P094_MIGRATION_REQUIRED"
+msgstr "Сначала запустите диагностику переноса на временной копии."
+
+msgid "P094_LEGACY"
+msgstr "Прежний приобретённый бонус · %s"
+
+msgid "P094_NEXT"
+msgstr "Далее · %s"
+
+msgid "P094_ROLE_0"
+msgstr "Ближний бой"
+
+msgid "P094_ROLE_1"
+msgstr "Магия"
+
+msgid "P094_ROLE_2"
+msgstr "Дальний бой"
+
+msgid "P102_GOBLIN_DESC"
+msgstr "Поймайте гоблина до того, как он доберётся до выхода. Он не умеет атаковать."
+
+msgid "P102_PORTAL_DESC"
+msgstr "Уничтожьте всех врагов из портала до его закрытия."
+
+msgid "P102_GOBLIN_LOOT"
+msgstr "Прах: 15 · Души героев: 2 · Базовый опыт: 1"
+
+msgid "P102_PORTAL_LOOT"
+msgstr "Награда · 5 ед. праха и 5 душ героев"
+
+msgid "P102_PORTAL_PROGRESS"
+msgstr "Появилось %d/%d · Побеждено %d/%d"
+
+msgid "P102_GOBLIN_HP"
+msgstr "ОЗ гоблина · %.1f / %.0f"
+
+msgid "P102_EXIT_0"
+msgstr "Выход у левого края"
+
+msgid "P102_EXIT_1"
+msgstr "Выход у правого края"
+
+msgid "P102_EXIT_2"
+msgstr "Выход у верхнего края"
+
+msgid "P102_EXIT_3"
+msgstr "Выход у нижнего края"
+
+msgid "P101_CATEGORY"
+msgstr "Событие мира"
+
+msgid "P101_ALTAR_LOOT"
+msgstr "Прах: 5 · Души героев: 3"
+
+msgid "P101_TREASURE_LOOT"
+msgstr "10 ед. праха, 5 душ героев или контракт"
+
+msgid "P101_CONTRACT_TIER"
+msgstr "Контракт души ранга %d"
+
+msgid "P101_RESOURCES"
+msgstr "Прах: %d · Души героев: %d"
+
+msgid "P101_SUCCESS"
+msgstr "Завершено · %s"
+
+msgid "P101_CANCEL_BUTTON"
+msgstr "Отменить событие мира"
+
+msgid "P101_HP"
+msgstr "ОЗ алтаря · %.1f / %.0f"
+
+msgid "P101_OPEN_PROGRESS"
+msgstr "Открытие · %.1f / %.0f с"
+
+msgid "P101_ALTAR_DESC"
+msgstr "Уничтожьте алтарь за 45 с. Пока он действует, он призывает врагов."
+
+msgid "P101_TREASURE_DESC"
+msgstr "Держите живого героя рядом с сундуком суммарно 5 секунд, чтобы открыть его."
+
+msgid "P094_REGION_0"
+msgstr "Экономика"
+
+msgid "P094_REGION_1"
+msgstr "Башня"
+
+msgid "P094_REGION_2"
+msgstr "Герои"
+
+msgid "P094_REGION_3"
+msgstr "Тактика"
+
+msgid "P094_REGION_4"
+msgstr "Рогалик"
+
+msgid "P094_REGION_5"
+msgstr "Реликвии"
+
+msgid "P094_CENTER"
+msgstr "Центрировать вид"
+
+msgid "P094_PAN"
+msgstr "Перетащите для обзора · Колесо для масштаба · Tab для выбора"
+
+msgid "P094_EMPTY"
+msgstr "Классы не найдены"
+
+msgid "P094_UNDISCOVERED"
+msgstr "Не открыто"
+
+msgid "P094_DISCOVER_HINT"
+msgstr "Наймите героя этого класса, чтобы открыть его сведения."
+
+msgid "P094_AWAKEN_HINT"
+msgstr "Достигните 5-го уровня в забеге, чтобы пробудить этот класс."
+
+msgid "P094_FREE"
+msgstr "Бесплатный корень. Выберите ветвь, чтобы посмотреть её улучшения."
+
+msgid "P094_SELECT_NODE"
+msgstr "Выберите улучшение в этой области."
+
+msgid "P094_PROGRESS"
+msgstr "Приобретено %d/%d"
+
+msgid "P094_INDIVIDUAL"
+msgstr "Личное мастерство"
+
+msgid "P094_MOVE"
+msgstr "Движение (пкс/с)"
+
+msgid "P094_INTERVAL"
+msgstr "Интервал обычной атаки (с)"
+
+msgid "P094_REACH"
+msgstr "Дальность обычной атаки (пкс)"
+
+msgid "P094_PROJECTILE"
+msgstr "Снаряд (пкс/с)"
+
+msgid "P094_ATTRIBUTES"
+msgstr "Постоянные характеристики: базовые → итоговые"
+
+msgid "P094_BASIC"
+msgstr "Обычная атака"
+
+msgid "P094_SKILL"
+msgstr "Особое умение"
+
+msgid "P094_TIMING"
+msgstr "Интервал %.2f с"
+
+msgid "P094_POWER"
+msgstr "Основной удар: %.0f%% АТК"
+
+msgid "P094_MAGNITUDE"
+msgstr "Сила эффекта: %.0f%%"
+
+msgid "P094_RADIUS"
+msgstr "Радиус %.0f пкс"
+
+msgid "P094_NO_FUNDS"
+msgstr "Недостаточно средств"
+
+msgid "P094_LIMIT"
+msgstr "Целей за удар · %d"
+
+msgid "P094_PULSE_LIMIT"
+msgstr "Целей за импульс · %d"
+
+msgid "P094_DURATION"
+msgstr "Длительность %.1f с"
+
+msgid "P094_SECONDARY"
+msgstr "Дополнительный урон: %.0f%% АТК"
+
+msgid "P094_ACTION_SINGLE"
+msgstr "Прямой удар"
+
+msgid "P094_ACTION_MISSILE"
+msgstr "Прицельный снаряд"
+
+msgid "P094_ACTION_TWIN"
+msgstr "Последовательные удары по одной цели"
+
+msgid "P094_ACTION_CONE"
+msgstr "Поражает врагов в конусе перед героем"
+
+msgid "P094_ACTION_CIRCLE"
+msgstr "Поражает врагов вокруг применившего умение"
+
+msgid "P094_ACTION_HEAL"
+msgstr "Лечит и усиливает союзников поблизости"
+
+msgid "P094_ACTION_ANTHEM"
+msgstr "Ускоряет обычные атаки союзников поблизости"
+
+msgid "P094_ACTION_JUDGMENT"
+msgstr "Защищает союзников щитом и ранит врагов поблизости"
+
+msgid "P094_ACTION_LINE"
+msgstr "Пронзает врагов по прямой"
+
+msgid "P094_ACTION_GRASP"
+msgstr "Начальный урон и повторные импульсы"
+
+msgid "P094_ACTION_SUMMON"
+msgstr "Призывает скелетов, наследующих ОЗ и АТК"
+
+msgid "P094_ACTION_FLASK"
+msgstr "Удар по области с импульсами, если остаётся лужа"
+
+msgid "P094_ACTION_TARGET_AREA"
+msgstr "Удар по области вокруг цели"
+
+msgid "P093_COST"
+msgstr "Души героев: %d"
+
+msgid "P093_CHAIN"
+msgstr "Требуются предыдущие ступени"
+
+msgid "P093_CONFIRM"
+msgstr "Подтвердить покупку"
+
+msgid "P093_HERO_KNIGHT_IRON_CONSTITUTION"
+msgstr "I · Железное здоровье"
+
+msgid "P093_HERO_KNIGHT_IRON_CONSTITUTION_EFFECT"
+msgstr "+1 к максимальным ОЗ"
+
+msgid "P093_HERO_KNIGHT_SWORD_MASTERY"
+msgstr "II · Мастерство меча"
+
+msgid "P093_HERO_KNIGHT_SWORD_MASTERY_EFFECT"
+msgstr "+10 % к частоте обычных атак"
+
+msgid "P093_HERO_KNIGHT_WIDE_SLASH"
+msgstr "III · Широкий размах"
+
+msgid "P093_HERO_KNIGHT_WIDE_SLASH_EFFECT"
+msgstr "Радиус конуса «Рубящего удара» ×1,15"
+
+msgid "P093_HERO_KNIGHT_CLEAVE_MASTERY"
+msgstr "IV · Мастерство рубки"
+
+msgid "P093_HERO_KNIGHT_CLEAVE_MASTERY_EFFECT"
+msgstr "«Рубящий удар» поражает до 4 целей"
+
+msgid "P093_HERO_KNIGHT_IRON_RESOLVE"
+msgstr "V · Железная решимость"
+
+msgid "P093_HERO_KNIGHT_IRON_RESOLVE_EFFECT"
+msgstr "Снижение урона на 5 %"
+
+msgid "P093_HERO_ARCHER_EAGLE_EYE"
+msgstr "I · Орлиный глаз"
+
+msgid "P093_HERO_ARCHER_EAGLE_EYE_EFFECT"
+msgstr "Дальность обычной атаки и применения умения ×1,10"
+
+msgid "P093_HERO_ARCHER_SWIFT_ARROWS"
+msgstr "II · Быстрые стрелы"
+
+msgid "P093_HERO_ARCHER_SWIFT_ARROWS_EFFECT"
+msgstr "Скорость снарядов обычной атаки и умения ×1,20"
+
+msgid "P093_HERO_ARCHER_RAPID_FIRE"
+msgstr "III · Беглый огонь"
+
+msgid "P093_HERO_ARCHER_RAPID_FIRE_EFFECT"
+msgstr "+10 % к частоте обычных атак"
+
+msgid "P093_HERO_ARCHER_DEADLY_PRECISION"
+msgstr "IV · Смертельная точность"
+
+msgid "P093_HERO_ARCHER_DEADLY_PRECISION_EFFECT"
+msgstr "Коэффициент «Точного выстрела»: 2,00 → 2,25"
+
+msgid "P093_HERO_ARCHER_MASTER_MARKSMAN"
+msgstr "V · Меткий стрелок"
+
+msgid "P093_HERO_ARCHER_MASTER_MARKSMAN_EFFECT"
+msgstr "+10 % к урону обычной атаки"
+
+msgid "P093_HERO_MAGE_ARCANE_KNOWLEDGE"
+msgstr "I · Тайное знание"
+
+msgid "P093_HERO_MAGE_ARCANE_KNOWLEDGE_EFFECT"
+msgstr "+10 % к АТК"
+
+msgid "P093_HERO_MAGE_MANA_FLOW"
+msgstr "II · Поток маны"
+
+msgid "P093_HERO_MAGE_MANA_FLOW_EFFECT"
+msgstr "Скорость снарядов обычной атаки и умения ×1,15"
+
+msgid "P093_HERO_MAGE_LINGERING_MAGIC"
+msgstr "III · Чародейская дальность"
+
+msgid "P093_HERO_MAGE_LINGERING_MAGIC_EFFECT"
+msgstr "Дальность применения «Чародейского заряда» ×1,10"
+
+msgid "P093_HERO_MAGE_ARCANE_EMPOWERMENT"
+msgstr "IV · Чародейское усиление"
+
+msgid "P093_HERO_MAGE_ARCANE_EMPOWERMENT_EFFECT"
+msgstr "Коэффициент «Чародейского заряда»: 1,70 → 1,90"
+
+msgid "P093_HERO_MAGE_ARCANE_ASCENSION"
+msgstr "V · Чародейское вознесение"
+
+msgid "P093_HERO_MAGE_ARCANE_ASCENSION_EFFECT"
+msgstr "+5 процентных пунктов к сокращению перезарядки умений"
+
+msgid "P093_HERO_ASSASSIN_SHADOW_STEP"
+msgstr "I · Шаг тени"
+
+msgid "P093_HERO_ASSASSIN_SHADOW_STEP_EFFECT"
+msgstr "+12 % к скорости передвижения"
+
+msgid "P093_HERO_ASSASSIN_QUICK_HANDS"
+msgstr "II · Ловкие руки"
+
+msgid "P093_HERO_ASSASSIN_QUICK_HANDS_EFFECT"
+msgstr "+10 % к частоте обычных атак"
+
+msgid "P093_HERO_ASSASSIN_SHARPENED_DAGGERS"
+msgstr "III · Острые кинжалы"
+
+msgid "P093_HERO_ASSASSIN_SHARPENED_DAGGERS_EFFECT"
+msgstr "Коэффициент каждого попадания «Двойного удара»: 1,00 → 1,15"
+
+msgid "P093_HERO_ASSASSIN_RELENTLESS_ASSASSIN"
+msgstr "IV · Неумолимый убийца"
+
+msgid "P093_HERO_ASSASSIN_RELENTLESS_ASSASSIN_EFFECT"
+msgstr "+5 процентных пунктов к сокращению перезарядки умений"
+
+msgid "P093_HERO_ASSASSIN_LETHAL_BLADES"
+msgstr "V · Смертоносные клинки"
+
+msgid "P093_HERO_ASSASSIN_LETHAL_BLADES_EFFECT"
+msgstr "+10 % к урону обычной атаки"
+
+msgid "P093_HERO_GUARDIAN_HEAVY_ARMOR"
+msgstr "I · Тяжёлая броня"
+
+msgid "P093_HERO_GUARDIAN_HEAVY_ARMOR_EFFECT"
+msgstr "+2 к максимальным ОЗ"
+
+msgid "P093_HERO_GUARDIAN_HEAVY_IMPACT"
+msgstr "II · Сокрушительный удар"
+
+msgid "P093_HERO_GUARDIAN_HEAVY_IMPACT_EFFECT"
+msgstr "Коэффициент «Тяжёлого взмаха»: 0,70 → 0,80"
+
+msgid "P093_HERO_GUARDIAN_SHIELD_EXPANSION"
+msgstr "III · Расширение щита"
+
+msgid "P093_HERO_GUARDIAN_SHIELD_EXPANSION_EFFECT"
+msgstr "Радиус «Удара щитом»: 1,2 → 1,4 дальности ближнего боя"
+
+msgid "P093_HERO_GUARDIAN_REINFORCED_SHIELD"
+msgstr "IV · Укреплённый щит"
+
+msgid "P093_HERO_GUARDIAN_REINFORCED_SHIELD_EFFECT"
+msgstr "Коэффициент «Удара щитом»: 1,20 → 1,40"
+
+msgid "P093_HERO_GUARDIAN_UNBREAKABLE_GUARD"
+msgstr "V · Неприступная оборона"
+
+msgid "P093_HERO_GUARDIAN_UNBREAKABLE_GUARD_EFFECT"
+msgstr "Снижение урона на 8 %"
+
+msgid "P093_HERO_BARBARIAN_BRUTE_STRENGTH"
+msgstr "I · Грубая сила"
+
+msgid "P093_HERO_BARBARIAN_BRUTE_STRENGTH_EFFECT"
+msgstr "+10 % к АТК"
+
+msgid "P093_HERO_BARBARIAN_BLOOD_RUSH"
+msgstr "II · Кровавый порыв"
+
+msgid "P093_HERO_BARBARIAN_BLOOD_RUSH_EFFECT"
+msgstr "+10 % к скорости передвижения"
+
+msgid "P093_HERO_BARBARIAN_EXPANDED_WHIRLWIND"
+msgstr "III · Широкий вихрь"
+
+msgid "P093_HERO_BARBARIAN_EXPANDED_WHIRLWIND_EFFECT"
+msgstr "Радиус «Вихря»: 1,25 → 1,5 дальности ближнего боя"
+
+msgid "P093_HERO_BARBARIAN_FURIOUS_CLEAVE"
+msgstr "IV · Яростная рубка"
+
+msgid "P093_HERO_BARBARIAN_FURIOUS_CLEAVE_EFFECT"
+msgstr "«Вихрь» поражает до 6 целей"
+
+msgid "P093_HERO_BARBARIAN_RELENTLESS_FURY"
+msgstr "V · Неукротимая ярость"
+
+msgid "P093_HERO_BARBARIAN_RELENTLESS_FURY_EFFECT"
+msgstr "+10 % к частоте обычных атак"
+
+msgid "P093_HERO_CLERIC_SACRED_PROTECTION"
+msgstr "I · Священная защита"
+
+msgid "P093_HERO_CLERIC_SACRED_PROTECTION_EFFECT"
+msgstr "+1 к максимальным ОЗ"
+
+msgid "P093_HERO_CLERIC_GREATER_BLESSING"
+msgstr "II · Великое благословение"
+
+msgid "P093_HERO_CLERIC_GREATER_BLESSING_EFFECT"
+msgstr "Лечение: 15 % → 18 % максимальных ОЗ цели"
+
+msgid "P093_HERO_CLERIC_DIVINE_REACH"
+msgstr "III · Божественная дальность"
+
+msgid "P093_HERO_CLERIC_DIVINE_REACH_EFFECT"
+msgstr "Радиус «Божественного благословения»: 3 → 3,6 дальности ближнего боя"
+
+msgid "P093_HERO_CLERIC_HOLY_EMPOWERMENT"
+msgstr "IV · Священное усиление"
+
+msgid "P093_HERO_CLERIC_HOLY_EMPOWERMENT_EFFECT"
+msgstr "Бонус к АТК: 15 % → 18 %"
+
+msgid "P093_HERO_CLERIC_DIVINE_DEVOTION"
+msgstr "V · Божественная преданность"
+
+msgid "P093_HERO_CLERIC_DIVINE_DEVOTION_EFFECT"
+msgstr "+5 процентных пунктов к сокращению перезарядки умений"
+
+msgid "P093_HERO_FIREMAGE_FLAME_MASTERY"
+msgstr "I · Власть над пламенем"
+
+msgid "P093_HERO_FIREMAGE_FLAME_MASTERY_EFFECT"
+msgstr "+10 % к АТК"
+
+msgid "P093_HERO_FIREMAGE_BURNING_EMBERS"
+msgstr "II · Пылающие угли"
+
+msgid "P093_HERO_FIREMAGE_BURNING_EMBERS_EFFECT"
+msgstr "Коэффициент урона по соседним целям «Выстрела углём»: 0,35 → 0,45"
+
+msgid "P093_HERO_FIREMAGE_GREATER_EXPLOSION"
+msgstr "III · Усиленный взрыв"
+
+msgid "P093_HERO_FIREMAGE_GREATER_EXPLOSION_EFFECT"
+msgstr "Радиус «Огненного шара»: 1,5 → 1,8 дальности ближнего боя"
+
+msgid "P093_HERO_FIREMAGE_INFERNAL_BLAST"
+msgstr "IV · Адский взрыв"
+
+msgid "P093_HERO_FIREMAGE_INFERNAL_BLAST_EFFECT"
+msgstr "Коэффициент урона по соседним целям «Огненного шара»: 0,60 → 0,70"
+
+msgid "P093_HERO_FIREMAGE_FIRE_LORD"
+msgstr "V · Владыка огня"
+
+msgid "P093_HERO_FIREMAGE_FIRE_LORD_EFFECT"
+msgstr "+10 % к урону «Огненного шара» за попадание"
+
+msgid "P093_HERO_BARD_RESONANCE"
+msgstr "I · Резонанс"
+
+msgid "P093_HERO_BARD_RESONANCE_EFFECT"
+msgstr "«Звуковая волна» поражает до 3 целей"
+
+msgid "P093_HERO_BARD_ECHOING_ANTHEM"
+msgstr "II · Звучный гимн"
+
+msgid "P093_HERO_BARD_ECHOING_ANTHEM_EFFECT"
+msgstr "Радиус «Боевого гимна»: 3 → 3,45 дальности ближнего боя"
+
+msgid "P093_HERO_BARD_LASTING_MELODY"
+msgstr "III · Протяжная мелодия"
+
+msgid "P093_HERO_BARD_LASTING_MELODY_EFFECT"
+msgstr "Длительность усиления: 5 → 5,5 с"
+
+msgid "P093_HERO_BARD_SONG_OF_WAR"
+msgstr "IV · Песнь войны"
+
+msgid "P093_HERO_BARD_SONG_OF_WAR_EFFECT"
+msgstr "Бонус к частоте обычных атак: 25 % → 30 %"
+
+msgid "P093_HERO_BARD_ETERNAL_SYMPHONY"
+msgstr "V · Вечная симфония"
+
+msgid "P093_HERO_BARD_ETERNAL_SYMPHONY_EFFECT"
+msgstr "+5 процентных пунктов к сокращению перезарядки умений"
+
+msgid "P093_HERO_PALADIN_DIVINE_ARMOR"
+msgstr "I · Божественный доспех"
+
+msgid "P093_HERO_PALADIN_DIVINE_ARMOR_EFFECT"
+msgstr "+2 к максимальным ОЗ"
+
+msgid "P093_HERO_PALADIN_SACRED_BLADE"
+msgstr "II · Священный клинок"
+
+msgid "P093_HERO_PALADIN_SACRED_BLADE_EFFECT"
+msgstr "Коэффициент «Священного взмаха»: 0,85 → 0,95"
+
+msgid "P093_HERO_PALADIN_RADIANT_JUDGMENT"
+msgstr "III · Сияющий суд"
+
+msgid "P093_HERO_PALADIN_RADIANT_JUDGMENT_EFFECT"
+msgstr "Радиус «Божественного суда»: 2 → 2,3 дальности ближнего боя"
+
+msgid "P093_HERO_PALADIN_DIVINE_AEGIS"
+msgstr "IV · Божественная эгида"
+
+msgid "P093_HERO_PALADIN_DIVINE_AEGIS_EFFECT"
+msgstr "Щит: 20 % → 25 % максимальных ОЗ цели"
+
+msgid "P093_HERO_PALADIN_SACRED_RESOLVE"
+msgstr "V · Священная решимость"
+
+msgid "P093_HERO_PALADIN_SACRED_RESOLVE_EFFECT"
+msgstr "Снижение урона на 8 %"
+
+msgid "P093_HERO_LANCER_SWIFT_ADVANCE"
+msgstr "I · Стремительное наступление"
+
+msgid "P093_HERO_LANCER_SWIFT_ADVANCE_EFFECT"
+msgstr "+10 % к скорости передвижения"
+
+msgid "P093_HERO_LANCER_PIERCING_SPEAR"
+msgstr "II · Пронзающее остриё"
+
+msgid "P093_HERO_LANCER_PIERCING_SPEAR_EFFECT"
+msgstr "Коэффициент «Выпада копьём» по второй цели: 0,60 → 0,75"
+
+msgid "P093_HERO_LANCER_WIDE_THRUST"
+msgstr "III · Широкий выпад"
+
+msgid "P093_HERO_LANCER_WIDE_THRUST_EFFECT"
+msgstr "Ширина «Пронзающего копья»: 0,6 → 0,75 дальности ближнего боя"
+
+msgid "P093_HERO_LANCER_LANCE_MASTERY"
+msgstr "IV · Мастерство копья"
+
+msgid "P093_HERO_LANCER_LANCE_MASTERY_EFFECT"
+msgstr "Коэффициент «Пронзающего копья»: 1,25 → 1,40"
+
+msgid "P093_HERO_LANCER_SPEAR_SUPREMACY"
+msgstr "V · Власть копья"
+
+msgid "P093_HERO_LANCER_SPEAR_SUPREMACY_EFFECT"
+msgstr "+10 % к дальности обычной атаки"
+
+msgid "P093_HERO_DRUID_NATURAL_VITALITY"
+msgstr "I · Природная живучесть"
+
+msgid "P093_HERO_DRUID_NATURAL_VITALITY_EFFECT"
+msgstr "+2 к максимальным ОЗ"
+
+msgid "P093_HERO_DRUID_THORN_EXPANSION"
+msgstr "II · Разрастание шипов"
+
+msgid "P093_HERO_DRUID_THORN_EXPANSION_EFFECT"
+msgstr "Радиус «Всплеска шипов» ×1,15"
+
+msgid "P093_HERO_DRUID_GRASP_OF_NATURE"
+msgstr "III · Объятия природы"
+
+msgid "P093_HERO_DRUID_GRASP_OF_NATURE_EFFECT"
+msgstr "Радиус «Хватки природы»: 2 → 2,3 дальности ближнего боя"
+
+msgid "P093_HERO_DRUID_ANCIENT_ROOTS"
+msgstr "IV · Древние корни"
+
+msgid "P093_HERO_DRUID_ANCIENT_ROOTS_EFFECT"
+msgstr "Коэффициент импульса «Хватки природы»: 0,50 → 0,60"
+
+msgid "P093_HERO_DRUID_ANCIENT_GROVE"
+msgstr "V · Древняя роща"
+
+msgid "P093_HERO_DRUID_ANCIENT_GROVE_EFFECT"
+msgstr "«Хватка природы» длится на 1 с дольше и даёт дополнительный импульс"
+
+msgid "P093_HERO_NECROMANCER_SHADOW_POWER"
+msgstr "I · Сила тени"
+
+msgid "P093_HERO_NECROMANCER_SHADOW_POWER_EFFECT"
+msgstr "Коэффициент «Теневого заряда»: 1,00 → 1,15"
+
+msgid "P093_HERO_NECROMANCER_DARK_REACH"
+msgstr "II · Дальность тьмы"
+
+msgid "P093_HERO_NECROMANCER_DARK_REACH_EFFECT"
+msgstr "Дальность обычной атаки ×1,10"
+
+msgid "P093_HERO_NECROMANCER_REINFORCED_BONES"
+msgstr "III · Укреплённые кости"
+
+msgid "P093_HERO_NECROMANCER_REINFORCED_BONES_EFFECT"
+msgstr "Доля максимальных ОЗ, наследуемая скелетами: 40 % → 50 %"
+
+msgid "P093_HERO_NECROMANCER_UNDEAD_MASTERY"
+msgstr "IV · Власть над нежитью"
+
+msgid "P093_HERO_NECROMANCER_UNDEAD_MASTERY_EFFECT"
+msgstr "Доля АТК, наследуемая скелетами: 50 % → 60 %"
+
+msgid "P093_HERO_NECROMANCER_RESTLESS_DEAD"
+msgstr "V · Неупокоенные"
+
+msgid "P093_HERO_NECROMANCER_RESTLESS_DEAD_EFFECT"
+msgstr "+10 % к частоте атак призванных скелетов"
+
+msgid "P093_HERO_ALCHEMIST_LIGHT_EQUIPMENT"
+msgstr "I · Лёгкое снаряжение"
+
+msgid "P093_HERO_ALCHEMIST_LIGHT_EQUIPMENT_EFFECT"
+msgstr "+10 % к скорости передвижения"
+
+msgid "P093_HERO_ALCHEMIST_VOLATILE_MIXTURE"
+msgstr "II · Летучая смесь"
+
+msgid "P093_HERO_ALCHEMIST_VOLATILE_MIXTURE_EFFECT"
+msgstr "Радиус «Летучей склянки» ×1,15"
+
+msgid "P093_HERO_ALCHEMIST_CONCENTRATED_ACID"
+msgstr "III · Концентрированная кислота"
+
+msgid "P093_HERO_ALCHEMIST_CONCENTRATED_ACID_EFFECT"
+msgstr "Коэффициент импульса «Едкой склянки»: 0,35 → 0,40"
+
+msgid "P093_HERO_ALCHEMIST_ADVANCED_CORROSION"
+msgstr "IV · Сильная коррозия"
+
+msgid "P093_HERO_ALCHEMIST_ADVANCED_CORROSION_EFFECT"
+msgstr "Длительность лужи «Едкой склянки»: 5 → 6 с"
+
+msgid "P093_HERO_ALCHEMIST_PERFECT_FORMULA"
+msgstr "V · Совершенная формула"
+
+msgid "P093_HERO_ALCHEMIST_PERFECT_FORMULA_EFFECT"
+msgstr "«Едкая склянка» поражает ещё 2 цели за импульс"
+
+msgid "P092_OWNED"
+msgstr "Приобретено"
+
+msgid "P092_LOCK"
+msgstr "Требуется: %s"
+
+msgid "P092_COST"
+msgstr "Прах: %d"
+
+msgid "P092_LATER"
+msgstr "Недоступно до P11"
+
+msgid "P092_CAPACITY_1"
+msgstr "Резервы 1"
+
+msgid "P092_CAPACITY_2"
+msgstr "Резервы 2"
+
+msgid "P092_CAPACITY_3"
+msgstr "Резервы 3"
+
+msgid "P092_CAPACITY_4"
+msgstr "Резервы 4"
+
+msgid "P092_CAPACITY_5"
+msgstr "Резервы 5"
+
+msgid "P092_CAPACITY_6"
+msgstr "Резервы 6"
+
+msgid "P092_CAPACITY_7"
+msgstr "Резервы 7"
+
+msgid "P092_OFFER_1"
+msgstr "Контракты 1"
+
+msgid "P092_OFFER_2"
+msgstr "Контракты 2"
+
+msgid "P092_OFFER_3"
+msgstr "Контракты 3"
+
+msgid "P092_OFFER_4"
+msgstr "Контракты 4"
+
+msgid "P092_OFFER_5"
+msgstr "Контракты 5"
+
+msgid "P092_OFFER_6"
+msgstr "Контракты 6"
+
+msgid "P092_OFFER_7"
+msgstr "Контракты 7"
+
+msgid "P092_OFFER_8"
+msgstr "Контракты 8"
+
+msgid "P092_DRAG_1"
+msgstr "Тактическое командование 1"
+
+msgid "P092_DRAG_2"
+msgstr "Тактическое командование 2"
+
+msgid "P092_DRAG_3"
+msgstr "Тактическое командование 3"
+
+msgid "P092_DRAG_4"
+msgstr "Тактическое командование 4"
+
+msgid "P092_TOWER_HP"
+msgstr "Живучесть башни I"
+
+msgid "P092_TOWER_HP_2"
+msgstr "Живучесть башни II"
+
+msgid "P092_TOWER_ATK"
+msgstr "Сила башни I"
+
+msgid "P092_TOWER_ATK_2"
+msgstr "Сила башни II"
+
+msgid "P092_TOWER_ATK_SPD"
+msgstr "Ритм башни I"
+
+msgid "P092_TOWER_ATK_SPD_2"
+msgstr "Ритм башни II"
+
+msgid "P092_SOUL_ATTUNEMENT"
+msgstr "Созвучие душ I"
+
+msgid "P092_SOUL_ATTUNEMENT_2"
+msgstr "Созвучие душ II"
+
+msgid "P092_SPELL_POWER"
+msgstr "Сила заклинаний I"
+
+msgid "P092_SPELL_POWER_2"
+msgstr "Сила заклинаний II"
+
+msgid "P092_HEROES_HP"
+msgstr "Великая живучесть"
+
+msgid "P092_HEROES_ATK"
+msgstr "Великая сила"
+
+msgid "P092_HEROES_MOVE"
+msgstr "Великая ловкость"
+
+msgid "P092_HEROES_REACH"
+msgstr "Увеличенная дальность"
+
+msgid "P092_HEROES_PROJECTILE_SPEED"
+msgstr "Стремительные снаряды"
+
+msgid "P092_COMBAT_MASTERY"
+msgstr "Боевое мастерство"
+
+msgid "P092_ARCANE_KNOWLEDGE"
+msgstr "Тайное знание"
+
+msgid "P092_SOUL_WISDOM"
+msgstr "Мудрость душ"
+
+msgid "P092_BLESSED_RECOVERY"
+msgstr "Благословенное исцеление"
+
+msgid "P092_EXPANDED_MAGIC"
+msgstr "Расширение магии"
+
+msgid "P092_RELIC_SLOT_2"
+msgstr "Ячейка реликвии 2"
+
+msgid "P092_RELIC_SLOT_3"
+msgstr "Ячейка реликвии 3"
+
+msgid "P092_RELIC_SLOT_4"
+msgstr "Ячейка реликвии 4"
+
+msgid "P04_BALANCE"
+msgstr "Монеты %d / %d · Мастерство %d"
+
+msgid "P04_OFFERS"
+msgstr "Предложения контрактов"
+
+msgid "P04_MASTERY"
+msgstr "Резервы и предложения"
+
+msgid "P04_TIER_INFO"
+msgstr "Один герой ранга %d · Монеты: %d"
+
+msgid "P04_NO_COINS"
+msgstr "Нет монет"
+
+msgid "P04_BUY_SELECTED"
+msgstr "Купить контракт (%s)"
+
+msgid "P04_RETRY"
+msgstr "Повторить сохранение"
+
+msgid "P04_RESERVES_UPGRADE"
+msgstr "Резервы %d · %d ОМ"
+
+msgid "P04_OFFER_UPGRADE"
+msgstr "Открытие предложения %d · %d ОМ"
+
+msgid "P04_INVALID_TEAM"
+msgstr "Не удалось расставить отряд на начальных позициях арены."
+
+msgid "P04_INVALID_PROFILE"
+msgstr "Не удалось открыть изолированный профиль контрактов."
+
+msgid "P04_ISOLATION"
+msgstr "Запустите тестовый забег с изолированным ASHEN_FIXTURE_ROOT."
+
+msgid "P05_AIM"
+msgstr "Левая кнопка — применить · Esc или правая кнопка — отменить"
+
+msgid "P05_METEOR_DESC"
+msgstr "Наносит 5 ед. урона каждому врагу в радиусе 100 пкс."
+
+msgid "P05_INFERNO_DESC"
+msgstr "Наносит 2 ед. урона в секунду в течение 6 с в радиусе 85 пкс."
+
+msgid "P05_DIVINE_DESC"
+msgstr "Восстанавливает живым героям 60 % максимальных ОЗ в радиусе 100 пкс."
+
+msgid "P05_RESTORATION_DESC"
+msgstr "Восстанавливает 25 % максимальных ОЗ башни."
+
+msgid "P05_REPAIRS_DESC"
+msgstr "Восстанавливает 0,5%% максимальных ОЗ башни за активную секунду на каждый заряд. Заряды %d/%d."
+
+msgid "P05_KNIGHT"
+msgstr "Воплотить рыцаря"
+
+msgid "P05_KNIGHT_DESC"
+msgstr "Нанимает одного рыцаря."
+
+msgid "P05_COMMON_DESC"
+msgstr "Нанимает случайного героя ранга I."
+
+msgid "P05_RARE_DESC"
+msgstr "Нанимает случайного героя ранга II."
+
+msgid "P05_EPIC_DESC"
+msgstr "Нанимает случайного героя ранга III."
+
+msgid "P06_XP_MAX"
+msgstr "%.2f опыта · Максимальный уровень"
+
+msgid "P06_XP_NEXT"
+msgstr "%.2f / %.0f опыта"
+
+msgid "P06_LAB_LEVEL"
+msgstr "Диагностический уровень"
+
+msgid "P06_LAB_APPLY"
+msgstr "Применить к выбранному герою"
+
+msgid "P06_LEVEL"
+msgstr "Уровень %d"
+
+msgid "P06_LEVEL_SHORT"
+msgstr "Ур. %d"
+
+msgid "P06_AWAKENED"
+msgstr "Пробуждённая душа"
+
+msgid "P06_DORMANT"
+msgstr "Спящая душа"
+
+msgid "P06_NEW_AWAKENINGS"
+msgstr "Душа пробудилась · %s"
+
+msgid "P071_THUNDERSTRIKE_DESC"
+msgstr "Наносит 12 ед. урона в радиусе 40 пкс."
+
+msgid "P071_JUDGMENT_DESC"
+msgstr "Наносит 6 ед. урона, а боссам — 12, в радиусе 70 пкс."
+
+msgid "P071_RIFT_DESC"
+msgstr "Наносит 1,5 ед. урона в секунду в течение 8 с в радиусе 120 пкс."
+
+msgid "P071_ARROW_RAIN_DESC"
+msgstr "Наносит 3 ед. урона в секунду в течение 3 с в радиусе 75 пкс."
+
+msgid "P071_SACRED_GROUND_DESC"
+msgstr "Восстанавливает 10 % максимальных ОЗ в секунду в течение 8 с в радиусе 100 пкс."
+
+msgid "P071_BATTLE_FURY_DESC"
+msgstr "+30 % к АТК и +20 % к частоте обычных атак на 10 с в радиусе 100 пкс."
+
+msgid "P071_GUARDIAN_DESC"
+msgstr "Снижает получаемый урон на 40 % на 8 с в радиусе 100 пкс."
+
+msgid "P071_RENEWAL_DESC"
+msgstr "Полностью заряжает особое умение в радиусе 90 пкс."
+
+msgid "P071_REINCARNATE"
+msgstr "Воплотить: %s"
+
+msgid "P071_RECRUIT_DESC"
+msgstr "Нанимает этого героя на 1-м уровне без опыта."
+
+msgid "P071_LAB_CARDS"
+msgstr "Карты"
+
+msgid "P071_LAB_USE"
+msgstr "Проверить выбранную карту"
+
+msgid "P071_LAB_TARGET"
+msgstr "Нажмите на арену, чтобы проверить карту. Esc отменяет действие."
+
+msgid "P071_LAB_APPLIED"
+msgstr "Эффект карты применён в лаборатории."
+
+msgid "P071_LAB_INVALID"
+msgstr "Карта недоступна или цель недопустима."
+
+msgid "P072_HERO_PASSIVE"
+msgstr "Пассивный эффект героя"
+
+msgid "P072_STACKS"
+msgstr "Заряды %d/%d"
+
+msgid "P072_VITALITY"
+msgstr "Живучесть"
+
+msgid "P072_VITALITY_DESC"
+msgstr "+10 % к максимальным ОЗ."
+
+msgid "P072_WARRIORS_MIGHT"
+msgstr "Мощь воина"
+
+msgid "P072_WARRIORS_MIGHT_DESC"
+msgstr "+10 % к АТК."
+
+msgid "P072_BATTLE_TEMPO"
+msgstr "Боевой ритм"
+
+msgid "P072_BATTLE_TEMPO_DESC"
+msgstr "+10 % к частоте обычных атак."
+
+msgid "P072_SWIFT_SOULS"
+msgstr "Стремительные души"
+
+msgid "P072_SWIFT_SOULS_DESC"
+msgstr "+10 % к скорости передвижения."
+
+msgid "P072_EXTENDED_REACH"
+msgstr "Увеличенная дальность"
+
+msgid "P072_EXTENDED_REACH_DESC"
+msgstr "+10 % к дальности атаки."
+
+msgid "P072_ARCANE_MASTERY"
+msgstr "Чародейское мастерство"
+
+msgid "P072_ARCANE_MASTERY_DESC"
+msgstr "+5 процентных пунктов к сокращению перезарядки умений."
+
+msgid "P072_SOUL_GROWTH"
+msgstr "Рост души"
+
+msgid "P072_SOUL_GROWTH_DESC"
+msgstr "+20 % к общему опыту."
+
+msgid "P072_IRON_WILL"
+msgstr "Железная воля"
+
+msgid "P072_IRON_WILL_DESC"
+msgstr "+5 процентных пунктов к снижению получаемого героями урона."
+
+msgid "P072_VANGUARD"
+msgstr "Авангард"
+
+msgid "P072_VANGUARD_DESC"
+msgstr "+20 % к максимальным ОЗ героев ближнего боя."
+
+msgid "P072_MARKSMANS_FOCUS"
+msgstr "Сосредоточенность стрелка"
+
+msgid "P072_MARKSMANS_FOCUS_DESC"
+msgstr "+20 % к урону обычных атак героев дальнего боя."
+
+msgid "P072_SACRED_DEVOTION"
+msgstr "Священная преданность"
+
+msgid "P072_SACRED_DEVOTION_DESC"
+msgstr "+20 % к лечению умениями героев."
+
+msgid "P072_GIANT_SLAYER"
+msgstr "Гроза великанов"
+
+msgid "P072_GIANT_SLAYER_DESC"
+msgstr "+15 % к урону героев по боссам."
+
+msgid "P072_FORTIFICATION"
+msgstr "Укрепление"
+
+msgid "P072_FORTIFICATION_DESC"
+msgstr "+15 % к максимальным ОЗ башни."
+
+msgid "P072_TOWER_MIGHT"
+msgstr "Мощь башни"
+
+msgid "P072_TOWER_MIGHT_DESC"
+msgstr "+15 % к урону атак башни."
+
+msgid "P072_RAPID_FIRE"
+msgstr "Беглый огонь"
+
+msgid "P072_RAPID_FIRE_DESC"
+msgstr "+10 % к частоте атак башни."
+
+msgid "P072_WATCHTOWER"
+msgstr "Дозорная башня"
+
+msgid "P072_WATCHTOWER_DESC"
+msgstr "+10 % к дальности атак башни."
+
+msgid "P072_REINFORCED_WALLS"
+msgstr "Укреплённые стены"
+
+msgid "P072_REINFORCED_WALLS_DESC"
+msgstr "+5 процентных пунктов к снижению получаемого башней урона."
+
+msgid "P081_VARKHAN"
+msgstr "Вархан, Багровый Палач"
+
+msgid "P081_GHORVAK"
+msgstr "Горвак, Пожиратель Костей"
+
+msgid "P081_MORGHAST"
+msgstr "Моргаст, Нечестивый Корень"
+
+msgid "P081_ARRIVAL"
+msgstr "Приближается %s"
+
+msgid "P081_PLACEHOLDER"
+msgstr "Временный босс"
+
+msgid "P082_ZYRAX"
+msgstr "Зайракс, Жало Бездны"
+
+msgid "P082_DOLMORR"
+msgstr "Долморр, Вестник Последнего Звона"
+
+msgid "P082_NETHRION"
+msgstr "Нетрион, Тюремщик Душ"
+
+msgid "P083_AURETH"
+msgstr "Аурет, Падший Святой"
+
+msgid "P083_THAL_ZERATH"
+msgstr "Тал’Зерат, Нечестивый Инквизитор"
+
+msgid "P112_RELIC_APPLY"
+msgstr "Применить и сбросить арену"
+
+msgid "P112_RELIC_INVALID"
+msgstr "Выберите до четырёх разных реликвий."
+
+msgid "P113_COLLECTION"
+msgstr "Коллекция"
+
+msgid "P113_UNKNOWN"
+msgstr "Неизвестная реликвия"
+
+msgid "P113_EQUIPPED"
+msgstr "Снаряжено"
+
+msgid "P113_SELECT"
+msgstr "Выберите реликвию"
+
+msgid "P113_FULL"
+msgstr "Все доступные ячейки заняты"
+
+msgid "P113_DISCOVERED"
+msgstr "Открыто"
+
+msgid "P113_WAR"
+msgstr "Война"
+
+msgid "P113_PROTECTION"
+msgstr "Защита"
+
+msgid "P113_SANCTUARY"
+msgstr "Святилище"
+
+msgid "P113_ARCANE"
+msgstr "Чары"
+
+msgid "P113_SOUL"
+msgstr "Душа"
+
+msgid "P113_PENDING"
+msgstr "Реликвия ожидает подведения итогов забега · %s"
+
+msgid "P113_NEW"
+msgstr "Реликвия добавлена в коллекцию · %s"
+
+msgid "P113_PHOENIX"
+msgstr "Сердце феникса сработало"
+
+msgid "P092_RELIC_SLOT_2_EFFECT"
+msgstr "Открывает вторую ячейку реликвии."
+
+msgid "P092_RELIC_SLOT_3_EFFECT"
+msgstr "Открывает третью ячейку реликвии."
+
+msgid "P092_RELIC_SLOT_4_EFFECT"
+msgstr "Открывает четвёртую ячейку реликвии."
+
+msgid "P12_FINAL"
+msgstr "Финальный босс"
+
+msgid "P12_MASTERED"
+msgstr "Мастерство получено"
+
+msgid "P12_IN_PROGRESS"
+msgstr "Мастерство в процессе"
+
+msgid "P12_SKILLS"
+msgstr "Особые атаки  %s"
+
+msgid "P12_RANGED"
+msgstr "Дальняя атака"
+
+msgid "P12_MELEE"
+msgstr "Атака ближнего боя"
+
+msgid "P12_STATS"
+msgstr "ОЗ  %d    АТК  %.2f\nИнтервал  %.2f с    Дальность  %.0f пкс    Скорость  %.0f пкс/с"
+
+msgid "P12_RESULTS"
+msgstr "Бестиарий · Открыто: %d · Мастерство: %d"
+
+msgid "P12_IDS"
+msgstr "Идентификаторы видов через запятую"
+
+msgid "P12_INVALID"
+msgstr "Неизвестный идентификатор мастерства вида"
+
+msgid "P12_TOWER_VITALITY"
+msgstr "+2 % к максимальным ОЗ башни"
+
+msgid "P12_TOWER_STRENGTH"
+msgstr "+2 % к АТК башни"
+
+msgid "P12_TOWER_TEMPO"
+msgstr "+2 % к частоте атак башни"
+
+msgid "P12_TOWER_REACH"
+msgstr "+2 % к дальности атак башни"
+
+msgid "P12_TOWER_RESISTANCE"
+msgstr "+2 процентных пункта к снижению получаемого башней урона"
+
+msgid "P12_HERO_VITALITY"
+msgstr "+1 % к максимальным ОЗ героев"
+
+msgid "P132_PREPARED"
+msgstr "Контракты воплотили ваших героев. Подтвердите вступление в бой."
+
+msgid "P132_DROP_READY"
+msgstr "Отпустите, чтобы переместить"
+
+msgid "P132_DROP_BOUNDS"
+msgstr "Позиция за пределами арены"
+
+msgid "P132_DROP_OCCUPIED"
+msgstr "Позиция занята"
+
+msgid "P132_DROP_UNAVAILABLE"
+msgstr "Герой недоступен"
+
+msgid "P132_RADIUS"
+msgstr "Радиус %.1f пкс"
+
+msgid "P132_PULSE_DAMAGE"
+msgstr "%.2f урона за импульс"
+
+msgid "P132_DAMAGE"
+msgstr "Урон: %.2f"
+
+msgid "P132_BOSS_DAMAGE"
+msgstr "%.2f по боссам"
+
+msgid "P132_DURATION"
+msgstr "Длительность %.1f с"
+
+msgid "SKILL_SWORD_SLASH_DESCRIPTION"
+msgstr "Удар в конусе перед героем наносит 140 % АТК не более чем 3 врагам."
+
+msgid "SKILL_PRECISE_SHOT_DESCRIPTION"
+msgstr "Одна стрела наносит 200 % АТК."
+
+msgid "SKILL_ARCANE_BOLT_DESCRIPTION"
+msgstr "Снаряд наносит прямой урон."
+
+msgid "SKILL_TWIN_STRIKE_DESCRIPTION"
+msgstr "Два удара по 100 % АТК с интервалом 0,12 с."
+
+msgid "SKILL_SHIELD_BASH_DESCRIPTION"
+msgstr "Прямой урон в конусе перед героем."
+
+msgid "SKILL_WHIRLWIND_DESCRIPTION"
+msgstr "Круговая атака наносит 100 % АТК не более чем 5 врагам."
+
+msgid "SKILL_DIVINE_BLESSING_DESCRIPTION"
+msgstr "Восстанавливает союзникам 15 % максимальных ОЗ и даёт +15 % к АТК на 3 с."
+
+msgid "SKILL_FIREBALL_DESCRIPTION"
+msgstr "Снаряд наносит 100 % АТК и взрывается, нанося 60 % АТК не более чем 5 другим врагам."
+
+msgid "SKILL_WAR_ANTHEM_DESCRIPTION"
+msgstr "Союзники поблизости получают +25 % к скорости атаки на 5 с."
+
+msgid "SKILL_DIVINE_JUDGMENT_DESCRIPTION"
+msgstr "Урон по области в 150 % АТК и щит в 20 % максимальных ОЗ на 4 с. Перезарядка: 6 с."
+
+msgid "SKILL_PIERCING_LANCE_DESCRIPTION"
+msgstr "Выпад наносит 125 % АТК и пронзает до 6 врагов."
+
+msgid "SKILL_NATURES_GRASP_DESCRIPTION"
+msgstr "Удар и импульсы в неподвижной области шипов."
+
+msgid "SKILL_RAISE_THE_DEAD_DESCRIPTION"
+msgstr "Призывает до 2 скелетов на 12 с с 40 % ОЗ и 50 % АТК. Перезарядка: 5 с."
+
+msgid "SKILL_CORROSIVE_FLASK_DESCRIPTION"
+msgstr "Удар и импульсы в неподвижной луже кислоты."
+
+msgid "RELIC_DEMON_HUNTERS_SIGIL_NAME"
+msgstr "Печать охотника на демонов"
+
+msgid "RELIC_DEMON_HUNTERS_SIGIL_DESCRIPTION"
+msgstr "+20 % к урону героев по боссам."
+
+msgid "RELIC_BLADE_OF_THE_FALLEN_NAME"
+msgstr "Клинок павших"
+
+msgid "RELIC_BLADE_OF_THE_FALLEN_DESCRIPTION"
+msgstr "+20 % к урону обычных атак героев ближнего боя."
+
+msgid "RELIC_EYE_OF_THE_HUNT_NAME"
+msgstr "Око охоты"
+
+msgid "RELIC_EYE_OF_THE_HUNT_DESCRIPTION"
+msgstr "+15 % к частоте и дальности обычных атак героев дальнего боя."
+
+msgid "RELIC_BLOODSTAINED_BANNER_NAME"
+msgstr "Окровавленное знамя"
+
+msgid "RELIC_BLOODSTAINED_BANNER_DESCRIPTION"
+msgstr "+35 % к АТК героев, у которых меньше 40 % максимальных ОЗ."
+
+msgid "RELIC_ASHEN_CHALICE_NAME"
+msgstr "Пепельная чаша"
+
+msgid "RELIC_ASHEN_CHALICE_DESCRIPTION"
+msgstr "+25 % к получаемому героями лечению, кроме полного исцеления при повышении уровня."
+
+msgid "RELIC_HEART_OF_THE_PHOENIX_NAME"
+msgstr "Сердце феникса"
+
+msgid "RELIC_HEART_OF_THE_PHOENIX_DESCRIPTION"
+msgstr "Предотвращает первую гибель героя за забег и восстанавливает ему ОЗ до 30 % от максимума."
+
+msgid "RELIC_BLACK_IRON_IDOL_NAME"
+msgstr "Идол из чёрного железа"
+
+msgid "RELIC_BLACK_IRON_IDOL_DESCRIPTION"
+msgstr "Снижение урона на 15 % для героев 5-го уровня."
+
+msgid "RELIC_FORGOTTEN_HOURGLASS_NAME"
+msgstr "Забытые песочные часы"
+
+msgid "RELIC_FORGOTTEN_HOURGLASS_DESCRIPTION"
+msgstr "−20 % к общей перезарядке смены позиции героев."
+
+msgid "RELIC_CROWN_OF_THE_FALLEN_NAME"
+msgstr "Корона павших"
+
+msgid "RELIC_CROWN_OF_THE_FALLEN_DESCRIPTION"
+msgstr "+30 % к начальным максимальным ОЗ башни."
+
+msgid "RELIC_ETERNAL_EMBER_NAME"
+msgstr "Вечный уголёк"
+
+msgid "RELIC_ETERNAL_EMBER_DESCRIPTION"
+msgstr "+30 % к урону башни, пока её ОЗ ниже 50 % от максимума."
+
+msgid "RELIC_SANCTUARY_STONE_NAME"
+msgstr "Камень Святилища"
+
+msgid "RELIC_SANCTUARY_STONE_DESCRIPTION"
+msgstr "После победы над боссом восстанавливает уцелевшей башне 15 % её максимальных ОЗ."
+
+msgid "RELIC_LAST_BASTION_NAME"
+msgstr "Последний бастион"
+
+msgid "RELIC_LAST_BASTION_DESCRIPTION"
+msgstr "+50 % к частоте атак башни, пока ни один нанятый герой не жив."
+
+msgid "RELIC_ANCIENT_GRIMOIRE_NAME"
+msgstr "Древний гримуар"
+
+msgid "RELIC_ANCIENT_GRIMOIRE_DESCRIPTION"
+msgstr "+25 % к урону активных атакующих карт, включая удары и импульсы."
+
+msgid "RELIC_ASTRAL_PRISM_NAME"
+msgstr "Астральная призма"
+
+msgid "RELIC_ASTRAL_PRISM_DESCRIPTION"
+msgstr "+20 % к радиусу активных карт с выбором области."
+
+msgid "RELIC_RUNIC_TALISMAN_NAME"
+msgstr "Рунный талисман"
+
+msgid "RELIC_RUNIC_TALISMAN_DESCRIPTION"
+msgstr "+10 процентных пунктов к сокращению перезарядки умений героев."
+
+msgid "RELIC_ECHO_OF_ETERNITY_NAME"
+msgstr "Эхо вечности"
+
+msgid "RELIC_ECHO_OF_ETERNITY_DESCRIPTION"
+msgstr "+25 % к длительности устойчивых областей и временных усилений активных карт."
+
+msgid "RELIC_SOULBOUND_RING_NAME"
+msgstr "Кольцо уз души"
+
+msgid "RELIC_SOULBOUND_RING_DESCRIPTION"
+msgstr "+25 % к общему опыту героев."
+
+msgid "RELIC_ASHEN_LANTERN_NAME"
+msgstr "Пепельный фонарь"
+
+msgid "RELIC_ASHEN_LANTERN_DESCRIPTION"
+msgstr "−10 % к каждому порогу шкалы души. Количество получаемого праха не меняется."
+
+msgid "RELIC_PACT_OF_REBIRTH_NAME"
+msgstr "Договор возрождения"
+
+msgid "RELIC_PACT_OF_REBIRTH_DESCRIPTION"
+msgstr "+40 % к весу карт найма героев и контрактов души при выборе."
+
+msgid "RELIC_SOUL_OF_THE_ANCIENTS_NAME"
+msgstr "Душа древних"
+
+msgid "RELIC_SOUL_OF_THE_ANCIENTS_DESCRIPTION"
+msgstr "+15 % к АТК живых героев 5-го уровня."
+
+msgid "UI_HERO_TIER"
+msgstr "Ранг {tier}"
+
+msgid "UI_HERO_TIER_STATUS"
+msgstr "Ранг {tier} · {status}"
+
+msgid "UI_HERO_PREPARATION_STATS"
+msgstr "Ранг {tier} · {hp} ОЗ"
+
+msgid "UI_LEGACY_TOWER_HP"
+msgstr "+5 ОЗ"
+
+msgid "UI_LEGACY_TOWER_ATK"
+msgstr "+1 к АТК"

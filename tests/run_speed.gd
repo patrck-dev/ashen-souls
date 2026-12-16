@@ -20,8 +20,8 @@ func _test() -> void:
 	game.save_path = ""
 	root.add_child(game)
 	var button := _prepare(game)
-	if not button or button.visible:
-		_fail("O botão deve ficar oculto durante a preparação.")
+	if not button or button.visible or not _engine_matches(1):
+		_fail("A preparação mantém o relógio do motor e o seletor oculto.")
 		return
 	if not game.launch_combat():
 		_fail("Falha ao iniciar o combate.")
@@ -33,6 +33,8 @@ func _test() -> void:
 		return
 
 	var combat := game.arena.combat
+	if not await _check_elapsed(combat, 2):
+		return
 	var hero: CombatHero = combat.heroes_layer.get_child(0)
 	var start_position := hero.global_position
 	var mouse_position: Vector2 = button.get_child(1).get_global_rect().get_center()
@@ -47,11 +49,11 @@ func _test() -> void:
 		_fail("O clique deve alcançar o botão mesmo com um herói atrás dele.")
 		return
 	hero.relocate(start_position)
-	if not await _check_elapsed(combat, 2):
+	if not await _check_elapsed(combat, 4):
 		return
 	_click(button.get_child(2))
-	if not _matches_speed(button, 4) or not await _check_elapsed(combat, 4):
-		_fail("A aceleração 4× deve manter o passo de física.")
+	if not _matches_speed(button, 3) or not await _check_elapsed(combat, 6):
+		_fail("A aceleração 3× deve manter o passo de física.")
 		return
 	_click(button.get_child(0))
 	if not _matches_speed(button, 1):
@@ -62,7 +64,9 @@ func _test() -> void:
 		_fail("O teste de encerramento precisa começar com a aceleração ativa.")
 		return
 	game.arena.tower.health.take_damage(game.arena.tower.health.current)
-	if game.phase != GameSession.Phase.RESULTS or button.visible or not _matches_speed(button, 1):
+	await game.arena.tower.destruction_display.timeout
+	if game.phase != GameSession.Phase.RESULTS or button.visible or not button.get_child(0).disabled \
+			or not _engine_matches(1):
 		_fail("Finalizar a run deve ocultar o botão e restaurar o relógio.")
 		return
 	game.return_to_menu()
@@ -115,7 +119,7 @@ func _engine_matches(multiplier: int) -> bool:
 
 
 func _matches_speed(button: HBoxContainer, multiplier: int) -> bool:
-	return button.get_child([1, 2, 4].find(multiplier)).disabled and _engine_matches(multiplier)
+	return button.get_child(multiplier - 1).disabled and _engine_matches(2 * multiplier)
 
 
 func _click(button: Button) -> void:

@@ -217,7 +217,7 @@ func _test_dense_field(arena: AshenArena, knight: CombatHero) -> bool:
 func _advance_hero(arena: AshenArena, hero: CombatHero, delta: float,
 		targets: Array[LightweightEnemy]) -> void:
 	hero.advance(delta, targets, arena.tower.global_position, arena.tower.get_footprint(),
-		arena.world_bounds, arena.combat.max_distance_from_tower)
+		arena.combat_bounds)
 
 func _test_ranged_and_death(arena: AshenArena) -> bool:
 	var combat: ArenaCombat = arena.combat

@@ -10,6 +10,7 @@ signal fatal_damage_intercepted
 @export_range(1, 999) var maximum: float = 1
 var current: float
 var damage_enabled := true
+var diagnostic_hp_floor := 0.0
 var shield := 0.0
 var shield_source := 0
 var residual_damage_reduction := 0.0
@@ -53,7 +54,7 @@ func take_damage(amount: float, source: int = 0, kind: StringName = &"damage") -
 	shield -= absorbed
 	if absorbed > 0.0:
 		resolved.emit(&"absorb", absorbed, shield_source)
-	var lost := minf(current, (amount - absorbed) * (1.0 - residual_damage_reduction)
+	var lost := minf(maxf(0.0, current - diagnostic_hp_floor), (amount - absorbed) * (1.0 - residual_damage_reduction)
 		* (1.0 - minf(damage_reduction_cap, guardian_reduction + passive_reduction)))
 	current -= lost
 	var fatal := current <= 0.000001

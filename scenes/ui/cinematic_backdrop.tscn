@@ -1,0 +1,58 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/cinematic_backdrop.gd" id="script"]
+
+[sub_resource type="Gradient" id="edge_gradient"]
+offsets = PackedFloat32Array(0, 0.61)
+colors = PackedColorArray(0.057, 0.048, 0.044, 0.95, 0.057, 0.048, 0.044, 0)
+
+[sub_resource type="GradientTexture2D" id="edge_texture"]
+gradient = SubResource("edge_gradient")
+width = 256
+height = 1
+
+[sub_resource type="Gradient" id="vertical_gradient"]
+offsets = PackedFloat32Array(0, 0.13, 0.28, 0.58, 0.85, 1)
+colors = PackedColorArray(0.04, 0.034, 0.03, 0.97, 0.04, 0.034, 0.03, 0.91, 0.04, 0.034, 0.03, 0.08, 0.04, 0.034, 0.03, 0, 0.04, 0.034, 0.03, 0.54, 0.04, 0.034, 0.03, 0.94)
+
+[sub_resource type="GradientTexture2D" id="vertical_texture"]
+gradient = SubResource("vertical_gradient")
+width = 1
+height = 256
+fill_to = Vector2(0, 1)
+
+[node name="CinematicBackdrop" type="Control"]
+script = ExtResource("script")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+clip_contents = true
+
+[node name="Art" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 6
+
+[node name="EdgeShade" type="TextureRect" parent="."]
+layout_mode = 1
+anchor_right = 0.62
+anchor_bottom = 1.0
+mouse_filter = 2
+texture = SubResource("edge_texture")
+expand_mode = 1
+
+[node name="VerticalShade" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+texture = SubResource("vertical_texture")
+expand_mode = 1

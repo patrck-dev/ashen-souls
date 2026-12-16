@@ -3,14 +3,12 @@ extends CombatUnit
 
 signal progression_changed
 
-enum State { REPOSITION, PATROL, REASSESS, CHASE, ATTACK, DEATH, RECOVERY, HIT }
+enum State { REPOSITION, PATROL, REASSESS, CHASE, ATTACK, DEATH, RECOVERY, HIT, RETURN }
 
+const ATTACK_TOLERANCE := 0.001
 const PATROL_STEP := 26.0
-const PATROL_RADIUS := 260.0
-const PATROL_RETURN_FRACTION := 0.65
 const PATROL_INTERVAL_MIN_FACTOR := 0.65
 const PATROL_INTERVAL_MAX_FACTOR := 1.45
-const ATTACK_TOLERANCE := 0.001
 const ADAPTER := preload("res://scripts/combat/legacy_attribute_adapter.gd")
 
 var loadout: HeroLoadout
@@ -19,15 +17,8 @@ var basic: HeroSkill
 var skill_cdr: float
 var skill_arena: ArenaCombat
 var special_remaining: float
-var twin_target: CombatTarget
-var twin_hits: int
-var twin_remaining: float
-var twin_damage: float
-var twin_boss_scale := 1.0
-var pending_skill_target: CombatTarget
-var pending_area_power := -1.0
-var pending_boss_scale := 1.0
-var skill_apply_remaining: float
+var action_execution: HeroSkills.Execution
+var action_hidden := false
 var summoner_id: int
 var life_remaining: float
 var life_maximum: float
@@ -43,7 +34,12 @@ var awakening_flash := 0.0
 @onready var animation_player: HeroAnimationPlayer = $Sprite2D
 var _effective_attack: float
 var _basic_clock_rate := 1.0
-var _basic_reach: float
+var _basic_range_squared := ATTACK_TOLERANCE * ATTACK_TOLERANCE
+var _basic_reach: float:
+	set(value):
+		_basic_reach = value
+		var reach := value + ATTACK_TOLERANCE
+		_basic_range_squared = reach * reach
 var _skill_reach: float
 var _skill_cooldown: float
 var _level_values: AttributeResolver.Resolution
@@ -67,7 +63,7 @@ func movement_speed() -> float:
 
 
 func apply_run_level(level: int, xp: float, growth: PackedFloat64Array) -> bool:
-	if not is_targetable() or summoner_id != 0 or growth.size() != 3:
+	if not health.is_alive() or summoner_id != 0 or growth.size() != 3:
 		return false
 	if level > run_level:
 		_level_growth = growth.duplicate()
@@ -163,7 +159,10 @@ func _resolve_run_attributes(level: int, full_heal: bool) -> bool:
 	_publish_attack(attack)
 	if full_heal:
 		health.maximum = maximum
-		if health.current < maximum:
+		if _held:
+			_held_level_heal = true
+			health.changed.emit(health.current, maximum)
+		elif health.current < maximum:
 			health.heal(maximum, 0, false)
 		else:
 			health.current = maximum
@@ -223,16 +222,22 @@ func set_skill_cdr(value: float) -> void:
 
 func set_status(key: StringName, status: SkillStatus) -> void:
 	if _update_attack_condition(key, status):
-		if key == &"guardian_blessing":
-			health.guardian_reduction = status.magnitude
 		super(key, status)
+		if key in [&"guardian_blessing", &"shield_bash"]:
+			_refresh_guard()
 
 
 func remove_status(key: StringName) -> void:
 	if statuses.has(key) and _update_attack_condition(key, null):
-		if key == &"guardian_blessing":
-			health.guardian_reduction = 0.0
 		super(key)
+		if key in [&"guardian_blessing", &"shield_bash"]:
+			_refresh_guard()
+
+
+func _refresh_guard() -> void:
+	var blessing: SkillStatus = statuses.get(&"guardian_blessing")
+	var bash: SkillStatus = statuses.get(&"shield_bash")
+	health.guardian_reduction = (blessing.magnitude if blessing else 0.0) + (bash.magnitude if bash else 0.0)
 
 
 func _update_attack_condition(key: StringName, status: SkillStatus) -> bool:
@@ -283,11 +288,16 @@ func _publish_attack(resolved: AttributeResolver.Resolution) -> void:
 var state: State = State.REASSESS
 var _cooldown: float
 var _target: CombatTarget
+var _returning := false
 var _patrol_heading: Vector2
 var _patrol_destination: Vector2
 var _patrol_remaining: float
-var _patrol_returning := false
 var _patrol_rng := RandomNumberGenerator.new()
+var _held := false
+var _held_layer: int
+var _held_mask: int
+var _held_damage_enabled: bool
+var _held_level_heal := false
 
 
 func configure(setup: HeroLoadout, id: int) -> void:
@@ -359,12 +369,78 @@ func refresh_stagger_reduction() -> void:
 
 
 func can_start_action() -> bool:
-	return is_targetable() and hit_remaining <= 0.0 and twin_hits <= 0 and skill_apply_remaining <= 0.0
+	return is_targetable() and hit_remaining <= 0.0 and action_execution == null
+
+
+func is_targetable() -> bool:
+	return not _held and super()
+
+
+func is_held() -> bool:
+	return _held
+
+
+func drop_collision_mask() -> int:
+	return (_held_mask | _held_layer) if _held else (collision_mask | collision_layer)
+
+
+func begin_hold() -> void:
+	_held = true
+	_held_layer = collision_layer
+	_held_mask = collision_mask
+	_held_damage_enabled = health.damage_enabled
+	health.damage_enabled = false
+	collision_layer = 0
+	collision_mask = 0
+	# Golpes ainda em preparação não são emitidos ao voltar do arraste.
+	if action_execution != null:
+		cancel_action()
+		movement_recovery_remaining = maxf(movement_recovery_remaining, skill_arena.combat_movement_recovery)
+	velocity = Vector2.ZERO
+	hide()
+
+
+func end_hold(resume_combat: bool) -> void:
+	_held = false
+	show()
+	if resume_combat:
+		collision_layer = _held_layer
+		collision_mask = _held_mask
+		health.damage_enabled = _held_damage_enabled
+		if _held_level_heal:
+			health.heal(health.maximum, 0, false)
+	_held_level_heal = false
+
+
+func time_to_action_hit() -> float:
+	var run := action_execution
+	if run == null or run.next_hit >= run.hits.size():
+		return 0.0
+	return maxf(0.0, run.hits[run.next_hit] - run.elapsed)
+
+
+func locks_reposition() -> bool:
+	return action_execution != null and action_execution.skill != null \
+		and action_execution.skill.execution_duration > 0.0
+
+
+func set_action_hidden(value: bool) -> void:
+	action_hidden = value
+	sprite.visible = not value and skill_arena.visuals.enabled(&"sprites")
+	$RankMark.visible = not value
+
+
+func cancel_action() -> void:
+	action_execution = null
+	animation_player.stop_timed_action()
+	if action_hidden:
+		set_action_hidden(false)
 
 
 func relocate(destination: Vector2) -> void:
 	global_position = destination
 	_target = null
+	_returning = false
 	_patrol_heading = Vector2.ZERO
 	if hit_remaining <= 0.0:
 		state = State.REPOSITION
@@ -388,61 +464,78 @@ func advance_movement_recovery(delta: float) -> float:
 	movement_recovery_remaining = maxf(0.0, movement_recovery_remaining - delta)
 	if movement_recovery_remaining <= HeroSkills.EPSILON:
 		movement_recovery_remaining = 0.0
-	if twin_hits > 0 or movement_recovery_remaining > 0.0:
+	if action_execution != null or movement_recovery_remaining > 0.0:
 		velocity = Vector2.ZERO
 	return movement_delta
 
 
 func advance(delta: float, enemies: Array, tower_position: Vector2,
-		footprint: Rect2, world_bounds: Rect2, max_distance: float) -> void:
-	if not health.is_alive():
+		footprint: Rect2, world_bounds: Rect2) -> void:
+	if not is_targetable():
 		return
 	var previous := global_position
-	_advance_ai(delta, enemies, tower_position, footprint, world_bounds, max_distance)
+	_advance_ai(delta, enemies, tower_position, footprint, world_bounds)
 	animation_player.advance_locomotion(previous.distance_to(global_position), movement_speed(),
 		hit_remaining > 0.0)
 
 
 func _advance_ai(delta: float, enemies: Array, tower_position: Vector2,
-		footprint: Rect2, world_bounds: Rect2, max_distance: float) -> void:
+		footprint: Rect2, world_bounds: Rect2) -> void:
 	var movement_delta := advance_movement_recovery(delta)
 	var executing := advance_action_clock(delta)
 	if hit_remaining > 0.0 or executing:
 		state = State.HIT if hit_remaining > 0.0 else State.ATTACK
 		return
+	var field := world_bounds
+	var chase := skill_arena.hero_pursuit_axes
+	var recovering := movement_recovery_remaining > 0.0
+	if not is_instance_valid(_target) or not _can_engage(_target, tower_position, chase):
+		_target = null
+	var defense := skill_arena.hero_defense_axes
+	var offset_from_tower := global_position - tower_position
+	var inside_edge := (defense - Vector2.ONE * skill_arena.hero_return_margin).max(Vector2.ONE)
+	var return_boundary := inside_edge if _returning else defense
+	_returning = _target == null and GroundArea.ellipse_distance_squared(offset_from_tower, return_boundary) > 1.00001
 	if skill_arena.skills.cast(self, skill_arena):
 		state = State.ATTACK
 		return
-	var field := world_bounds.grow(-_body_radius())
-	var recovering := movement_recovery_remaining > 0.0
-	if not is_instance_valid(_target) or not _can_engage(_target, tower_position, field, max_distance):
-		_target = null if recovering else _detect_enemy(enemies, tower_position, field, max_distance)
+	if _returning:
+		state = State.RETURN
+		var destination := tower_position + (offset_from_tower / inside_edge).normalized() * inside_edge
+		# Um drop externo autoriza a volta a partir da posição atual, sem ampliar a perseguição.
+		_move_in_field(destination, movement_speed() * movement_delta, tower_position,
+			footprint, field, chase * maxf(1.0, (offset_from_tower / chase).length()))
+		return
 	if _target == null:
+		_target = _detect_enemy(enemies, tower_position, chase, effective_reach() if recovering else 0.0)
+	if _target == null:
+		velocity = Vector2.ZERO
 		if recovering:
 			state = State.RECOVERY
 		else:
-			_patrol(movement_delta, tower_position, footprint, field, max_distance)
+			_patrol(movement_delta, tower_position, footprint, field, defense)
 		return
 
 	var enemy_position := _target.global_position
-	var distance := global_position.distance_to(enemy_position)
-	if distance > effective_reach() + ATTACK_TOLERANCE:
+	var offset := enemy_position - global_position
+	var distance_squared := GroundArea.distance_squared(offset)
+	if distance_squared > _basic_range_squared:
 		if recovering:
 			state = State.RECOVERY
 			return
 		state = State.CHASE
-		var destination := _bounded_position(enemy_position, tower_position, field, max_distance)
-		var step: float = minf(movement_speed() * movement_delta, distance - effective_reach())
-		_move_in_field(destination, step, tower_position, footprint, field, max_distance)
+		var destination := _bounded_position(enemy_position, tower_position, field, chase)
+		var distance_to_range := offset.length() * (1.0 - effective_reach() / sqrt(distance_squared))
+		var step := minf(movement_speed() * movement_delta, distance_to_range)
+		_move_in_field(destination, step, tower_position, footprint, field, chase)
 		return
 
 	state = State.RECOVERY if recovering else State.ATTACK
 	if _cooldown > HeroSkills.EPSILON:
 		return
 	var target := _target
-	if not recovering and basic and basic.action == HeroSkill.Action.SINGLE:
-		target = CombatTarget.closest(enemies, global_position, global_position,
-			effective_reach() + ATTACK_TOLERANCE)
+	if not recovering and basic and basic.action == HeroSkill.Action.SINGLE and skill_arena.tower_defender_for(target) != self:
+		target = _detect_enemy(enemies, tower_position, chase, effective_reach())
 	if skill_arena.skills.basic_attack(self, skill_arena, target):
 		state = State.ATTACK
 	if not is_instance_valid(_target) or not _target.is_targetable():
@@ -455,19 +548,23 @@ func advance_action_clock(delta: float) -> bool:
 	return skill_arena.skills.advance_hero(self, delta)
 
 
-func _can_engage(enemy: CombatTarget, tower_position: Vector2, field: Rect2,
-		max_distance: float) -> bool:
-	if not is_instance_valid(enemy) or enemy.is_queued_for_deletion() or not enemy.is_targetable():
-		return false
-	var point := enemy.global_position
-	var closest_position := _bounded_position(point, tower_position, field, max_distance)
-	var reach := effective_reach() + ATTACK_TOLERANCE
-	return point.distance_squared_to(closest_position) <= reach * reach
+func _can_engage(enemy: CombatTarget, tower_position: Vector2, chase: Vector2) -> bool:
+	return is_instance_valid(enemy) and not enemy.is_queued_for_deletion() and enemy.is_targetable() \
+		and GroundArea.ellipse_distance_squared(enemy.global_position - tower_position, chase) <= 1.0
 
 
-func _detect_enemy(enemies: Array, tower_position: Vector2, field: Rect2,
-		max_distance: float) -> CombatTarget:
-	var radius := loadout.hero_class.detection_radius
+func detect_skill_target(enemies: Array) -> CombatTarget:
+	if _returning:
+		return null
+	if is_instance_valid(_target) and skill_arena.tower_defender_for(_target) == self:
+		return _target if _target.within_reach(global_position, skill_reach() + ATTACK_TOLERANCE) else null
+	return _detect_enemy(enemies, skill_arena.arena.tower.global_position,
+		skill_arena.hero_pursuit_axes, skill_reach())
+
+
+func _detect_enemy(enemies: Array, tower_position: Vector2, chase: Vector2,
+		attack_reach := 0.0) -> CombatTarget:
+	var radius := maxf(loadout.hero_class.detection_radius, maxf(effective_reach(), attack_reach))
 	var nearest_squared := radius * radius
 	var nearest: CombatTarget = null
 	var origin := global_position
@@ -480,78 +577,79 @@ func _detect_enemy(enemies: Array, tower_position: Vector2, field: Rect2,
 			continue
 		if nearest != null and distance_squared == nearest_squared and enemy.spawn_id >= nearest.spawn_id:
 			continue
-		if _can_engage(enemy, tower_position, field, max_distance):
+		var defender := skill_arena.tower_defender_for(enemy)
+		if is_instance_valid(defender) and defender != self:
+			continue
+		if _can_engage(enemy, tower_position, chase) and (attack_reach <= 0.0
+				or enemy.within_reach(origin, attack_reach + ATTACK_TOLERANCE)):
 			nearest = enemy
 			nearest_squared = distance_squared
 	return nearest
 
 
-func _patrol(delta: float, tower_position: Vector2, footprint: Rect2, field: Rect2,
-		max_distance: float) -> void:
-	var profile := loadout.hero_class
+func _patrol(delta: float, tower_position: Vector2, footprint: Rect2, field: Rect2, axes: Vector2) -> void:
 	var entering := state != State.PATROL
 	state = State.PATROL
-	var radius := minf(PATROL_RADIUS, max_distance)
-	var offset := global_position - tower_position
-	var distance := offset.length()
-	var return_radius := radius * PATROL_RETURN_FRACTION
-	if entering:
-		_patrol_returning = false
-	if distance >= radius - 0.5:
-		_patrol_returning = true
-	if _patrol_returning:
-		if distance > return_radius + 0.5:
-			var toward_band := tower_position + offset.limit_length(return_radius)
-			_move_in_field(toward_band, profile.patrol_speed * delta, tower_position, footprint, field, max_distance)
-			return
-		_patrol_returning = false
-		_patrol_heading = Vector2.ZERO
-		_patrol_remaining = 0.0
-
+	var profile := loadout.hero_class
 	_patrol_remaining -= delta
 	if entering or _patrol_remaining <= 0.0:
-		if _patrol_heading.is_zero_approx():
-			_patrol_heading = Vector2.from_angle(_patrol_rng.randf_range(0.0, TAU))
-		else:
-			_patrol_heading = _patrol_heading.rotated(_patrol_rng.randf_range(-0.8, 0.8))
-		_patrol_destination = _bounded_position(global_position + _patrol_heading * PATROL_STEP,
-			tower_position, field, radius)
-		if footprint.grow(_body_radius() + 1.0).has_point(_patrol_destination):
-			_patrol_destination = global_position
+		_patrol_destination = _choose_patrol_destination(tower_position, footprint, field)
 		_patrol_remaining = profile.patrol_interval * _patrol_rng.randf_range(
 			PATROL_INTERVAL_MIN_FACTOR, PATROL_INTERVAL_MAX_FACTOR)
-	_move_in_field(_patrol_destination, profile.patrol_speed * delta, tower_position,
-		footprint, field, max_distance)
+	_move_in_field(_patrol_destination, profile.patrol_speed * delta, tower_position, footprint, field, axes)
+
+
+func _choose_patrol_destination(center: Vector2, footprint: Rect2, field: Rect2) -> Vector2:
+	var axes := skill_arena.hero_patrol_axes
+	var base := footprint.grow(_body_radius() + 1.0)
+	var offset := global_position - center
+	var entering := GroundArea.ellipse_distance_squared(offset, axes) > 1.0
+	var inward := -(offset / (axes * axes)).normalized()
+	for attempt in 8:
+		var direction := Vector2.from_angle(_patrol_rng.randf_range(0.0, TAU))
+		var distance := _patrol_rng.randf_range(PATROL_STEP * 0.55, PATROL_STEP)
+		if entering:
+			direction = inward.rotated(_patrol_rng.randf_range(-0.8, 0.8))
+			distance += skill_arena.patrol_margin
+		elif attempt < 3 and not _patrol_heading.is_zero_approx():
+			direction = _patrol_heading.rotated(_patrol_rng.randf_range(-1.15, 1.15))
+		var point := global_position + direction * distance
+		if field.has_point(point) and not base.has_point(point) \
+				and GroundArea.ellipse_distance_squared(point - center, axes) < 1.0:
+			_patrol_heading = direction
+			return point
+	if entering:
+		var point := center + (offset / axes).normalized() * axes * 0.94
+		if field.has_point(point) and not base.has_point(point):
+			_patrol_heading = global_position.direction_to(point)
+			return point
+	return global_position
 
 
 func _move_in_field(destination: Vector2, step: float, tower_position: Vector2,
-		footprint: Rect2, field: Rect2, max_distance: float) -> void:
+		footprint: Rect2, field: Rect2, axes: Vector2) -> void:
 	if step <= 0.0 or destination.is_equal_approx(global_position):
 		return
 	var waypoint := _route_to(destination, footprint)
 	var previous := global_position
 	var was_flipped := sprite.flip_h
-	move_on_ground(_bounded_position(waypoint, tower_position, field, max_distance), step)
+	move_on_ground(_bounded_position(waypoint, tower_position, field, axes), step)
 	# O deslizamento de colisão também precisa respeitar os limites.
 	if not global_position.is_equal_approx(
-			_bounded_position(global_position, tower_position, field, max_distance)):
+			_bounded_position(global_position, tower_position, field, axes)):
 		global_position = previous
 		sprite.flip_h = was_flipped
 
 
 func _bounded_position(point: Vector2, tower_position: Vector2, field: Rect2,
-		max_distance: float) -> Vector2:
+		axes: Vector2) -> Vector2:
 	var bounded := point.clamp(field.position, field.end)
-	return tower_position + (bounded - tower_position).limit_length(max_distance)
+	return tower_position + ((bounded - tower_position) / axes).limit_length() * axes
 
 
 func _on_depleted() -> void:
 	_target = null
-	twin_target = null
-	twin_hits = 0
-	pending_skill_target = null
-	pending_area_power = -1.0
-	skill_apply_remaining = 0.0
+	cancel_action()
 	movement_recovery_remaining = 0.0
 	hit_remaining = 0.0
 	stagger_protection_remaining = 0.0

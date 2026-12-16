@@ -2,7 +2,7 @@ class_name LesserBossSpec
 extends Resource
 
 enum Shape { CLEAVE, CHARGE, ROOTS, POOL, SELF_CIRCLE, CLUSTER_CIRCLE, REINFORCEMENTS,
-	SEQUENCE, ANNULUS, PRIORITY }
+	SEQUENCE, ANNULUS, PRIORITY, RANDOM_CIRCLE }
 
 const IDS: Array[StringName] = [&"varkhan", &"ghorvak", &"morghast"]
 const SHEETS: Array[Texture2D] = [

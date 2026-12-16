@@ -1,0 +1,156 @@
+[gd_scene format=3]
+
+[ext_resource type="Theme" path="res://data/ui/sanctuary_home_theme.tres" id="theme"]
+[ext_resource type="Script" path="res://scripts/ui/run_results_view.gd" id="script"]
+[ext_resource type="PackedScene" path="res://scenes/ui/cinematic_backdrop.tscn" id="back"]
+[ext_resource type="Texture2D" path="res://assets/runtime/ui/cinematic/results/victory.png" id="win"]
+[ext_resource type="Texture2D" path="res://assets/runtime/ui/cinematic/results/defeat.png" id="lost"]
+
+[node name="RunResults" type="Control"]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme = ExtResource("theme")
+script = ExtResource("script")
+victory_art = ExtResource("win")
+defeat_art = ExtResource("lost")
+
+[node name="Backing" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0.041, 0.038, 0.044, 1)
+
+[node name="Backdrop" parent="." instance=ExtResource("back")]
+reveal_duration = 0.0
+
+[node name="VerticalShade" parent="Backdrop" index="2"]
+self_modulate = Color(1, 1, 1, 0.38)
+
+[node name="Margins" type="MarginContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_constants/margin_left = 56
+theme_override_constants/margin_top = 66
+theme_override_constants/margin_right = 32
+theme_override_constants/margin_bottom = 43
+
+[node name="Columns" type="HBoxContainer" parent="Margins"]
+layout_mode = 2
+
+[node name="Summary" type="VBoxContainer" parent="Margins/Columns"]
+layout_mode = 2
+custom_minimum_size = Vector2(464, 0)
+theme_override_constants/separation = 11
+
+[node name="Title" type="Label" parent="Margins/Columns/Summary"]
+layout_mode = 2
+theme_type_variation = &"AccentText"
+text = "ARENA_RESULT_SUMMARY"
+
+[node name="Outcome" type="Label" parent="Margins/Columns/Summary"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Title"
+
+[node name="Rule" type="HSeparator" parent="Margins/Columns/Summary"]
+layout_mode = 2
+
+[node name="Scroll" type="ScrollContainer" parent="Margins/Columns/Summary"]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="Details" type="VBoxContainer" parent="Margins/Columns/Summary/Scroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 11
+
+[node name="Depth" type="Label" parent="Margins/Columns/Summary/Scroll/Details"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Value"
+
+[node name="Duration" type="Label" parent="Margins/Columns/Summary/Scroll/Details"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Value"
+
+[node name="Kills" type="Label" parent="Margins/Columns/Summary/Scroll/Details"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Value"
+
+[node name="Team" type="Label" parent="Margins/Columns/Summary/Scroll/Details"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Value"
+
+[node name="LootRule" type="HSeparator" parent="Margins/Columns/Summary/Scroll/Details"]
+layout_mode = 2
+
+[node name="Resources" type="HBoxContainer" parent="Margins/Columns/Summary/Scroll/Details"]
+layout_mode = 2
+theme_override_constants/separation = 26
+
+[node name="AshesCounter" type="HBoxContainer" parent="Margins/Columns/Summary/Scroll/Details/Resources"]
+layout_mode = 2
+theme_type_variation = &"Nav"
+
+[node name="AshIcon" type="TextureRect" parent="Margins/Columns/Summary/Scroll/Details/Resources/AshesCounter"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(29, 29)
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Ashes" type="Label" parent="Margins/Columns/Summary/Scroll/Details/Resources/AshesCounter"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Value"
+
+[node name="SoulsCounter" type="HBoxContainer" parent="Margins/Columns/Summary/Scroll/Details/Resources"]
+layout_mode = 2
+theme_type_variation = &"Nav"
+
+[node name="SoulIcon" type="TextureRect" parent="Margins/Columns/Summary/Scroll/Details/Resources/SoulsCounter"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(29, 29)
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Souls" type="Label" parent="Margins/Columns/Summary/Scroll/Details/Resources/SoulsCounter"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Value"
+
+[node name="SaveState" type="Label" parent="Margins/Columns/Summary/Scroll/Details"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"AccentText"
+autowrap_mode = 3
+
+[node name="Discoveries" type="Label" parent="Margins/Columns/Summary/Scroll/Details"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Secondary"
+autowrap_mode = 3
+
+[node name="Action" type="Button" parent="Margins/Columns/Summary"]
+mouse_default_cursor_shape = 2
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(0, 46)
+theme_type_variation = &"Primary"
+
+[node name="BackHint" type="Label" parent="Margins/Columns/Summary"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Footnote"
+text = "CINEMATIC_BACK_HINT"
+
+[editable path="Backdrop"]

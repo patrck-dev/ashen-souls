@@ -8,6 +8,7 @@ const ADAPTER := preload("res://scripts/combat/legacy_attribute_adapter.gd")
 @export_range(0.05, 30.0) var attack_interval: float = 2.0
 @export_range(1.0, 640.0) var attack_radius: float = 160.0
 @export_range(1.0, 1000.0) var arrow_speed: float = 300.0
+@export var destroyed_texture: Texture2D
 
 @onready var health: CombatHealth = $Health
 @onready var footprint: CollisionShape2D = $Footprint
@@ -23,6 +24,11 @@ var _ember_damage: float
 var _ember_threshold: float
 var _ember_active := false
 var _last_bastion := true
+var destruction_display: SceneTreeTimer
+
+
+func showing_destruction() -> bool:
+	return destruction_display != null and destruction_display.time_left > 0.0
 
 
 func effective_attack_damage() -> float:
@@ -132,6 +138,11 @@ func aim_shot(delta: float, enemies: Array) -> CombatTarget:
 func _on_depleted() -> void:
 	collision_layer = 0
 	collision_mask = 0
-	hide()
+	$AnimationPlayer.stop()
+	$Sprite2D.frame = 0
+	$Sprite2D.hframes = 1
+	$Sprite2D.vframes = 1
+	$Sprite2D.texture = destroyed_texture
+	$HealthBar.hide()
+	destruction_display = get_tree().create_timer(1.0, true, false, true)
 	destroyed.emit()
-	queue_free()

@@ -1,0 +1,426 @@
+[gd_scene format=3]
+
+[ext_resource type="Theme" path="res://data/ui/sanctuary_home_theme.tres" id="theme"]
+[ext_resource type="Script" path="res://scripts/ui/sanctuary_home.gd" id="script"]
+[ext_resource type="PackedScene" path="res://scenes/ui/cinematic_backdrop.tscn" id="backdrop"]
+[ext_resource type="Texture2D" path="res://assets/runtime/ui/cinematic/candlelight.png" id="candlelight"]
+[ext_resource type="Texture2D" path="res://data/ui/coins_cinematic.tres" id="coins"]
+[ext_resource type="Texture2D" path="res://data/ui/ashes_cinematic.tres" id="ashes"]
+[ext_resource type="Texture2D" path="res://data/ui/souls_cinematic.tres" id="souls"]
+
+[node name="SanctuaryHome" type="Control"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("script")
+theme = ExtResource("theme")
+
+[node name="Backing" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0.0627, 0.0667, 0.0745, 1)
+
+[node name="Backdrop" parent="." instance=ExtResource("backdrop")]
+layout_mode = 1
+
+[node name="Art" parent="Backdrop" index="0"]
+texture = ExtResource("candlelight")
+
+[node name="Margins" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 36
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 36
+theme_override_constants/margin_bottom = 14
+
+[node name="Frame" type="PanelContainer" parent="Margins"]
+layout_mode = 2
+theme_type_variation = &"Frame"
+
+[node name="Page" type="VBoxContainer" parent="Margins/Frame"]
+layout_mode = 2
+
+[node name="Header" type="HBoxContainer" parent="Margins/Frame/Page"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 42)
+
+[node name="Identity" type="VBoxContainer" parent="Margins/Frame/Page/Header"]
+layout_mode = 2
+theme_type_variation = &"Stack"
+size_flags_horizontal = 3
+alignment = 1
+
+[node name="Game" type="Label" parent="Margins/Frame/Page/Header/Identity"]
+layout_mode = 2
+theme_type_variation = &"Brand"
+text = "ASHEN SOULS"
+
+[node name="Wallet" type="HBoxContainer" parent="Margins/Frame/Page/Header"]
+layout_mode = 2
+size_flags_vertical = 4
+
+[node name="Coins" type="HBoxContainer" parent="Margins/Frame/Page/Header/Wallet"]
+layout_mode = 2
+custom_minimum_size = Vector2(100, 0)
+
+[node name="Icon" type="TextureRect" parent="Margins/Frame/Page/Header/Wallet/Coins"]
+layout_mode = 2
+custom_minimum_size = Vector2(30, 30)
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("coins")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Stack" type="VBoxContainer" parent="Margins/Frame/Page/Header/Wallet/Coins"]
+layout_mode = 2
+theme_type_variation = &"Stack"
+
+[node name="Caption" type="Label" parent="Margins/Frame/Page/Header/Wallet/Coins/Stack"]
+layout_mode = 2
+theme_type_variation = &"Eyebrow"
+text = "SANCTUARY_COINS"
+
+[node name="CoinsValue" type="Label" parent="Margins/Frame/Page/Header/Wallet/Coins/Stack"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Value"
+
+[node name="Ashes" type="HBoxContainer" parent="Margins/Frame/Page/Header/Wallet"]
+layout_mode = 2
+custom_minimum_size = Vector2(100, 0)
+
+[node name="Icon" type="TextureRect" parent="Margins/Frame/Page/Header/Wallet/Ashes"]
+layout_mode = 2
+custom_minimum_size = Vector2(30, 30)
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("ashes")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Stack" type="VBoxContainer" parent="Margins/Frame/Page/Header/Wallet/Ashes"]
+layout_mode = 2
+theme_type_variation = &"Stack"
+
+[node name="Caption" type="Label" parent="Margins/Frame/Page/Header/Wallet/Ashes/Stack"]
+layout_mode = 2
+theme_type_variation = &"Eyebrow"
+text = "SANCTUARY_ASHES"
+
+[node name="AshesValue" type="Label" parent="Margins/Frame/Page/Header/Wallet/Ashes/Stack"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Value"
+
+[node name="Souls" type="HBoxContainer" parent="Margins/Frame/Page/Header/Wallet"]
+layout_mode = 2
+custom_minimum_size = Vector2(100, 0)
+
+[node name="Icon" type="TextureRect" parent="Margins/Frame/Page/Header/Wallet/Souls"]
+layout_mode = 2
+custom_minimum_size = Vector2(30, 30)
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("souls")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Stack" type="VBoxContainer" parent="Margins/Frame/Page/Header/Wallet/Souls"]
+layout_mode = 2
+theme_type_variation = &"Stack"
+
+[node name="Caption" type="Label" parent="Margins/Frame/Page/Header/Wallet/Souls/Stack"]
+layout_mode = 2
+theme_type_variation = &"Eyebrow"
+text = "SANCTUARY_SOULS"
+
+[node name="SoulsValue" type="Label" parent="Margins/Frame/Page/Header/Wallet/Souls/Stack"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Value"
+
+[node name="Settings" type="Button" parent="Margins/Frame/Page/Header"]
+mouse_default_cursor_shape = 2
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"NavButton"
+text = "UI_SETTINGS"
+size_flags_vertical = 4
+
+[node name="HeaderRule" type="HSeparator" parent="Margins/Frame/Page"]
+layout_mode = 2
+
+[node name="Navigation" type="HBoxContainer" parent="Margins/Frame/Page"]
+layout_mode = 2
+theme_type_variation = &"Nav"
+
+[node name="Sanctuary" type="Button" parent="Margins/Frame/Page/Navigation"]
+mouse_default_cursor_shape = 2
+layout_mode = 2
+theme_type_variation = &"NavButton"
+text = "P094_ROOT"
+custom_minimum_size = Vector2(0, 36)
+toggle_mode = true
+button_pressed = true
+focus_mode = 0
+mouse_filter = 2
+
+[node name="Mastery" type="Button" parent="Margins/Frame/Page/Navigation"]
+mouse_default_cursor_shape = 2
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"NavButton"
+text = "P092_TREE"
+custom_minimum_size = Vector2(0, 36)
+
+[node name="Heroes" type="Button" parent="Margins/Frame/Page/Navigation"]
+mouse_default_cursor_shape = 2
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"NavButton"
+text = "P06_HEROES"
+custom_minimum_size = Vector2(0, 36)
+
+[node name="Arena" type="Button" parent="Margins/Frame/Page/Navigation"]
+mouse_default_cursor_shape = 2
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"NavButton"
+text = "UI_ENTER_ARENA"
+custom_minimum_size = Vector2(0, 36)
+
+[node name="Relics" type="Button" parent="Margins/Frame/Page/Navigation"]
+mouse_default_cursor_shape = 2
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"NavButton"
+text = "P112_RELIC_TAB"
+custom_minimum_size = Vector2(0, 36)
+
+[node name="Bestiary" type="Button" parent="Margins/Frame/Page/Navigation"]
+mouse_default_cursor_shape = 2
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"NavButton"
+text = "P12_BESTIARY"
+custom_minimum_size = Vector2(0, 36)
+
+[node name="NavigationSpace" type="Control" parent="Margins/Frame/Page/Navigation"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="HeroLab" type="Button" parent="Margins/Frame/Page/Navigation"]
+mouse_default_cursor_shape = 2
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"NavButton"
+text = "P092_LAB"
+custom_minimum_size = Vector2(0, 36)
+
+[node name="MainContent" type="HBoxContainer" parent="Margins/Frame/Page"]
+layout_mode = 2
+theme_type_variation = &"Columns"
+size_flags_vertical = 3
+
+[node name="Preparation" type="PanelContainer" parent="Margins/Frame/Page/MainContent"]
+layout_mode = 2
+theme_type_variation = &"Frame"
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.58
+
+[node name="Body" type="VBoxContainer" parent="Margins/Frame/Page/MainContent/Preparation"]
+layout_mode = 2
+
+[node name="Intro" type="VBoxContainer" parent="Margins/Frame/Page/MainContent/Preparation/Body"]
+layout_mode = 2
+theme_type_variation = &"Stack"
+size_flags_horizontal = 0
+
+[node name="Heading" type="Label" parent="Margins/Frame/Page/MainContent/Preparation/Body/Intro"]
+layout_mode = 2
+theme_type_variation = &"AccentText"
+text = "SANCTUARY_PREP_HEADING"
+
+[node name="SanctuaryTitle" type="Label" parent="Margins/Frame/Page/MainContent/Preparation/Body/Intro"]
+layout_mode = 2
+theme_type_variation = &"Title"
+text = "P094_ROOT"
+
+[node name="Objective" type="Label" parent="Margins/Frame/Page/MainContent/Preparation/Body/Intro"]
+layout_mode = 2
+theme_type_variation = &"Secondary"
+text = "SANCTUARY_OBJECTIVE"
+
+[node name="ArtworkSpace" type="Control" parent="Margins/Frame/Page/MainContent/Preparation/Body"]
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+
+[node name="Loadout" type="HBoxContainer" parent="Margins/Frame/Page/MainContent/Preparation/Body"]
+layout_mode = 2
+
+[node name="Contracts" type="PanelContainer" parent="Margins/Frame/Page/MainContent/Preparation/Body/Loadout"]
+layout_mode = 2
+theme_type_variation = &"Summary"
+custom_minimum_size = Vector2(0, 79)
+size_flags_horizontal = 3
+
+[node name="Body" type="VBoxContainer" parent="Margins/Frame/Page/MainContent/Preparation/Body/Loadout/Contracts"]
+layout_mode = 2
+
+[node name="Heading" type="HBoxContainer" parent="Margins/Frame/Page/MainContent/Preparation/Body/Loadout/Contracts/Body"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Margins/Frame/Page/MainContent/Preparation/Body/Loadout/Contracts/Body/Heading"]
+layout_mode = 2
+theme_type_variation = &"Secondary"
+text = "SANCTUARY_PREPARED"
+size_flags_horizontal = 3
+
+[node name="ContractsCount" type="Label" parent="Margins/Frame/Page/MainContent/Preparation/Body/Loadout/Contracts/Body/Heading"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"AccentText"
+
+[node name="ContractsSlots" type="HFlowContainer" parent="Margins/Frame/Page/MainContent/Preparation/Body/Loadout/Contracts/Body"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="NoReservations" type="Label" parent="Margins/Frame/Page/MainContent/Preparation/Body/Loadout/Contracts/Body"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Footnote"
+text = "SANCTUARY_NO_CONTRACTS"
+
+[node name="Relics" type="PanelContainer" parent="Margins/Frame/Page/MainContent/Preparation/Body/Loadout"]
+layout_mode = 2
+theme_type_variation = &"Summary"
+custom_minimum_size = Vector2(0, 79)
+size_flags_horizontal = 3
+
+[node name="Body" type="VBoxContainer" parent="Margins/Frame/Page/MainContent/Preparation/Body/Loadout/Relics"]
+layout_mode = 2
+
+[node name="Heading" type="HBoxContainer" parent="Margins/Frame/Page/MainContent/Preparation/Body/Loadout/Relics/Body"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Margins/Frame/Page/MainContent/Preparation/Body/Loadout/Relics/Body/Heading"]
+layout_mode = 2
+theme_type_variation = &"Secondary"
+text = "SANCTUARY_ACTIVE_RELICS"
+size_flags_horizontal = 3
+
+[node name="RelicsCount" type="Label" parent="Margins/Frame/Page/MainContent/Preparation/Body/Loadout/Relics/Body/Heading"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"AccentText"
+
+[node name="RelicsSlots" type="HFlowContainer" parent="Margins/Frame/Page/MainContent/Preparation/Body/Loadout/Relics/Body"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Guidance" type="Label" parent="Margins/Frame/Page/MainContent/Preparation/Body"]
+layout_mode = 2
+theme_type_variation = &"Footnote"
+text = "SANCTUARY_PREP_GUIDANCE"
+autowrap_mode = 3
+
+[node name="Battle" type="Button" parent="Margins/Frame/Page/MainContent/Preparation/Body"]
+mouse_default_cursor_shape = 2
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Primary"
+text = "SANCTUARY_BATTLE"
+custom_minimum_size = Vector2(310, 49)
+size_flags_horizontal = 0
+
+[node name="Shop" type="PanelContainer" parent="Margins/Frame/Page/MainContent"]
+layout_mode = 2
+theme_type_variation = &"Surface"
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.42
+
+[node name="Body" type="VBoxContainer" parent="Margins/Frame/Page/MainContent/Shop"]
+layout_mode = 2
+
+[node name="Heading" type="HBoxContainer" parent="Margins/Frame/Page/MainContent/Shop/Body"]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="Margins/Frame/Page/MainContent/Shop/Body/Heading"]
+layout_mode = 2
+theme_type_variation = &"SectionTitle"
+text = "SANCTUARY_SHOP_HEADING"
+size_flags_horizontal = 3
+
+[node name="OfferCount" type="Label" parent="Margins/Frame/Page/MainContent/Shop/Body/Heading"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Eyebrow"
+size_flags_vertical = 4
+
+[node name="OfferScroll" type="ScrollContainer" parent="Margins/Frame/Page/MainContent/Shop/Body"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+follow_focus = true
+horizontal_scroll_mode = 0
+
+[node name="Offers" type="VBoxContainer" parent="Margins/Frame/Page/MainContent/Shop/Body/OfferScroll"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Acquire" type="Button" parent="Margins/Frame/Page/MainContent/Shop/Body"]
+mouse_default_cursor_shape = 2
+unique_name_in_owner = true
+layout_mode = 2
+text = "P04_BUY"
+custom_minimum_size = Vector2(0, 38)
+
+[node name="Help" type="Label" parent="Margins/Frame/Page/MainContent/Shop/Body"]
+layout_mode = 2
+theme_type_variation = &"Secondary"
+text = "SANCTUARY_SHOP_HELP"
+autowrap_mode = 3
+
+[node name="Notice" type="Label" parent="Margins/Frame/Page/MainContent/Shop/Body"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"AccentText"
+visible = false
+autowrap_mode = 3
+
+[node name="FooterRule" type="HSeparator" parent="Margins/Frame/Page"]
+layout_mode = 2
+
+[node name="Footer" type="HBoxContainer" parent="Margins/Frame/Page"]
+layout_mode = 2
+
+[node name="Shortcuts" type="Label" parent="Margins/Frame/Page/Footer"]
+layout_mode = 2
+theme_type_variation = &"Footnote"
+text = "SANCTUARY_SHORTCUTS"
+size_flags_horizontal = 3
+
+[node name="MainMenu" type="Button" parent="Margins/Frame/Page/Footer"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_type_variation = &"NavButton"
+mouse_default_cursor_shape = 2
+text = "MENU_MAIN"
+
+[editable path="Backdrop"]

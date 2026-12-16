@@ -90,7 +90,9 @@ func _effects(profile: SoulContractProfile) -> int:
 				_near(hp - hero.health.current, 0.95 if class_id == &"knight" else 0.92, "redução após escudo")
 			&"archer", &"assassin":
 				var target := _enemy_at(combat, position + Vector2(40, 0))
-				combat.skills.attack(hero, target, hero.basic, combat)
+				combat.skills.basic_attack(hero, combat, target, true)
+				if hero.action_execution != null:
+					combat.advance(hero.action_execution.end_time)
 				if class_id == &"archer":
 					var flight := combat.projectiles_layer.get_child(-1) as CombatProjectile
 					_near(flight.damage, legacy.attack_damage * 1.1, "dano básico no projétil")
@@ -110,20 +112,24 @@ func _effects(profile: SoulContractProfile) -> int:
 			&"firemage":
 				var primary := _enemy_at(combat, position + Vector2(40, 0))
 				var secondary := _enemy_at(combat, position + Vector2(45, 0))
-				combat.skills._impact(primary, primary.global_position, hero.skill, hero.effective_attack(),
-					hero.spawn_id, [primary, secondary], 1.0)
-				_near(50.0 - primary.current_hp(), legacy.attack_damage * skill.damage * 1.1, "Fireball direto")
-				_near(50.0 - secondary.current_hp(), legacy.attack_damage * skill.secondary * 1.1, "Fireball área")
+				_expect(combat.skills.cast(hero, combat, true), "Fire Nova")
+				combat.advance(hero.time_to_action_hit())
+				var nova_damage: float = hero.skill.damage + 2 * hero.skill.secondary * hero.skill.pulse_secondary_scale
+				combat.skills.advance_damage_areas([primary, secondary], 1.5)
+				_near(50.0 - primary.current_hp(), legacy.attack_damage * nova_damage, "Fire Nova")
+				_near(primary.current_hp(), secondary.current_hp(), "Fire Nova em área")
 			&"druid":
 				var target := _enemy_at(combat, position + Vector2(40, 0))
-				_expect(combat.skills.special(hero, hero.skill, combat), "Nature's Grasp")
+				_expect(combat.skills.cast(hero, combat, true), "Nature's Grasp")
+				combat.advance(hero.time_to_action_hit())
 				var hp := target.current_hp()
-				combat.skills.advance_damage_areas([target], 3.0, [])
+				combat.skills.advance_damage_areas([target], 3.0)
 				_near(hp - target.current_hp(), 3.0 * legacy.attack_damage * skill.secondary, "três pulsos")
 				_near(hero.skill.damage, skill.damage, "impacto preservado")
-				_expect(hero.skill.hits == 3, "três pulsos do chefe")
+				_expect(hero.skill.hits == 3, "três pulsos por círculo")
 			&"necromancer":
-				_expect(combat.skills.special(hero, hero.skill, combat), "invoca esqueleto")
+				_expect(combat.skills.cast(hero, combat, true), "invoca esqueleto")
+				combat.advance(hero.time_to_action_hit())
 				var summon := combat._heroes.back() as CombatHero
 				_expect(summon.summoner_id == hero.spawn_id, "dono")
 				_near(summon.basic_interval(), summon.loadout.hero_class.attack_interval / 1.1, "frequência da invocação")
@@ -135,12 +141,15 @@ func _effects(profile: SoulContractProfile) -> int:
 				var center := position + Vector2(40, 0)
 				for index in 11:
 					targets.append(_enemy_at(combat, center + Vector2(0, index)))
-				combat.skills._impact(targets[0], center, hero.skill, hero.effective_attack(), hero.spawn_id, targets, 1.0)
+				_expect(combat.skills.cast(hero, combat, true), "Poison Flask")
+				combat.advance(hero.time_to_action_hit())
+				var flask := combat.projectiles_layer.get_child(-1) as CombatProjectile
+				flask.advance(1.0)
 				var before: Array[float] = []
 				for target in targets:
 					before.append(target.current_hp())
 				_expect(before.count(50.0) == 3, "oito alvos no impacto")
-				combat.skills.advance_damage_areas(targets, 1.0, [])
+				combat.skills.advance_damage_areas(targets, 1.0)
 				var hits := 0
 				for index in targets.size():
 					hits += int(targets[index].current_hp() < before[index])

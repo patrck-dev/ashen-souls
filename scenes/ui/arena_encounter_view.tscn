@@ -1,0 +1,183 @@
+[gd_scene format=3]
+
+[ext_resource type="Theme" path="res://data/ui/sanctuary_home_theme.tres" id="theme"]
+[ext_resource type="Script" path="res://scripts/ui/arena_encounter_view.gd" id="script"]
+
+[node name="ArenaEncounter" type="Control"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme = ExtResource("theme")
+script = ExtResource("script")
+
+[node name="Notice" type="PanelContainer" parent="."]
+unique_name_in_owner = true
+visible = false
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -218.0
+offset_right = 218.0
+offset_top = 166.0
+mouse_filter = 2
+theme_type_variation = &"Summary"
+
+[node name="Labels" type="VBoxContainer" parent="Notice"]
+layout_mode = 2
+theme_type_variation = &"Stack"
+mouse_filter = 2
+
+[node name="NoticeCaption" type="Label" parent="Notice/Labels"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"AccentText"
+mouse_filter = 2
+horizontal_alignment = 1
+
+[node name="NoticeName" type="Label" parent="Notice/Labels"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"OfferTitle"
+mouse_filter = 2
+horizontal_alignment = 1
+
+[node name="Reward" type="ColorRect" parent="."]
+unique_name_in_owner = true
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.025, 0.021, 0.022, 0.61)
+
+[node name="Center" type="CenterContainer" parent="Reward"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="Plate" type="PanelContainer" parent="Reward/Center"]
+layout_mode = 2
+custom_minimum_size = Vector2(500, 0)
+theme_type_variation = &"Summary"
+
+[node name="Body" type="VBoxContainer" parent="Reward/Center/Plate"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Title" type="Label" parent="Reward/Center/Plate/Body"]
+layout_mode = 2
+theme_type_variation = &"SectionTitle"
+mouse_filter = 2
+text = "ARENA_BOSS_FALLEN"
+horizontal_alignment = 1
+
+[node name="RewardBossName" type="Label" parent="Reward/Center/Plate/Body"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"AccentText"
+horizontal_alignment = 1
+
+[node name="Chest" type="TextureRect" parent="Reward/Center/Plate/Body"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(148, 148)
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+size_flags_horizontal = 4
+
+[node name="Rule" type="HSeparator" parent="Reward/Center/Plate/Body"]
+layout_mode = 2
+
+[node name="Loot" type="HBoxContainer" parent="Reward/Center/Plate/Body"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 32
+
+[node name="ContractColumn" type="VBoxContainer" parent="Reward/Center/Plate/Body/Loot"]
+layout_mode = 2
+theme_type_variation = &"Stack"
+
+[node name="ContractIcon" type="TextureRect" parent="Reward/Center/Plate/Body/Loot/ContractColumn"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(37, 37)
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+size_flags_horizontal = 4
+
+[node name="Contract" type="Label" parent="Reward/Center/Plate/Body/Loot/ContractColumn"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Secondary"
+mouse_filter = 2
+horizontal_alignment = 1
+
+[node name="AshesColumn" type="VBoxContainer" parent="Reward/Center/Plate/Body/Loot"]
+layout_mode = 2
+theme_type_variation = &"Stack"
+
+[node name="AshIcon" type="TextureRect" parent="Reward/Center/Plate/Body/Loot/AshesColumn"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(37, 37)
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+size_flags_horizontal = 4
+
+[node name="Ashes" type="Label" parent="Reward/Center/Plate/Body/Loot/AshesColumn"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Secondary"
+mouse_filter = 2
+horizontal_alignment = 1
+
+[node name="SoulsColumn" type="VBoxContainer" parent="Reward/Center/Plate/Body/Loot"]
+layout_mode = 2
+theme_type_variation = &"Stack"
+
+[node name="SoulIcon" type="TextureRect" parent="Reward/Center/Plate/Body/Loot/SoulsColumn"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(37, 37)
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+size_flags_horizontal = 4
+
+[node name="Souls" type="Label" parent="Reward/Center/Plate/Body/Loot/SoulsColumn"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Secondary"
+mouse_filter = 2
+horizontal_alignment = 1
+
+[node name="Discovery" type="HBoxContainer" parent="Reward/Center/Plate/Body"]
+layout_mode = 2
+alignment = 1
+
+[node name="RelicIcon" type="TextureRect" parent="Reward/Center/Plate/Body/Discovery"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(30, 30)
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+size_flags_horizontal = 4
+
+[node name="RewardSummary" type="Label" parent="Reward/Center/Plate/Body/Discovery"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"AccentText"
+mouse_filter = 2
+
+[node name="Claim" type="Button" parent="Reward/Center/Plate/Body"]
+mouse_default_cursor_shape = 2
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(0, 44)
+theme_type_variation = &"Primary"
+text = "ARENA_REWARD_CONTINUE"

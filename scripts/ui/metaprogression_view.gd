@@ -1,6 +1,23 @@
 extends Control
 
 signal closed
+signal settings_requested
+
+const Portrait := preload("res://scripts/ui/hero_gallery_portrait.gd")
+const SOUL_ICON := preload("res://data/ui/souls_cinematic.tres")
+const ASH_ICON := preload("res://data/ui/ashes_cinematic.tres")
+const DORMANT_EMBLEM := preload("res://assets/runtime/ui/cinematic/soul-emblems-1.png")
+const AWAKENED_EMBLEM := preload("res://assets/runtime/ui/cinematic/soul-emblems-3.png")
+const ROMAN_RANKS := ["I", "II", "III", "IV", "V"]
+
+@export var heroes_background: Texture2D
+@export var mastery_background: Texture2D
+@export_range(0.2, 0.5, 0.01) var mastery_detail_ratio := 0.28
+@export var hero_roster_width := 238.0
+@export var hero_detail_width := 408.0
+
+@onready var _portrait_stage: Portrait = $Portrait
+@onready var settings_button: Button = %Settings
 
 const Canvas := preload("res://scripts/ui/global_mastery_canvas.gd")
 const HERO_TREE := MasteryProgress.HeroTree
@@ -14,7 +31,9 @@ var tree_filter := -1
 var _canvas: Canvas
 var _details: VBoxContainer
 var _roster: VBoxContainer
-var _balance: Label
+var _hero_chain: VBoxContainer
+var _hero_rank: StringName
+var _rank_buttons: Array[Button] = []
 var _tier := 0
 var _query := ""
 var tree_pan := Vector2.ZERO
@@ -25,43 +44,30 @@ var _dialog: ConfirmationDialog
 
 
 func _ready() -> void:
-	set_anchors_and_offsets_preset(PRESET_FULL_RECT)
-	var background := ColorRect.new()
-	background.color = get_theme_color(&"background_color", &"Label")
-	background.set_anchors_and_offsets_preset(PRESET_FULL_RECT)
-	add_child(background)
-	var margin := MarginContainer.new()
-	margin.set_anchors_and_offsets_preset(PRESET_FULL_RECT)
-	for side in ["left", "top", "right", "bottom"]:
-		margin.add_theme_constant_override("margin_" + side, 24)
-	add_child(margin)
-	var body := VBoxContainer.new()
-	body.add_theme_constant_override("separation", 12)
-	margin.add_child(body)
-	var header := HBoxContainer.new()
-	body.add_child(header)
-	var back := _button(header, tr("P04_BACK"), closed.emit)
-	back.grab_focus()
-	var heading := _label(header, tr("P06_HEROES" if show_heroes else "P092_TREE"), 28)
-	heading.theme_type_variation = &"Heading"
-	heading.autowrap_mode = TextServer.AUTOWRAP_OFF
-	heading.size_flags_horizontal = SIZE_EXPAND_FILL
-	_balance = _label(header, "", 21)
-	_balance.autowrap_mode = TextServer.AUTOWRAP_OFF
-	var split := HBoxContainer.new()
-	split.size_flags_vertical = SIZE_EXPAND_FILL
-	split.add_theme_constant_override("separation", 14)
-	body.add_child(split)
+	var art := $Backdrop/Art as TextureRect
+	art.texture = heroes_background if show_heroes else mastery_background
+	_portrait_stage.visible = show_heroes
+	if art.texture != null:
+		_portrait_stage.background_size = art.texture.get_size()
+	%Back.pressed.connect(closed.emit)
+	settings_button.pressed.connect(settings_requested.emit)
+	%Back.grab_focus()
+	%Heading.text = &"P06_HEROES" if show_heroes else &"P092_TREE"
+	%WalletIcon.texture = SOUL_ICON if show_heroes else ASH_ICON
+	%Help.text = &"SANCTUARY_SHORTCUTS" if show_heroes else &"P094_PAN"
 	if show_heroes:
-		_build_gallery(split)
+		_build_gallery(%Split)
 	else:
-		_build_mastery(split)
+		_build_mastery(%Split)
 	_dialog = ConfirmationDialog.new()
 	_dialog.theme = theme
 	_dialog.title = tr("P093_CONFIRM")
 	_dialog.ok_button_text = tr("P093_CONFIRM")
 	_dialog.cancel_button_text = tr("P093_CANCEL")
-	_dialog.get_ok_button().theme_type_variation = &"PrimaryButton"
+	_dialog.get_ok_button().theme_type_variation = &"Primary"
+	_dialog.get_ok_button().mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	_dialog.get_cancel_button().theme_type_variation = &"NavButton"
+	_dialog.get_cancel_button().mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	add_child(_dialog)
 	_dialog.confirmed.connect(_commit)
 	_update_details()
@@ -74,11 +80,15 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _build_mastery(split: HBoxContainer) -> void:
-	var tree := _panel(split, 0)
-	tree.get_parent().size_flags_horizontal = SIZE_EXPAND_FILL
+	var tree := VBoxContainer.new()
+	tree.size_flags_horizontal = SIZE_EXPAND_FILL
+	tree.size_flags_stretch_ratio = 1.0 - mastery_detail_ratio
+	split.add_child(tree)
 	var filters := HBoxContainer.new()
 	tree.add_child(filters)
 	var regions := OptionButton.new()
+	regions.theme_type_variation = &"CinematicSelect"
+	regions.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	regions.add_item(tr("P094_ALL"))
 	for index in Canvas.SECTORS.size():
 		regions.add_item(tr("P094_REGION_%d" % index))
@@ -103,18 +113,29 @@ func _build_mastery(split: HBoxContainer) -> void:
 		_update_details()
 	)
 	_button(filters, tr("P094_CENTER"), _canvas.reset_view)
-	_label(tree, tr("P094_PAN"), 16)
-	_details = _scroll(_panel(split, 315))
+	var legend := HFlowContainer.new()
+	tree.add_child(legend)
+	for state: int in Canvas.PURCHASE_STATES:
+		var entry := _label(legend, Canvas.state_caption(state), 13)
+		entry.theme_type_variation = &"Footnote"
+		entry.autowrap_mode = TextServer.AUTOWRAP_OFF
+	var sidebar := _panel(split, 304)
+	var frame := sidebar.get_parent() as PanelContainer
+	frame.size_flags_horizontal = SIZE_EXPAND_FILL
+	frame.size_flags_stretch_ratio = mastery_detail_ratio
+	_details = _scroll(sidebar)
 	_selected = tree_focus
 
 
 func _build_gallery(split: HBoxContainer) -> void:
-	var left := _panel(split, 248)
+	var left := _panel(split, hero_roster_width)
+	_section(left, tr("CINEMATIC_HERO_CLASSES"), &"OfferTitle")
 	var filters := HBoxContainer.new()
 	left.add_child(filters)
 	for tier in 4:
 		var filter := _button(filters, tr("P094_ALL") if tier == 0 else "T%d" % tier, _filter_tier.bind(tier))
-		filter.theme_type_variation = &"ChoiceButton"
+		filter.theme_type_variation = &"NavButton"
+		filter.size_flags_horizontal = SIZE_EXPAND_FILL
 		filter.toggle_mode = true
 		_tier_buttons.append(filter)
 	var search := LineEdit.new()
@@ -126,9 +147,15 @@ func _build_gallery(split: HBoxContainer) -> void:
 		_refresh_roster()
 	)
 	_roster = _scroll(left)
-	var right := _panel(split, 0)
-	right.get_parent().size_flags_horizontal = SIZE_EXPAND_FILL
+	var stage_space := Control.new()
+	stage_space.mouse_filter = MOUSE_FILTER_IGNORE
+	stage_space.size_flags_horizontal = SIZE_EXPAND_FILL
+	split.add_child(stage_space)
+	var right := _panel(split, hero_detail_width)
 	_details = _scroll(right)
+	_hero_chain = VBoxContainer.new()
+	_hero_chain.add_theme_constant_override(&"separation", 6)
+	right.add_child(_hero_chain)
 	_refresh_roster()
 
 
@@ -152,7 +179,7 @@ func _refresh_roster() -> void:
 			if config.tier != tier or (not search.is_empty() and not name_label.to_lower().contains(search)):
 				continue
 			if not heading_added:
-				_label(_roster, "Tier %d" % tier, 18)
+				_section(_roster, tr("UI_HERO_TIER").format({"tier": tier}), &"AccentText")
 				heading_added = true
 			var row := _button(_roster, "%s\n%s" % [name_label, _discovery(config.id)], _select_class.bind(config.id))
 			row.icon = _portrait(config)
@@ -162,7 +189,7 @@ func _refresh_roster() -> void:
 			row.add_theme_constant_override("icon_max_width", 36)
 			row.custom_minimum_size.y = 54
 			row.set_meta(&"hero_id", config.id)
-			row.theme_type_variation = &"ChoiceButton"
+			row.theme_type_variation = &"RosterButton"
 			row.toggle_mode = true
 			row.set_pressed_no_signal(config.id == class_id)
 			entries += 1
@@ -171,6 +198,8 @@ func _refresh_roster() -> void:
 
 
 func _select_class(id: StringName) -> void:
+	if id != class_id:
+		_hero_rank = &""
 	class_id = id
 	for child in _roster.get_children():
 		if child is Button:
@@ -190,7 +219,7 @@ func _portrait(config: HeroConfig) -> Texture2D:
 
 func _update_details() -> void:
 	_clear(_details)
-	_balance.text = tr("P084_SOUL_BALANCE").format({"amount": profile.hero_souls}) if show_heroes \
+	%Balance.text = tr("P084_SOUL_BALANCE").format({"amount": profile.hero_souls}) if show_heroes \
 		else tr("P05_BALANCE").format({"amount": profile.ashes})
 	if show_heroes:
 		_hero_details()
@@ -201,9 +230,12 @@ func _update_details() -> void:
 
 
 func _mastery_details() -> void:
+	var icon := _canvas.icon_for(_selected)
+	if icon != null:
+		_picture(_details, icon, Vector2(56, 56))
 	if not GLOBAL_TREE.NODES.has(_selected):
-		_label(_details, tr("P094_ROOT" if _selected == Canvas.ROOT else "P094_" + _selected.to_upper()), 27)
-		_label(_details, tr("P094_FREE" if _selected == Canvas.ROOT else "P094_SELECT_NODE"))
+		_section(_details, tr("P094_ROOT" if _selected == Canvas.ROOT else "P094_" + _selected.to_upper()))
+		_label(_details, tr("P094_FREE" if _selected == Canvas.ROOT else "P094_SELECT_NODE"), 17)
 		return
 	var steps := _canvas.stages(_selected)
 	var next: StringName
@@ -213,69 +245,136 @@ func _mastery_details() -> void:
 			count += 1
 		elif next.is_empty():
 			next = id
-	_label(_details, tr("P094_REGION_%d" % int(_canvas.groups[_selected])), 17)
-	_label(_details, tr("P092_" + _selected.to_upper()), 27)
-	_label(_details, tr("P094_PROGRESS") % [count, steps.size()])
+	_section(_details, tr("P094_REGION_%d" % int(_canvas.groups[_selected])), &"AccentText")
+	_section(_details, tr("P092_" + _selected.to_upper()))
+	_label(_details, tr("P094_PROGRESS") % [count, steps.size()], 16)
+	_section(_details, Canvas.state_caption(_canvas.purchase_state(_selected)), &"AccentText")
+	_details.add_child(HSeparator.new())
 	if _selected in profile.mastery.global_tree.legacy and _selected in [&"tower_hp", &"tower_atk"]:
-		_label(_details, tr("P094_LEGACY") % ("+5 HP" if _selected == &"tower_hp" else "+1 ATK"), 17)
+		var adjustment := tr("UI_LEGACY_TOWER_HP") if _selected == &"tower_hp" else tr("UI_LEGACY_TOWER_ATK")
+		_label(_details, tr("P094_LEGACY") % adjustment, 16)
 	var shown: StringName = steps.back() if next.is_empty() else next
-	_label(_details, tr("P092_" + shown.to_upper() + "_EFFECT"))
-	if not next.is_empty() and next != _selected:
+	if next != _selected and not next.is_empty():
 		_label(_details, tr("P094_NEXT") % tr("P092_" + next.to_upper()), 17)
+	_label(_details, tr("P092_" + shown.to_upper() + "_EFFECT"), 17)
 	if next.is_empty():
-		_label(_details, tr("P092_OWNED"))
 		return
 	var row: Array = GLOBAL_TREE.NODES[next]
-	var eligible := profile.mastery.global_tree.available(next)
-	if count > 0 and row[1] != &"":
-		_label(_details, tr("P092_LOCK") % tr("P092_" + String(row[1]).to_upper()), 17)
-	_purchase_details(_details, next, tr("P092_" + next.to_upper()), row[0], eligible, false)
+	if row[1] != &"":
+		_label(_details, tr("P092_LOCK") % tr("P092_" + String(row[1]).to_upper()), 16)
+	_purchase_details(next, tr("P092_" + next.to_upper()), row[0],
+		profile.mastery.global_tree.available(next))
 
 
 func _hero_details() -> void:
 	var config := SoulRecruitment.CATALOG.find_class(class_id)
-	var top := HBoxContainer.new()
-	_details.add_child(top)
-	var portrait := TextureRect.new()
-	portrait.texture = _portrait(config)
-	portrait.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	portrait.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	portrait.custom_minimum_size = Vector2(145, 130)
-	top.add_child(portrait)
-	var identity := VBoxContainer.new()
-	identity.size_flags_horizontal = SIZE_EXPAND_FILL
-	top.add_child(identity)
-	_label(identity, tr(HeroConfig.name_key(class_id)), 29)
-	_label(identity, "Tier %d · %s" % [config.tier, _discovery(class_id)])
-	var shown := profile.discovered(class_id)
-	if not shown:
-		_label(identity, tr("P094_DISCOVER_HINT"), 17)
-	else:
-		_label(identity, tr("P094_ROLE_%d" % config.attack), 17)
-		_stats(config)
+	var discovered := profile.discovered(class_id)
+	var awakened := class_id in profile.awakened_classes
+	_portrait_stage.present(config, discovered)
+	_clear(%HeroIdentity)
+	var title := _section(%HeroIdentity, tr(HeroConfig.name_key(class_id)), &"Title")
+	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	var identity := _section(%HeroIdentity,
+		tr("UI_HERO_TIER_STATUS").format({"tier": config.tier, "status": _discovery(class_id)}), &"AccentText")
+	identity.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_clear(_hero_chain)
+	_rank_buttons.clear()
+	if not discovered:
+		_section(_details, tr("P094_UNDISCOVERED"))
+		_label(_details, tr("P094_DISCOVER_HINT"), 17)
+		return
+	var role := _label(%HeroIdentity, tr("P094_ROLE_%d" % config.attack), 16)
+	role.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_stats(config)
+	_render_hero_chain(awakened)
+
+
+func _render_hero_chain(awakened: bool) -> void:
+	var steps: Array[StringName] = []
 	var acquired := profile.mastery.acquired()
 	acquired.append_array(profile.mastery.hero_purchases)
+	var first_missing: StringName
 	var count := 0
 	for id: StringName in HERO_TREE.NODES:
-		count += int(HERO_TREE.NODES[id][0] == class_id and id in acquired)
-	_label(_details, tr("P094_INDIVIDUAL") + " · %d/5" % count, 23)
-	if shown and class_id not in profile.awakened_classes:
-		_label(_details, tr("P094_AWAKEN_HINT"), 17)
-	for id: StringName in HERO_TREE.NODES:
-		var row: Array = HERO_TREE.NODES[id]
-		if row[0] != class_id:
+		if HERO_TREE.NODES[id][0] != class_id:
 			continue
-		var key := "P093_" + id.replace(".", "_").to_upper()
-		var box := _panel(_details, 0)
-		_label(box, tr(key), 19)
-		_label(box, tr(key + "_EFFECT"), 17)
+		steps.append(id)
 		if id in acquired:
-			_label(box, tr("P092_OWNED"), 16)
-		else:
-			var eligible := profile.hero_upgrade_available(id)
-			if not eligible:
-				_label(box, tr("P093_CHAIN" if class_id in profile.awakened_classes else "P06_DORMANT"), 16)
-			_purchase_details(box, id, tr(key), row[2], eligible, true)
+			count += 1
+		elif first_missing.is_empty():
+			first_missing = id
+	if _hero_rank not in steps:
+		_hero_rank = steps.back() if first_missing.is_empty() else first_missing
+	_hero_chain.add_child(HSeparator.new())
+	var heading := HBoxContainer.new()
+	_hero_chain.add_child(heading)
+	_picture(heading, AWAKENED_EMBLEM if awakened else DORMANT_EMBLEM, Vector2(48, 30))
+	var title := _section(heading, "%s · %d/%d" % [tr("P094_INDIVIDUAL"), count, steps.size()], &"OfferTitle")
+	title.size_flags_horizontal = SIZE_EXPAND_FILL
+	var chain := HBoxContainer.new()
+	chain.theme_type_variation = &"Nav"
+	_hero_chain.add_child(chain)
+	for index in steps.size():
+		var id := steps[index]
+		var marker := "✓" if id in acquired else "+" if id == first_missing and awakened else "–"
+		var rank := _button(chain, "%s %s" % [ROMAN_RANKS[index], marker], _select_rank.bind(id))
+		rank.theme_type_variation = &"NavButton"
+		rank.size_flags_horizontal = SIZE_EXPAND_FILL
+		rank.custom_minimum_size.y = 34
+		rank.toggle_mode = true
+		rank.set_pressed_no_signal(id == _hero_rank)
+		rank.tooltip_text = tr(_hero_rank_key(id))
+		rank.set_meta(&"rank_id", id)
+		rank.accessibility_name = "%s · %s" % [rank.text, rank.tooltip_text]
+		_rank_buttons.append(rank)
+	var description := _section(_hero_chain, "", &"Secondary")
+	description.name = "RankDescription"
+	var effect := _label(_hero_chain, "", 15)
+	effect.name = "RankEffect"
+	var cost := _label(_hero_chain, "", 14)
+	cost.name = "RankCost"
+	var buy := _button(_hero_chain, tr("P093_BUY"), _confirm_hero_rank)
+	buy.name = "Upgrade"
+	buy.theme_type_variation = &"Primary"
+	buy.custom_minimum_size.y = 40
+	_select_rank(_hero_rank)
+
+
+func _select_rank(id: StringName) -> void:
+	_hero_rank = id
+	for rank in _rank_buttons:
+		rank.set_pressed_no_signal(rank.get_meta(&"rank_id") == id)
+	var key := _hero_rank_key(id)
+	var description := _hero_chain.get_node("RankDescription") as Label
+	var effect := _hero_chain.get_node("RankEffect") as Label
+	var price := _hero_chain.get_node("RankCost") as Label
+	var buy := _hero_chain.get_node("Upgrade") as Button
+	description.text = tr(key)
+	effect.text = tr(key + "_EFFECT")
+	var cost: int = HERO_TREE.NODES[id][2]
+	var available := profile.hero_upgrade_available(id)
+	var acquired := id in profile.mastery.acquired() or id in profile.mastery.hero_purchases
+	buy.visible = not acquired
+	buy.disabled = not available or profile.hero_souls < cost
+	if acquired:
+		price.text = tr("P092_OWNED")
+	else:
+		price.text = tr("P093_COST") % cost
+		if class_id not in profile.awakened_classes:
+			price.text += " · " + tr("P094_AWAKEN_HINT")
+		elif not available:
+			price.text += " · " + tr("P093_CHAIN")
+		elif buy.disabled:
+			price.text += " · " + tr("P094_NO_FUNDS")
+
+
+func _hero_rank_key(id: StringName) -> String:
+	return "P093_" + id.replace(".", "_").to_upper()
+
+
+func _confirm_hero_rank() -> void:
+	var cost: int = HERO_TREE.NODES[_hero_rank][2]
+	_confirm(_hero_rank, tr(_hero_rank_key(_hero_rank)), tr("P093_COST") % cost)
 
 
 func _stats(config: HeroConfig) -> void:
@@ -283,8 +382,9 @@ func _stats(config: HeroConfig) -> void:
 	var effective := profile.mastery.effective_hero(base)
 	var resolved := effective.resolved_profile()
 	var stats := GridContainer.new()
-	stats.columns = 2
-	stats.add_theme_constant_override("h_separation", 22)
+	stats.name = "PermanentAttributes"
+	stats.columns = 3
+	stats.add_theme_constant_override("h_separation", 12)
 	_details.add_child(stats)
 	var frequency := profile.mastery.global_tree.bonus(&"combat_mastery", 0.10) \
 		+ resolved.attributes.value(AttributeResolver.Scope.ATTRIBUTE, &"mastery_basic_frequency")
@@ -296,13 +396,19 @@ func _stats(config: HeroConfig) -> void:
 	]
 	if config.attack != HeroConfig.Attack.MELEE:
 		rows.append([tr("P094_PROJECTILE"), base.projectile_speed, effective.projectile_speed])
-	_label(_details, tr("P094_ATTRIBUTES"), 20)
+	_section(_details, tr("CINEMATIC_ATTRIBUTES"), &"OfferTitle")
 	_details.move_child(stats, _details.get_child_count() - 1)
+	for header: String in ["CINEMATIC_STAT", "CINEMATIC_BASE", "CINEMATIC_EFFECTIVE"]:
+		_section(stats, tr(header), &"Eyebrow").autowrap_mode = TextServer.AUTOWRAP_OFF
 	for row: Array in rows:
-		var stat := _label(stats, "%s · %.2f → %.2f" % row, 18)
-		stat.autowrap_mode = TextServer.AUTOWRAP_OFF
+		var stat := _label(stats, row[0], 15)
+		stat.size_flags_horizontal = SIZE_EXPAND_FILL
+		for value: float in [row[1], row[2]]:
+			var number := _label(stats, "%.2f" % value, 15)
+			number.autowrap_mode = TextServer.AUTOWRAP_OFF
+			number.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	var actions := HBoxContainer.new()
-	actions.add_theme_constant_override("separation", 12)
+	actions.theme_type_variation = &"Nav"
 	_details.add_child(actions)
 	var cdr := minf(0.5, clampf(effective.mastery_cdr, 0, 0.25) + profile.mastery.global_tree.bonus(&"arcane_knowledge", 0.05) \
 		+ resolved.attributes.value(AttributeResolver.Scope.ATTRIBUTE, &"mastery_skill_cdr_bonus"))
@@ -312,38 +418,59 @@ func _stats(config: HeroConfig) -> void:
 
 
 func _action(parent: Control, skill: HeroSkill, heading: String, seconds: float, damage_scale := 1.0) -> void:
-	var panel := _panel(parent, 0)
-	panel.get_parent().size_flags_horizontal = SIZE_EXPAND_FILL
-	_label(panel, tr(heading), 16)
-	_label(panel, skill.display_title(), 21)
-	var key := "P094_ACTION_" + String(HeroSkill.Action.keys()[skill.action])
-	_label(panel, tr(key), 16)
+	var panel := VBoxContainer.new()
+	panel.theme_type_variation = &"Stack"
+	panel.size_flags_horizontal = SIZE_EXPAND_FILL
+	parent.add_child(panel)
+	panel.add_child(HSeparator.new())
+	var title_row := HBoxContainer.new()
+	panel.add_child(title_row)
+	var category := "basic-attacks" if heading == "P094_BASIC" else "hero-skills"
+	var path := "res://assets/runtime/ui/cinematic/%s/%s.png" % [category, skill.id.replace("_", "-")]
+	if ResourceLoader.exists(path, "Texture2D"):
+		_picture(title_row, load(path) as Texture2D, Vector2(30, 30))
+	var title := VBoxContainer.new()
+	title.theme_type_variation = &"Stack"
+	title.size_flags_horizontal = SIZE_EXPAND_FILL
+	title_row.add_child(title)
+	_section(title, tr(heading), &"AccentText")
+	_section(title, skill.display_title(), &"OfferTitle")
 	_label(panel, tr("P094_TIMING") % seconds, 16)
+	var key := "P094_ACTION_" + String(HeroSkill.Action.keys()[skill.action])
+	var text := skill.display_description()
+	if text.is_empty():
+		text = tr(key)
+	if not text.is_empty():
+		_label(panel, text, 16)
 	match skill.action:
 		HeroSkill.Action.HEAL, HeroSkill.Action.JUDGMENT, HeroSkill.Action.ANTHEM, HeroSkill.Action.SUMMON:
 			_label(panel, tr("P094_MAGNITUDE") % (skill.magnitude * 100.0), 16)
 		_:
-			_label(panel, tr("P094_POWER") % (skill.damage * damage_scale * 100.0), 16)
-	if skill.radius > 0.0:
+			if skill.initial_damage_scale > 0.0:
+				_label(panel, tr("P094_POWER") % (skill.damage * skill.initial_damage_scale * damage_scale * 100.0), 16)
+	if skill.radius > 0.0 and skill.action != HeroSkill.Action.RECTANGLE:
 		_label(panel, tr("P094_RADIUS") % skill.radius, 16)
 	if skill.duration > 0.0:
 		_label(panel, tr("P094_DURATION") % skill.duration, 16)
-	if skill.secondary > 0.0:
-		_label(panel, tr("P094_SECONDARY") % (skill.secondary * damage_scale * 100.0), 16)
+	var secondary := skill.damage * skill.pulse_attack_scale if skill.pulse_attack_scale > 0.0 \
+		else skill.secondary * skill.pulse_secondary_scale
+	if secondary > 0.0:
+		_label(panel, tr("P094_SECONDARY") % (secondary * damage_scale * 100.0), 16)
 	if skill.limit > 1 and skill.action != HeroSkill.Action.SUMMON:
 		_label(panel, tr("P094_LIMIT") % skill.limit, 16)
 	if skill.leaves_damage_area():
 		_label(panel, tr("P094_PULSE_LIMIT") % (skill.limit + skill.pulse_limit_bonus), 16)
 
 
-func _purchase_details(parent: VBoxContainer, id: StringName, title: String, cost: int, eligible: bool, hero: bool) -> void:
-	var enough := (profile.hero_souls if hero else profile.ashes) >= cost
-	var price := tr("P093_COST" if hero else "P092_COST") % cost
-	var label := _label(parent, price if enough else price + " · " + tr("P094_NO_FUNDS"), 17)
+func _purchase_details(id: StringName, title: String, cost: int, eligible: bool) -> void:
+	var enough := profile.ashes >= cost
+	var price := tr("P092_COST") % cost
+	var label := _label(_details, price, 17)
 	if eligible and enough:
-		label.add_theme_color_override("font_color", get_theme_color(&"accent_color", &"Label"))
-	_button(parent, tr("P093_BUY"), _confirm.bind(id, title, price), not eligible or not enough) \
-		.theme_type_variation = &"PrimaryButton"
+		label.add_theme_color_override("font_color", get_theme_color(&"font_color", &"AccentText"))
+	var buy := _button(_details, tr("CINEMATIC_UNLOCK"), _confirm.bind(id, title, price), not eligible or not enough)
+	buy.theme_type_variation = &"Primary"
+	buy.custom_minimum_size.y = 42
 
 
 var _pending: StringName
@@ -357,17 +484,26 @@ func _confirm(id: StringName, title: String, cost: String) -> void:
 
 func _commit() -> void:
 	if show_heroes:
-		profile.buy_hero_upgrade(_pending)
+		if profile.buy_hero_upgrade(_pending):
+			_hero_rank = &""
 		_refresh_roster()
 	else:
 		profile.buy_upgrade(_pending)
 		_canvas.refresh()
 	_pending = &""
 	_update_details()
+	if show_heroes:
+		for rank in _rank_buttons:
+			if rank.button_pressed:
+				rank.grab_focus.call_deferred()
+	else:
+		var node: Button = _canvas.buttons[_selected]
+		node.grab_focus.call_deferred()
 
 
 func _panel(parent: Control, width: int) -> VBoxContainer:
 	var frame := PanelContainer.new()
+	frame.theme_type_variation = &"Surface"
 	frame.custom_minimum_size.x = width
 	parent.add_child(frame)
 	var box := VBoxContainer.new()
@@ -391,6 +527,7 @@ func _scroll(parent: Control) -> VBoxContainer:
 
 func _button(parent: Control, caption: String, action: Callable, disabled := false) -> Button:
 	var button := Button.new()
+	button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	button.text = caption
 	button.disabled = disabled
 	button.pressed.connect(action)
@@ -405,6 +542,25 @@ func _label(parent: Control, caption: String, font_size := 20) -> Label:
 	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	parent.add_child(label)
 	return label
+
+
+func _section(parent: Control, caption: String, variant: StringName = &"SectionTitle") -> Label:
+	var label := Label.new()
+	label.text = caption
+	label.theme_type_variation = variant
+	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	parent.add_child(label)
+	return label
+
+
+func _picture(parent: Control, texture: Texture2D, dimensions: Vector2) -> void:
+	var icon := TextureRect.new()
+	icon.texture = texture
+	icon.custom_minimum_size = dimensions
+	icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	icon.mouse_filter = MOUSE_FILTER_IGNORE
+	parent.add_child(icon)
 
 
 func _clear(parent: Control) -> void:

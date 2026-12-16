@@ -11,6 +11,8 @@ enum Pose { IDLE, RUN, BASIC, SKILL, HIT, FAINT }
 @export_range(1.0, 60.0) var run_fps := 8.0
 @export_range(1.0, 60.0) var skill_fps := 8.0
 @export_range(0.01, 2.0) var basic_duration := 0.15
+@export_range(1, 2) var death_frames := 1
+@export_range(1.0, 60.0) var death_fps := 10.0
 @export_range(0.0, 2.0) var faint_hold := 0.10
 ## Origem da estocada visual em relação aos pés, com o herói voltado para a direita.
 @export var thrust_origin := Vector2(0, -26)
@@ -32,7 +34,7 @@ func prepare() -> void:
 		return
 	var main_cell := main_frame_size()
 	var attack_cell := attack_sheet.get_width() * 0.5
-	for index: int in range(10):
+	for index: int in range(9 + death_frames):
 		_main_frames.append(_slice(sheet, Rect2(index % 4 * main_cell, (index >> 2) * main_cell, main_cell, main_cell)))
 	for index: int in range(4):
 		_attack_frames.append(_slice(attack_sheet, Rect2(index % 2 * attack_cell, (index >> 1) * attack_cell,
@@ -76,7 +78,7 @@ func _main_index(pose: Pose, frame: int) -> int:
 		Pose.HIT:
 			return 8
 		Pose.FAINT:
-			return 9
+			return 9 + frame
 	return frame
 
 

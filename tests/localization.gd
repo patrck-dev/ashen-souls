@@ -84,6 +84,7 @@ func _check_locale(manager: AshenSettings) -> bool:
 	assert(game.launch_combat())
 	game.arena.combat.set_physics_process(false)
 	game.arena.tower.health.take_damage(999)
+	await game.arena.tower.destruction_display.timeout
 	var result := game.result
 	assert(result.outcome == RunProgress.Outcome.DEFEAT and not game.has_pending_terminal_save())
 	var snapshot := FileAccess.get_file_as_string(game.save_path)

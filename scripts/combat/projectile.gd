@@ -1,7 +1,11 @@
 class_name CombatProjectile
 extends Node2D
 
-var source: Node2D
+var source: Node2D:
+	set(value):
+		source = value
+		source_is_hero = is_instance_valid(value) and value is CombatHero
+var source_is_hero: bool
 var target: CombatTarget
 var speed: float
 var damage: float
@@ -12,6 +16,9 @@ var destination: Vector2
 var launch_origin: Vector2
 var impact: Callable
 var effects_visible := true
+var sprite_effect := false
+var arc_height := 0.0
+var visual_offset := Vector2.ZERO
 var _active := true
 
 
@@ -36,6 +43,14 @@ func advance(delta: float) -> void:
 	queue_redraw()
 
 
+func visual_position() -> Vector2:
+	if not fixed or arc_height <= 0.0:
+		return global_position + visual_offset
+	var length := maxf(1.0, launch_origin.distance_to(destination))
+	var ratio := clampf(1.0 - global_position.distance_to(destination) / length, 0.0, 1.0)
+	return global_position + visual_offset + Vector2.UP * sin(ratio * PI) * minf(arc_height, length * 0.4)
+
+
 func cancel() -> void:
 	_active = false
 	hide()
@@ -43,8 +58,10 @@ func cancel() -> void:
 
 
 func _draw() -> void:
-	if not effects_visible:
+	if not effects_visible or sprite_effect:
 		return
+	if visual_offset != Vector2.ZERO:
+		draw_set_transform(to_local(global_position + visual_offset))
 	var ink := skill.color if skill else (Color("#9de8ed") if magic else Color("#f4ca77"))
 	var accent := 1.35 if skill and skill.cooldown > 0.0 else 0.8
 	if fixed and skill != null:

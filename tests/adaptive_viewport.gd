@@ -219,6 +219,7 @@ func _verify_interfaces(resolution: Vector2i) -> bool:
 		return false
 	_send_key(KEY_ESCAPE)
 	game.arena.tower.health.take_damage(game.arena.tower.health.current)
+	await game.arena.tower.destruction_display.timeout
 	await _layout()
 	if not _verify_controls(screen):
 		return false

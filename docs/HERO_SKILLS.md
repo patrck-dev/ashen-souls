@@ -1,4 +1,9 @@
-# Hero Skills 1.1 e Hero Basic Attacks 1.0
+# Hero Skills e Hero Basic Attacks
+
+Para os valores atuais por classe, consulte [Referência de ataques e skills](HERO_COMBAT_REFERENCE.md) e os [Resources e VFX](HERO_ACTION_RESOURCES.md). As tabelas históricas abaixo registram a revisão anterior.
+
+O catálogo em uso está em [Ataques, habilidades e VFX dos heróis](HERO_ACTION_RESOURCES.md). Os parâmetros e as tabelas abaixo registram a revisão anterior.
+
 
 Cada classe tem um ataque básico e uma habilidade especial automática. A cadência efetiva regula o básico. A especial começa com carga zero e carrega em tempo de simulação, inclusive durante a patrulha. Cheia, tem prioridade na próxima ação válida. Sem condição válida, conserva a carga. Projéteis já lançados e áreas existentes continuam seu ciclo. Twin Strike mantém os dois golpes em uma única ação. Reposicionar conserva as recargas.
 
@@ -24,7 +29,7 @@ Distâncias em unidades de mundo. Alcance melee de referência **M = 40**. A tab
 | Paladin | Holy Cleave · 85%, cone de 85° e alcance 40, até 2 | Divine Judgment · raio 80, 150% em até 8 inimigos e escudo coletivo de 20% do HP máximo por 4 s | 6 s |
 | Lancer | Spear Thrust · faixa de 64 × 16, 100% no primeiro e 60% no segundo | Piercing Lance · faixa de 100 × 24, 125% em até 6 | 5 s |
 | Druid | Thorn Burst · 70%, raio 32 no alvo a até 140, até 3 | Nature’s Grasp · raio 80 no alvo a até 140, 50% inicial mais dois pulsos de 50%, até 8 por impacto ou pulso | 6 s |
-| Necromancer | Shadow Bolt · 100%, um alvo a 154 | Raise the Dead · até 2 esqueletos ativos por invocador, 40% HP máximo e 50% ATK, vida de 12 s | 5 s |
+| Necromancer | Shadow Bolt · 100%, um alvo a 154 | Raise the Dead · 1 esqueleto por ativação e até 2 ativos por invocador, 40% HP máximo e 50% ATK, vida de 12 s | 5 s |
 | Alchemist | Volatile Flask · 65%, raio 38 no destino a até 140, até 3 | Corrosive Flask · 75% no impacto e cinco pulsos de 35%, raio 70, até 8 por impacto ou pulso | 7 s |
 
 Os ataques básicos usam o intervalo do perfil da classe. Assassin e Druid mantêm o bônus natural de ATK SPD. Projéteis usam a velocidade efetiva do perfil, com base de 320 u/s para Archer e 240 u/s para os demais ataques com projétil. Bônus de alcance afetam alcance de lançamento, cones e comprimento das faixas. Raios de área e larguras permanecem fixos. [Maestrias individuais](HERO_MASTERIES_SPEC.md) modificam os valores efetivos.

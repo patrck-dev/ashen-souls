@@ -1,7 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://scripts/ui/settings_screen.gd" id="1"]
-[ext_resource type="Theme" path="res://data/ui/b01_iron.tres" id="2"]
+[ext_resource type="Theme" path="res://data/ui/sanctuary_home_theme.tres" id="2"]
 
 [node name="Settings" type="ColorRect"]
 process_mode = 3
@@ -19,19 +19,14 @@ anchor_bottom = 1.0
 mouse_filter = 2
 
 [node name="Frame" type="PanelContainer" parent="Center"]
-custom_minimum_size = Vector2(480, 0)
-theme_type_variation = &"FramedPanel"
-
-[node name="Surface" type="Panel" parent="Center/Frame"]
-show_behind_parent = true
-mouse_filter = 2
-theme_type_variation = &"OverlaySurface"
+custom_minimum_size = Vector2(540, 0)
+theme_type_variation = &"Surface"
 
 [node name="Layout" type="VBoxContainer" parent="Center/Frame"]
 theme_override_constants/separation = 14
 
 [node name="Title" type="Label" parent="Center/Frame/Layout"]
-theme_type_variation = &"Heading"
+theme_type_variation = &"SectionTitle"
 theme_override_font_sizes/font_size = 27
 text = "UI_SETTINGS"
 
@@ -40,13 +35,13 @@ unique_name_in_owner = true
 theme_override_constants/separation = 8
 
 [node name="Display" type="PanelContainer" parent="Center/Frame/Layout/Pages"]
-theme_type_variation = &"InsetPanel"
+theme_type_variation = &"Summary"
 
 [node name="Fields" type="VBoxContainer" parent="Center/Frame/Layout/Pages/Display"]
 theme_override_constants/separation = 8
 
 [node name="Category" type="Label" parent="Center/Frame/Layout/Pages/Display/Fields"]
-theme_type_variation = &"Heading"
+theme_type_variation = &"OfferTitle"
 text = "UI_DISPLAY"
 
 [node name="Grid" type="GridContainer" parent="Center/Frame/Layout/Pages/Display/Fields"]
@@ -59,7 +54,7 @@ text = "UI_DISPLAY_MODE"
 
 [node name="DisplayMode" type="OptionButton" parent="Center/Frame/Layout/Pages/Display/Fields/Grid"]
 unique_name_in_owner = true
-theme_type_variation = &"DisplaySelector"
+theme_type_variation = &"CinematicSelect"
 custom_minimum_size = Vector2(232, 38)
 size_flags_horizontal = 3
 mouse_default_cursor_shape = 2
@@ -69,14 +64,14 @@ text = "UI_RESOLUTION"
 
 [node name="Resolution" type="OptionButton" parent="Center/Frame/Layout/Pages/Display/Fields/Grid"]
 unique_name_in_owner = true
-theme_type_variation = &"DisplaySelector"
+theme_type_variation = &"CinematicSelect"
 custom_minimum_size = Vector2(232, 38)
 size_flags_horizontal = 3
 mouse_default_cursor_shape = 2
 
 [node name="ResolutionHint" type="Label" parent="Center/Frame/Layout/Pages/Display/Fields"]
 unique_name_in_owner = true
-theme_type_variation = &"Muted"
+theme_type_variation = &"Footnote"
 theme_override_font_sizes/font_size = 16
 text = "UI_CURRENT_MONITOR_RESOLUTION"
 horizontal_alignment = 2
@@ -90,14 +85,14 @@ size_flags_horizontal = 3
 
 [node name="Language" type="OptionButton" parent="Center/Frame/Layout/Pages/LanguageRow"]
 unique_name_in_owner = true
-theme_type_variation = &"DisplaySelector"
+theme_type_variation = &"CinematicSelect"
 custom_minimum_size = Vector2(232, 38)
 mouse_default_cursor_shape = 2
 
 [node name="Notice" type="Label" parent="Center/Frame/Layout"]
 unique_name_in_owner = true
 visible = false
-theme_type_variation = &"Muted"
+theme_type_variation = &"AccentText"
 autowrap_mode = 3
 
 [node name="Actions" type="HBoxContainer" parent="Center/Frame/Layout"]
@@ -107,6 +102,7 @@ theme_override_constants/separation = 8
 [node name="Back" type="Button" parent="Center/Frame/Layout/Actions"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 38)
+theme_type_variation = &"NavButton"
 text = "UI_BACK"
 mouse_default_cursor_shape = 2
 
@@ -116,12 +112,13 @@ mouse_filter = 2
 
 [node name="RestoreDefaults" type="Button" parent="Center/Frame/Layout/Actions"]
 unique_name_in_owner = true
+theme_type_variation = &"NavButton"
 text = "UI_RESTORE_DEFAULTS"
 mouse_default_cursor_shape = 2
 
 [node name="Apply" type="Button" parent="Center/Frame/Layout/Actions"]
 unique_name_in_owner = true
-theme_type_variation = &"PrimaryButton"
+theme_type_variation = &"Primary"
 text = "UI_APPLY"
 mouse_default_cursor_shape = 2
 
@@ -135,7 +132,7 @@ text = "UI_KEEP_DISPLAY_QUESTION"
 
 [node name="Countdown" type="Label" parent="Center/Frame/Layout/Confirmation"]
 unique_name_in_owner = true
-theme_type_variation = &"Muted"
+theme_type_variation = &"Footnote"
 
 [node name="Actions" type="HBoxContainer" parent="Center/Frame/Layout/Confirmation"]
 alignment = 2
@@ -144,11 +141,12 @@ theme_override_constants/separation = 8
 [node name="Revert" type="Button" parent="Center/Frame/Layout/Confirmation/Actions"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 38)
+theme_type_variation = &"NavButton"
 text = "UI_REVERT"
 mouse_default_cursor_shape = 2
 
 [node name="Keep" type="Button" parent="Center/Frame/Layout/Confirmation/Actions"]
 unique_name_in_owner = true
-theme_type_variation = &"PrimaryButton"
+theme_type_variation = &"Primary"
 text = "UI_KEEP_CHANGES"
 mouse_default_cursor_shape = 2

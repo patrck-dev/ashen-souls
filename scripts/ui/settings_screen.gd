@@ -2,6 +2,11 @@ extends ColorRect
 
 signal closed
 
+const Reveal := preload("res://scripts/ui/cinematic_reveal.gd")
+const ModalFocus := preload("res://scripts/ui/modal_focus.gd")
+
+@export_range(0.0, 0.5, 0.01, "suffix:s") var reveal_duration := 0.16
+
 @onready var _manager: AshenSettings = $"/root/SettingsManager"
 @onready var _pages: Control = %Pages
 @onready var _modes: OptionButton = %DisplayMode
@@ -14,6 +19,7 @@ signal closed
 @onready var _countdown: Label = %Countdown
 @onready var _notice: Label = %Notice
 
+var _reveal: Tween
 var _choices: Array[Vector2i] = []
 var _offered_locales: Array[String] = []
 var _mode: int
@@ -30,7 +36,8 @@ func _ready() -> void:
 	_modes.add_item("UI_WINDOWED", AshenSettings.DisplayMode.WINDOWED)
 	_modes.add_item("UI_BORDERLESS", AshenSettings.DisplayMode.BORDERLESS)
 	_modes.add_item("UI_FULLSCREEN", AshenSettings.DisplayMode.FULLSCREEN)
-	var catalog_size := AshenSettings.LOCALES.size() if SoulContractProfile.has_isolated_root() else 2
+	var full_catalog := _manager.uses_game_preferences() or SoulContractProfile.has_isolated_root()
+	var catalog_size := AshenSettings.LOCALES.size() if full_catalog else 2
 	_offered_locales.assign(AshenSettings.LOCALES.slice(0, catalog_size))
 	for index in catalog_size:
 		_languages.add_item(AshenSettings.LANGUAGE_NAMES[index])
@@ -46,12 +53,14 @@ func _ready() -> void:
 
 
 func open(from_pause: bool) -> void:
-	color = Color(0, 0, 0, 0) if from_pause else Color(0.068, 0.064, 0.062, 1)
+	color = Color(0.024, 0.018, 0.023, 0.72 if from_pause else 0.86)
 	_notice.hide()
 	_languages.select(maxi(0, _offered_locales.find(AshenSettings.supported_locale(TranslationServer.get_locale()))))
-	_load_current()
-	_refresh_translation_notice()
 	show()
+	_load_current()
+	if _reveal != null:
+		_reveal.kill()
+	_reveal = Reveal.play($Center/Frame, reveal_duration, 0.55)
 	set_process(true)
 	if _manager.native_window_available:
 		_modes.grab_focus()
@@ -151,22 +160,17 @@ func _select_language(index: int) -> void:
 		_notice.text = "UI_SETTINGS_SAVE_FAILED"
 		_notice.show()
 	else:
-		_refresh_translation_notice()
-
-
-func _refresh_translation_notice() -> void:
-	var incomplete := TranslationServer.get_locale() not in ["en", "pt_BR"]
-	_notice.text = &"UI_TRANSLATION_PARTIAL" if incomplete else &""
-	_notice.visible = incomplete
+		_notice.hide()
 
 
 func _update_apply() -> void:
 	_apply_button.disabled = not _manager.native_window_available or _choices.is_empty() \
 		or not _manager.window_change_pending(_mode, _resolution)
+	ModalFocus.cycle([_modes, _resolutions, _languages, %Back, %RestoreDefaults, _apply_button])
 
 
 func _restore_defaults() -> void:
-	_refresh_translation_notice()
+	_notice.hide()
 	_mode = AshenSettings.DisplayMode.BORDERLESS
 	_resolution = _manager.monitor_resolution()
 	_refresh()
@@ -182,6 +186,7 @@ func _apply() -> void:
 	_pages.hide()
 	_actions.hide()
 	_confirmation.show()
+	ModalFocus.cycle([%Revert, %Keep])
 	_displayed_seconds = -1
 	_process(0.0)
 	%Revert.grab_focus()
@@ -194,12 +199,15 @@ func _preview_finished(message: String) -> void:
 	_pages.show()
 	_actions.show()
 	if message.is_empty():
-		_refresh_translation_notice()
+		_notice.hide()
 	else:
 		_notice.text = message
 		_notice.show()
 	_load_current()
-	_modes.grab_focus()
+	if _modes.disabled:
+		_languages.grab_focus()
+	else:
+		_modes.grab_focus()
 
 
 func _back() -> void:

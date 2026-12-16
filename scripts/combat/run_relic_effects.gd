@@ -32,13 +32,13 @@ func reposition_interval(seconds: float) -> float:
 	var reduction := amount(&"forgotten_hourglass", "cooldown_reduction")
 	if reduction == 0.0:
 		return seconds
-	var reference: Dictionary[StringName, float] = {&"ATTRIBUTE.reposition_interval": seconds}
+	var base_values: Dictionary[StringName, float] = {&"ATTRIBUTE.reposition_interval": seconds}
 	var limits: Dictionary[StringName, R.Bounds] = {&"ATTRIBUTE.reposition_interval": R.Bounds.new(2.0)}
 	var modifiers: Array[R.Modifier] = [
 		R.Modifier.new(&"forgotten_hourglass", R.Scope.ATTRIBUTE, &"reposition_interval",
 			R.Operation.MULTIPLY, 1.0 - reduction),
 	]
-	var resolved := R.resolve(R.Reference.new(reference), modifiers, limits)
+	var resolved := R.resolve(R.Reference.new(base_values), modifiers, limits)
 	if not resolved.errors.is_empty():
 		push_error(str(resolved.errors))
 		return seconds

@@ -5,7 +5,7 @@ var _failed := false
 
 func _open_slice() -> void:
 	super()
-	if not is_instance_valid(_screen):
+	if not is_instance_valid(_home):
 		return
 	_check(SoulContractProfile.has_isolated_root(), "fixture isolada")
 	var before := _profile.snapshot()
@@ -15,7 +15,7 @@ func _open_slice() -> void:
 		_render_shop()
 		await process_frame
 		await process_frame
-		_check(root.get_visible_rect().encloses(_screen.get_global_rect()), "loja dentro da janela")
+		_check(root.get_visible_rect().encloses(_home.get_global_rect()), "loja dentro da janela")
 		await _capture("shop-" + str(mode[0]))
 		for page in ["P092_TREE", "P06_HEROES", "P112_RELIC_TAB", "P12_BESTIARY"]:
 			var button := _nav(page)
@@ -24,12 +24,13 @@ func _open_slice() -> void:
 				_key(KEY_ENTER)
 			else:
 				_click(button)
-			if not _check(not _screen.visible, "navegação: " + page):
+			if not _check(not _home.visible, "navegação: " + page):
 				continue
 			var view := _interface_layer.get_child(-1) as Control
 			await process_frame
 			await process_frame
-			_check(view.theme == SANCTUARY_THEME and view.size.is_equal_approx(root.get_visible_rect().size), page)
+			var expected_theme := preload("res://data/ui/sanctuary_home_theme.tres")
+			_check(view.theme == expected_theme and view.size.is_equal_approx(root.get_visible_rect().size), page)
 			await _capture(page + "-" + str(mode[0]))
 			if page == "P092_TREE":
 				var tree := view as MetaView
@@ -65,7 +66,7 @@ func _open_slice() -> void:
 				root.size = mode[1]
 				await process_frame
 			_key(KEY_ESCAPE)
-			_check(_screen.visible and _nav(page).has_focus(), "ESC e foco restaurado: " + page)
+			_check(_home.visible and _nav(page).has_focus(), "ESC e foco restaurado: " + page)
 			await process_frame
 	_check(_tree_focus == &"relic_slot_2" and _tree_zoom == 1.2 and _tree_pan == Vector2(8, 12)
 		and _heroes_tier == 2 and _heroes_query == "guardian" and _relic_selection == &"ashen_chalice"
@@ -77,10 +78,7 @@ func _open_slice() -> void:
 
 
 func _nav(id: String) -> Button:
-	for child in _body.get_children():
-		if child is Button and child.get_meta(&"shop_action", "") == id:
-			return child
-	return null
+	return _home.actions[StringName(id)]
 
 
 func _key(code: Key) -> void:

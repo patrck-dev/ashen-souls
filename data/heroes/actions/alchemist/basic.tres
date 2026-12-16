@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="HeroSkill" format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/hero_skill.gd" id="1_skill"]
+[ext_resource type="Script" path="res://scripts/combat/hero_action_effect.gd" id="2_effect"]
+[ext_resource type="Texture2D" path="res://assets/runtime/vfx/alchemist/flask-attack.png" id="3_sheet"]
+[ext_resource type="Texture2D" path="res://assets/runtime/vfx/alchemist/acid-splash.png" id="4_sheet"]
+
+[sub_resource type="Resource" id="Effect_1"]
+script = ExtResource("2_effect")
+resource_name = "flask-attack"
+texture = ExtResource("3_sheet")
+frame_size = Vector2i(24, 24)
+frame_count = 1
+fps = 24.0
+event = 2
+origin = 2
+follow = true
+spin_degrees_per_second = 720.0
+
+[sub_resource type="Resource" id="Effect_2"]
+script = ExtResource("2_effect")
+resource_name = "acid-splash"
+texture = ExtResource("4_sheet")
+frame_size = Vector2i(96, 72)
+frame_count = 24
+fps = 24.0
+event = 3
+origin = 3
+z_index = -1
+
+[resource]
+script = ExtResource("1_skill")
+id = &"volatile_flask"
+title = "Volatile Flask"
+color = Color(0.7882353, 0.9333333, 0.4156863, 1)
+action = 11
+damage = 0.65
+radius = 38
+limit = 4
+projectile_arc = 30.0
+effects = Array[ExtResource("2_effect")]([SubResource("Effect_1"), SubResource("Effect_2")])

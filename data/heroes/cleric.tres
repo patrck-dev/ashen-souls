@@ -21,13 +21,14 @@ filter_clip = true
 [resource]
 script = ExtResource("1")
 id = &"cleric"
+base_max_hp = 22.0
 texture = SubResource("Portrait")
 sprite_offset_y = -30
 animation = SubResource("Animation")
 tier = 2
 reach_points = 1
 attack = 1
-attack_interval = 2.0
+attack_interval = 1.6
 attack_reach = 140.0
 move_speed = 60.0
 projectile_speed = 240.0

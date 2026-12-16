@@ -1,0 +1,12 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/progression_balance.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+soul_bar_initial = 10
+soul_bar_increment = 8
+level_2_xp = 15.0
+level_3_xp = 60.0
+level_4_xp = 150.0
+level_5_xp = 300.0

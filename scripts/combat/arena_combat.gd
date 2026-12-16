@@ -1,10 +1,13 @@
 class_name ArenaCombat
 extends Node
 
+const DemonLord := preload("res://scripts/combat/demon_lord_spec.gd")
+
 signal enemy_defeated(spawn_id: int)
 signal enemy_died(spawn_id: int, species_id: StringName, kind: EnemySpecies.Kind, context: Context)
 signal hero_defeated(spawn_id: int)
 signal unit_added(unit: CombatUnit)
+signal hold_ended
 signal defeated
 signal run_finished(result: RunResult)
 
@@ -15,6 +18,7 @@ const HERO_SCENE: PackedScene = preload("res://scenes/hero.tscn")
 const LightweightGroup := preload("res://scripts/combat/lightweight_enemy_group.gd")
 const LightweightEnemy := preload("res://scripts/combat/lightweight_enemy.gd")
 const SPAWN_ATTEMPTS: int = 12
+const SKELETON_ARMY_SIZE := 6
 const REPOSITION_INTERVAL: float = 5.0
 
 @export var level_two_stats: EnemyStats
@@ -22,13 +26,28 @@ const REPOSITION_INTERVAL: float = 5.0
 @export var boss_scene: PackedScene
 @export var starting_team: Array[HeroLoadout]
 @export_range(120.0, 2000.0) var max_distance_from_tower: float = 700.0
+@export_range(1.0, 600.0, 1.0) var hero_defense_radius_x := 420.0
+@export_range(1.0, 600.0, 1.0) var hero_defense_radius_y := 250.0
+@export_range(1.0, 600.0, 1.0) var hero_pursuit_radius_x := 450.0
+@export_range(1.0, 600.0, 1.0) var hero_pursuit_radius_y := 265.0
+@export_range(0.5, 32.0, 0.5) var hero_return_margin := 6.0
+@export_range(0.0, 120.0, 1.0) var patrol_margin := 24.0
+@export_range(0.0, 300.0, 1.0) var tower_protection_radius := 100.0
 @export_range(0.0, 5.0, 0.01) var combat_movement_recovery: float = 0.5
 @export_range(0.0, 5.0, 0.01) var hit_duration := 0.5
 @export_range(0.0, 5.0, 0.01) var stagger_protection_duration := 1.0
 @export_range(0.0, 0.25, 0.01) var stagger_protection_damage_reduction := 0.0
 @export_range(0.1, 30.0) var spawn_interval: float = 1.8
 @export_range(0.1, 30.0) var level_two_interval: float = 1.2
+@export_range(1, 1000, 1, "or_greater") var common_enemy_limit: int = 150
 @export var spawn_seed: int = 704
+
+var hero_pursuit_axes: Vector2:
+	get: return Vector2(hero_pursuit_radius_x, hero_pursuit_radius_y)
+var hero_defense_axes: Vector2:
+	get: return Vector2(hero_defense_radius_x, hero_defense_radius_y).min(hero_pursuit_axes)
+var hero_patrol_axes: Vector2:
+	get: return (hero_defense_axes - Vector2.ONE * patrol_margin).max(Vector2.ONE)
 
 @onready var arena: AshenArena = get_parent() as AshenArena
 @onready var progress: RunProgress = $"../Progress"
@@ -41,8 +60,10 @@ const REPOSITION_INTERVAL: float = 5.0
 var skills := HeroSkills.new()
 var visuals: SkillVisuals
 var journey: CombatJourney
+var diagnostic_ashes := false
 var soul_choices: SoulChoices
 const WorldEvents := preload("res://scripts/combat/world_event_director.gd")
+const WORLD_EVENT_DIRECTOR := preload("res://scenes/world_event_director.tscn")
 var enable_world_events := false
 var world_events: WorldEvents
 var _lab_event_enemies: Dictionary[int, bool] = {}
@@ -51,6 +72,14 @@ var _pending_sanctuary_heals := 0
 var capture_isolated_bestiary := false
 signal phoenix_saved(hero: CombatHero)
 var hero_progression: HeroProgression
+var time_distortion_remaining := 0.0
+var _time_windup := 0.0
+var _pending_distortion_duration := 0.0
+var _pending_distortion: TimeDistortionProfile
+var time_distortion_chromatic_override := -1
+var _time_distortion: TimeDistortionProfile
+var _time_distortion_visual := TimeDistortionVisual.new()
+var lab_card_battle := false
 var lab_mode: bool
 var lab_survival: bool
 var _session_context := Context.INACTIVE
@@ -65,8 +94,10 @@ var lightweight_enemies: LightweightGroup
 var lightweight_respawn: bool
 var lightweight_waves := true
 var _enemy_targets: Array[CombatTarget] = []
+var _tower_defenders: Dictionary[int, CombatHero] = {}
 var _lightweight_allies: Dictionary[CombatHero, LightweightEnemyTarget] = {}
 var _next_hero_id := 1
+var _held_hero: CombatHero
 
 var running: bool
 var elapsed_seconds: float
@@ -84,23 +115,30 @@ func session_context() -> Context:
 	return _session_context if running and is_inside_tree() else Context.INACTIVE
 
 
+func allows_card_diagnostics() -> bool:
+	return session_context() == Context.HERO_LAB or (lab_card_battle and session_context() == Context.DIAGNOSTIC)
+
+
 func allows_profile_progress() -> bool:
 	return session_context() == Context.RUN
 
 
 func start(context: Context = Context.DIAGNOSTIC) -> void:
-	assert(journey == null or context == Context.DIAGNOSTIC)
+	assert(journey == null or context in [Context.RUN, Context.DIAGNOSTIC])
 	assert(soul_choices == null or journey != null)
 	_session_context = context
 	if lightweight_enemies == null:
 		_setup_wave_enemies()
+	if not lab_mode:
+		lightweight_enemies.live_limit = common_enemy_limit
 	_rng.seed = spawn_seed
 	if journey != null and journey.use_lesser_bosses:
 		journey.seed_boss_selection(spawn_seed)
 	_spawn_delay = spawn_interval
 	arena.tower.destroyed.connect(_on_tower_destroyed, CONNECT_ONE_SHOT)
 	progress.finished.connect(_on_run_finished, CONNECT_ONE_SHOT)
-	crystals.start(spawn_seed, arena.tower.crystal_collect_point, soul_choices != null)
+	var use_ashes := soul_choices != null or (diagnostic_ashes and lab_mode and context == Context.DIAGNOSTIC)
+	crystals.start(spawn_seed, arena.tower.crystal_collect_point, use_ashes)
 	if soul_choices != null:
 		crystals.absorbed.connect(soul_choices.absorb)
 		apply_run_passives(soul_choices)
@@ -109,16 +147,20 @@ func start(context: Context = Context.DIAGNOSTIC) -> void:
 	visuals = SkillVisuals.new()
 	death_effects.manual_hero_clock = lab_mode
 	visuals.combat = self
+	# Comparte a ordenação por Y da arena com a torre e os atores.
+	visuals.action_visuals.y_sort_enabled = true
+	visuals.action_visuals.tower_sprite = arena.tower.get_node(^"Sprite2D") as Sprite2D
+	arena.add_child(visuals.action_visuals)
 	arena.add_child(visuals)
 	skills.effect.connect(visuals.add_effect)
-	skills.aimed_area.connect(visuals.add_aimed_area)
+	skills.card_area_pulsed.connect(visuals.card_effects.pulse)
 	if run_passives != null:
 		reposition_interval = run_passives.relics.reposition_interval(reposition_interval)
 	_spawn_initial_team()
 	lightweight_enemies.replenish()
 	running = true
-	if (enable_world_events and journey != null and soul_choices != null) or context == Context.HERO_LAB:
-		world_events = WorldEvents.new()
+	if (enable_world_events and journey != null) or context == Context.HERO_LAB:
+		world_events = WORLD_EVENT_DIRECTOR.instantiate() as WorldEvents
 		world_events.configure(self, spawn_seed)
 		arena.add_child(world_events)
 		world_events.attach_hud()
@@ -174,6 +216,59 @@ func _physics_process(delta: float) -> void:
 	advance(delta)
 
 
+func freeze_enemies(center: Vector2, reach: float, duration: float, rule: SoulCardEffect) -> void:
+	lightweight_enemies.freeze_area(center, reach, duration, rule, visuals.card_effects.enabled)
+	for projectile: CombatProjectile in projectiles_layer.get_children():
+		if is_instance_valid(projectile.source) and projectile.source is LightweightEnemy:
+			var enemy := projectile.source as LightweightEnemy
+			if enemy.freeze_remaining > 0.0:
+				projectile.cancel()
+
+
+func activate_time_distortion(rule: SoulCardEffect, duration: float) -> void:
+	if not running or rule.time_distortion == null or duration <= 0.0 or _pending_distortion != null:
+		return
+	if rule.sprite != null:
+		visuals.card_effects.stop(rule.sprite)
+		visuals.card_effects.play(rule.sprite, arena.tower.global_position)
+	_pending_distortion = rule.time_distortion
+	_pending_distortion_duration = duration
+	_time_windup = rule.sprite.event_delay() if rule.sprite != null else 0.0
+
+
+func _advance_distortion(delta: float) -> float:
+	if _pending_distortion == null:
+		return _advance_distortion_interval(delta)
+	if _time_windup > delta + PersistentDamageAreas.EPSILON:
+		_time_windup -= delta
+		return _advance_distortion_interval(delta)
+	var before := minf(_time_windup, delta)
+	var active_seconds := _advance_distortion_interval(before)
+	_time_distortion = _pending_distortion
+	_pending_distortion = null
+	time_distortion_remaining = _pending_distortion_duration
+	_pending_distortion_duration = 0.0
+	_time_windup = 0.0
+	_time_distortion_visual.activate(arena, _time_distortion)
+	return active_seconds + _advance_distortion_interval(delta - before)
+
+
+func _advance_distortion_interval(delta: float) -> float:
+	var active_seconds := minf(time_distortion_remaining, delta)
+	if active_seconds > 0.0:
+		_time_distortion_visual.advance(active_seconds, true, visuals.card_effects.enabled,
+			time_distortion_chromatic_override)
+		time_distortion_remaining = maxf(0.0, time_distortion_remaining - active_seconds)
+		if time_distortion_remaining <= PersistentDamageAreas.EPSILON:
+			time_distortion_remaining = 0.0
+			_time_distortion = null
+	var fade_seconds := delta - active_seconds
+	if fade_seconds > 0.0:
+		_time_distortion_visual.advance(fade_seconds, false, visuals.card_effects.enabled,
+			time_distortion_chromatic_override)
+	return active_seconds
+
+
 func advance(delta: float) -> void:
 	if not running or progress.boss_defeated:
 		return
@@ -186,16 +281,23 @@ func advance(delta: float) -> void:
 			return
 		if soul_choices != null and soul_choices.offer_if_ready(self):
 			return
+	visuals.advance(delta)
+	if run_passives != null:
+		run_passives.advance_selected(self)
+		if not running or progress.boss_defeated:
+			return
 	elapsed_seconds += delta
 	crystals.advance(delta)
 	reposition_remaining = maxf(0.0, reposition_remaining - delta)
-	visuals.advance(delta)
 	death_effects.advance_heroes(delta)
 	var tower: CombatTower = arena.tower
 	if run_passives != null:
 		run_passives.advance_regeneration(tower.health, delta)
 	var footprint: Rect2 = tower.get_footprint()
 	for hero: CombatHero in _heroes.duplicate():
+		if hero.is_held():
+			skills.advance_unit(hero, delta)
+			continue
 		if not hero.is_targetable():
 			continue
 		if hero.life_maximum > 0.0:
@@ -211,34 +313,47 @@ func advance(delta: float) -> void:
 	death_effects.advance_enemies(delta)
 	for hero: CombatHero in _lightweight_allies:
 		_lightweight_allies[hero].position = hero.global_position
-	lightweight_enemies.advance(delta, enemy_ai)
+	var profile := _time_distortion if _time_distortion != null else _pending_distortion
+	var active_seconds := _advance_distortion(delta)
+	var distortion_active := active_seconds > 0.0 or time_distortion_remaining > 0.0
+	var slow_fraction := active_seconds / delta if delta > 0.0 else 0.0
+	var common_speed := -1.0
+	var boss_speed_factor := 1.0
+	if slow_fraction > 0.0:
+		common_speed = profile.common_speed
+		if profile.affects_bosses:
+			boss_speed_factor = lerpf(1.0, profile.boss_speed_factor, slow_fraction)
+	lightweight_enemies.advance(delta, enemy_ai, common_speed, slow_fraction, not distortion_active)
 	if not running or progress.boss_defeated:
 		return
 	if not _bosses.is_empty():
 		for boss: CombatBoss in _bosses.duplicate():
-			skills.advance_boss_grasp(boss, delta)
 			if enemy_ai and boss.health.is_alive():
-				boss.advance(delta, tower, footprint, _heroes)
+				boss.advance(delta, tower, footprint, _heroes, boss_speed_factor, not distortion_active)
 			if not running or progress.boss_defeated:
 				return
 
 	if not skills.persistent_areas.active.is_empty():
-		skills.advance_damage_areas(enemy_targets(), delta, _heroes)
+		skills.advance_damage_areas(enemy_targets(), delta)
+		visuals.card_effects.sync_ground_sprites()
 
 	for child: Node in projectiles_layer.get_children():
 		var projectile: CombatProjectile = child as CombatProjectile
 		projectile.advance(delta)
 		if not running or progress.boss_defeated:
 			return
+	visuals.action_visuals.sync_projectiles()
 
+	if hero_ai:
+		_assign_tower_defenders(tower.global_position)
 	for hero: CombatHero in _heroes.duplicate():
 		if hero.is_targetable():
 			if hero_ai:
 				hero.advance(delta, enemy_targets(), tower.global_position, footprint,
-					arena.world_bounds, max_distance_from_tower)
+					arena.combat_bounds)
 			else:
 				hero.advance_movement_recovery(delta)
-				if hero.hit_remaining > 0.0 or hero.twin_hits > 0 or hero.skill_apply_remaining > 0.0:
+				if hero.hit_remaining > 0.0 or hero.action_execution != null:
 					hero.advance_action_clock(delta)
 				hero.animation_player.advance_locomotion(0.0, hero.movement_speed(), hero.hit_remaining > 0.0)
 		if not running or progress.boss_defeated:
@@ -261,7 +376,14 @@ func advance(delta: float) -> void:
 			run_passives.advance_pending_recruits(self, delta)
 	_apply_sanctuary_heals()
 	if journey != null:
-		_advance_journey(delta)
+		if lab_card_battle:
+			journey.combat_seconds += delta
+			if lightweight_respawn:
+				lightweight_enemies.replenish()
+		else:
+			_advance_journey(delta)
+		if not running:
+			return
 		if world_events != null:
 			world_events.schedule_natural()
 		if soul_choices != null:
@@ -273,6 +395,58 @@ func advance(delta: float) -> void:
 		lightweight_enemies.replenish()
 
 
+func tower_defender_for(target: CombatTarget) -> CombatHero:
+	var defender: Variant = _tower_defenders.get(target.spawn_id)
+	return defender if is_instance_valid(defender) and defender.is_targetable() else null
+
+
+func _assign_tower_defenders(center: Vector2) -> void:
+	if tower_protection_radius <= 0.0:
+		_tower_defenders.clear()
+		return
+	var chase := hero_pursuit_axes
+	var protection_squared := tower_protection_radius * tower_protection_radius
+	for id in _tower_defenders.keys():
+		var defender: Variant = _tower_defenders[id]
+		if not is_instance_valid(defender) or not defender.is_targetable() \
+				or not is_instance_valid(defender._target) or defender._target.spawn_id != id \
+				or not defender._can_engage(defender._target, center, chase) \
+				or not GroundArea.contains(defender._target.global_position, center, protection_squared):
+			_tower_defenders.erase(id)
+	var available: Array[CombatHero] = []
+	var engaged: Dictionary[int, bool] = {}
+	for hero: CombatHero in _heroes:
+		if not hero.is_targetable():
+			continue
+		if hero.summoner_id == 0 and hero.state == CombatHero.State.PATROL \
+				and hero.can_start_action() and hero.movement_recovery_remaining <= HeroSkills.EPSILON \
+				and not is_instance_valid(hero._target):
+			available.append(hero)
+		if is_instance_valid(hero._target):
+			engaged[hero._target.spawn_id] = true
+		if hero.action_execution != null and is_instance_valid(hero.action_execution.target):
+			engaged[hero.action_execution.target.spawn_id] = true
+	if available.is_empty():
+		return
+	for enemy in enemy_targets():
+		if not is_instance_valid(enemy) or not enemy.is_targetable() or enemy.is_queued_for_deletion() \
+				or engaged.has(enemy.spawn_id) or not GroundArea.contains(enemy.global_position, center, protection_squared) \
+				or GroundArea.ellipse_distance_squared(enemy.global_position - center, chase) > 1.0:
+			continue
+		var nearest := 0
+		var best := INF
+		for index in available.size():
+			var distance := GroundArea.distance_squared(available[index].global_position - enemy.global_position)
+			if distance < best:
+				best = distance
+				nearest = index
+		var hero := available.pop_at(nearest) as CombatHero
+		hero._target = enemy
+		_tower_defenders[enemy.spawn_id] = hero
+		if available.is_empty():
+			return
+
+
 func pick_hero(point: Vector2) -> CombatHero:
 	if journey != null and not journey.active():
 		return null
@@ -280,7 +454,7 @@ func pick_hero(point: Vector2) -> CombatHero:
 	if not running or progress.boss_defeated:
 		return selected
 	for hero: CombatHero in _heroes:
-		if hero.get_sprite_rect().has_point(point - hero.global_position):
+		if hero.is_targetable() and hero.get_sprite_rect().has_point(point - hero.global_position):
 			if selected == null or hero.global_position.y >= selected.global_position.y:
 				selected = hero
 	return selected
@@ -289,15 +463,15 @@ func pick_hero(point: Vector2) -> CombatHero:
 func check_drop(hero: CombatHero, destination: Vector2) -> Drop:
 	if not running or progress.boss_defeated or (journey != null and not journey.active()):
 		return Drop.INACTIVE
-	if not is_instance_valid(hero) or not _heroes.has(hero) or not hero.health.is_alive():
+	if not is_instance_valid(hero) or not _heroes.has(hero) or not hero.health.is_alive() or hero.locks_reposition():
 		return Drop.UNAVAILABLE
 	if reposition_remaining > 0.000001:
 		return Drop.COOLDOWN
 
-	return _check_hero_position(hero, destination)
+	return Drop.READY if destination.is_finite() and arena.combat_bounds.has_point(destination) else Drop.BOUNDS
 
 
-func _check_hero_position(hero: CombatHero, destination: Vector2) -> Drop:
+func _check_hero_position(hero: CombatHero, destination: Vector2, check_units := true) -> Drop:
 	var candidate: Rect2 = hero.get_sprite_rect()
 	candidate.position += destination
 	if not arena.combat_bounds.encloses(candidate) or (
@@ -306,7 +480,11 @@ func _check_hero_position(hero: CombatHero, destination: Vector2) -> Drop:
 		return Drop.BOUNDS
 	var footprint := arena.tower.get_footprint()
 	var nearest := destination.clamp(footprint.position, footprint.end)
-	if destination.distance_squared_to(nearest) < hero._body_radius() ** 2 or not _is_spawn_clear(candidate):
+	if destination.distance_squared_to(nearest) < hero._body_radius() ** 2:
+		return Drop.OCCUPIED
+	if not check_units:
+		return Drop.READY
+	if not _is_spawn_clear(candidate):
 		return Drop.OCCUPIED
 	for ally: CombatHero in _heroes:
 		var occupied: Rect2 = ally.get_sprite_rect()
@@ -316,10 +494,10 @@ func _check_hero_position(hero: CombatHero, destination: Vector2) -> Drop:
 	return Drop.READY
 
 
-func living_heroes() -> Array[CombatHero]:
+func living_heroes(include_held := true) -> Array[CombatHero]:
 	var living: Array[CombatHero] = []
 	for hero in _heroes:
-		if hero.summoner_id == 0 and hero.is_targetable():
+		if hero.summoner_id == 0 and hero.health.is_alive() and (include_held or not hero.is_held()):
 			living.append(hero)
 	return living
 
@@ -341,12 +519,12 @@ func apply_run_passives(passives: SoulChoices) -> void:
 
 
 func _award_collective_xp(_id: int, _species: StringName, kind: EnemySpecies.Kind, context: Context) -> void:
-	if context in [Context.DIAGNOSTIC, Context.HERO_LAB]:
+	if context in [Context.RUN, Context.DIAGNOSTIC, Context.HERO_LAB]:
 		hero_progression.award(living_heroes(), kind, _collective_xp_multiplier())
 
 
 func grant_event_xp(base_xp: float) -> void:
-	if hero_progression != null and session_context() in [Context.DIAGNOSTIC, Context.HERO_LAB]:
+	if hero_progression != null and session_context() in [Context.RUN, Context.DIAGNOSTIC, Context.HERO_LAB]:
 		hero_progression.award_base(living_heroes(), base_xp * _collective_xp_multiplier())
 
 
@@ -354,7 +532,7 @@ func _collective_xp_multiplier() -> float:
 	return 1.0 + run_passives.amount(SoulChoices.Card.SOUL_GROWTH) if run_passives != null else 1.0
 
 
-func find_recruit_position(setup: HeroLoadout) -> Vector2:
+func find_recruit_position(setup: HeroLoadout, reserved: Array[Rect2] = []) -> Vector2:
 	var probe: CombatHero = HERO_SCENE.instantiate()
 	probe.loadout = setup
 	var points := arena.get_hero_spawn_points()
@@ -364,20 +542,103 @@ func find_recruit_position(setup: HeroLoadout) -> Vector2:
 		for x in range(32, int(bounds.size.x), 48):
 			points.append(bounds.position + Vector2(x, y))
 	var found := Vector2.INF
+	var sprite := probe.get_sprite_rect()
 	for point in points:
-		if _check_hero_position(probe, point) == Drop.READY:
+		var rect := Rect2(sprite.position + point, sprite.size)
+		if _check_hero_position(probe, point) == Drop.READY and not reserved.any(
+				func(footprint: Rect2) -> bool: return footprint.intersects(rect)):
 			found = point
 			break
 	probe.free()
 	return found
 
 
+func recruit_footprint(setup: HeroLoadout, position: Vector2) -> Rect2:
+	var probe: CombatHero = HERO_SCENE.instantiate()
+	probe.loadout = setup
+	var sprite := probe.get_sprite_rect()
+	probe.free()
+	return Rect2(sprite.position + position, sprite.size)
+
+
 func try_reposition(hero: CombatHero, destination: Vector2) -> Drop:
 	var result: Drop = check_drop(hero, destination)
 	if result == Drop.READY:
-		hero.relocate(destination)
+		var resolved := _resolve_drop_position(hero, destination)
+		hero.relocate(resolved)
+		if hero == _held_hero:
+			cancel_reposition()
+		# Dá ao corpo uma única oportunidade de resolver penetração residual na horda.
+		if resolved == destination:
+			hero.move_and_collide(Vector2.ZERO)
+			if not arena.combat_bounds.has_point(hero.global_position) or \
+					hero.global_position.distance_squared_to(resolved) > hero._body_radius() ** 2:
+				hero.global_position = resolved
 		reposition_remaining = reposition_interval
 	return result
+
+
+func begin_reposition(hero: CombatHero) -> bool:
+	if is_instance_valid(_held_hero) or not is_instance_valid(hero) \
+			or check_drop(hero, hero.global_position) != Drop.READY:
+		return false
+	_held_hero = hero
+	if is_instance_valid(hero._target) and tower_defender_for(hero._target) == hero:
+		_tower_defenders.erase(hero._target.spawn_id)
+		hero._target = null
+	hero.begin_hold()
+	lightweight_enemies.unregister_target(_lightweight_allies[hero])
+	return true
+
+
+func cancel_reposition() -> void:
+	var hero := _held_hero
+	_held_hero = null
+	if not is_instance_valid(hero) or not hero.health.is_alive():
+		return
+	hero.end_hold(running)
+	if running:
+		var target := _lightweight_allies[hero]
+		target.position = hero.global_position
+		lightweight_enemies.register_target(target)
+	hold_ended.emit()
+
+
+func _resolve_drop_position(hero: CombatHero, destination: Vector2) -> Vector2:
+	var radius := hero._body_radius()
+	var base := arena.tower.get_footprint()
+	var nearest := destination.clamp(base.position, base.end)
+	if destination.distance_squared_to(nearest) < radius * radius:
+		var clearance := base.grow(radius + 0.5)
+		var exits: Array[Vector2] = [
+			Vector2(destination.x, clearance.position.y), Vector2(destination.x, clearance.end.y),
+			Vector2(clearance.position.x, destination.y), Vector2(clearance.end.x, destination.y),
+		]
+		var shortest := INF
+		for point in exits:
+			var distance := destination.distance_squared_to(point)
+			if distance < shortest:
+				shortest = distance
+				nearest = point
+		destination = nearest
+	var query := PhysicsShapeQueryParameters2D.new()
+	query.shape = (hero.get_node(^"Footprint") as CollisionShape2D).shape
+	query.collision_mask = hero.drop_collision_mask()
+	query.exclude = [hero.get_rid()]
+	query.transform = Transform2D(0.0, destination)
+	var space := arena.get_world_2d().direct_space_state
+	if space.intersect_shape(query, 1).is_empty():
+		return destination
+	# Procura somente na vizinhança imediata. Uma horda compacta continua aceitando o drop.
+	for ring in [radius, radius * 2.0, radius * 3.0]:
+		for index in 8:
+			var point := destination + Vector2.from_angle(index * TAU / 8.0) * float(ring)
+			if not arena.combat_bounds.has_point(point) or base.grow(radius).has_point(point):
+				continue
+			query.transform.origin = point
+			if space.intersect_shape(query, 1).is_empty():
+				return point
+	return destination
 
 
 func _fire_projectile(source: Node2D, origin: Vector2, target: CombatTarget,
@@ -420,6 +681,34 @@ func _spawn_initial_team() -> void:
 			var start_position: Vector2 = points[point_index]
 			points.remove_at(point_index)
 			add_hero(setup, start_position)
+
+
+func find_skeleton_ring(setup: HeroLoadout, preferred_radius: float) -> PackedVector2Array:
+	var probe: CombatHero = HERO_SCENE.instantiate()
+	probe.configure(setup, -1)
+	var origin := arena.tower.global_position + Vector2(0, 4)
+	var positions := PackedVector2Array()
+	# A horde can temporarily occupy every ring. Prefer clear points before allowing
+	# dynamic units to overlap at spawn, while always respecting terrain and the tower.
+	for check_units: bool in [true, false]:
+		for attempt in 12:
+			positions.clear()
+			var radius := maxf(85.0, preferred_radius) + float(attempt) * 22.0
+			for index in SKELETON_ARMY_SIZE:
+				var offset := Vector2.from_angle(deg_to_rad(-120.0 + index * 60.0)) * radius
+				var point := origin + offset * GroundArea.settings.axis_scale
+				if _check_hero_position(probe, point, false) != Drop.READY or (
+						check_units and not reinforcement_position_clear(point, probe._body_radius() * 2.0)):
+					break
+				positions.append(point)
+			if positions.size() == SKELETON_ARMY_SIZE:
+				break
+		if positions.size() == SKELETON_ARMY_SIZE:
+			break
+	probe.free()
+	if positions.size() != SKELETON_ARMY_SIZE:
+		positions.clear()
+	return positions
 
 
 func add_hero(setup: HeroLoadout, position: Vector2, owner_id: int = 0,
@@ -477,6 +766,8 @@ func add_boss(position: Vector2, lesser: LesserBossSpec = null) -> CombatBoss:
 func _register_boss(boss: CombatBoss, position: Vector2) -> CombatBoss:
 	boss.spawn_level = boss.special.spec.level if boss.special != null else progress.level
 	boss.special_bounds = arena.combat_bounds
+	if boss.special != null and boss.species.id == DemonLord.ID:
+		boss.special.seed_random(spawn_seed ^ boss.spawn_id)
 	boss.special_combat = self
 	boss.position = enemies_layer.to_local(position)
 	boss.died.connect(_on_boss_died, CONNECT_ONE_SHOT)
@@ -535,12 +826,22 @@ func _advance_spawns(delta: float) -> void:
 
 
 func _advance_journey(delta: float) -> void:
+	if journey.final_boss_fallen() and not arena.tower.health.is_alive():
+		_on_tower_destroyed()
+		return
 	var was_reward := journey.state == CombatJourney.State.REWARD
 	journey.advance(delta, _emit_journey_group, _spawn_journey_boss)
 	if not was_reward and journey.state == CombatJourney.State.REWARD and soul_choices != null:
 		soul_choices.stage_relic_reward(journey, _session_context)
 	if journey.state == CombatJourney.State.ENDED:
+		if world_events != null:
+			world_events.cancel()
+		if journey.ending == CombatJourney.Ending.VICTORY:
+			progress.boss_defeated = true
+			progress.resolve(true)
+			return
 		running = false
+		cancel_reposition()
 		set_physics_process(false)
 		if soul_choices != null:
 			_settle_ashes()
@@ -565,6 +866,7 @@ func _spawn_journey_common(species: EnemySpecies, sides: PackedInt32Array) -> bo
 	if enemy == null:
 		return false
 	visuals.add_spawn_portal(enemy.visual_sprite())
+	journey.has_emitted_horde = true
 	return true
 
 
@@ -600,6 +902,8 @@ func _spawn_journey_boss() -> int:
 		lesser = GreaterBossSpec.make(journey.greater_index, boss_config)
 	elif journey.supreme_index >= 0:
 		lesser = SupremeBossSpec.make(journey.supreme_index, boss_config)
+	elif journey.is_final_encounter():
+		lesser = DemonLord.make(boss_config)
 	var boss := _spawn_boss(lesser)
 	return boss.spawn_id if boss != null else 0
 
@@ -697,7 +1001,7 @@ func _spawn_route(sprite_rect: Rect2, sides := PackedInt32Array()) -> PackedVect
 	if not zones.is_empty():
 		for attempt: int in range(SPAWN_ATTEMPTS):
 			var side := _rng.randi_range(0, zones.size() - 1) if sides.is_empty() \
-				else sides[_rng.randi_range(0, sides.size() - 1)]
+				else sides[attempt % sides.size()]
 			if side < 0 or side >= zones.size():
 				continue
 			var zone: Rect2 = zones[side]
@@ -736,13 +1040,15 @@ func _on_boss_died(boss: CombatBoss) -> void:
 		return
 	_bosses.erase(boss)
 	_enemy_targets.erase(boss)
+	visuals.queue_redraw()
 	if journey != null and boss.spawn_id == journey.boss_id:
 		journey.boss_fallen = true
 	_record_enemy_defeat(boss, boss.species, boss.spawn_level,
 		journey == null and (not lab_mode or lab_survival))
 	if running and run_passives != null and run_passives.relics.amount(&"sanctuary_stone", "heal_max_hp_fraction") > 0.0:
 		_pending_sanctuary_heals += 1
-	if running and soul_choices != null and journey.has_boss_chest() and boss.spawn_id == journey.boss_id:
+	if running and soul_choices != null and journey != null and journey.has_boss_chest() \
+			and boss.spawn_id == journey.boss_id:
 		soul_choices.stage_boss_chest(boss.spawn_id, journey.depth_index)
 
 
@@ -785,14 +1091,24 @@ func _resolve_victory() -> void:
 
 
 func _on_hero_died(hero: CombatHero) -> void:
+	if hero == _held_hero:
+		_held_hero = null
+	skills.persistent_areas.cancel_source(hero.spawn_id)
+	visuals.action_visuals.cancel_owner(hero)
+	for projectile: CombatProjectile in projectiles_layer.get_children():
+		if projectile.source == hero:
+			projectile.cancel()
 	if _lightweight_allies.has(hero):
 		lightweight_enemies.unregister_target(_lightweight_allies[hero])
 		_lightweight_allies.erase(hero)
 	_heroes.erase(hero)
 	if running:
 		var animation := hero.loadout.hero_class.animation
-		death_effects.play_hero(hero.sprite, hero.get_node_or_null(^"Shadow") as Node2D,
-			animation.faint_hold if animation else 0.0)
+		if hero.summoner_id != 0 and animation != null and animation.death_frames > 1:
+			death_effects.play_summon_death(hero.sprite, animation)
+		else:
+			death_effects.play_hero(hero.sprite, hero.get_node_or_null(^"Shadow") as Node2D,
+				animation.faint_hold if animation else 0.0)
 	if visuals.selected == hero:
 		visuals.selected = null
 	if hero.summoner_id == 0:
@@ -813,21 +1129,36 @@ func _on_tower_destroyed() -> void:
 
 func _on_run_finished(outcome: RunProgress.Outcome) -> void:
 	running = false
+	cancel_reposition()
+	time_distortion_remaining = 0.0
+	_time_distortion = null
+	_pending_distortion = null
+	_pending_distortion_duration = 0.0
+	_time_windup = 0.0
+	_time_distortion_visual.clear()
 	_pending_sanctuary_heals = 0
 	if world_events != null:
 		world_events.cancel()
 	if run_passives != null and soul_choices == null:
+		run_passives.discard_selections()
 		run_passives.reset_passives()
 	if not skills.persistent_areas.active.is_empty():
 		skills.persistent_areas.active.clear()
-		visuals.queue_redraw()
+	visuals.queue_redraw()
 	lightweight_enemies.running = false
+	lightweight_enemies.black_holes.clear()
 	set_physics_process(false)
 	death_effects.clear()
 	visuals.clear_spawn_portals()
+	visuals.action_visuals.clear()
+	visuals.card_effects.clear()
 	arena.tower.health.damage_enabled = false
-	for hero: CombatHero in _heroes:
-		hero.health.damage_enabled = false
+	for hero: CombatHero in _heroes.duplicate():
+		if hero.summoner_id != 0:
+			remove_hero(hero)
+		else:
+			hero.cancel_action()
+			hero.health.damage_enabled = false
 	for enemy: CombatBoss in _bosses:
 		enemy.health.damage_enabled = false
 		if enemy.special != null:

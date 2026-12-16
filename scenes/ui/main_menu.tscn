@@ -1,0 +1,90 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/main_menu.gd" id="script"]
+[ext_resource type="Theme" path="res://data/ui/sanctuary_home_theme.tres" id="theme"]
+[ext_resource type="PackedScene" path="res://scenes/ui/cinematic_backdrop.tscn" id="back"]
+[ext_resource type="Texture2D" path="res://assets/runtime/ui/cinematic/entry/ruined-abbey.png" id="art"]
+[ext_resource type="Texture2D" path="res://assets/runtime/ui/cinematic/entry/pixel-wordmark.png" id="logo"]
+
+[sub_resource type="AtlasTexture" id="wordmark"]
+atlas = ExtResource("logo")
+region = Rect2(0, 270, 1536, 485)
+filter_clip = true
+
+[node name="MainMenu" type="Control"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme = ExtResource("theme")
+script = ExtResource("script")
+
+[node name="Backing" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0.067, 0.067, 0.073, 1)
+
+[node name="Backdrop" parent="." instance=ExtResource("back")]
+
+[node name="Art" parent="Backdrop" index="0"]
+texture = ExtResource("art")
+
+[node name="VerticalShade" parent="Backdrop" index="2"]
+self_modulate = Color(1, 1, 1, 0.42)
+
+[node name="Menu" type="VBoxContainer" parent="."]
+unique_name_in_owner = true
+anchor_top = 0.27
+anchor_right = 0.41
+anchor_bottom = 0.27
+offset_left = 56.0
+offset_right = -8.0
+theme_override_constants/separation = 12
+
+[node name="Wordmark" type="TextureRect" parent="Menu"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 133)
+mouse_filter = 2
+texture = SubResource("wordmark")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Actions" type="VBoxContainer" parent="Menu"]
+layout_mode = 2
+custom_minimum_size = Vector2(285, 0)
+size_flags_horizontal = 0
+theme_override_constants/separation = 10
+
+[node name="Play" type="Button" parent="Menu/Actions"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(0, 48)
+theme_type_variation = &"Primary"
+text = "MENU_PLAY"
+mouse_default_cursor_shape = 2
+
+[node name="Settings" type="Button" parent="Menu/Actions"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(0, 41)
+theme_type_variation = &"NavButton"
+text = "UI_SETTINGS"
+mouse_default_cursor_shape = 2
+
+[node name="Exit" type="Button" parent="Menu/Actions"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(0, 41)
+theme_type_variation = &"NavButton"
+text = "MENU_EXIT"
+mouse_default_cursor_shape = 2
+
+[node name="Notice" type="Label" parent="Menu"]
+unique_name_in_owner = true
+layout_mode = 2
+visible = false
+theme_type_variation = &"AccentText"
+autowrap_mode = 3
+
+[editable path="Backdrop"]

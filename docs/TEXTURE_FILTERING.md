@@ -1,4 +1,8 @@
-# Filtragem Linear global
+# Filtragem por contexto
+
+**16/12/2026 · Ajuste de interface.** O canvas usa Nearest por padrão. A raiz da arena e do Hero Lab usa Linear para os elementos do mundo que herdam o filtro. A interface e as cartas usam Nearest. Overrides específicos de efeitos e animações continuam respeitados. A configuração fica em `project.godot`, `scenes/arena.tscn` e `scripts/combat/hero_lab.gd`.
+
+Verificação focal com `GODOT_SCOPED_FILTER_OK` e `GODOT_SMOKE_OK`. Os resultados históricos abaixo correspondem ao padrão global anterior.
 
 **11/12/2026 · Padrão aprovado.** Linear é o filtro global para sprites, cenário, interface, ícones e efeitos que usam texturas 2D. O jogo mantém sua arte 1× e a composição lógica de 1280 × 720. [Display & Rendering System 1.0](https://github.com/patrck-dev/codex-game-studio/blob/main/ashen-souls/display-rendering.md)
 

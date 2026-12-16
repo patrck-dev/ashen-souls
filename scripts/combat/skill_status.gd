@@ -9,6 +9,7 @@ var tick_damage: float
 var interval: float
 var next_tick: float
 var ticks: int
+var pulse: Callable
 
 
 func _init(duration: float, owner_id: int, strength: float = 0.0) -> void:

@@ -1,5 +1,21 @@
 # Decisões
 
+## 16/12/2026 — Ritmo padrão da partida
+
+Adotar o ritmo do antigo 2× como novo 1×. Os modos 2× e 3× multiplicam essa base, correspondendo a 4× e 6× da base anterior. Usar o relógio de simulação e os ticks físicos em conjunto. O Hero Lab mantém seu relógio de diagnóstico.
+
+## 16/12/2026 — Aceite da Ashen Cinematic UI
+
+UI-R06 aprovada e ciclo UI-R01 a UI-R06 encerrado. O menu principal é a entrada pelo F5. O Theme e as cenas compartilhadas são a base de manutenção visual. [Registro consolidado](ASHEN_CINEMATIC_UI.md)
+
+## 15/12/2026 — Projeção elíptica de combate
+
+Usar `ground_area_y_ratio = 0.5` em um Resource compartilhado. Preservar os pontos de acerto declarados nas ações dos heróis, inclusive quando referenciam a altura do corpo, e manter a âncora de chão nas cartas e nos alcances de ativação. A forma de dano e o contorno do F6 compartilham centro, eixos e raio efetivo. Black Hole testa a borda externa pela elipse e preserva a distância física da atração até o núcleo. O filtro usa distância ponderada ao quadrado sobre as listas já existentes. O aceite do formato e de seus efeitos sobre a quantidade de alvos fica para o F5.
+
+## 15/12/2026 — Ativação automática de cartas
+
+A seleção e o Ashen Burn registram a carta na fila. A simulação aplica os efeitos na ordem das escolhas após a última oferta. A mira manual das cartas foi removida. As ativas usam estratégias automáticas e formas geométricas provisórias ajustáveis no Inspector. O laboratório compartilha o executor. [Catálogo e critérios de revisão](ROGUELIKE_CARDS_UI.md)
+
 ## 11/12/2026 — Enemy System 2.0 definitivo
 
 - **Batalhar** e **Survival** usam a mesma simulação de comuns com colisão física e E08.1. O Hero Lab preserva a comparação de colisão e congestionamento nos cenários de stress e combate. [Instruções](HERO_LAB.md#performance)

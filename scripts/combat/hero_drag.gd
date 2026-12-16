@@ -1,5 +1,7 @@
 extends Node2D
 
+signal hero_grabbed(hero: CombatHero)
+
 const READY_COLOR: Color = Color("#8fe0ba")
 const BLOCKED_COLOR: Color = Color("#ff9280")
 
@@ -10,14 +12,17 @@ const BLOCKED_COLOR: Color = Color("#ff9280")
 
 var _hero: CombatHero
 var _grab_offset: Vector2
+var _grab_origin: Vector2
 var _feedback: String
 var _feedback_left: float
 var _cursor := Input.CURSOR_ARROW
+var capture_enabled := true
 
 
 func _ready() -> void:
 	get_window().focus_exited.connect(_cancel)
 	combat.hero_defeated.connect(_on_hero_defeated)
+	combat.hold_ended.connect(_clear_preview)
 	combat.arena.framing_changed.connect(_on_framing_changed)
 
 
@@ -26,7 +31,10 @@ func _input(event: InputEvent) -> void:
 		return
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and not event.pressed:
 		var world_pointer: Vector2 = combat.arena.viewport_to_world(event.position)
-		var result: ArenaCombat.Drop = combat.try_reposition(_hero, world_pointer + _grab_offset)
+		var destination := world_pointer + _grab_offset
+		var result := ArenaCombat.Drop.READY
+		if destination.distance_squared_to(_grab_origin) > 1.0:
+			result = combat.try_reposition(_hero, destination)
 		_feedback = _message(result) if result != ArenaCombat.Drop.READY else ""
 		_feedback_left = 1.4
 		_cancel()
@@ -34,20 +42,26 @@ func _input(event: InputEvent) -> void:
 	elif event is InputEventMouseMotion:
 		_update_preview(combat.arena.viewport_to_world(event.position))
 		get_viewport().set_input_as_handled()
+	elif event.is_action_pressed(&"ui_cancel") or (event is InputEventMouseButton
+			and event.pressed and event.button_index == MOUSE_BUTTON_RIGHT):
+		_cancel()
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if not (event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed):
+	if not capture_enabled or not (event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed):
 		return
 	var world_pointer: Vector2 = combat.arena.viewport_to_world(event.position)
 	_hero = combat.pick_hero(world_pointer)
-	if _hero == null:
+	if not combat.begin_reposition(_hero):
+		_hero = null
 		return
 	_grab_offset = _hero.global_position - world_pointer
-	preview.texture = _hero.loadout.hero_class.texture
-	preview.offset = Vector2(0.0, _hero.loadout.hero_class.sprite_offset_y)
+	_grab_origin = _hero.global_position
+	preview.texture = _hero.sprite.texture
+	preview.offset = _hero.sprite.offset
 	preview.show()
 	_update_preview(world_pointer)
+	hero_grabbed.emit(_hero)
 	get_viewport().set_input_as_handled()
 
 
@@ -57,12 +71,14 @@ func _process(delta: float) -> void:
 		status.hide()
 		return
 
-	status.visible = combat.soul_choices == null or preview.visible or (_feedback_left > 0.0 and not _feedback.is_empty())
+	status.visible = not combat.lab_mode and (combat.soul_choices == null or preview.visible
+		or (_feedback_left > 0.0 and not _feedback.is_empty()))
 	_feedback_left = maxf(0.0, _feedback_left - delta / maxf(Engine.time_scale, 0.01))
 	if preview.visible:
 		_refresh_preview()
 		return
-	var can_pick := combat.reposition_remaining <= 0.000001 and combat.pick_hero(get_global_mouse_position()) != null
+	var can_pick := capture_enabled and combat.reposition_remaining <= 0.000001 \
+		and combat.pick_hero(get_global_mouse_position()) != null
 	_set_cursor(Input.CURSOR_POINTING_HAND if can_pick else Input.CURSOR_ARROW)
 	if _feedback_left > 0.0 and not _feedback.is_empty():
 		status.text = _feedback
@@ -86,18 +102,17 @@ func _on_framing_changed() -> void:
 
 
 func _refresh_preview() -> void:
+	if not is_instance_valid(_hero) or not _hero.is_held():
+		_cancel()
+		return
 	var result: ArenaCombat.Drop = combat.check_drop(_hero, preview.global_position)
-	if result == ArenaCombat.Drop.UNAVAILABLE:
+	if result in [ArenaCombat.Drop.INACTIVE, ArenaCombat.Drop.UNAVAILABLE]:
 		_cancel()
 		return
 	preview.flip_h = _hero.sprite.flip_h
-	var profile := _hero.loadout.hero_class.animation
-	if profile and profile.main_frame_size() > _hero.get_sprite_rect().size.y:
-		preview.texture = profile.frame_texture(HeroAnimation.Pose.IDLE, 0)
-		preview.offset = profile.frame_offset(HeroAnimation.Pose.IDLE, 0, preview.flip_h)
 	preview.self_modulate = Color(1.0, 1.0, 1.0, 0.56)
 	var tint: Color = READY_COLOR if result == ArenaCombat.Drop.READY else BLOCKED_COLOR
-	_set_cursor(Input.CURSOR_DRAG if result == ArenaCombat.Drop.READY else Input.CURSOR_ARROW)
+	_set_cursor(Input.CURSOR_DRAG if result == ArenaCombat.Drop.READY else Input.CURSOR_FORBIDDEN)
 	outline.default_color = tint
 	status.add_theme_color_override(&"font_color", tint)
 	var rect: Rect2 = _hero.get_sprite_rect()
@@ -112,7 +127,19 @@ func cancel_for_choice() -> void:
 	_cancel()
 
 
+func set_capture_enabled(value: bool) -> void:
+	capture_enabled = value
+	if not value:
+		_cancel()
+
+
 func _cancel() -> void:
+	if is_instance_valid(_hero) and _hero.is_held():
+		combat.cancel_reposition()
+	_clear_preview()
+
+
+func _clear_preview() -> void:
 	_hero = null
 	preview.hide()
 	_set_cursor(Input.CURSOR_ARROW)
@@ -120,6 +147,11 @@ func _cancel() -> void:
 
 func _exit_tree() -> void:
 	_set_cursor(Input.CURSOR_ARROW)
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_PAUSED and is_node_ready() and preview.visible:
+		_cancel()
 
 
 func _set_cursor(shape: Input.CursorShape) -> void:

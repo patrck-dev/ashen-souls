@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="HeroSkill" format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/hero_skill.gd" id="1_skill"]
+
+[resource]
+script = ExtResource("1_skill")
+id = &"sword_strike"
+title = "Sword Strike"
+color = Color(0.9019608, 0.9254902, 0.9921569, 1)
+hit_frames = PackedInt32Array(4)
+animation_fps = 10.0
+animation_first_frame = 3

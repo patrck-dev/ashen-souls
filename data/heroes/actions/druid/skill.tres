@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="HeroSkill" format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/hero_skill.gd" id="1_skill"]
+[ext_resource type="Script" path="res://scripts/combat/hero_action_effect.gd" id="2_effect"]
+[ext_resource type="Texture2D" path="res://assets/runtime/vfx/druid/vine-snare.png" id="3_sheet"]
+
+[sub_resource type="Resource" id="Effect_1"]
+script = ExtResource("2_effect")
+resource_name = "vine-snare"
+texture = ExtResource("3_sheet")
+frame_size = Vector2i(56, 56)
+frame_count = 18
+fps = 24.0
+event = 1
+origin = 3
+placements = PackedVector2Array(0, 0, -0.7, -0.25, 0.6, -0.4, 0.14, 0.7)
+placement_damage_radius_ratio = 0.32
+sort_on_ground = true
+placement_interval = 0.5
+offset = Vector2(0, -22)
+scale = Vector2(1.3, 1.3)
+
+[resource]
+script = ExtResource("1_skill")
+id = &"natures_grasp"
+title = "Nature’s Grasp"
+description = "Ergue quatro grupos de espinhos em sequência. Cada grupo causa dano periódico na sua própria área."
+localize_metadata = false
+color = Color(0.6470588, 0.8745098, 0.3960784, 1)
+action = 9
+damage = 0.5
+cooldown = 6.0
+radius = 80.0
+limit = 8
+duration = 2.25
+secondary = 0.5
+tick_interval = 0.25
+hits = 2
+execution_duration = 2.25
+hold_last_frame = true
+effects = Array[ExtResource("2_effect")]([SubResource("Effect_1")])

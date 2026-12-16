@@ -594,3 +594,1590 @@ msgstr "Etkinlik iptal edildi"
 
 msgid "P102_ESCAPED"
 msgstr "Goblin kaçtı"
+
+msgid "UI_OPTIONS"
+msgstr "Seçenekler"
+
+msgid "UI_ENTER_ARENA"
+msgstr "Arenaya gir"
+
+msgid "UI_RECRUITMENT"
+msgstr "Kahraman alımı"
+
+msgid "UI_OPEN_ALL"
+msgstr "Tümünü aç"
+
+msgid "UI_RETURN_TO_SANCTUARY"
+msgstr "Sığınağa dön"
+
+msgid "UI_PACKS_OPENED"
+msgstr "{opened}/{total} açıldı"
+
+msgid "UI_PACK_OPENING"
+msgstr "Açılıyor…"
+
+msgid "RESULT_VICTORY"
+msgstr "Zafer"
+
+msgid "RESULT_DEFEAT"
+msgstr "Yenilgi"
+
+msgid "RESULT_SUMMARY"
+msgstr "Seviye {level} · +{points} UP{record}"
+
+msgid "RESULT_NEW_RECORD"
+msgstr "  · Yeni rekor"
+
+msgid "RESULT_DISCOVERIES"
+msgstr "Keşifler · {heroes}"
+
+msgid "RESULT_NO_DISCOVERIES"
+msgstr "Koleksiyon · yeni varyant yok"
+
+msgid "RESULT_STATS"
+msgstr "{time} · Düşman: {enemies} · Kristal: {crystals}\nSağ kalan: {survivors} · Kayıp: {losses} · Kule CP: {tower_hp}\nBoss: {boss} · Ustalık bakiyesi: {balance} UP"
+
+msgid "RESULT_BOSS_DEFEATED"
+msgstr "yenildi"
+
+msgid "RESULT_BOSS_UNDEFEATED"
+msgstr "yenilmedi"
+
+msgid "SAVE_PENDING_RETRY"
+msgstr "Sonuç kaydedilmeyi bekliyor. Yeniden denemek için Sığınağa dön."
+
+msgid "SAVE_INVALID_RESULT"
+msgstr "Geçersiz sonuç. İlerleme kaydedilmedi."
+
+msgid "SAVE_PROFILE_TEST_FAILED"
+msgstr "Test profili kaydedilemedi."
+
+msgid "SAVE_PROGRESS_FAILED"
+msgstr "İlerleme kaydedilemedi."
+
+msgid "SAVE_RESTART_FAILED"
+msgstr "İlerleme sıfırlanamadı."
+
+msgid "SAVE_PURCHASE_FAILED"
+msgstr "Satın alma kaydedilemedi. Bakiyen korundu."
+
+msgid "SAVE_BACKUP_FAILED"
+msgstr "Önceki kayıt korunamadı."
+
+msgid "SAVE_BACKUP_MEMORY"
+msgstr "Yedek yüklendi. Yeni değişiklikler bellekte tutuluyor."
+
+msgid "SAVE_BACKUP_RESTORED"
+msgstr "İlerleme yedekten geri yüklendi."
+
+msgid "SAVE_INVALID_PROFILE"
+msgstr "Geçersiz veya uyumsuz kayıt. Oturumdaki ilerleme bellekte tutuluyor."
+
+msgid "COMBAT_INVALID_ATTRIBUTES"
+msgstr "Geçersiz savaş nitelikleri."
+
+msgid "JOURNEY_FINAL_TRANSITION"
+msgstr "Test seferi kapatılıyor"
+
+msgid "JOURNEY_ENDED"
+msgstr "Test seferi tamamlandı"
+
+msgid "P084_REWARD_CHOICES"
+msgstr "Sandık alındı · Ruh çubuğu seçimleri"
+
+msgid "P084_CHEST"
+msgstr "Boss sandığı · %d Kül · %d Kahraman Ruhu · %s"
+
+msgid "P084_PENDING_RECRUITS"
+msgstr "Alınmayı bekleyen kahramanlar · %d"
+
+msgid "P092_CAPACITY_1_EFFECT"
+msgstr "Altın kapasitesine ve bakiyesine +2"
+
+msgid "P092_CAPACITY_2_EFFECT"
+msgstr "Altın kapasitesine ve bakiyesine +2"
+
+msgid "P092_CAPACITY_3_EFFECT"
+msgstr "Altın kapasitesine ve bakiyesine +2"
+
+msgid "P092_CAPACITY_4_EFFECT"
+msgstr "Altın kapasitesine ve bakiyesine +2"
+
+msgid "P092_CAPACITY_5_EFFECT"
+msgstr "Altın kapasitesine ve bakiyesine +2"
+
+msgid "P092_CAPACITY_6_EFFECT"
+msgstr "Altın kapasitesine ve bakiyesine +2"
+
+msgid "P092_CAPACITY_7_EFFECT"
+msgstr "Altın kapasitesine ve bakiyesine +3"
+
+msgid "P092_OFFER_1_EFFECT"
+msgstr "+1 ücretli Nadir teklif"
+
+msgid "P092_OFFER_2_EFFECT"
+msgstr "+1 ücretli Yaygın teklif"
+
+msgid "P092_OFFER_3_EFFECT"
+msgstr "+1 ücretli Nadir teklif"
+
+msgid "P092_OFFER_4_EFFECT"
+msgstr "+1 ücretli Destansı teklif"
+
+msgid "P092_OFFER_5_EFFECT"
+msgstr "+1 ücretli Nadir teklif"
+
+msgid "P092_OFFER_6_EFFECT"
+msgstr "+1 ücretli Yaygın teklif"
+
+msgid "P092_OFFER_7_EFFECT"
+msgstr "+1 ücretli Nadir teklif"
+
+msgid "P092_OFFER_8_EFFECT"
+msgstr "+1 ücretli Destansı teklif"
+
+msgid "P092_DRAG_1_EFFECT"
+msgstr "Konum değiştirme bekleme süresine −0,3 sn."
+
+msgid "P092_DRAG_2_EFFECT"
+msgstr "Konum değiştirme bekleme süresine −0,3 sn."
+
+msgid "P092_DRAG_3_EFFECT"
+msgstr "Konum değiştirme bekleme süresine −0,3 sn."
+
+msgid "P092_DRAG_4_EFFECT"
+msgstr "Konum değiştirme bekleme süresine −0,3 sn."
+
+msgid "P092_TOWER_HP_EFFECT"
+msgstr "Kulenin azami CP’sine +%15"
+
+msgid "P092_TOWER_HP_2_EFFECT"
+msgstr "Kulenin azami CP’sine +%15"
+
+msgid "P092_TOWER_ATK_EFFECT"
+msgstr "Kulenin saldırı gücüne +%10"
+
+msgid "P092_TOWER_ATK_2_EFFECT"
+msgstr "Kulenin saldırı gücüne +%10"
+
+msgid "P092_TOWER_ATK_SPD_EFFECT"
+msgstr "Kulenin saldırı sıklığına +%10"
+
+msgid "P092_TOWER_ATK_SPD_2_EFFECT"
+msgstr "Kulenin saldırı sıklığına +%10"
+
+msgid "P092_SOUL_ATTUNEMENT_EFFECT"
+msgstr "Ruh çubuğu eşiğine −%5"
+
+msgid "P092_SOUL_ATTUNEMENT_2_EFFECT"
+msgstr "Ruh çubuğu eşiğine −%5"
+
+msgid "P092_SPELL_POWER_EFFECT"
+msgstr "Etkin saldırı kartlarının hasarına +%10"
+
+msgid "P092_SPELL_POWER_2_EFFECT"
+msgstr "Etkin saldırı kartlarının hasarına +%10"
+
+msgid "P092_HEROES_HP_EFFECT"
+msgstr "Azami CP’ye +1"
+
+msgid "P092_HEROES_ATK_EFFECT"
+msgstr "Saldırı gücüne +1"
+
+msgid "P092_HEROES_MOVE_EFFECT"
+msgstr "Hareket hızına +1 puan"
+
+msgid "P092_HEROES_REACH_EFFECT"
+msgstr "Saldırı menziline +1 puan"
+
+msgid "P092_HEROES_PROJECTILE_SPEED_EFFECT"
+msgstr "Mermi hızına +1 puan"
+
+msgid "P092_COMBAT_MASTERY_EFFECT"
+msgstr "Temel saldırı sıklığına +%10"
+
+msgid "P092_ARCANE_KNOWLEDGE_EFFECT"
+msgstr "Yetenek bekleme süresi azaltımına +5 yüzde puan"
+
+msgid "P092_SOUL_WISDOM_EFFECT"
+msgstr "Paylaşılan deneyime +%15"
+
+msgid "P092_BLESSED_RECOVERY_EFFECT"
+msgstr "Etkin destek kartlarının iyileştirmesine +%10"
+
+msgid "P092_EXPANDED_MAGIC_EFFECT"
+msgstr "Hedef seçilen etkin kartların yarıçapına +%10"
+
+msgid "P094_MIGRATION_REQUIRED"
+msgstr "Önce kullanılmayacak bir kopyada taşıma tanılamasını çalıştır."
+
+msgid "P094_LEGACY"
+msgstr "Kazanılmış eski bonus · %s"
+
+msgid "P094_NEXT"
+msgstr "Sıradaki · %s"
+
+msgid "P094_ROLE_0"
+msgstr "Yakın dövüş"
+
+msgid "P094_ROLE_1"
+msgstr "Büyü"
+
+msgid "P094_ROLE_2"
+msgstr "Menzilli savaş"
+
+msgid "P102_GOBLIN_DESC"
+msgstr "Goblin çıkışa ulaşmadan onu yakala. Saldıramaz."
+
+msgid "P102_PORTAL_DESC"
+msgstr "Geçit kapanmadan geçitten çıkan tüm düşmanları yen."
+
+msgid "P102_GOBLIN_LOOT"
+msgstr "15 Kül · 2 Kahraman Ruhu · 1 temel deneyim"
+
+msgid "P102_PORTAL_LOOT"
+msgstr "Bonus · 5 Kül ve 5 Kahraman Ruhu"
+
+msgid "P102_PORTAL_PROGRESS"
+msgstr "Ortaya çıkan %d/%d · Yenilen %d/%d"
+
+msgid "P102_GOBLIN_HP"
+msgstr "Goblin CP · %.1f / %.0f"
+
+msgid "P102_EXIT_0"
+msgstr "Sol kenardan çıkış"
+
+msgid "P102_EXIT_1"
+msgstr "Sağ kenardan çıkış"
+
+msgid "P102_EXIT_2"
+msgstr "Üst kenardan çıkış"
+
+msgid "P102_EXIT_3"
+msgstr "Alt kenardan çıkış"
+
+msgid "P101_CATEGORY"
+msgstr "Dünya etkinliği"
+
+msgid "P101_ALTAR_LOOT"
+msgstr "5 Kül · 3 Kahraman Ruhu"
+
+msgid "P101_TREASURE_LOOT"
+msgstr "10 Kül, 5 Kahraman Ruhu veya bir sözleşme"
+
+msgid "P101_CONTRACT_TIER"
+msgstr "%d. kademe Ruh Sözleşmesi"
+
+msgid "P101_RESOURCES"
+msgstr "%d Kül · %d Kahraman Ruhu"
+
+msgid "P101_SUCCESS"
+msgstr "Tamamlandı · %s"
+
+msgid "P101_CANCEL_BUTTON"
+msgstr "Dünya etkinliğini iptal et"
+
+msgid "P101_HP"
+msgstr "Sunak CP · %.1f / %.0f"
+
+msgid "P101_OPEN_PROGRESS"
+msgstr "Açılıyor · %.1f / %.0f sn."
+
+msgid "P101_ALTAR_DESC"
+msgstr "Sunağı 45 sn. içinde yok et. Etkinken düşman çağırır."
+
+msgid "P101_TREASURE_DESC"
+msgstr "Sandığı açmak için canlı bir kahramanı sandığın yakınında toplam 5 saniye tut."
+
+msgid "P094_REGION_0"
+msgstr "Ekonomi"
+
+msgid "P094_REGION_1"
+msgstr "Kule"
+
+msgid "P094_REGION_2"
+msgstr "Kahramanlar"
+
+msgid "P094_REGION_3"
+msgstr "Taktikler"
+
+msgid "P094_REGION_4"
+msgstr "Roguelike"
+
+msgid "P094_REGION_5"
+msgstr "Kalıntılar"
+
+msgid "P094_CENTER"
+msgstr "Görünümü ortala"
+
+msgid "P094_PAN"
+msgstr "Sürükleyerek kaydır · Tekerlekle yakınlaştır · Tab ile seç"
+
+msgid "P094_EMPTY"
+msgstr "Sınıf bulunamadı"
+
+msgid "P094_UNDISCOVERED"
+msgstr "Keşfedilmedi"
+
+msgid "P094_DISCOVER_HINT"
+msgstr "Profilini açmak için bu sınıftan bir kahraman al."
+
+msgid "P094_AWAKEN_HINT"
+msgstr "Bu sınıfı uyandırmak için bir seferde 5. seviyeye ulaş."
+
+msgid "P094_FREE"
+msgstr "Ücretsiz kök. Geliştirmelerini incelemek için bir dal seç."
+
+msgid "P094_SELECT_NODE"
+msgstr "Bu bölgede bir geliştirme seç."
+
+msgid "P094_PROGRESS"
+msgstr "Alınan %d/%d"
+
+msgid "P094_INDIVIDUAL"
+msgstr "Bireysel ustalıklar"
+
+msgid "P094_MOVE"
+msgstr "Hareket (pks/sn.)"
+
+msgid "P094_INTERVAL"
+msgstr "Temel saldırı aralığı (sn.)"
+
+msgid "P094_REACH"
+msgstr "Temel saldırı menzili (pks)"
+
+msgid "P094_PROJECTILE"
+msgstr "Mermi (pks/sn.)"
+
+msgid "P094_ATTRIBUTES"
+msgstr "Kalıcı nitelikler: temel → etkin"
+
+msgid "P094_BASIC"
+msgstr "Temel saldırı"
+
+msgid "P094_SKILL"
+msgstr "Özel yetenek"
+
+msgid "P094_TIMING"
+msgstr "Aralık %.2f sn."
+
+msgid "P094_POWER"
+msgstr "İlk darbe: saldırı gücünün %.0f%% kadarı"
+
+msgid "P094_MAGNITUDE"
+msgstr "Etki gücü %.0f%%"
+
+msgid "P094_RADIUS"
+msgstr "Yarıçap %.0f pks"
+
+msgid "P094_NO_FUNDS"
+msgstr "Yetersiz bakiye"
+
+msgid "P094_LIMIT"
+msgstr "Darbe başına hedef · %d"
+
+msgid "P094_PULSE_LIMIT"
+msgstr "Darbe dalgası başına hedef · %d"
+
+msgid "P094_DURATION"
+msgstr "Süre %.1f sn."
+
+msgid "P094_SECONDARY"
+msgstr "Ek hasar: saldırı gücünün %.0f%% kadarı"
+
+msgid "P094_ACTION_SINGLE"
+msgstr "Doğrudan darbe"
+
+msgid "P094_ACTION_MISSILE"
+msgstr "Hedefe giden mermi"
+
+msgid "P094_ACTION_TWIN"
+msgstr "Tek hedefe art arda darbeler"
+
+msgid "P094_ACTION_CONE"
+msgstr "Öndeki koni içindeki düşmanlara vurur"
+
+msgid "P094_ACTION_CIRCLE"
+msgstr "Yeteneği kullananın çevresindeki düşmanlara vurur"
+
+msgid "P094_ACTION_HEAL"
+msgstr "Yakındaki müttefikleri iyileştirip güçlendirir"
+
+msgid "P094_ACTION_ANTHEM"
+msgstr "Yakındaki müttefiklerin temel saldırılarını hızlandırır"
+
+msgid "P094_ACTION_JUDGMENT"
+msgstr "Müttefikleri kalkanla korur ve yakındaki düşmanlara hasar verir"
+
+msgid "P094_ACTION_LINE"
+msgstr "Düşmanları düz bir çizgide deler"
+
+msgid "P094_ACTION_GRASP"
+msgstr "İlk hasar ve yinelenen darbe dalgaları"
+
+msgid "P094_ACTION_SUMMON"
+msgstr "CP ve saldırı gücünü miras alan iskeletler çağırır"
+
+msgid "P094_ACTION_FLASK"
+msgstr "Alan darbesi, birikinti bırakırsa darbe dalgaları"
+
+msgid "P094_ACTION_TARGET_AREA"
+msgstr "Hedefin çevresine alan darbesi"
+
+msgid "P093_COST"
+msgstr "%d Kahraman Ruhu"
+
+msgid "P093_CHAIN"
+msgstr "Önceki aşamalar gerekli"
+
+msgid "P093_CONFIRM"
+msgstr "Satın almayı onayla"
+
+msgid "P093_HERO_KNIGHT_IRON_CONSTITUTION"
+msgstr "I · Demir Bünye"
+
+msgid "P093_HERO_KNIGHT_IRON_CONSTITUTION_EFFECT"
+msgstr "Azami CP’ye +1"
+
+msgid "P093_HERO_KNIGHT_SWORD_MASTERY"
+msgstr "II · Kılıç Ustalığı"
+
+msgid "P093_HERO_KNIGHT_SWORD_MASTERY_EFFECT"
+msgstr "Temel saldırı sıklığına +%10"
+
+msgid "P093_HERO_KNIGHT_WIDE_SLASH"
+msgstr "III · Geniş Kesik"
+
+msgid "P093_HERO_KNIGHT_WIDE_SLASH_EFFECT"
+msgstr "Kılıç Kesmesi konisinin yarıçapı ×1,15"
+
+msgid "P093_HERO_KNIGHT_CLEAVE_MASTERY"
+msgstr "IV · Kesme Ustalığı"
+
+msgid "P093_HERO_KNIGHT_CLEAVE_MASTERY_EFFECT"
+msgstr "Kılıç Kesmesi en fazla 4 hedefe vurur"
+
+msgid "P093_HERO_KNIGHT_IRON_RESOLVE"
+msgstr "V · Demir Kararlılık"
+
+msgid "P093_HERO_KNIGHT_IRON_RESOLVE_EFFECT"
+msgstr "%5 hasar azaltımı"
+
+msgid "P093_HERO_ARCHER_EAGLE_EYE"
+msgstr "I · Kartal Gözü"
+
+msgid "P093_HERO_ARCHER_EAGLE_EYE_EFFECT"
+msgstr "Temel saldırı ve yetenek kullanım menzili ×1,10"
+
+msgid "P093_HERO_ARCHER_SWIFT_ARROWS"
+msgstr "II · Süratli Oklar"
+
+msgid "P093_HERO_ARCHER_SWIFT_ARROWS_EFFECT"
+msgstr "Temel saldırı ve yetenek mermilerinin hızı ×1,20"
+
+msgid "P093_HERO_ARCHER_RAPID_FIRE"
+msgstr "III · Seri Atış"
+
+msgid "P093_HERO_ARCHER_RAPID_FIRE_EFFECT"
+msgstr "Temel saldırı sıklığına +%10"
+
+msgid "P093_HERO_ARCHER_DEADLY_PRECISION"
+msgstr "IV · Ölümcül İsabet"
+
+msgid "P093_HERO_ARCHER_DEADLY_PRECISION_EFFECT"
+msgstr "İsabetli Atış katsayısı: 2,00 → 2,25"
+
+msgid "P093_HERO_ARCHER_MASTER_MARKSMAN"
+msgstr "V · Usta Nişancı"
+
+msgid "P093_HERO_ARCHER_MASTER_MARKSMAN_EFFECT"
+msgstr "Temel saldırı hasarına +%10"
+
+msgid "P093_HERO_MAGE_ARCANE_KNOWLEDGE"
+msgstr "I · Arkan Bilgi"
+
+msgid "P093_HERO_MAGE_ARCANE_KNOWLEDGE_EFFECT"
+msgstr "Saldırı gücüne +%10"
+
+msgid "P093_HERO_MAGE_MANA_FLOW"
+msgstr "II · Mana Akışı"
+
+msgid "P093_HERO_MAGE_MANA_FLOW_EFFECT"
+msgstr "Temel saldırı ve yetenek mermilerinin hızı ×1,15"
+
+msgid "P093_HERO_MAGE_LINGERING_MAGIC"
+msgstr "III · Arkan Menzil"
+
+msgid "P093_HERO_MAGE_LINGERING_MAGIC_EFFECT"
+msgstr "Arkan Atış kullanım menzili ×1,10"
+
+msgid "P093_HERO_MAGE_ARCANE_EMPOWERMENT"
+msgstr "IV · Arkan Güçlendirme"
+
+msgid "P093_HERO_MAGE_ARCANE_EMPOWERMENT_EFFECT"
+msgstr "Arkan Atış katsayısı: 1,70 → 1,90"
+
+msgid "P093_HERO_MAGE_ARCANE_ASCENSION"
+msgstr "V · Arkan Yükseliş"
+
+msgid "P093_HERO_MAGE_ARCANE_ASCENSION_EFFECT"
+msgstr "Yetenek bekleme süresi azaltımına +5 yüzde puan"
+
+msgid "P093_HERO_ASSASSIN_SHADOW_STEP"
+msgstr "I · Gölge Adımı"
+
+msgid "P093_HERO_ASSASSIN_SHADOW_STEP_EFFECT"
+msgstr "Hareket hızına +%12"
+
+msgid "P093_HERO_ASSASSIN_QUICK_HANDS"
+msgstr "II · Çabuk Eller"
+
+msgid "P093_HERO_ASSASSIN_QUICK_HANDS_EFFECT"
+msgstr "Temel saldırı sıklığına +%10"
+
+msgid "P093_HERO_ASSASSIN_SHARPENED_DAGGERS"
+msgstr "III · Bilenmiş Hançerler"
+
+msgid "P093_HERO_ASSASSIN_SHARPENED_DAGGERS_EFFECT"
+msgstr "Çifte Darbe’nin vuruş başına katsayısı: 1,00 → 1,15"
+
+msgid "P093_HERO_ASSASSIN_RELENTLESS_ASSASSIN"
+msgstr "IV · Acımasız Suikastçı"
+
+msgid "P093_HERO_ASSASSIN_RELENTLESS_ASSASSIN_EFFECT"
+msgstr "Yetenek bekleme süresi azaltımına +5 yüzde puan"
+
+msgid "P093_HERO_ASSASSIN_LETHAL_BLADES"
+msgstr "V · Ölümcül Bıçaklar"
+
+msgid "P093_HERO_ASSASSIN_LETHAL_BLADES_EFFECT"
+msgstr "Temel saldırı hasarına +%10"
+
+msgid "P093_HERO_GUARDIAN_HEAVY_ARMOR"
+msgstr "I · Ağır Zırh"
+
+msgid "P093_HERO_GUARDIAN_HEAVY_ARMOR_EFFECT"
+msgstr "Azami CP’ye +2"
+
+msgid "P093_HERO_GUARDIAN_HEAVY_IMPACT"
+msgstr "II · Ağır Çarpış"
+
+msgid "P093_HERO_GUARDIAN_HEAVY_IMPACT_EFFECT"
+msgstr "Ağır Savuruş katsayısı: 0,70 → 0,80"
+
+msgid "P093_HERO_GUARDIAN_SHIELD_EXPANSION"
+msgstr "III · Genişleyen Kalkan"
+
+msgid "P093_HERO_GUARDIAN_SHIELD_EXPANSION_EFFECT"
+msgstr "Kalkan Darbesi yarıçapı, yakın saldırı menzilinin 1,2 → 1,4 katı"
+
+msgid "P093_HERO_GUARDIAN_REINFORCED_SHIELD"
+msgstr "IV · Güçlendirilmiş Kalkan"
+
+msgid "P093_HERO_GUARDIAN_REINFORCED_SHIELD_EFFECT"
+msgstr "Kalkan Darbesi katsayısı: 1,20 → 1,40"
+
+msgid "P093_HERO_GUARDIAN_UNBREAKABLE_GUARD"
+msgstr "V · Sarsılmaz Savunma"
+
+msgid "P093_HERO_GUARDIAN_UNBREAKABLE_GUARD_EFFECT"
+msgstr "%8 hasar azaltımı"
+
+msgid "P093_HERO_BARBARIAN_BRUTE_STRENGTH"
+msgstr "I · Kaba Kuvvet"
+
+msgid "P093_HERO_BARBARIAN_BRUTE_STRENGTH_EFFECT"
+msgstr "Saldırı gücüne +%10"
+
+msgid "P093_HERO_BARBARIAN_BLOOD_RUSH"
+msgstr "II · Kan Coşkusu"
+
+msgid "P093_HERO_BARBARIAN_BLOOD_RUSH_EFFECT"
+msgstr "Hareket hızına +%10"
+
+msgid "P093_HERO_BARBARIAN_EXPANDED_WHIRLWIND"
+msgstr "III · Genişleyen Kasırga"
+
+msgid "P093_HERO_BARBARIAN_EXPANDED_WHIRLWIND_EFFECT"
+msgstr "Kasırga yarıçapı, yakın saldırı menzilinin 1,25 → 1,5 katı"
+
+msgid "P093_HERO_BARBARIAN_FURIOUS_CLEAVE"
+msgstr "IV · Öfkeli Kesik"
+
+msgid "P093_HERO_BARBARIAN_FURIOUS_CLEAVE_EFFECT"
+msgstr "Kasırga en fazla 6 hedefe vurur"
+
+msgid "P093_HERO_BARBARIAN_RELENTLESS_FURY"
+msgstr "V · Dinmeyen Öfke"
+
+msgid "P093_HERO_BARBARIAN_RELENTLESS_FURY_EFFECT"
+msgstr "Temel saldırı sıklığına +%10"
+
+msgid "P093_HERO_CLERIC_SACRED_PROTECTION"
+msgstr "I · Kutsal Koruma"
+
+msgid "P093_HERO_CLERIC_SACRED_PROTECTION_EFFECT"
+msgstr "Azami CP’ye +1"
+
+msgid "P093_HERO_CLERIC_GREATER_BLESSING"
+msgstr "II · Yüce Kutsama"
+
+msgid "P093_HERO_CLERIC_GREATER_BLESSING_EFFECT"
+msgstr "İyileştirme: hedefin azami CP’sinin %15’i → %18’i"
+
+msgid "P093_HERO_CLERIC_DIVINE_REACH"
+msgstr "III · İlahi Menzil"
+
+msgid "P093_HERO_CLERIC_DIVINE_REACH_EFFECT"
+msgstr "İlahi Kutsama yarıçapı, yakın saldırı menzilinin 3 → 3,6 katı"
+
+msgid "P093_HERO_CLERIC_HOLY_EMPOWERMENT"
+msgstr "IV · Kutsal Güçlenme"
+
+msgid "P093_HERO_CLERIC_HOLY_EMPOWERMENT_EFFECT"
+msgstr "Saldırı gücü bonusu: %15 → %18"
+
+msgid "P093_HERO_CLERIC_DIVINE_DEVOTION"
+msgstr "V · İlahi Adanmışlık"
+
+msgid "P093_HERO_CLERIC_DIVINE_DEVOTION_EFFECT"
+msgstr "Yetenek bekleme süresi azaltımına +5 yüzde puan"
+
+msgid "P093_HERO_FIREMAGE_FLAME_MASTERY"
+msgstr "I · Alev Ustalığı"
+
+msgid "P093_HERO_FIREMAGE_FLAME_MASTERY_EFFECT"
+msgstr "Saldırı gücüne +%10"
+
+msgid "P093_HERO_FIREMAGE_BURNING_EMBERS"
+msgstr "II · Yanan Korlar"
+
+msgid "P093_HERO_FIREMAGE_BURNING_EMBERS_EFFECT"
+msgstr "Kor Atışı’nın sıçrama hasarı katsayısı: 0,35 → 0,45"
+
+msgid "P093_HERO_FIREMAGE_GREATER_EXPLOSION"
+msgstr "III · Büyük Patlama"
+
+msgid "P093_HERO_FIREMAGE_GREATER_EXPLOSION_EFFECT"
+msgstr "Ateş Topu yarıçapı, yakın saldırı menzilinin 1,5 → 1,8 katı"
+
+msgid "P093_HERO_FIREMAGE_INFERNAL_BLAST"
+msgstr "IV · Cehennem Patlaması"
+
+msgid "P093_HERO_FIREMAGE_INFERNAL_BLAST_EFFECT"
+msgstr "Ateş Topu’nun sıçrama hasarı katsayısı: 0,60 → 0,70"
+
+msgid "P093_HERO_FIREMAGE_FIRE_LORD"
+msgstr "V · Ateş Lordu"
+
+msgid "P093_HERO_FIREMAGE_FIRE_LORD_EFFECT"
+msgstr "Ateş Topu’nun vuruş başına hasarına +%10"
+
+msgid "P093_HERO_BARD_RESONANCE"
+msgstr "I · Rezonans"
+
+msgid "P093_HERO_BARD_RESONANCE_EFFECT"
+msgstr "Ses Dalgası en fazla 3 hedefe vurur"
+
+msgid "P093_HERO_BARD_ECHOING_ANTHEM"
+msgstr "II · Yankılanan Marş"
+
+msgid "P093_HERO_BARD_ECHOING_ANTHEM_EFFECT"
+msgstr "Savaş Marşı yarıçapı, yakın saldırı menzilinin 3 → 3,45 katı"
+
+msgid "P093_HERO_BARD_LASTING_MELODY"
+msgstr "III · Kalıcı Melodi"
+
+msgid "P093_HERO_BARD_LASTING_MELODY_EFFECT"
+msgstr "Güçlendirme süresi: 5 → 5,5 sn."
+
+msgid "P093_HERO_BARD_SONG_OF_WAR"
+msgstr "IV · Savaş Ezgisi"
+
+msgid "P093_HERO_BARD_SONG_OF_WAR_EFFECT"
+msgstr "Temel saldırı sıklığı bonusu: %25 → %30"
+
+msgid "P093_HERO_BARD_ETERNAL_SYMPHONY"
+msgstr "V · Ebedî Senfoni"
+
+msgid "P093_HERO_BARD_ETERNAL_SYMPHONY_EFFECT"
+msgstr "Yetenek bekleme süresi azaltımına +5 yüzde puan"
+
+msgid "P093_HERO_PALADIN_DIVINE_ARMOR"
+msgstr "I · İlahi Zırh"
+
+msgid "P093_HERO_PALADIN_DIVINE_ARMOR_EFFECT"
+msgstr "Azami CP’ye +2"
+
+msgid "P093_HERO_PALADIN_SACRED_BLADE"
+msgstr "II · Kutsal Kılıç"
+
+msgid "P093_HERO_PALADIN_SACRED_BLADE_EFFECT"
+msgstr "Kutsal Kesik katsayısı: 0,85 → 0,95"
+
+msgid "P093_HERO_PALADIN_RADIANT_JUDGMENT"
+msgstr "III · Işıltılı Yargı"
+
+msgid "P093_HERO_PALADIN_RADIANT_JUDGMENT_EFFECT"
+msgstr "İlahi Yargı yarıçapı, yakın saldırı menzilinin 2 → 2,3 katı"
+
+msgid "P093_HERO_PALADIN_DIVINE_AEGIS"
+msgstr "IV · İlahi Siper"
+
+msgid "P093_HERO_PALADIN_DIVINE_AEGIS_EFFECT"
+msgstr "Kalkan: hedefin azami CP’sinin %20’si → %25’i"
+
+msgid "P093_HERO_PALADIN_SACRED_RESOLVE"
+msgstr "V · Kutsal Kararlılık"
+
+msgid "P093_HERO_PALADIN_SACRED_RESOLVE_EFFECT"
+msgstr "%8 hasar azaltımı"
+
+msgid "P093_HERO_LANCER_SWIFT_ADVANCE"
+msgstr "I · Hızlı İlerleyiş"
+
+msgid "P093_HERO_LANCER_SWIFT_ADVANCE_EFFECT"
+msgstr "Hareket hızına +%10"
+
+msgid "P093_HERO_LANCER_PIERCING_SPEAR"
+msgstr "II · Delen Mızrak"
+
+msgid "P093_HERO_LANCER_PIERCING_SPEAR_EFFECT"
+msgstr "Mızrak Saplaması’nın ikinci hedef katsayısı: 0,60 → 0,75"
+
+msgid "P093_HERO_LANCER_WIDE_THRUST"
+msgstr "III · Geniş Saplama"
+
+msgid "P093_HERO_LANCER_WIDE_THRUST_EFFECT"
+msgstr "Delici Mızrak genişliği, yakın saldırı menzilinin 0,6 → 0,75 katı"
+
+msgid "P093_HERO_LANCER_LANCE_MASTERY"
+msgstr "IV · Mızrak Ustalığı"
+
+msgid "P093_HERO_LANCER_LANCE_MASTERY_EFFECT"
+msgstr "Delici Mızrak katsayısı: 1,25 → 1,40"
+
+msgid "P093_HERO_LANCER_SPEAR_SUPREMACY"
+msgstr "V · Mızrak Üstünlüğü"
+
+msgid "P093_HERO_LANCER_SPEAR_SUPREMACY_EFFECT"
+msgstr "Temel saldırı menziline +%10"
+
+msgid "P093_HERO_DRUID_NATURAL_VITALITY"
+msgstr "I · Doğal Dirilik"
+
+msgid "P093_HERO_DRUID_NATURAL_VITALITY_EFFECT"
+msgstr "Azami CP’ye +2"
+
+msgid "P093_HERO_DRUID_THORN_EXPANSION"
+msgstr "II · Yayılan Dikenler"
+
+msgid "P093_HERO_DRUID_THORN_EXPANSION_EFFECT"
+msgstr "Diken Patlaması yarıçapı ×1,15"
+
+msgid "P093_HERO_DRUID_GRASP_OF_NATURE"
+msgstr "III · Doğanın Kavrayışı"
+
+msgid "P093_HERO_DRUID_GRASP_OF_NATURE_EFFECT"
+msgstr "Doğanın Pençesi yarıçapı, yakın saldırı menzilinin 2 → 2,3 katı"
+
+msgid "P093_HERO_DRUID_ANCIENT_ROOTS"
+msgstr "IV · Kadim Kökler"
+
+msgid "P093_HERO_DRUID_ANCIENT_ROOTS_EFFECT"
+msgstr "Doğanın Pençesi’nin darbe dalgası katsayısı: 0,50 → 0,60"
+
+msgid "P093_HERO_DRUID_ANCIENT_GROVE"
+msgstr "V · Kadim Koruluk"
+
+msgid "P093_HERO_DRUID_ANCIENT_GROVE_EFFECT"
+msgstr "Doğanın Pençesi 1 sn. daha uzun sürer ve bir darbe dalgası daha yayar"
+
+msgid "P093_HERO_NECROMANCER_SHADOW_POWER"
+msgstr "I · Gölge Gücü"
+
+msgid "P093_HERO_NECROMANCER_SHADOW_POWER_EFFECT"
+msgstr "Gölge Atışı katsayısı: 1,00 → 1,15"
+
+msgid "P093_HERO_NECROMANCER_DARK_REACH"
+msgstr "II · Karanlık Menzil"
+
+msgid "P093_HERO_NECROMANCER_DARK_REACH_EFFECT"
+msgstr "Temel saldırı menzili ×1,10"
+
+msgid "P093_HERO_NECROMANCER_REINFORCED_BONES"
+msgstr "III · Güçlendirilmiş Kemikler"
+
+msgid "P093_HERO_NECROMANCER_REINFORCED_BONES_EFFECT"
+msgstr "İskeletlerin miras aldığı azami CP oranı: %40 → %50"
+
+msgid "P093_HERO_NECROMANCER_UNDEAD_MASTERY"
+msgstr "IV · Ölümsüz Ustalığı"
+
+msgid "P093_HERO_NECROMANCER_UNDEAD_MASTERY_EFFECT"
+msgstr "İskeletlerin miras aldığı saldırı gücü oranı: %50 → %60"
+
+msgid "P093_HERO_NECROMANCER_RESTLESS_DEAD"
+msgstr "V · Huzursuz Ölüler"
+
+msgid "P093_HERO_NECROMANCER_RESTLESS_DEAD_EFFECT"
+msgstr "Çağrılan iskeletlerin saldırı sıklığına +%10"
+
+msgid "P093_HERO_ALCHEMIST_LIGHT_EQUIPMENT"
+msgstr "I · Hafif Teçhizat"
+
+msgid "P093_HERO_ALCHEMIST_LIGHT_EQUIPMENT_EFFECT"
+msgstr "Hareket hızına +%10"
+
+msgid "P093_HERO_ALCHEMIST_VOLATILE_MIXTURE"
+msgstr "II · Uçucu Karışım"
+
+msgid "P093_HERO_ALCHEMIST_VOLATILE_MIXTURE_EFFECT"
+msgstr "Uçucu Şişe yarıçapı ×1,15"
+
+msgid "P093_HERO_ALCHEMIST_CONCENTRATED_ACID"
+msgstr "III · Yoğun Asit"
+
+msgid "P093_HERO_ALCHEMIST_CONCENTRATED_ACID_EFFECT"
+msgstr "Aşındırıcı Şişe’nin darbe dalgası katsayısı: 0,35 → 0,40"
+
+msgid "P093_HERO_ALCHEMIST_ADVANCED_CORROSION"
+msgstr "IV · İleri Aşınma"
+
+msgid "P093_HERO_ALCHEMIST_ADVANCED_CORROSION_EFFECT"
+msgstr "Aşındırıcı Şişe’nin bıraktığı birikintinin süresi: 5 → 6 sn."
+
+msgid "P093_HERO_ALCHEMIST_PERFECT_FORMULA"
+msgstr "V · Kusursuz Formül"
+
+msgid "P093_HERO_ALCHEMIST_PERFECT_FORMULA_EFFECT"
+msgstr "Aşındırıcı Şişe her darbe dalgasında 2 hedefe daha vurur"
+
+msgid "P092_OWNED"
+msgstr "Alındı"
+
+msgid "P092_LOCK"
+msgstr "Gereken: %s"
+
+msgid "P092_COST"
+msgstr "%d Kül"
+
+msgid "P092_LATER"
+msgstr "P11’e kadar kullanılamaz"
+
+msgid "P092_CAPACITY_1"
+msgstr "Yedekler 1"
+
+msgid "P092_CAPACITY_2"
+msgstr "Yedekler 2"
+
+msgid "P092_CAPACITY_3"
+msgstr "Yedekler 3"
+
+msgid "P092_CAPACITY_4"
+msgstr "Yedekler 4"
+
+msgid "P092_CAPACITY_5"
+msgstr "Yedekler 5"
+
+msgid "P092_CAPACITY_6"
+msgstr "Yedekler 6"
+
+msgid "P092_CAPACITY_7"
+msgstr "Yedekler 7"
+
+msgid "P092_OFFER_1"
+msgstr "Sözleşmeler 1"
+
+msgid "P092_OFFER_2"
+msgstr "Sözleşmeler 2"
+
+msgid "P092_OFFER_3"
+msgstr "Sözleşmeler 3"
+
+msgid "P092_OFFER_4"
+msgstr "Sözleşmeler 4"
+
+msgid "P092_OFFER_5"
+msgstr "Sözleşmeler 5"
+
+msgid "P092_OFFER_6"
+msgstr "Sözleşmeler 6"
+
+msgid "P092_OFFER_7"
+msgstr "Sözleşmeler 7"
+
+msgid "P092_OFFER_8"
+msgstr "Sözleşmeler 8"
+
+msgid "P092_DRAG_1"
+msgstr "Taktik Komuta 1"
+
+msgid "P092_DRAG_2"
+msgstr "Taktik Komuta 2"
+
+msgid "P092_DRAG_3"
+msgstr "Taktik Komuta 3"
+
+msgid "P092_DRAG_4"
+msgstr "Taktik Komuta 4"
+
+msgid "P092_TOWER_HP"
+msgstr "Kule Diriliği I"
+
+msgid "P092_TOWER_HP_2"
+msgstr "Kule Diriliği II"
+
+msgid "P092_TOWER_ATK"
+msgstr "Kule Gücü I"
+
+msgid "P092_TOWER_ATK_2"
+msgstr "Kule Gücü II"
+
+msgid "P092_TOWER_ATK_SPD"
+msgstr "Kule Temposu I"
+
+msgid "P092_TOWER_ATK_SPD_2"
+msgstr "Kule Temposu II"
+
+msgid "P092_SOUL_ATTUNEMENT"
+msgstr "Ruh Uyumu I"
+
+msgid "P092_SOUL_ATTUNEMENT_2"
+msgstr "Ruh Uyumu II"
+
+msgid "P092_SPELL_POWER"
+msgstr "Büyü Gücü I"
+
+msgid "P092_SPELL_POWER_2"
+msgstr "Büyü Gücü II"
+
+msgid "P092_HEROES_HP"
+msgstr "Üstün Dirilik"
+
+msgid "P092_HEROES_ATK"
+msgstr "Üstün Kuvvet"
+
+msgid "P092_HEROES_MOVE"
+msgstr "Üstün Çeviklik"
+
+msgid "P092_HEROES_REACH"
+msgstr "Üstün Menzil"
+
+msgid "P092_HEROES_PROJECTILE_SPEED"
+msgstr "Süratli Mermiler"
+
+msgid "P092_COMBAT_MASTERY"
+msgstr "Savaş Ustalığı"
+
+msgid "P092_ARCANE_KNOWLEDGE"
+msgstr "Arkan Bilgi"
+
+msgid "P092_SOUL_WISDOM"
+msgstr "Ruh Bilgeliği"
+
+msgid "P092_BLESSED_RECOVERY"
+msgstr "Kutsanmış İyileşme"
+
+msgid "P092_EXPANDED_MAGIC"
+msgstr "Genişleyen Büyü"
+
+msgid "P092_RELIC_SLOT_2"
+msgstr "Emanet yuvası 2"
+
+msgid "P092_RELIC_SLOT_3"
+msgstr "Emanet yuvası 3"
+
+msgid "P092_RELIC_SLOT_4"
+msgstr "Emanet yuvası 4"
+
+msgid "P04_BALANCE"
+msgstr "Sikke %d / %d · Ustalık %d"
+
+msgid "P04_OFFERS"
+msgstr "Sözleşme teklifleri"
+
+msgid "P04_MASTERY"
+msgstr "Yedekler ve teklifler"
+
+msgid "P04_TIER_INFO"
+msgstr "%d. kademeden bir kahraman · %d sikke"
+
+msgid "P04_NO_COINS"
+msgstr "Sikke yok"
+
+msgid "P04_BUY_SELECTED"
+msgstr "%s sözleşme al"
+
+msgid "P04_RETRY"
+msgstr "Kaydetmeyi yeniden dene"
+
+msgid "P04_RESERVES_UPGRADE"
+msgstr "Yedekler %d · %d UP"
+
+msgid "P04_OFFER_UPGRADE"
+msgstr "Teklif kilidi %d · %d UP"
+
+msgid "P04_INVALID_TEAM"
+msgstr "Ekip, arenanın başlangıç konumlarına yerleştirilemedi."
+
+msgid "P04_INVALID_PROFILE"
+msgstr "Yalıtılmış sözleşme profili açılamadı."
+
+msgid "P04_ISOLATION"
+msgstr "Test seferini yalıtılmış bir ASHEN_FIXTURE_ROOT ile başlat."
+
+msgid "P05_AIM"
+msgstr "Uygulamak için sol tıkla · İptal için Esc veya sağ tık"
+
+msgid "P05_METEOR_DESC"
+msgstr "100 pks yarıçaptaki her düşmana 5 hasar verir."
+
+msgid "P05_INFERNO_DESC"
+msgstr "85 pks yarıçapta 6 sn. boyunca saniyede 2 hasar verir."
+
+msgid "P05_DIVINE_DESC"
+msgstr "100 pks yarıçaptaki canlı kahramanların azami CP’sinin %60’ını yeniler."
+
+msgid "P05_RESTORATION_DESC"
+msgstr "Kulenin azami CP’sinin %25’ini yeniler."
+
+msgid "P05_REPAIRS_DESC"
+msgstr "Etkin her saniyede birikim başına kulenin azami CP’sinin 0,5%%’ini yeniler. Birikim %d/%d."
+
+msgid "P05_KNIGHT"
+msgstr "Şövalyeyi Yeniden Bedenlendir"
+
+msgid "P05_KNIGHT_DESC"
+msgstr "Bir şövalye al."
+
+msgid "P05_COMMON_DESC"
+msgstr "I. kademeden rastgele bir kahraman al."
+
+msgid "P05_RARE_DESC"
+msgstr "II. kademeden rastgele bir kahraman al."
+
+msgid "P05_EPIC_DESC"
+msgstr "III. kademeden rastgele bir kahraman al."
+
+msgid "P06_XP_MAX"
+msgstr "%.2f deneyim · Azami seviye"
+
+msgid "P06_XP_NEXT"
+msgstr "%.2f / %.0f deneyim"
+
+msgid "P06_LAB_LEVEL"
+msgstr "Tanılama seviyesi"
+
+msgid "P06_LAB_APPLY"
+msgstr "Seçilen kahramana uygula"
+
+msgid "P06_LEVEL"
+msgstr "Seviye %d"
+
+msgid "P06_LEVEL_SHORT"
+msgstr "Sv. %d"
+
+msgid "P06_AWAKENED"
+msgstr "Uyanmış ruh"
+
+msgid "P06_DORMANT"
+msgstr "Uykudaki ruh"
+
+msgid "P06_NEW_AWAKENINGS"
+msgstr "Ruh uyandı · %s"
+
+msgid "P071_THUNDERSTRIKE_DESC"
+msgstr "40 pks yarıçapta 12 hasar verir."
+
+msgid "P071_JUDGMENT_DESC"
+msgstr "70 pks yarıçapta 6 hasar, bosslara ise 12 hasar verir."
+
+msgid "P071_RIFT_DESC"
+msgstr "120 pks yarıçapta 8 sn. boyunca saniyede 1,5 hasar verir."
+
+msgid "P071_ARROW_RAIN_DESC"
+msgstr "75 pks yarıçapta 3 sn. boyunca saniyede 3 hasar verir."
+
+msgid "P071_SACRED_GROUND_DESC"
+msgstr "100 pks yarıçapta 8 sn. boyunca her saniye azami CP’nin %10’unu yeniler."
+
+msgid "P071_BATTLE_FURY_DESC"
+msgstr "100 pks yarıçapta 10 sn. boyunca +%30 saldırı gücü ve +%20 temel saldırı sıklığı."
+
+msgid "P071_GUARDIAN_DESC"
+msgstr "100 pks yarıçapta 8 sn. boyunca alınan hasarı %40 azaltır."
+
+msgid "P071_RENEWAL_DESC"
+msgstr "90 pks yarıçaptaki özel yetenekleri tamamen doldurur."
+
+msgid "P071_REINCARNATE"
+msgstr "Yeniden bedenlendir: %s"
+
+msgid "P071_RECRUIT_DESC"
+msgstr "Bu kahramanı deneyimsiz olarak 1. seviyede al."
+
+msgid "P071_LAB_CARDS"
+msgstr "Kartlar"
+
+msgid "P071_LAB_USE"
+msgstr "Seçilen kartı dene"
+
+msgid "P071_LAB_TARGET"
+msgstr "Kartı denemek için arenaya tıkla. Esc iptal eder."
+
+msgid "P071_LAB_APPLIED"
+msgstr "Kart laboratuvarda uygulandı."
+
+msgid "P071_LAB_INVALID"
+msgstr "Kart kullanılamıyor veya hedef geçersiz."
+
+msgid "P072_HERO_PASSIVE"
+msgstr "Kahraman pasifi"
+
+msgid "P072_STACKS"
+msgstr "Birikim %d/%d"
+
+msgid "P072_VITALITY"
+msgstr "Dirilik"
+
+msgid "P072_VITALITY_DESC"
+msgstr "Azami CP’ye +%10."
+
+msgid "P072_WARRIORS_MIGHT"
+msgstr "Savaşçının Kudreti"
+
+msgid "P072_WARRIORS_MIGHT_DESC"
+msgstr "Saldırı gücüne +%10."
+
+msgid "P072_BATTLE_TEMPO"
+msgstr "Savaş Temposu"
+
+msgid "P072_BATTLE_TEMPO_DESC"
+msgstr "Temel saldırı sıklığına +%10."
+
+msgid "P072_SWIFT_SOULS"
+msgstr "Süratli Ruhlar"
+
+msgid "P072_SWIFT_SOULS_DESC"
+msgstr "Hareket hızına +%10."
+
+msgid "P072_EXTENDED_REACH"
+msgstr "Genişletilmiş Menzil"
+
+msgid "P072_EXTENDED_REACH_DESC"
+msgstr "Saldırı menziline +%10."
+
+msgid "P072_ARCANE_MASTERY"
+msgstr "Arkan Ustalık"
+
+msgid "P072_ARCANE_MASTERY_DESC"
+msgstr "Yetenek bekleme süresi azaltımına +5 yüzde puan."
+
+msgid "P072_SOUL_GROWTH"
+msgstr "Ruh Gelişimi"
+
+msgid "P072_SOUL_GROWTH_DESC"
+msgstr "Ortak deneyime +%20."
+
+msgid "P072_IRON_WILL"
+msgstr "Demir İrade"
+
+msgid "P072_IRON_WILL_DESC"
+msgstr "Kahramanların hasar azaltımına +5 yüzde puan."
+
+msgid "P072_VANGUARD"
+msgstr "Öncü"
+
+msgid "P072_VANGUARD_DESC"
+msgstr "Yakın dövüş kahramanlarının azami CP’sine +%20."
+
+msgid "P072_MARKSMANS_FOCUS"
+msgstr "Nişancı Odağı"
+
+msgid "P072_MARKSMANS_FOCUS_DESC"
+msgstr "Menzilli kahramanların temel saldırı hasarına +%20."
+
+msgid "P072_SACRED_DEVOTION"
+msgstr "Kutsal Adanmışlık"
+
+msgid "P072_SACRED_DEVOTION_DESC"
+msgstr "Kahraman yeteneklerinin iyileştirmesine +%20."
+
+msgid "P072_GIANT_SLAYER"
+msgstr "Dev Avcısı"
+
+msgid "P072_GIANT_SLAYER_DESC"
+msgstr "Kahramanların bosslara verdiği hasara +%15."
+
+msgid "P072_FORTIFICATION"
+msgstr "Tahkimat"
+
+msgid "P072_FORTIFICATION_DESC"
+msgstr "Kulenin azami CP’sine +%15."
+
+msgid "P072_TOWER_MIGHT"
+msgstr "Kulenin Kudreti"
+
+msgid "P072_TOWER_MIGHT_DESC"
+msgstr "Kulenin saldırı hasarına +%15."
+
+msgid "P072_RAPID_FIRE"
+msgstr "Seri Atış"
+
+msgid "P072_RAPID_FIRE_DESC"
+msgstr "Kulenin saldırı sıklığına +%10."
+
+msgid "P072_WATCHTOWER"
+msgstr "Gözetleme Kulesi"
+
+msgid "P072_WATCHTOWER_DESC"
+msgstr "Kulenin saldırı menziline +%10."
+
+msgid "P072_REINFORCED_WALLS"
+msgstr "Güçlendirilmiş Duvarlar"
+
+msgid "P072_REINFORCED_WALLS_DESC"
+msgstr "Kulenin hasar azaltımına +5 yüzde puan."
+
+msgid "P081_VARKHAN"
+msgstr "Kızıl Cellat Varkhan"
+
+msgid "P081_GHORVAK"
+msgstr "Kemik Yiyen Ghorvak"
+
+msgid "P081_MORGHAST"
+msgstr "Küfürkâr Kök Morghast"
+
+msgid "P081_ARRIVAL"
+msgstr "%s yaklaşıyor"
+
+msgid "P081_PLACEHOLDER"
+msgstr "Geçici boss"
+
+msgid "P082_ZYRAX"
+msgstr "Uçurum İğnesi Zyrax"
+
+msgid "P082_DOLMORR"
+msgstr "Son Çanın Habercisi Dolmorr"
+
+msgid "P082_NETHRION"
+msgstr "Ruh Gardiyanı Nethrion"
+
+msgid "P083_AURETH"
+msgstr "Düşmüş Aziz Aureth"
+
+msgid "P083_THAL_ZERATH"
+msgstr "Küfürkâr Engizisyoncu Thal’Zerath"
+
+msgid "P112_RELIC_APPLY"
+msgstr "Uygula ve arenayı sıfırla"
+
+msgid "P112_RELIC_INVALID"
+msgstr "En fazla dört farklı emanet seç."
+
+msgid "P113_COLLECTION"
+msgstr "Koleksiyon"
+
+msgid "P113_UNKNOWN"
+msgstr "Bilinmeyen emanet"
+
+msgid "P113_EQUIPPED"
+msgstr "Kuşanıldı"
+
+msgid "P113_SELECT"
+msgstr "Bir emanet seç"
+
+msgid "P113_FULL"
+msgstr "Kullanılabilir tüm yuvalar dolu"
+
+msgid "P113_DISCOVERED"
+msgstr "Keşfedildi"
+
+msgid "P113_WAR"
+msgstr "Savaş"
+
+msgid "P113_PROTECTION"
+msgstr "Koruma"
+
+msgid "P113_SANCTUARY"
+msgstr "Sığınak"
+
+msgid "P113_ARCANE"
+msgstr "Arkan"
+
+msgid "P113_SOUL"
+msgstr "Ruh"
+
+msgid "P113_PENDING"
+msgstr "Emanet seferin sonuçlanmasını bekliyor · %s"
+
+msgid "P113_NEW"
+msgstr "Emanet koleksiyona eklendi · %s"
+
+msgid "P113_PHOENIX"
+msgstr "Anka Kuşunun Kalbi etkinleşti"
+
+msgid "P092_RELIC_SLOT_2_EFFECT"
+msgstr "İkinci emanet yuvasını açar."
+
+msgid "P092_RELIC_SLOT_3_EFFECT"
+msgstr "Üçüncü emanet yuvasını açar."
+
+msgid "P092_RELIC_SLOT_4_EFFECT"
+msgstr "Dördüncü emanet yuvasını açar."
+
+msgid "P12_FINAL"
+msgstr "Son boss"
+
+msgid "P12_MASTERED"
+msgstr "Ustalık kazanıldı"
+
+msgid "P12_IN_PROGRESS"
+msgstr "Ustalık sürüyor"
+
+msgid "P12_SKILLS"
+msgstr "Özel saldırılar  %s"
+
+msgid "P12_RANGED"
+msgstr "Menzilli saldırı"
+
+msgid "P12_MELEE"
+msgstr "Yakın dövüş saldırısı"
+
+msgid "P12_STATS"
+msgstr "CP  %d    Saldırı gücü  %.2f\nAralık  %.2f sn.    Menzil  %.0f pks    Hız  %.0f pks/sn."
+
+msgid "P12_RESULTS"
+msgstr "Yaratık Kitabı · %d keşif · %d ustalık"
+
+msgid "P12_IDS"
+msgstr "Virgülle ayrılmış tür kimlikleri"
+
+msgid "P12_INVALID"
+msgstr "Bilinmeyen tür ustalığı kimliği"
+
+msgid "P12_TOWER_VITALITY"
+msgstr "Kulenin azami CP’sine +%2"
+
+msgid "P12_TOWER_STRENGTH"
+msgstr "Kulenin saldırı gücüne +%2"
+
+msgid "P12_TOWER_TEMPO"
+msgstr "Kulenin saldırı sıklığına +%2"
+
+msgid "P12_TOWER_REACH"
+msgstr "Kulenin saldırı menziline +%2"
+
+msgid "P12_TOWER_RESISTANCE"
+msgstr "Kulenin hasar azaltımına +2 yüzde puan"
+
+msgid "P12_HERO_VITALITY"
+msgstr "Kahramanların azami CP’sine +%1"
+
+msgid "P132_PREPARED"
+msgstr "Sözleşmeler kahramanlarını yeniden bedenlendirdi. Savaşa girmek için onayla."
+
+msgid "P132_DROP_READY"
+msgstr "Taşımak için bırak"
+
+msgid "P132_DROP_BOUNDS"
+msgstr "Konum arena dışında"
+
+msgid "P132_DROP_OCCUPIED"
+msgstr "Konum dolu"
+
+msgid "P132_DROP_UNAVAILABLE"
+msgstr "Kahraman kullanılamıyor"
+
+msgid "P132_RADIUS"
+msgstr "Yarıçap %.1f pks"
+
+msgid "P132_PULSE_DAMAGE"
+msgstr "Darbe dalgası başına %.2f hasar"
+
+msgid "P132_DAMAGE"
+msgstr "%.2f hasar"
+
+msgid "P132_BOSS_DAMAGE"
+msgstr "Bosslara karşı %.2f"
+
+msgid "P132_DURATION"
+msgstr "Süre %.1f sn."
+
+msgid "SKILL_SWORD_SLASH_DESCRIPTION"
+msgstr "Öndeki bir konide en fazla 3 düşmana saldırı gücünün %140’ı kadar hasar verir."
+
+msgid "SKILL_PRECISE_SHOT_DESCRIPTION"
+msgstr "Saldırı gücünün %200’ü kadar hasar veren tek bir ok."
+
+msgid "SKILL_ARCANE_BOLT_DESCRIPTION"
+msgstr "Doğrudan hasar veren mermi."
+
+msgid "SKILL_TWIN_STRIKE_DESCRIPTION"
+msgstr "0,12 sn. arayla saldırı gücünün %100’ü kadar iki darbe."
+
+msgid "SKILL_SHIELD_BASH_DESCRIPTION"
+msgstr "Koni içinde doğrudan hasar."
+
+msgid "SKILL_WHIRLWIND_DESCRIPTION"
+msgstr "En fazla 5 düşmana saldırı gücünün %100’ü kadar hasar veren dairesel saldırı."
+
+msgid "SKILL_DIVINE_BLESSING_DESCRIPTION"
+msgstr "Müttefiklerin azami CP’sinin %15’ini yeniler ve 3 sn. boyunca +%15 saldırı gücü verir."
+
+msgid "SKILL_FIREBALL_DESCRIPTION"
+msgstr "Saldırı gücünün %100’ü kadar hasar veren, patlayınca en fazla 5 başka düşmana saldırı gücünün %60’ı kadar hasar veren mermi."
+
+msgid "SKILL_WAR_ANTHEM_DESCRIPTION"
+msgstr "Yakındaki müttefikler 5 sn. boyunca +%25 saldırı hızı kazanır."
+
+msgid "SKILL_DIVINE_JUDGMENT_DESCRIPTION"
+msgstr "Saldırı gücünün %150’si kadar alan hasarı ve 4 sn. boyunca azami CP’nin %20’si kadar kalkan. Bekleme süresi: 6 sn."
+
+msgid "SKILL_PIERCING_LANCE_DESCRIPTION"
+msgstr "Saldırı gücünün %125’i kadar hasar veren ve en fazla 6 düşmanı delen bir saplama."
+
+msgid "SKILL_NATURES_GRASP_DESCRIPTION"
+msgstr "Sabit bir diken alanında ilk darbe ve darbe dalgaları."
+
+msgid "SKILL_RAISE_THE_DEAD_DESCRIPTION"
+msgstr "%40 CP ve %50 saldırı gücüyle en fazla 2 iskeleti 12 sn. boyunca çağırır. Bekleme süresi: 5 sn."
+
+msgid "SKILL_CORROSIVE_FLASK_DESCRIPTION"
+msgstr "Sabit bir asit birikintisinde ilk darbe ve darbe dalgaları."
+
+msgid "RELIC_DEMON_HUNTERS_SIGIL_NAME"
+msgstr "İblis Avcısının Mührü"
+
+msgid "RELIC_DEMON_HUNTERS_SIGIL_DESCRIPTION"
+msgstr "Kahramanların bosslara verdiği hasara +%20."
+
+msgid "RELIC_BLADE_OF_THE_FALLEN_NAME"
+msgstr "Düşenlerin Kılıcı"
+
+msgid "RELIC_BLADE_OF_THE_FALLEN_DESCRIPTION"
+msgstr "Yakın dövüş kahramanlarının temel saldırı hasarına +%20."
+
+msgid "RELIC_EYE_OF_THE_HUNT_NAME"
+msgstr "Avın Gözü"
+
+msgid "RELIC_EYE_OF_THE_HUNT_DESCRIPTION"
+msgstr "Menzilli kahramanların temel saldırı sıklığına ve menziline +%15."
+
+msgid "RELIC_BLOODSTAINED_BANNER_NAME"
+msgstr "Kana Bulanmış Sancak"
+
+msgid "RELIC_BLOODSTAINED_BANNER_DESCRIPTION"
+msgstr "Azami CP’si %40’ın altına düşen kahramanların saldırı gücüne +%35."
+
+msgid "RELIC_ASHEN_CHALICE_NAME"
+msgstr "Kül Kadehi"
+
+msgid "RELIC_ASHEN_CHALICE_DESCRIPTION"
+msgstr "Kahramanların aldığı iyileştirmeye +%25. Seviye atlamada tam iyileşme hariç."
+
+msgid "RELIC_HEART_OF_THE_PHOENIX_NAME"
+msgstr "Anka Kuşunun Kalbi"
+
+msgid "RELIC_HEART_OF_THE_PHOENIX_DESCRIPTION"
+msgstr "Her seferde ilk kahraman ölümünü önler ve o kahramanın CP’sini azami değerin %30’una getirir."
+
+msgid "RELIC_BLACK_IRON_IDOL_NAME"
+msgstr "Kara Demir Put"
+
+msgid "RELIC_BLACK_IRON_IDOL_DESCRIPTION"
+msgstr "5. seviye kahramanlar için %15 hasar azaltımı."
+
+msgid "RELIC_FORGOTTEN_HOURGLASS_NAME"
+msgstr "Unutulmuş Kum Saati"
+
+msgid "RELIC_FORGOTTEN_HOURGLASS_DESCRIPTION"
+msgstr "Kahramanların ortak konum değiştirme bekleme süresine −%20."
+
+msgid "RELIC_CROWN_OF_THE_FALLEN_NAME"
+msgstr "Düşenlerin Tacı"
+
+msgid "RELIC_CROWN_OF_THE_FALLEN_DESCRIPTION"
+msgstr "Kulenin başlangıçtaki azami CP’sine +%30."
+
+msgid "RELIC_ETERNAL_EMBER_NAME"
+msgstr "Ebedî Kor"
+
+msgid "RELIC_ETERNAL_EMBER_DESCRIPTION"
+msgstr "Kule azami CP’sinin %50’sinin altındayken kule hasarına +%30."
+
+msgid "RELIC_SANCTUARY_STONE_NAME"
+msgstr "Sığınak Taşı"
+
+msgid "RELIC_SANCTUARY_STONE_DESCRIPTION"
+msgstr "Boss yenildiğinde, ayaktaki kulenin azami CP’sinin %15’ini yeniler."
+
+msgid "RELIC_LAST_BASTION_NAME"
+msgstr "Son Hisar"
+
+msgid "RELIC_LAST_BASTION_DESCRIPTION"
+msgstr "Alınmış hiçbir kahraman hayatta değilken kulenin saldırı sıklığına +%50."
+
+msgid "RELIC_ANCIENT_GRIMOIRE_NAME"
+msgstr "Kadim Büyü Kitabı"
+
+msgid "RELIC_ANCIENT_GRIMOIRE_DESCRIPTION"
+msgstr "Etkin saldırı kartlarının darbe ve darbe dalgası dâhil hasarına +%25."
+
+msgid "RELIC_ASTRAL_PRISM_NAME"
+msgstr "Astral Prizma"
+
+msgid "RELIC_ASTRAL_PRISM_DESCRIPTION"
+msgstr "Alanı hedeflenen etkin kartların yarıçapına +%20."
+
+msgid "RELIC_RUNIC_TALISMAN_NAME"
+msgstr "Rünlü Tılsım"
+
+msgid "RELIC_RUNIC_TALISMAN_DESCRIPTION"
+msgstr "Kahraman yeteneklerinin bekleme süresi azaltımına +10 yüzde puan."
+
+msgid "RELIC_ECHO_OF_ETERNITY_NAME"
+msgstr "Sonsuzluğun Yankısı"
+
+msgid "RELIC_ECHO_OF_ETERNITY_DESCRIPTION"
+msgstr "Etkin kartların kalıcı alanlarının ve geçici güçlendirmelerinin süresine +%25."
+
+msgid "RELIC_SOULBOUND_RING_NAME"
+msgstr "Ruha Bağlı Yüzük"
+
+msgid "RELIC_SOULBOUND_RING_DESCRIPTION"
+msgstr "Kahramanların paylaştığı deneyime +%25."
+
+msgid "RELIC_ASHEN_LANTERN_NAME"
+msgstr "Kül Feneri"
+
+msgid "RELIC_ASHEN_LANTERN_DESCRIPTION"
+msgstr "Ruh çubuğunun her eşiğini %10 azaltır. Kazanılan Kül değişmez."
+
+msgid "RELIC_PACT_OF_REBIRTH_NAME"
+msgstr "Yeniden Doğuş Paktı"
+
+msgid "RELIC_PACT_OF_REBIRTH_DESCRIPTION"
+msgstr "Kahraman Alımı ve Ruh Sözleşmesi kartlarının seçim ağırlığına +%40."
+
+msgid "RELIC_SOUL_OF_THE_ANCIENTS_NAME"
+msgstr "Kadimlerin Ruhu"
+
+msgid "RELIC_SOUL_OF_THE_ANCIENTS_DESCRIPTION"
+msgstr "Hayattaki 5. seviye kahramanların saldırı gücüne +%15."
+
+msgid "UI_HERO_TIER"
+msgstr "{tier}. kademe"
+
+msgid "UI_HERO_TIER_STATUS"
+msgstr "{tier}. kademe · {status}"
+
+msgid "UI_HERO_PREPARATION_STATS"
+msgstr "{tier}. kademe · {hp} CP"
+
+msgid "UI_LEGACY_TOWER_HP"
+msgstr "+5 CP"
+
+msgid "UI_LEGACY_TOWER_ATK"
+msgstr "+1 saldırı gücü"

@@ -56,7 +56,7 @@ var drag_floor := 2.0
 
 
 func resolve_cards(additional: Array[R.Modifier] = []) -> R.Resolution:
-	var reference: Dictionary[StringName, float] = {
+	var base_values: Dictionary[StringName, float] = {
 		&"ATTRIBUTE.threshold": 1.0, &"ATTRIBUTE.damage": 1.0,
 		&"ATTRIBUTE.healing": 1.0, &"ATTRIBUTE.radius": 1.0,
 	}
@@ -74,7 +74,7 @@ func resolve_cards(additional: Array[R.Modifier] = []) -> R.Resolution:
 	var limits: Dictionary[StringName, R.Bounds] = {
 		&"ATTRIBUTE.threshold": R.Bounds.new(1.0 - attunement_cap, 1.0),
 	}
-	return R.resolve(R.Reference.new(reference), modifiers, limits)
+	return R.resolve(R.Reference.new(base_values), modifiers, limits)
 
 
 func owns(id: StringName) -> bool:

@@ -11,8 +11,10 @@ config_version=5
 [application]
 
 config/name="Ashen Souls"
-run/main_scene="res://scenes/session.tscn"
+run/main_scene="res://scenes/sanctuary.tscn"
 config/features=PackedStringArray("4.7", "GL Compatibility")
+boot_splash/bg_color=Color(0.067, 0.063, 0.061, 1)
+boot_splash/image="res://assets/runtime/ui/cinematic/entry/splash-screen.png"
 
 [autoload]
 
@@ -60,7 +62,6 @@ move_down={
 [internationalization]
 
 locale/translations=PackedStringArray("res://locale/en.po", "res://locale/pt_BR.po", "res://locale/es_ES.po", "res://locale/es_419.po", "res://locale/fr.po", "res://locale/zh_Hans.po", "res://locale/zh_Hant.po", "res://locale/de.po", "res://locale/ru.po", "res://locale/it.po", "res://locale/pl.po", "res://locale/tr.po")
-locale/fallback="en"
 
 [layer_names]
 
@@ -71,6 +72,7 @@ locale/fallback="en"
 
 [rendering]
 
+textures/canvas_textures/default_texture_filter=0
 renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"
 environment/defaults/default_clear_color=Color(0.075, 0.102, 0.15, 1)

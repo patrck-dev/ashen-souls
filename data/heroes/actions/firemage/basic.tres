@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="HeroSkill" format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/hero_skill.gd" id="1_skill"]
+[ext_resource type="Script" path="res://scripts/combat/hero_action_effect.gd" id="2_effect"]
+[ext_resource type="Texture2D" path="res://assets/runtime/vfx/firemage/fireball-flight.png" id="3_sheet"]
+[ext_resource type="Texture2D" path="res://assets/runtime/vfx/firemage/fireball-impact-2.png" id="4_sheet"]
+
+[sub_resource type="Resource" id="Effect_1"]
+script = ExtResource("2_effect")
+resource_name = "fireball-flight"
+texture = ExtResource("3_sheet")
+frame_size = Vector2i(72, 32)
+frame_count = 6
+fps = 24.0
+event = 2
+origin = 2
+scale = Vector2(0.75, 0.75)
+aim = true
+follow = true
+
+[sub_resource type="Resource" id="Effect_2"]
+script = ExtResource("2_effect")
+resource_name = "fireball-impact-2"
+texture = ExtResource("4_sheet")
+frame_size = Vector2i(64, 56)
+frame_count = 11
+fps = 24.0
+event = 3
+origin = 3
+offset = Vector2(0, -17)
+
+[resource]
+script = ExtResource("1_skill")
+id = &"ember_shot"
+title = "Ember Shot"
+color = Color(1, 0.454902, 0.2470588, 1)
+action = 1
+damage = 0.85
+radius = 32
+area_world_offset = Vector2(0, -24)
+area_uses_impact_point = true
+limit = 3
+secondary = 0.35
+effects = Array[ExtResource("2_effect")]([SubResource("Effect_1"), SubResource("Effect_2")])

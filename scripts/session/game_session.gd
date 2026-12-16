@@ -303,7 +303,7 @@ func return_to_menu() -> void:
 
 
 func abandon_run() -> void:
-	if phase != Phase.COMBAT or not get_tree().paused:
+	if phase != Phase.COMBAT or not get_tree().paused or arena.tower.showing_destruction():
 		return
 	shop.refill_coins()
 	_return_to_shop(true)
@@ -330,7 +330,9 @@ func _return_to_shop(renew: bool) -> void:
 
 
 func _on_run_finished(snapshot: RunResult, source: AshenArena) -> void:
-	if phase != Phase.COMBAT or source != arena:
+	if snapshot.outcome == RunProgress.Outcome.DEFEAT and source.tower.showing_destruction():
+		await source.tower.destruction_display.timeout
+	if phase != Phase.COMBAT or not is_instance_valid(source) or source != arena:
 		return
 	phase = Phase.RESULTS
 	arena.set_combat_hud(false)

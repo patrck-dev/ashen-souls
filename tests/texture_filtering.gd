@@ -41,7 +41,7 @@ func _matrix(lab: bool) -> bool:
 	var arena := combat.arena
 	var hero := combat._heroes[0]
 	var enemy := combat.lightweight_enemies.spawn_diagnostic(Vector2(420, 260), null, combat._next_spawn_id)
-	hero.animation_player.play_action(false)
+	hero.animation_player.play_timed_action(false, 24.0, 0.0, false, false)
 	enemy.visual_sprite().rotation = deg_to_rad(3.0)
 	combat.crystals.drop_at(Vector2(420, 334), 1, 1)
 	combat.death_effects.manual_hero_clock = true

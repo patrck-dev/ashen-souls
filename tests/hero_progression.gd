@@ -19,6 +19,7 @@ func _test() -> void:
 	var arena := _arena(profile)
 	var combat := arena.combat
 	var curve := combat.hero_progression
+	_expect(curve.thresholds == PackedFloat64Array([15.0, 60.0, 150.0, 300.0]), "limiares HAR-05")
 	var heroes := combat.living_heroes()
 	if heroes.size() != 4:
 		push_error("P06: equipe incompleta")
@@ -55,7 +56,7 @@ func _test() -> void:
 		"transição preserva nível e XP")
 	curve.grant(knight, 500.0)
 	curve.grant(duplicate, 500.0)
-	_expect(knight.run_xp == 120.0 and duplicate.run_xp == 120.0 and knight.run_level == 5
+	_expect(knight.run_xp == 300.0 and duplicate.run_xp == 300.0 and knight.run_level == 5
 		and curve.awakenings.count(&"knight") == 1 and knight.awakening_flash > 0.0
 		and duplicate.awakening_flash == 0.0, "despertar único com duplicatas e cap de XP")
 	_expect(profile.awakened_classes.is_empty() and not profile.finish(profile.cycle, combat.journey, null, curve),
@@ -67,7 +68,7 @@ func _test() -> void:
 	var support_xp := support.run_xp
 	support.health.take_damage(support.health.current)
 	_kill_common(combat, 0)
-	_expect(knight.run_xp == 120.0 and curve.awakenings.has(&"knight"), "preserva despertar após morte posterior")
+	_expect(knight.run_xp == 300.0 and curve.awakenings.has(&"knight"), "preserva despertar após morte posterior")
 	_expect(support.run_xp == support_xp, "herói morto não recebe XP")
 	var results: Array[RunResult] = []
 	combat.run_finished.connect(func(outcome: RunResult) -> void: results.append(outcome))
@@ -129,10 +130,16 @@ func _check_composition(curve: HeroProgression, hero: CombatHero) -> void:
 	var skill_cd := hero.skill_cooldown()
 	curve.grant(hero, 0.25)
 	_expect(hero.run_level == 2 and hero.run_xp == 15.0, "primeiro limiar")
-	curve.grant(hero, 25.0)
-	_expect(hero.run_level == 3 and hero.run_xp == 40.0, "segundo limiar")
-	curve.grant(hero, 80.0)
-	_expect(hero.run_level == 5 and hero.run_xp == 120.0, "um crédito atravessa dois limiares")
+	for boundary in [[3, 60.0], [4, 150.0], [5, 300.0]]:
+		var level: int = boundary[0]
+		var xp: float = boundary[1]
+		hero.health.take_damage(1.0)
+		curve.grant(hero, xp - hero.run_xp - 0.25)
+		_expect(hero.run_level == level - 1 and hero.run_xp == xp - 0.25
+			and hero.health.current < hero.health.maximum, "sem evolução abaixo do limiar")
+		curve.grant(hero, 0.25)
+		_expect(hero.run_level == level and hero.run_xp == xp, "evolui exatamente no limiar")
+		_near(hero.health.current, hero.health.maximum, "cura integral a cada evolução")
 	_near(hero.health.maximum, setup.max_hp * 1.4, "HP linear")
 	_near(hero.health.current, hero.health.maximum, "cura completa")
 	_near(hero.effective_attack(), setup.attack_damage * 1.4 * 1.15, "ATK linear antes de Blessing")
@@ -148,7 +155,7 @@ func _check_composition(curve: HeroProgression, hero: CombatHero) -> void:
 	hero.remove_status(&"anthem")
 	_near(hero.effective_attack(), setup.attack_damage * 1.4, "expiração de Blessing preserva nível")
 	_near(hero.attack_rate_multiplier(), 1.0, "expiração de Anthem")
-	_expect((hero.get_node("RunLevelBadge") as Label).tooltip_text.contains("120"), "tooltip de XP")
+	_expect((hero.get_node("RunLevelBadge") as Label).tooltip_text.contains("300"), "tooltip de XP")
 
 
 func _check_lab(profile: SoulContractProfile) -> void:
@@ -161,7 +168,7 @@ func _check_lab(profile: SoulContractProfile) -> void:
 	lab.selected = lab.combat.living_heroes()[0]
 	lab._diagnostic_level.value = 5
 	lab._diagnose_level()
-	_expect(lab.selected.run_level == 5 and lab.selected.run_xp == 120.0
+	_expect(lab.selected.run_level == 5 and lab.selected.run_xp == 300.0
 		and lab.combat.session_context() == ArenaCombat.Context.HERO_LAB
 		and not lab.combat.allows_profile_progress(), "Hero Lab usa o mesmo estado em memória")
 	var reload := SoulContractProfile.new()
@@ -189,7 +196,7 @@ func _check_defeat_order(profile: SoulContractProfile) -> void:
 	var fresh := _arena(profile)
 	var known_hero := fresh.combat.living_heroes()[0]
 	_expect(known_hero.run_level == 1 and known_hero.run_xp == 0.0, "classe desperta recomeça no nível 1")
-	fresh.combat.hero_progression.grant(known_hero, 120.0)
+	fresh.combat.hero_progression.grant(known_hero, 300.0)
 	_expect(known_hero.run_level == 5 and known_hero.awakening_flash == 0.0
 		and fresh.combat.hero_progression.awakenings.is_empty(), "nível 5 sem repetir despertar já salvo")
 	fresh.free()

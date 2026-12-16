@@ -1,12 +1,26 @@
 # Game design
 
+A interface oficial aprovada segue a Ashen Cinematic UI. A documentação de implementação, validação e manutenção está no [registro consolidado](ASHEN_CINEMATIC_UI.md).
+
+## Áreas de chão
+
+O raio de uma área circular de chão é seu semieixo horizontal. O semieixo vertical usa 50% desse valor por padrão. Com raio de 100, a área mede 200 × 100 unidades. A seleção automática de concentrações considera os mesmos limites da aplicação. Os modificadores de alcance escalam os dois eixos. O parâmetro global fica no Inspector de [Ground Area Settings](../data/ground_area_settings.tres).
+
+A projeção cobre alcance da torre e dos heróis, dano instantâneo e periódico, suporte localizado, cartas com área e áreas de chão dos chefes. Formas direcionais, retângulos, detecção geral da IA, colisões, projéteis e efeitos globais conservam suas geometrias. A arte com elementos verticais mantém suas proporções e recebe um contorno de chão separado.
+
 As metas de horda e a sequência de diagnóstico seguem o [Horde Simulation & Performance Plan 1.0](https://github.com/patrck-dev/codex-game-studio/blob/main/ashen-souls/horde-performance-plan.md). A [P01](HORDE_PERFORMANCE_P01.md) mede 100 a 1.000 inimigos. A meta de 500 a 60 FPS pertence ao plano de desempenho.
 
 ## Santuário, interface e recrutamento
 
 O Santuário mantém ofertas e reservas ao lado de Maestrias e Coleção. **Ir para a arena** carrega a torre e o cenário e abre o recrutamento. **Batalhar** ativa a simulação na arena já carregada após a última apresentação. A Coleção registra as 42 variantes catalogadas e o histórico de recrutamento por classe e raridade. Os resultados exibem desfecho, nível, maestria, recorde e novas descobertas. A [especificação desta entrega](https://github.com/patrck-dev/codex-game-studio/blob/main/ashen-souls/sanctuary-ui-recruitment.md) rege esses fluxos.
 
+## Cartas roguelike
+
+A Soul Bar pausa a simulação para cada oferta de três cartas. A seleção consome a carta com Ashen Burn e registra uma ativação. O combate retoma ao término da fila e aplica as escolhas em ordem. Os efeitos ativos selecionam alvos automaticamente. [Catálogo vigente e regras dos efeitos](ROGUELIKE_CARDS_UI.md)
+
 ## Locomoção no combate
+
+Uma partida começa em 1×, com o ritmo de simulação do antigo 2×. Os seletores de playtest 2× e 3× multiplicam esse novo ritmo. O passo lógico da física é o mesmo nas três velocidades.
 
 O herói conserva sua orientação durante a ação e por 0,50 s de recuperação. A janela começa no último golpe ou na emissão do projétil ou efeito. Ações válidas podem ocorrer durante a recuperação. O reposicionamento manual segue as regras da arena.
 

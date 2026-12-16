@@ -4,20 +4,20 @@ const CATALOG: PackPool = preload("res://data/packs/tier_pool.tres")
 const ARENA := preload("res://scenes/arena.tscn")
 const SESSION := preload("res://scenes/session.tscn")
 const EXPECTED := {
-	&"knight": [1, 5, 2, 75.0, 1.5, 40.0],
-	&"archer": [1, 4, 2, 77.0, 1.5, 160.0],
-	&"mage": [1, 4, 3, 60.0, 2.0, 140.0],
-	&"assassin": [1, 4, 2, 75.0, 1.5 / 1.1, 40.0],
-	&"guardian": [2, 8, 3, 75.0, 1.5, 40.0],
-	&"barbarian": [2, 7, 4, 75.0, 1.5, 40.0],
-	&"cleric": [2, 7, 3, 60.0, 2.0, 154.0],
-	&"firemage": [2, 7, 4, 60.0, 2.0, 154.0],
-	&"bard": [2, 7, 3, 60.0, 2.0, 154.0],
-	&"paladin": [3, 10, 4, 75.0, 1.5, 40.0],
-	&"lancer": [3, 9, 5, 82.5, 1.5, 40.0],
-	&"druid": [3, 10, 4, 60.0, 2.0 / 1.1, 140.0],
-	&"necromancer": [3, 9, 5, 60.0, 2.0, 154.0],
-	&"alchemist": [3, 9, 4, 66.0, 2.0, 140.0],
+	&"knight": [1, 25, 2, 75.0, 1.2, 40.0],
+	&"archer": [1, 12, 2, 77.0, 1.2, 160.0],
+	&"mage": [1, 12, 3, 60.0, 1.6, 140.0],
+	&"assassin": [1, 16, 2, 75.0, 1.2 / 1.1, 40.0],
+	&"guardian": [2, 40, 3, 75.0, 1.2, 40.0],
+	&"barbarian": [2, 30, 4, 75.0, 1.2, 40.0],
+	&"cleric": [2, 22, 3, 60.0, 1.6, 154.0],
+	&"firemage": [2, 20, 4, 60.0, 1.6, 154.0],
+	&"bard": [2, 22, 3, 60.0, 1.6, 154.0],
+	&"paladin": [3, 50, 4, 75.0, 1.2, 40.0],
+	&"lancer": [3, 35, 5, 82.5, 1.2, 40.0],
+	&"druid": [3, 32, 4, 60.0, 1.6 / 1.1, 140.0],
+	&"necromancer": [3, 25, 5, 60.0, 1.6, 154.0],
+	&"alchemist": [3, 25, 4, 66.0, 1.6, 140.0],
 }
 
 
@@ -178,7 +178,7 @@ func _test_session() -> bool:
 	var combat := session.arena.combat
 	combat.set_physics_process(false)
 	var hero: CombatHero = combat.heroes_layer.get_child(0)
-	if hero.loadout.hero_class != setup.hero_class or hero.loadout.rarity != setup.rarity or hero.health.maximum != 7 + setup.rarity:
+	if hero.loadout.hero_class != setup.hero_class or hero.loadout.rarity != setup.rarity or hero.health.maximum != 20 + setup.rarity:
 		return _fail("O herói sorteado deve chegar ao combate com seus atributos.")
 	var origin := hero.global_position
 	hero.move_on_ground(origin + Vector2(-12, 0), 12.0)
@@ -208,6 +208,7 @@ func _test_session() -> bool:
 	if hero.health.take_damage(1) or hero.visible or hero.collision_layer != 0 or deaths != [hero.spawn_id]:
 		return _fail("O herói de tier deve sair imediatamente e emitir a morte uma vez.")
 	session.arena.tower.health.take_damage(session.arena.tower.health.current)
+	await session.arena.tower.destruction_display.timeout
 	session.return_to_menu()
 	if session.phase != GameSession.Phase.MENU or session.shop.coins != 7:
 		return _fail("A run com configuração de teste precisa retornar à loja.")

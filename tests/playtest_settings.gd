@@ -46,7 +46,7 @@ func _open_slice() -> void:
 			_open_settings(false)
 	_check(_profile.snapshot() == progress, "idioma fora do perfil de jogo")
 	_settings._back()
-	_check(_screen.visible and not _settings.visible, "retorno ao Santuário")
+	_check(_home.visible and not _settings.visible, "retorno ao Santuário")
 	manager.select_locale("pt-BR")
 	_check(_profile.buy(0), "reserva para teste de pausa")
 	_prepare_team()

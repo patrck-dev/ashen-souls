@@ -593,3 +593,1590 @@ msgstr "事件已取消"
 
 msgid "P102_ESCAPED"
 msgstr "哥布林逃走了"
+
+msgid "UI_OPTIONS"
+msgstr "选项"
+
+msgid "UI_ENTER_ARENA"
+msgstr "进入竞技场"
+
+msgid "UI_RECRUITMENT"
+msgstr "招募"
+
+msgid "UI_OPEN_ALL"
+msgstr "全部打开"
+
+msgid "UI_RETURN_TO_SANCTUARY"
+msgstr "返回圣所"
+
+msgid "UI_PACKS_OPENED"
+msgstr "已开启 {opened}/{total}"
+
+msgid "UI_PACK_OPENING"
+msgstr "正在开启…"
+
+msgid "RESULT_VICTORY"
+msgstr "胜利"
+
+msgid "RESULT_DEFEAT"
+msgstr "失败"
+
+msgid "RESULT_SUMMARY"
+msgstr "等级 {level}  ·  +{points} MP{record}"
+
+msgid "RESULT_NEW_RECORD"
+msgstr "  ·  新纪录"
+
+msgid "RESULT_DISCOVERIES"
+msgstr "新发现 · {heroes}"
+
+msgid "RESULT_NO_DISCOVERIES"
+msgstr "收藏 · 没有新变体"
+
+msgid "RESULT_STATS"
+msgstr "{time}  ·  {enemies} 名敌人  ·  {crystals} 枚水晶\n{survivors} 人存活  ·  {losses} 人阵亡  ·  防御塔生命值 {tower_hp}\n首领{boss}  ·  精通点数余额 {balance} MP"
+
+msgid "RESULT_BOSS_DEFEATED"
+msgstr "已击败"
+
+msgid "RESULT_BOSS_UNDEFEATED"
+msgstr "未击败"
+
+msgid "SAVE_PENDING_RETRY"
+msgstr "结果尚待保存。返回圣所重试。"
+
+msgid "SAVE_INVALID_RESULT"
+msgstr "结果无效，进度未保存。"
+
+msgid "SAVE_PROFILE_TEST_FAILED"
+msgstr "无法保存测试档案。"
+
+msgid "SAVE_PROGRESS_FAILED"
+msgstr "无法保存进度。"
+
+msgid "SAVE_RESTART_FAILED"
+msgstr "无法重置进度。"
+
+msgid "SAVE_PURCHASE_FAILED"
+msgstr "无法保存购买记录，余额已保留。"
+
+msgid "SAVE_BACKUP_FAILED"
+msgstr "无法保留之前的存档。"
+
+msgid "SAVE_BACKUP_MEMORY"
+msgstr "已加载备份，新改动暂存于内存。"
+
+msgid "SAVE_BACKUP_RESTORED"
+msgstr "已从备份恢复进度。"
+
+msgid "SAVE_INVALID_PROFILE"
+msgstr "存档无效或不兼容，本次会话的进度暂存于内存。"
+
+msgid "COMBAT_INVALID_ATTRIBUTES"
+msgstr "战斗属性无效。"
+
+msgid "JOURNEY_FINAL_TRANSITION"
+msgstr "试玩即将结束"
+
+msgid "JOURNEY_ENDED"
+msgstr "试玩结束"
+
+msgid "P084_REWARD_CHOICES"
+msgstr "已领取宝箱 · 灵魂槽选项"
+
+msgid "P084_CHEST"
+msgstr "首领宝箱 · %d 灰烬 · %d 英雄之魂 · %s"
+
+msgid "P084_PENDING_RECRUITS"
+msgstr "待招募 · %d"
+
+msgid "P092_CAPACITY_1_EFFECT"
+msgstr "金币上限及余额 +2"
+
+msgid "P092_CAPACITY_2_EFFECT"
+msgstr "金币上限及余额 +2"
+
+msgid "P092_CAPACITY_3_EFFECT"
+msgstr "金币上限及余额 +2"
+
+msgid "P092_CAPACITY_4_EFFECT"
+msgstr "金币上限及余额 +2"
+
+msgid "P092_CAPACITY_5_EFFECT"
+msgstr "金币上限及余额 +2"
+
+msgid "P092_CAPACITY_6_EFFECT"
+msgstr "金币上限及余额 +2"
+
+msgid "P092_CAPACITY_7_EFFECT"
+msgstr "金币上限及余额 +3"
+
+msgid "P092_OFFER_1_EFFECT"
+msgstr "付费稀有商品 +1"
+
+msgid "P092_OFFER_2_EFFECT"
+msgstr "付费普通商品 +1"
+
+msgid "P092_OFFER_3_EFFECT"
+msgstr "付费稀有商品 +1"
+
+msgid "P092_OFFER_4_EFFECT"
+msgstr "付费史诗商品 +1"
+
+msgid "P092_OFFER_5_EFFECT"
+msgstr "付费稀有商品 +1"
+
+msgid "P092_OFFER_6_EFFECT"
+msgstr "付费普通商品 +1"
+
+msgid "P092_OFFER_7_EFFECT"
+msgstr "付费稀有商品 +1"
+
+msgid "P092_OFFER_8_EFFECT"
+msgstr "付费史诗商品 +1"
+
+msgid "P092_DRAG_1_EFFECT"
+msgstr "重新部署冷却时间 −0.3 秒"
+
+msgid "P092_DRAG_2_EFFECT"
+msgstr "重新部署冷却时间 −0.3 秒"
+
+msgid "P092_DRAG_3_EFFECT"
+msgstr "重新部署冷却时间 −0.3 秒"
+
+msgid "P092_DRAG_4_EFFECT"
+msgstr "重新部署冷却时间 −0.3 秒"
+
+msgid "P092_TOWER_HP_EFFECT"
+msgstr "防御塔生命上限 +15%"
+
+msgid "P092_TOWER_HP_2_EFFECT"
+msgstr "防御塔生命上限 +15%"
+
+msgid "P092_TOWER_ATK_EFFECT"
+msgstr "防御塔攻击力 +10%"
+
+msgid "P092_TOWER_ATK_2_EFFECT"
+msgstr "防御塔攻击力 +10%"
+
+msgid "P092_TOWER_ATK_SPD_EFFECT"
+msgstr "防御塔攻击频率 +10%"
+
+msgid "P092_TOWER_ATK_SPD_2_EFFECT"
+msgstr "防御塔攻击频率 +10%"
+
+msgid "P092_SOUL_ATTUNEMENT_EFFECT"
+msgstr "灵魂槽阈值 −5%"
+
+msgid "P092_SOUL_ATTUNEMENT_2_EFFECT"
+msgstr "灵魂槽阈值 −5%"
+
+msgid "P092_SPELL_POWER_EFFECT"
+msgstr "主动攻击卡牌伤害 +10%"
+
+msgid "P092_SPELL_POWER_2_EFFECT"
+msgstr "主动攻击卡牌伤害 +10%"
+
+msgid "P092_HEROES_HP_EFFECT"
+msgstr "生命上限 +1"
+
+msgid "P092_HEROES_ATK_EFFECT"
+msgstr "攻击力 +1"
+
+msgid "P092_HEROES_MOVE_EFFECT"
+msgstr "移动速度 +1 点"
+
+msgid "P092_HEROES_REACH_EFFECT"
+msgstr "攻击范围 +1 点"
+
+msgid "P092_HEROES_PROJECTILE_SPEED_EFFECT"
+msgstr "投射物速度 +1 点"
+
+msgid "P092_COMBAT_MASTERY_EFFECT"
+msgstr "普通攻击频率 +10%"
+
+msgid "P092_ARCANE_KNOWLEDGE_EFFECT"
+msgstr "技能冷却缩减 +5 个百分点"
+
+msgid "P092_SOUL_WISDOM_EFFECT"
+msgstr "共享经验 +15%"
+
+msgid "P092_BLESSED_RECOVERY_EFFECT"
+msgstr "主动支援卡牌治疗量 +10%"
+
+msgid "P092_EXPANDED_MAGIC_EFFECT"
+msgstr "指定目标的主动卡牌作用半径 +10%"
+
+msgid "P094_MIGRATION_REQUIRED"
+msgstr "请先使用用完即可丢弃的副本运行迁移诊断。"
+
+msgid "P094_LEGACY"
+msgstr "已获得的旧版加成 · %s"
+
+msgid "P094_NEXT"
+msgstr "下一项 · %s"
+
+msgid "P094_ROLE_0"
+msgstr "近战"
+
+msgid "P094_ROLE_1"
+msgstr "魔法"
+
+msgid "P094_ROLE_2"
+msgstr "远程战斗"
+
+msgid "P102_GOBLIN_DESC"
+msgstr "在哥布林抵达出口前拦住它。它无法攻击。"
+
+msgid "P102_PORTAL_DESC"
+msgstr "在传送门消失前击败从中出现的所有敌人。"
+
+msgid "P102_GOBLIN_LOOT"
+msgstr "15 灰烬 · 2 英雄之魂 · 1 基础经验"
+
+msgid "P102_PORTAL_LOOT"
+msgstr "额外奖励 · 5 灰烬及 5 英雄之魂"
+
+msgid "P102_PORTAL_PROGRESS"
+msgstr "出现 %d/%d · 击败 %d/%d"
+
+msgid "P102_GOBLIN_HP"
+msgstr "哥布林生命值 · %.1f / %.0f"
+
+msgid "P102_EXIT_0"
+msgstr "出口位于左侧边缘"
+
+msgid "P102_EXIT_1"
+msgstr "出口位于右侧边缘"
+
+msgid "P102_EXIT_2"
+msgstr "出口位于上侧边缘"
+
+msgid "P102_EXIT_3"
+msgstr "出口位于下侧边缘"
+
+msgid "P101_CATEGORY"
+msgstr "世界事件"
+
+msgid "P101_ALTAR_LOOT"
+msgstr "5 灰烬 · 3 英雄之魂"
+
+msgid "P101_TREASURE_LOOT"
+msgstr "10 灰烬、5 英雄之魂或一份契约"
+
+msgid "P101_CONTRACT_TIER"
+msgstr "%d 阶灵魂契约"
+
+msgid "P101_RESOURCES"
+msgstr "%d 灰烬 · %d 英雄之魂"
+
+msgid "P101_SUCCESS"
+msgstr "已完成 · %s"
+
+msgid "P101_CANCEL_BUTTON"
+msgstr "取消世界事件"
+
+msgid "P101_HP"
+msgstr "祭坛生命值 · %.1f / %.0f"
+
+msgid "P101_OPEN_PROGRESS"
+msgstr "开启中 · %.1f / %.0f 秒"
+
+msgid "P101_ALTAR_DESC"
+msgstr "在 45 秒内摧毁祭坛。祭坛会持续召唤敌人。"
+
+msgid "P101_TREASURE_DESC"
+msgstr "让一名存活的英雄在宝箱旁累计停留 5 秒，即可打开宝箱。"
+
+msgid "P094_REGION_0"
+msgstr "经济"
+
+msgid "P094_REGION_1"
+msgstr "防御塔"
+
+msgid "P094_REGION_2"
+msgstr "英雄"
+
+msgid "P094_REGION_3"
+msgstr "战术"
+
+msgid "P094_REGION_4"
+msgstr "随机冒险"
+
+msgid "P094_REGION_5"
+msgstr "遗物"
+
+msgid "P094_CENTER"
+msgstr "视图居中"
+
+msgid "P094_PAN"
+msgstr "拖动以平移 · 滚轮缩放 · Tab 选择"
+
+msgid "P094_EMPTY"
+msgstr "未找到职业"
+
+msgid "P094_UNDISCOVERED"
+msgstr "未发现"
+
+msgid "P094_DISCOVER_HINT"
+msgstr "招募该职业即可解锁其资料。"
+
+msgid "P094_AWAKEN_HINT"
+msgstr "在一次远征中达到 5 级，即可觉醒该职业。"
+
+msgid "P094_FREE"
+msgstr "起始节点免费。选择分支可查看升级。"
+
+msgid "P094_SELECT_NODE"
+msgstr "选择此区域中的一项升级。"
+
+msgid "P094_PROGRESS"
+msgstr "已获得 %d/%d"
+
+msgid "P094_INDIVIDUAL"
+msgstr "个人精通"
+
+msgid "P094_MOVE"
+msgstr "移动速度（像素/秒）"
+
+msgid "P094_INTERVAL"
+msgstr "普攻间隔（秒）"
+
+msgid "P094_REACH"
+msgstr "普攻范围（像素）"
+
+msgid "P094_PROJECTILE"
+msgstr "投射物速度（像素/秒）"
+
+msgid "P094_ATTRIBUTES"
+msgstr "基础属性 → 实际永久属性"
+
+msgid "P094_BASIC"
+msgstr "普通攻击"
+
+msgid "P094_SKILL"
+msgstr "特殊技能"
+
+msgid "P094_TIMING"
+msgstr "间隔 %.2f 秒"
+
+msgid "P094_POWER"
+msgstr "主要命中伤害为攻击力的 %.0f%%"
+
+msgid "P094_MAGNITUDE"
+msgstr "效果强度 %.0f%%"
+
+msgid "P094_RADIUS"
+msgstr "半径 %.0f 像素"
+
+msgid "P094_NO_FUNDS"
+msgstr "余额不足"
+
+msgid "P094_LIMIT"
+msgstr "每次命中的目标数 · %d"
+
+msgid "P094_PULSE_LIMIT"
+msgstr "每次脉冲的目标数 · %d"
+
+msgid "P094_DURATION"
+msgstr "持续时间 %.1f 秒"
+
+msgid "P094_SECONDARY"
+msgstr "次要伤害为攻击力的 %.0f%%"
+
+msgid "P094_ACTION_SINGLE"
+msgstr "直接命中"
+
+msgid "P094_ACTION_MISSILE"
+msgstr "瞄准目标的投射物"
+
+msgid "P094_ACTION_TWIN"
+msgstr "连续攻击同一目标"
+
+msgid "P094_ACTION_CONE"
+msgstr "命中前方扇形区域内的敌人"
+
+msgid "P094_ACTION_CIRCLE"
+msgstr "命中施法者周围的敌人"
+
+msgid "P094_ACTION_HEAL"
+msgstr "治疗并强化附近的友军"
+
+msgid "P094_ACTION_ANTHEM"
+msgstr "加快附近友军的普通攻击"
+
+msgid "P094_ACTION_JUDGMENT"
+msgstr "为友军提供护盾，并伤害附近的敌人"
+
+msgid "P094_ACTION_LINE"
+msgstr "贯穿直线上的敌人"
+
+msgid "P094_ACTION_GRASP"
+msgstr "造成初始伤害，随后反复发出脉冲"
+
+msgid "P094_ACTION_SUMMON"
+msgstr "召唤继承生命值和攻击力的骷髅"
+
+msgid "P094_ACTION_FLASK"
+msgstr "落地造成范围伤害，留下液池时还会反复发出脉冲"
+
+msgid "P094_ACTION_TARGET_AREA"
+msgstr "以目标为中心造成范围伤害"
+
+msgid "P093_COST"
+msgstr "%d 英雄之魂"
+
+msgid "P093_CHAIN"
+msgstr "需要先完成前置阶段"
+
+msgid "P093_CONFIRM"
+msgstr "确认购买"
+
+msgid "P093_HERO_KNIGHT_IRON_CONSTITUTION"
+msgstr "I · 钢铁体魄"
+
+msgid "P093_HERO_KNIGHT_IRON_CONSTITUTION_EFFECT"
+msgstr "生命上限 +1"
+
+msgid "P093_HERO_KNIGHT_SWORD_MASTERY"
+msgstr "II · 剑术精通"
+
+msgid "P093_HERO_KNIGHT_SWORD_MASTERY_EFFECT"
+msgstr "普通攻击频率 +10%"
+
+msgid "P093_HERO_KNIGHT_WIDE_SLASH"
+msgstr "III · 广域斩击"
+
+msgid "P093_HERO_KNIGHT_WIDE_SLASH_EFFECT"
+msgstr "挥剑斩击的扇形半径 ×1.15"
+
+msgid "P093_HERO_KNIGHT_CLEAVE_MASTERY"
+msgstr "IV · 劈斩精通"
+
+msgid "P093_HERO_KNIGHT_CLEAVE_MASTERY_EFFECT"
+msgstr "挥剑斩击最多命中 4 个目标"
+
+msgid "P093_HERO_KNIGHT_IRON_RESOLVE"
+msgstr "V · 钢铁意志"
+
+msgid "P093_HERO_KNIGHT_IRON_RESOLVE_EFFECT"
+msgstr "受到的伤害降低 5%"
+
+msgid "P093_HERO_ARCHER_EAGLE_EYE"
+msgstr "I · 鹰眼"
+
+msgid "P093_HERO_ARCHER_EAGLE_EYE_EFFECT"
+msgstr "普攻与技能施放距离 ×1.10"
+
+msgid "P093_HERO_ARCHER_SWIFT_ARROWS"
+msgstr "II · 疾矢"
+
+msgid "P093_HERO_ARCHER_SWIFT_ARROWS_EFFECT"
+msgstr "普攻与技能投射物速度 ×1.20"
+
+msgid "P093_HERO_ARCHER_RAPID_FIRE"
+msgstr "III · 连射"
+
+msgid "P093_HERO_ARCHER_RAPID_FIRE_EFFECT"
+msgstr "普通攻击频率 +10%"
+
+msgid "P093_HERO_ARCHER_DEADLY_PRECISION"
+msgstr "IV · 致命精准"
+
+msgid "P093_HERO_ARCHER_DEADLY_PRECISION_EFFECT"
+msgstr "精准射击系数 2.00 → 2.25"
+
+msgid "P093_HERO_ARCHER_MASTER_MARKSMAN"
+msgstr "V · 神射手"
+
+msgid "P093_HERO_ARCHER_MASTER_MARKSMAN_EFFECT"
+msgstr "普通攻击伤害 +10%"
+
+msgid "P093_HERO_MAGE_ARCANE_KNOWLEDGE"
+msgstr "I · 奥术知识"
+
+msgid "P093_HERO_MAGE_ARCANE_KNOWLEDGE_EFFECT"
+msgstr "攻击力 +10%"
+
+msgid "P093_HERO_MAGE_MANA_FLOW"
+msgstr "II · 法力涌流"
+
+msgid "P093_HERO_MAGE_MANA_FLOW_EFFECT"
+msgstr "普攻与技能投射物速度 ×1.15"
+
+msgid "P093_HERO_MAGE_LINGERING_MAGIC"
+msgstr "III · 奥术延展"
+
+msgid "P093_HERO_MAGE_LINGERING_MAGIC_EFFECT"
+msgstr "奥术飞弹施放距离 ×1.10"
+
+msgid "P093_HERO_MAGE_ARCANE_EMPOWERMENT"
+msgstr "IV · 奥术强化"
+
+msgid "P093_HERO_MAGE_ARCANE_EMPOWERMENT_EFFECT"
+msgstr "奥术飞弹系数 1.70 → 1.90"
+
+msgid "P093_HERO_MAGE_ARCANE_ASCENSION"
+msgstr "V · 奥术升华"
+
+msgid "P093_HERO_MAGE_ARCANE_ASCENSION_EFFECT"
+msgstr "技能冷却缩减 +5 个百分点"
+
+msgid "P093_HERO_ASSASSIN_SHADOW_STEP"
+msgstr "I · 暗影步"
+
+msgid "P093_HERO_ASSASSIN_SHADOW_STEP_EFFECT"
+msgstr "移动速度 +12%"
+
+msgid "P093_HERO_ASSASSIN_QUICK_HANDS"
+msgstr "II · 快手"
+
+msgid "P093_HERO_ASSASSIN_QUICK_HANDS_EFFECT"
+msgstr "普通攻击频率 +10%"
+
+msgid "P093_HERO_ASSASSIN_SHARPENED_DAGGERS"
+msgstr "III · 锐利匕首"
+
+msgid "P093_HERO_ASSASSIN_SHARPENED_DAGGERS_EFFECT"
+msgstr "双重打击每次命中的系数 1.00 → 1.15"
+
+msgid "P093_HERO_ASSASSIN_RELENTLESS_ASSASSIN"
+msgstr "IV · 无情刺客"
+
+msgid "P093_HERO_ASSASSIN_RELENTLESS_ASSASSIN_EFFECT"
+msgstr "技能冷却缩减 +5 个百分点"
+
+msgid "P093_HERO_ASSASSIN_LETHAL_BLADES"
+msgstr "V · 致命之刃"
+
+msgid "P093_HERO_ASSASSIN_LETHAL_BLADES_EFFECT"
+msgstr "普通攻击伤害 +10%"
+
+msgid "P093_HERO_GUARDIAN_HEAVY_ARMOR"
+msgstr "I · 重甲"
+
+msgid "P093_HERO_GUARDIAN_HEAVY_ARMOR_EFFECT"
+msgstr "生命上限 +2"
+
+msgid "P093_HERO_GUARDIAN_HEAVY_IMPACT"
+msgstr "II · 强力冲击"
+
+msgid "P093_HERO_GUARDIAN_HEAVY_IMPACT_EFFECT"
+msgstr "重击系数 0.70 → 0.80"
+
+msgid "P093_HERO_GUARDIAN_SHIELD_EXPANSION"
+msgstr "III · 盾击扩展"
+
+msgid "P093_HERO_GUARDIAN_SHIELD_EXPANSION_EFFECT"
+msgstr "盾牌猛击半径为近战攻击距离的 1.2 → 1.4 倍"
+
+msgid "P093_HERO_GUARDIAN_REINFORCED_SHIELD"
+msgstr "IV · 强化盾牌"
+
+msgid "P093_HERO_GUARDIAN_REINFORCED_SHIELD_EFFECT"
+msgstr "盾牌猛击系数 1.20 → 1.40"
+
+msgid "P093_HERO_GUARDIAN_UNBREAKABLE_GUARD"
+msgstr "V · 坚不可摧"
+
+msgid "P093_HERO_GUARDIAN_UNBREAKABLE_GUARD_EFFECT"
+msgstr "受到的伤害降低 8%"
+
+msgid "P093_HERO_BARBARIAN_BRUTE_STRENGTH"
+msgstr "I · 蛮力"
+
+msgid "P093_HERO_BARBARIAN_BRUTE_STRENGTH_EFFECT"
+msgstr "攻击力 +10%"
+
+msgid "P093_HERO_BARBARIAN_BLOOD_RUSH"
+msgstr "II · 热血奔涌"
+
+msgid "P093_HERO_BARBARIAN_BLOOD_RUSH_EFFECT"
+msgstr "移动速度 +10%"
+
+msgid "P093_HERO_BARBARIAN_EXPANDED_WHIRLWIND"
+msgstr "III · 扩张旋风"
+
+msgid "P093_HERO_BARBARIAN_EXPANDED_WHIRLWIND_EFFECT"
+msgstr "旋风斩半径为近战攻击距离的 1.25 → 1.5 倍"
+
+msgid "P093_HERO_BARBARIAN_FURIOUS_CLEAVE"
+msgstr "IV · 狂怒劈斩"
+
+msgid "P093_HERO_BARBARIAN_FURIOUS_CLEAVE_EFFECT"
+msgstr "旋风斩最多命中 6 个目标"
+
+msgid "P093_HERO_BARBARIAN_RELENTLESS_FURY"
+msgstr "V · 无尽怒火"
+
+msgid "P093_HERO_BARBARIAN_RELENTLESS_FURY_EFFECT"
+msgstr "普通攻击频率 +10%"
+
+msgid "P093_HERO_CLERIC_SACRED_PROTECTION"
+msgstr "I · 神圣庇护"
+
+msgid "P093_HERO_CLERIC_SACRED_PROTECTION_EFFECT"
+msgstr "生命上限 +1"
+
+msgid "P093_HERO_CLERIC_GREATER_BLESSING"
+msgstr "II · 强效祝福"
+
+msgid "P093_HERO_CLERIC_GREATER_BLESSING_EFFECT"
+msgstr "治疗量为目标生命上限的 15% → 18%"
+
+msgid "P093_HERO_CLERIC_DIVINE_REACH"
+msgstr "III · 神恩广泽"
+
+msgid "P093_HERO_CLERIC_DIVINE_REACH_EFFECT"
+msgstr "神圣祝福半径为近战攻击距离的 3 → 3.6 倍"
+
+msgid "P093_HERO_CLERIC_HOLY_EMPOWERMENT"
+msgstr "IV · 圣力加持"
+
+msgid "P093_HERO_CLERIC_HOLY_EMPOWERMENT_EFFECT"
+msgstr "攻击力加成 15% → 18%"
+
+msgid "P093_HERO_CLERIC_DIVINE_DEVOTION"
+msgstr "V · 虔诚奉献"
+
+msgid "P093_HERO_CLERIC_DIVINE_DEVOTION_EFFECT"
+msgstr "技能冷却缩减 +5 个百分点"
+
+msgid "P093_HERO_FIREMAGE_FLAME_MASTERY"
+msgstr "I · 火焰精通"
+
+msgid "P093_HERO_FIREMAGE_FLAME_MASTERY_EFFECT"
+msgstr "攻击力 +10%"
+
+msgid "P093_HERO_FIREMAGE_BURNING_EMBERS"
+msgstr "II · 燃烧余烬"
+
+msgid "P093_HERO_FIREMAGE_BURNING_EMBERS_EFFECT"
+msgstr "余烬射击溅射系数 0.35 → 0.45"
+
+msgid "P093_HERO_FIREMAGE_GREATER_EXPLOSION"
+msgstr "III · 强效爆炸"
+
+msgid "P093_HERO_FIREMAGE_GREATER_EXPLOSION_EFFECT"
+msgstr "火球术半径为近战攻击距离的 1.5 → 1.8 倍"
+
+msgid "P093_HERO_FIREMAGE_INFERNAL_BLAST"
+msgstr "IV · 炼狱爆破"
+
+msgid "P093_HERO_FIREMAGE_INFERNAL_BLAST_EFFECT"
+msgstr "火球术溅射系数 0.60 → 0.70"
+
+msgid "P093_HERO_FIREMAGE_FIRE_LORD"
+msgstr "V · 火焰领主"
+
+msgid "P093_HERO_FIREMAGE_FIRE_LORD_EFFECT"
+msgstr "火球术每次命中的伤害 +10%"
+
+msgid "P093_HERO_BARD_RESONANCE"
+msgstr "I · 共鸣"
+
+msgid "P093_HERO_BARD_RESONANCE_EFFECT"
+msgstr "声波最多命中 3 个目标"
+
+msgid "P093_HERO_BARD_ECHOING_ANTHEM"
+msgstr "II · 回响颂歌"
+
+msgid "P093_HERO_BARD_ECHOING_ANTHEM_EFFECT"
+msgstr "战争颂歌半径为近战攻击距离的 3 → 3.45 倍"
+
+msgid "P093_HERO_BARD_LASTING_MELODY"
+msgstr "III · 悠长旋律"
+
+msgid "P093_HERO_BARD_LASTING_MELODY_EFFECT"
+msgstr "增益持续时间 5 → 5.5 秒"
+
+msgid "P093_HERO_BARD_SONG_OF_WAR"
+msgstr "IV · 战争之歌"
+
+msgid "P093_HERO_BARD_SONG_OF_WAR_EFFECT"
+msgstr "普通攻击频率加成 25% → 30%"
+
+msgid "P093_HERO_BARD_ETERNAL_SYMPHONY"
+msgstr "V · 永恒交响"
+
+msgid "P093_HERO_BARD_ETERNAL_SYMPHONY_EFFECT"
+msgstr "技能冷却缩减 +5 个百分点"
+
+msgid "P093_HERO_PALADIN_DIVINE_ARMOR"
+msgstr "I · 神圣铠甲"
+
+msgid "P093_HERO_PALADIN_DIVINE_ARMOR_EFFECT"
+msgstr "生命上限 +2"
+
+msgid "P093_HERO_PALADIN_SACRED_BLADE"
+msgstr "II · 神圣之刃"
+
+msgid "P093_HERO_PALADIN_SACRED_BLADE_EFFECT"
+msgstr "神圣劈斩系数 0.85 → 0.95"
+
+msgid "P093_HERO_PALADIN_RADIANT_JUDGMENT"
+msgstr "III · 光辉审判"
+
+msgid "P093_HERO_PALADIN_RADIANT_JUDGMENT_EFFECT"
+msgstr "神圣审判半径为近战攻击距离的 2 → 2.3 倍"
+
+msgid "P093_HERO_PALADIN_DIVINE_AEGIS"
+msgstr "IV · 神圣护盾"
+
+msgid "P093_HERO_PALADIN_DIVINE_AEGIS_EFFECT"
+msgstr "护盾值为目标生命上限的 20% → 25%"
+
+msgid "P093_HERO_PALADIN_SACRED_RESOLVE"
+msgstr "V · 神圣意志"
+
+msgid "P093_HERO_PALADIN_SACRED_RESOLVE_EFFECT"
+msgstr "受到的伤害降低 8%"
+
+msgid "P093_HERO_LANCER_SWIFT_ADVANCE"
+msgstr "I · 迅捷进军"
+
+msgid "P093_HERO_LANCER_SWIFT_ADVANCE_EFFECT"
+msgstr "移动速度 +10%"
+
+msgid "P093_HERO_LANCER_PIERCING_SPEAR"
+msgstr "II · 穿刺长矛"
+
+msgid "P093_HERO_LANCER_PIERCING_SPEAR_EFFECT"
+msgstr "长矛突刺对第二个目标的系数 0.60 → 0.75"
+
+msgid "P093_HERO_LANCER_WIDE_THRUST"
+msgstr "III · 广域突刺"
+
+msgid "P093_HERO_LANCER_WIDE_THRUST_EFFECT"
+msgstr "贯穿长枪宽度为近战攻击距离的 0.6 → 0.75 倍"
+
+msgid "P093_HERO_LANCER_LANCE_MASTERY"
+msgstr "IV · 长枪精通"
+
+msgid "P093_HERO_LANCER_LANCE_MASTERY_EFFECT"
+msgstr "贯穿长枪系数 1.25 → 1.40"
+
+msgid "P093_HERO_LANCER_SPEAR_SUPREMACY"
+msgstr "V · 无双枪术"
+
+msgid "P093_HERO_LANCER_SPEAR_SUPREMACY_EFFECT"
+msgstr "普通攻击范围 +10%"
+
+msgid "P093_HERO_DRUID_NATURAL_VITALITY"
+msgstr "I · 自然活力"
+
+msgid "P093_HERO_DRUID_NATURAL_VITALITY_EFFECT"
+msgstr "生命上限 +2"
+
+msgid "P093_HERO_DRUID_THORN_EXPANSION"
+msgstr "II · 荆棘蔓延"
+
+msgid "P093_HERO_DRUID_THORN_EXPANSION_EFFECT"
+msgstr "荆棘爆发半径 ×1.15"
+
+msgid "P093_HERO_DRUID_GRASP_OF_NATURE"
+msgstr "III · 自然束缚"
+
+msgid "P093_HERO_DRUID_GRASP_OF_NATURE_EFFECT"
+msgstr "自然之握半径为近战攻击距离的 2 → 2.3 倍"
+
+msgid "P093_HERO_DRUID_ANCIENT_ROOTS"
+msgstr "IV · 远古根须"
+
+msgid "P093_HERO_DRUID_ANCIENT_ROOTS_EFFECT"
+msgstr "自然之握脉冲系数 0.50 → 0.60"
+
+msgid "P093_HERO_DRUID_ANCIENT_GROVE"
+msgstr "V · 远古林地"
+
+msgid "P093_HERO_DRUID_ANCIENT_GROVE_EFFECT"
+msgstr "自然之握延长 1 秒，并额外发出一次脉冲"
+
+msgid "P093_HERO_NECROMANCER_SHADOW_POWER"
+msgstr "I · 暗影之力"
+
+msgid "P093_HERO_NECROMANCER_SHADOW_POWER_EFFECT"
+msgstr "暗影飞弹系数 1.00 → 1.15"
+
+msgid "P093_HERO_NECROMANCER_DARK_REACH"
+msgstr "II · 黑暗延伸"
+
+msgid "P093_HERO_NECROMANCER_DARK_REACH_EFFECT"
+msgstr "普通攻击范围 ×1.10"
+
+msgid "P093_HERO_NECROMANCER_REINFORCED_BONES"
+msgstr "III · 强化骨骼"
+
+msgid "P093_HERO_NECROMANCER_REINFORCED_BONES_EFFECT"
+msgstr "骷髅继承的生命上限比例 40% → 50%"
+
+msgid "P093_HERO_NECROMANCER_UNDEAD_MASTERY"
+msgstr "IV · 亡灵精通"
+
+msgid "P093_HERO_NECROMANCER_UNDEAD_MASTERY_EFFECT"
+msgstr "骷髅继承的攻击力比例 50% → 60%"
+
+msgid "P093_HERO_NECROMANCER_RESTLESS_DEAD"
+msgstr "V · 不息亡者"
+
+msgid "P093_HERO_NECROMANCER_RESTLESS_DEAD_EFFECT"
+msgstr "召唤的骷髅攻击频率 +10%"
+
+msgid "P093_HERO_ALCHEMIST_LIGHT_EQUIPMENT"
+msgstr "I · 轻装"
+
+msgid "P093_HERO_ALCHEMIST_LIGHT_EQUIPMENT_EFFECT"
+msgstr "移动速度 +10%"
+
+msgid "P093_HERO_ALCHEMIST_VOLATILE_MIXTURE"
+msgstr "II · 易爆混合物"
+
+msgid "P093_HERO_ALCHEMIST_VOLATILE_MIXTURE_EFFECT"
+msgstr "易爆药瓶半径 ×1.15"
+
+msgid "P093_HERO_ALCHEMIST_CONCENTRATED_ACID"
+msgstr "III · 浓缩酸液"
+
+msgid "P093_HERO_ALCHEMIST_CONCENTRATED_ACID_EFFECT"
+msgstr "腐蚀药瓶脉冲系数 0.35 → 0.40"
+
+msgid "P093_HERO_ALCHEMIST_ADVANCED_CORROSION"
+msgstr "IV · 强效腐蚀"
+
+msgid "P093_HERO_ALCHEMIST_ADVANCED_CORROSION_EFFECT"
+msgstr "腐蚀药瓶的液池持续时间 5 → 6 秒"
+
+msgid "P093_HERO_ALCHEMIST_PERFECT_FORMULA"
+msgstr "V · 完美配方"
+
+msgid "P093_HERO_ALCHEMIST_PERFECT_FORMULA_EFFECT"
+msgstr "腐蚀药瓶的每次脉冲额外命中 2 个目标"
+
+msgid "P092_OWNED"
+msgstr "已获得"
+
+msgid "P092_LOCK"
+msgstr "需要 %s"
+
+msgid "P092_COST"
+msgstr "%d 灰烬"
+
+msgid "P092_LATER"
+msgstr "P11 前不可用"
+
+msgid "P092_CAPACITY_1"
+msgstr "储备 1"
+
+msgid "P092_CAPACITY_2"
+msgstr "储备 2"
+
+msgid "P092_CAPACITY_3"
+msgstr "储备 3"
+
+msgid "P092_CAPACITY_4"
+msgstr "储备 4"
+
+msgid "P092_CAPACITY_5"
+msgstr "储备 5"
+
+msgid "P092_CAPACITY_6"
+msgstr "储备 6"
+
+msgid "P092_CAPACITY_7"
+msgstr "储备 7"
+
+msgid "P092_OFFER_1"
+msgstr "契约 1"
+
+msgid "P092_OFFER_2"
+msgstr "契约 2"
+
+msgid "P092_OFFER_3"
+msgstr "契约 3"
+
+msgid "P092_OFFER_4"
+msgstr "契约 4"
+
+msgid "P092_OFFER_5"
+msgstr "契约 5"
+
+msgid "P092_OFFER_6"
+msgstr "契约 6"
+
+msgid "P092_OFFER_7"
+msgstr "契约 7"
+
+msgid "P092_OFFER_8"
+msgstr "契约 8"
+
+msgid "P092_DRAG_1"
+msgstr "战术指挥 1"
+
+msgid "P092_DRAG_2"
+msgstr "战术指挥 2"
+
+msgid "P092_DRAG_3"
+msgstr "战术指挥 3"
+
+msgid "P092_DRAG_4"
+msgstr "战术指挥 4"
+
+msgid "P092_TOWER_HP"
+msgstr "防御塔活力 I"
+
+msgid "P092_TOWER_HP_2"
+msgstr "防御塔活力 II"
+
+msgid "P092_TOWER_ATK"
+msgstr "防御塔力量 I"
+
+msgid "P092_TOWER_ATK_2"
+msgstr "防御塔力量 II"
+
+msgid "P092_TOWER_ATK_SPD"
+msgstr "防御塔攻速 I"
+
+msgid "P092_TOWER_ATK_SPD_2"
+msgstr "防御塔攻速 II"
+
+msgid "P092_SOUL_ATTUNEMENT"
+msgstr "灵魂共鸣 I"
+
+msgid "P092_SOUL_ATTUNEMENT_2"
+msgstr "灵魂共鸣 II"
+
+msgid "P092_SPELL_POWER"
+msgstr "法术威力 I"
+
+msgid "P092_SPELL_POWER_2"
+msgstr "法术威力 II"
+
+msgid "P092_HEROES_HP"
+msgstr "强化活力"
+
+msgid "P092_HEROES_ATK"
+msgstr "强化力量"
+
+msgid "P092_HEROES_MOVE"
+msgstr "强化敏捷"
+
+msgid "P092_HEROES_REACH"
+msgstr "扩大范围"
+
+msgid "P092_HEROES_PROJECTILE_SPEED"
+msgstr "迅捷投射物"
+
+msgid "P092_COMBAT_MASTERY"
+msgstr "战斗精通"
+
+msgid "P092_ARCANE_KNOWLEDGE"
+msgstr "奥术知识"
+
+msgid "P092_SOUL_WISDOM"
+msgstr "灵魂智慧"
+
+msgid "P092_BLESSED_RECOVERY"
+msgstr "祝福复苏"
+
+msgid "P092_EXPANDED_MAGIC"
+msgstr "魔法扩展"
+
+msgid "P092_RELIC_SLOT_2"
+msgstr "遗物栏位 2"
+
+msgid "P092_RELIC_SLOT_3"
+msgstr "遗物栏位 3"
+
+msgid "P092_RELIC_SLOT_4"
+msgstr "遗物栏位 4"
+
+msgid "P04_BALANCE"
+msgstr "金币 %d / %d  ·  精通 %d"
+
+msgid "P04_OFFERS"
+msgstr "可购契约"
+
+msgid "P04_MASTERY"
+msgstr "储备与商品"
+
+msgid "P04_TIER_INFO"
+msgstr "一名 %d 阶英雄 · %d 金币"
+
+msgid "P04_NO_COINS"
+msgstr "没有金币"
+
+msgid "P04_BUY_SELECTED"
+msgstr "购买%s契约"
+
+msgid "P04_RETRY"
+msgstr "重试保存"
+
+msgid "P04_RESERVES_UPGRADE"
+msgstr "储备 %d · %d MP"
+
+msgid "P04_OFFER_UPGRADE"
+msgstr "解锁商品 %d · %d MP"
+
+msgid "P04_INVALID_TEAM"
+msgstr "无法在竞技场的初始位置部署队伍。"
+
+msgid "P04_INVALID_PROFILE"
+msgstr "无法打开独立的契约测试档案。"
+
+msgid "P04_ISOLATION"
+msgstr "请使用独立的 ASHEN_FIXTURE_ROOT 启动试玩。"
+
+msgid "P05_AIM"
+msgstr "单击鼠标左键施放 · 按 Esc 或单击鼠标右键取消"
+
+msgid "P05_METEOR_DESC"
+msgstr "对 100 像素范围内的每个敌人造成 5 点伤害。"
+
+msgid "P05_INFERNO_DESC"
+msgstr "在 85 像素范围内持续 6 秒，每秒造成 2 点伤害。"
+
+msgid "P05_DIVINE_DESC"
+msgstr "为 100 像素范围内的存活英雄恢复 60% 生命上限。"
+
+msgid "P05_RESTORATION_DESC"
+msgstr "恢复防御塔 25% 的生命上限。"
+
+msgid "P05_REPAIRS_DESC"
+msgstr "激活期间，每层每秒恢复防御塔 0.5%% 的生命上限。层数 %d/%d。"
+
+msgid "P05_KNIGHT"
+msgstr "转生骑士"
+
+msgid "P05_KNIGHT_DESC"
+msgstr "招募一名骑士。"
+
+msgid "P05_COMMON_DESC"
+msgstr "随机招募一名 I 阶英雄。"
+
+msgid "P05_RARE_DESC"
+msgstr "随机招募一名 II 阶英雄。"
+
+msgid "P05_EPIC_DESC"
+msgstr "随机招募一名 III 阶英雄。"
+
+msgid "P06_XP_MAX"
+msgstr "%.2f 经验 · 已满级"
+
+msgid "P06_XP_NEXT"
+msgstr "%.2f / %.0f 经验"
+
+msgid "P06_LAB_LEVEL"
+msgstr "诊断等级"
+
+msgid "P06_LAB_APPLY"
+msgstr "应用于选中的英雄"
+
+msgid "P06_LEVEL"
+msgstr "等级 %d"
+
+msgid "P06_LEVEL_SHORT"
+msgstr "%d 级"
+
+msgid "P06_AWAKENED"
+msgstr "已觉醒的灵魂"
+
+msgid "P06_DORMANT"
+msgstr "沉睡的灵魂"
+
+msgid "P06_NEW_AWAKENINGS"
+msgstr "灵魂已觉醒 · %s"
+
+msgid "P071_THUNDERSTRIKE_DESC"
+msgstr "在 40 像素半径内造成 12 点伤害。"
+
+msgid "P071_JUDGMENT_DESC"
+msgstr "在 70 像素半径内造成 6 点伤害，对首领造成 12 点伤害。"
+
+msgid "P071_RIFT_DESC"
+msgstr "在 120 像素半径内每秒造成 1.5 点伤害，持续 8 秒。"
+
+msgid "P071_ARROW_RAIN_DESC"
+msgstr "在 75 像素半径内每秒造成 3 点伤害，持续 3 秒。"
+
+msgid "P071_SACRED_GROUND_DESC"
+msgstr "在 100 像素半径内每秒恢复 10% 生命上限，持续 8 秒。"
+
+msgid "P071_BATTLE_FURY_DESC"
+msgstr "在 100 像素半径内，攻击力 +30%，普通攻击频率 +20%，持续 10 秒。"
+
+msgid "P071_GUARDIAN_DESC"
+msgstr "在 100 像素半径内，受到的伤害降低 40%，持续 8 秒。"
+
+msgid "P071_RENEWAL_DESC"
+msgstr "为 90 像素半径内的英雄充满特殊技能蓄力。"
+
+msgid "P071_REINCARNATE"
+msgstr "转生%s"
+
+msgid "P071_RECRUIT_DESC"
+msgstr "以 1 级、零经验招募该英雄。"
+
+msgid "P071_LAB_CARDS"
+msgstr "卡牌"
+
+msgid "P071_LAB_USE"
+msgstr "测试选中的卡牌"
+
+msgid "P071_LAB_TARGET"
+msgstr "点击竞技场来测试卡牌。按 Esc 取消。"
+
+msgid "P071_LAB_APPLIED"
+msgstr "卡牌已在实验室中结算。"
+
+msgid "P071_LAB_INVALID"
+msgstr "卡牌不可用或目标无效。"
+
+msgid "P072_HERO_PASSIVE"
+msgstr "英雄被动"
+
+msgid "P072_STACKS"
+msgstr "层数 %d/%d"
+
+msgid "P072_VITALITY"
+msgstr "活力"
+
+msgid "P072_VITALITY_DESC"
+msgstr "生命上限 +10%。"
+
+msgid "P072_WARRIORS_MIGHT"
+msgstr "战士之力"
+
+msgid "P072_WARRIORS_MIGHT_DESC"
+msgstr "攻击力 +10%。"
+
+msgid "P072_BATTLE_TEMPO"
+msgstr "战斗节奏"
+
+msgid "P072_BATTLE_TEMPO_DESC"
+msgstr "普通攻击频率 +10%。"
+
+msgid "P072_SWIFT_SOULS"
+msgstr "迅捷之魂"
+
+msgid "P072_SWIFT_SOULS_DESC"
+msgstr "移动速度 +10%。"
+
+msgid "P072_EXTENDED_REACH"
+msgstr "扩大攻击范围"
+
+msgid "P072_EXTENDED_REACH_DESC"
+msgstr "攻击范围 +10%。"
+
+msgid "P072_ARCANE_MASTERY"
+msgstr "奥术精通"
+
+msgid "P072_ARCANE_MASTERY_DESC"
+msgstr "技能冷却缩减 +5 个百分点。"
+
+msgid "P072_SOUL_GROWTH"
+msgstr "灵魂成长"
+
+msgid "P072_SOUL_GROWTH_DESC"
+msgstr "共享经验 +20%。"
+
+msgid "P072_IRON_WILL"
+msgstr "钢铁意志"
+
+msgid "P072_IRON_WILL_DESC"
+msgstr "英雄伤害减免 +5 个百分点。"
+
+msgid "P072_VANGUARD"
+msgstr "先锋"
+
+msgid "P072_VANGUARD_DESC"
+msgstr "近战英雄生命上限 +20%。"
+
+msgid "P072_MARKSMANS_FOCUS"
+msgstr "射手专注"
+
+msgid "P072_MARKSMANS_FOCUS_DESC"
+msgstr "远程英雄普通攻击伤害 +20%。"
+
+msgid "P072_SACRED_DEVOTION"
+msgstr "神圣虔诚"
+
+msgid "P072_SACRED_DEVOTION_DESC"
+msgstr "英雄技能的治疗量 +20%。"
+
+msgid "P072_GIANT_SLAYER"
+msgstr "巨人杀手"
+
+msgid "P072_GIANT_SLAYER_DESC"
+msgstr "英雄对首领的伤害 +15%。"
+
+msgid "P072_FORTIFICATION"
+msgstr "筑垒"
+
+msgid "P072_FORTIFICATION_DESC"
+msgstr "防御塔生命上限 +15%。"
+
+msgid "P072_TOWER_MIGHT"
+msgstr "防御塔之力"
+
+msgid "P072_TOWER_MIGHT_DESC"
+msgstr "防御塔攻击伤害 +15%。"
+
+msgid "P072_RAPID_FIRE"
+msgstr "速射"
+
+msgid "P072_RAPID_FIRE_DESC"
+msgstr "防御塔攻击频率 +10%。"
+
+msgid "P072_WATCHTOWER"
+msgstr "瞭望塔"
+
+msgid "P072_WATCHTOWER_DESC"
+msgstr "防御塔攻击范围 +10%。"
+
+msgid "P072_REINFORCED_WALLS"
+msgstr "加固城墙"
+
+msgid "P072_REINFORCED_WALLS_DESC"
+msgstr "防御塔伤害减免 +5 个百分点。"
+
+msgid "P081_VARKHAN"
+msgstr "猩红刽子手·瓦尔坎"
+
+msgid "P081_GHORVAK"
+msgstr "噬骨者·戈尔瓦克"
+
+msgid "P081_MORGHAST"
+msgstr "亵渎之根·莫加斯特"
+
+msgid "P081_ARRIVAL"
+msgstr "%s 正在逼近"
+
+msgid "P081_PLACEHOLDER"
+msgstr "临时首领"
+
+msgid "P082_ZYRAX"
+msgstr "深渊之刺·泽拉克斯"
+
+msgid "P082_DOLMORR"
+msgstr "终末丧钟使者·多尔莫尔"
+
+msgid "P082_NETHRION"
+msgstr "灵魂狱卒·奈斯里昂"
+
+msgid "P083_AURETH"
+msgstr "堕落圣女·奥雷丝"
+
+msgid "P083_THAL_ZERATH"
+msgstr "亵渎审判官·萨尔泽拉斯"
+
+msgid "P112_RELIC_APPLY"
+msgstr "应用并重置竞技场"
+
+msgid "P112_RELIC_INVALID"
+msgstr "最多选择四件不同的遗物。"
+
+msgid "P113_COLLECTION"
+msgstr "收藏"
+
+msgid "P113_UNKNOWN"
+msgstr "未知遗物"
+
+msgid "P113_EQUIPPED"
+msgstr "已装备"
+
+msgid "P113_SELECT"
+msgstr "选择一件遗物"
+
+msgid "P113_FULL"
+msgstr "所有可用栏位均已占用"
+
+msgid "P113_DISCOVERED"
+msgstr "已发现"
+
+msgid "P113_WAR"
+msgstr "战争"
+
+msgid "P113_PROTECTION"
+msgstr "防护"
+
+msgid "P113_SANCTUARY"
+msgstr "圣所"
+
+msgid "P113_ARCANE"
+msgstr "奥术"
+
+msgid "P113_SOUL"
+msgstr "灵魂"
+
+msgid "P113_PENDING"
+msgstr "遗物将在远征结算时发放 · %s"
+
+msgid "P113_NEW"
+msgstr "遗物已收入收藏 · %s"
+
+msgid "P113_PHOENIX"
+msgstr "凤凰之心已激活"
+
+msgid "P092_RELIC_SLOT_2_EFFECT"
+msgstr "解锁第二个遗物栏位。"
+
+msgid "P092_RELIC_SLOT_3_EFFECT"
+msgstr "解锁第三个遗物栏位。"
+
+msgid "P092_RELIC_SLOT_4_EFFECT"
+msgstr "解锁第四个遗物栏位。"
+
+msgid "P12_FINAL"
+msgstr "最终首领"
+
+msgid "P12_MASTERED"
+msgstr "已获得精通"
+
+msgid "P12_IN_PROGRESS"
+msgstr "精通进行中"
+
+msgid "P12_SKILLS"
+msgstr "特殊攻击  %s"
+
+msgid "P12_RANGED"
+msgstr "远程攻击"
+
+msgid "P12_MELEE"
+msgstr "近战攻击"
+
+msgid "P12_STATS"
+msgstr "生命值  %d    攻击力  %.2f\n间隔  %.2f 秒    范围  %.0f 像素    速度  %.0f 像素/秒"
+
+msgid "P12_RESULTS"
+msgstr "怪物图鉴  发现 %d 种 · 精通 %d 种"
+
+msgid "P12_IDS"
+msgstr "以逗号分隔的物种 ID"
+
+msgid "P12_INVALID"
+msgstr "未知的物种精通 ID"
+
+msgid "P12_TOWER_VITALITY"
+msgstr "防御塔生命上限 +2%"
+
+msgid "P12_TOWER_STRENGTH"
+msgstr "防御塔攻击力 +2%"
+
+msgid "P12_TOWER_TEMPO"
+msgstr "防御塔攻击频率 +2%"
+
+msgid "P12_TOWER_REACH"
+msgstr "防御塔攻击范围 +2%"
+
+msgid "P12_TOWER_RESISTANCE"
+msgstr "防御塔伤害减免 +2 个百分点"
+
+msgid "P12_HERO_VITALITY"
+msgstr "英雄生命上限 +1%"
+
+msgid "P132_PREPARED"
+msgstr "契约已使你的英雄转生。确认后进入战斗。"
+
+msgid "P132_DROP_READY"
+msgstr "松开即可移动"
+
+msgid "P132_DROP_BOUNDS"
+msgstr "位置超出竞技场"
+
+msgid "P132_DROP_OCCUPIED"
+msgstr "该位置已被占用"
+
+msgid "P132_DROP_UNAVAILABLE"
+msgstr "英雄不可用"
+
+msgid "P132_RADIUS"
+msgstr "半径 %.1f 像素"
+
+msgid "P132_PULSE_DAMAGE"
+msgstr "每次脉冲 %.2f 点伤害"
+
+msgid "P132_DAMAGE"
+msgstr "%.2f 点伤害"
+
+msgid "P132_BOSS_DAMAGE"
+msgstr "对首领造成 %.2f 点伤害"
+
+msgid "P132_DURATION"
+msgstr "持续 %.1f 秒"
+
+msgid "SKILL_SWORD_SLASH_DESCRIPTION"
+msgstr "对前方扇形区域内最多 3 名敌人造成 140% 攻击力的伤害。"
+
+msgid "SKILL_PRECISE_SHOT_DESCRIPTION"
+msgstr "射出一支箭，造成 200% 攻击力的伤害。"
+
+msgid "SKILL_ARCANE_BOLT_DESCRIPTION"
+msgstr "发射直接造成伤害的投射物。"
+
+msgid "SKILL_TWIN_STRIKE_DESCRIPTION"
+msgstr "连续攻击两次，每次造成 100% 攻击力的伤害，两次相隔 0.12 秒。"
+
+msgid "SKILL_SHIELD_BASH_DESCRIPTION"
+msgstr "对扇形区域内的敌人造成直接伤害。"
+
+msgid "SKILL_WHIRLWIND_DESCRIPTION"
+msgstr "环形攻击，对最多 5 名敌人造成 100% 攻击力的伤害。"
+
+msgid "SKILL_DIVINE_BLESSING_DESCRIPTION"
+msgstr "为友军恢复 15% 生命上限，并使其攻击力 +15%，持续 3 秒。"
+
+msgid "SKILL_FIREBALL_DESCRIPTION"
+msgstr "投射物造成 100% 攻击力的伤害，爆炸会对其他最多 5 名敌人造成 60% 攻击力的伤害。"
+
+msgid "SKILL_WAR_ANTHEM_DESCRIPTION"
+msgstr "附近友军的攻击速度 +25%，持续 5 秒。"
+
+msgid "SKILL_DIVINE_JUDGMENT_DESCRIPTION"
+msgstr "造成 150% 攻击力的范围伤害，并提供相当于 20% 生命上限的护盾，持续 4 秒。冷却时间 6 秒。"
+
+msgid "SKILL_PIERCING_LANCE_DESCRIPTION"
+msgstr "突刺造成 125% 攻击力的伤害，最多贯穿 6 名敌人。"
+
+msgid "SKILL_NATURES_GRASP_DESCRIPTION"
+msgstr "在固定的荆棘区域内造成冲击伤害，并反复发出脉冲。"
+
+msgid "SKILL_RAISE_THE_DEAD_DESCRIPTION"
+msgstr "召唤最多 2 具骷髅，持续 12 秒，继承 40% 生命值与 50% 攻击力。冷却时间 5 秒。"
+
+msgid "SKILL_CORROSIVE_FLASK_DESCRIPTION"
+msgstr "在固定的酸液池内造成冲击伤害，并反复发出脉冲。"
+
+msgid "RELIC_DEMON_HUNTERS_SIGIL_NAME"
+msgstr "猎魔人印记"
+
+msgid "RELIC_DEMON_HUNTERS_SIGIL_DESCRIPTION"
+msgstr "英雄对首领的伤害 +20%。"
+
+msgid "RELIC_BLADE_OF_THE_FALLEN_NAME"
+msgstr "陨落者之刃"
+
+msgid "RELIC_BLADE_OF_THE_FALLEN_DESCRIPTION"
+msgstr "近战英雄普通攻击伤害 +20%。"
+
+msgid "RELIC_EYE_OF_THE_HUNT_NAME"
+msgstr "狩猎之眼"
+
+msgid "RELIC_EYE_OF_THE_HUNT_DESCRIPTION"
+msgstr "远程英雄的普通攻击频率与攻击范围均 +15%。"
+
+msgid "RELIC_BLOODSTAINED_BANNER_NAME"
+msgstr "血染战旗"
+
+msgid "RELIC_BLOODSTAINED_BANNER_DESCRIPTION"
+msgstr "英雄生命值低于上限的 40% 时，攻击力 +35%。"
+
+msgid "RELIC_ASHEN_CHALICE_NAME"
+msgstr "灰烬圣杯"
+
+msgid "RELIC_ASHEN_CHALICE_DESCRIPTION"
+msgstr "英雄受到的治疗量 +25%，升级时回满生命不受影响。"
+
+msgid "RELIC_HEART_OF_THE_PHOENIX_NAME"
+msgstr "凤凰之心"
+
+msgid "RELIC_HEART_OF_THE_PHOENIX_DESCRIPTION"
+msgstr "每次远征阻止首次英雄阵亡，并将其生命值恢复至上限的 30%。"
+
+msgid "RELIC_BLACK_IRON_IDOL_NAME"
+msgstr "黑铁神像"
+
+msgid "RELIC_BLACK_IRON_IDOL_DESCRIPTION"
+msgstr "5 级英雄受到的伤害降低 15%。"
+
+msgid "RELIC_FORGOTTEN_HOURGLASS_NAME"
+msgstr "遗忘沙漏"
+
+msgid "RELIC_FORGOTTEN_HOURGLASS_DESCRIPTION"
+msgstr "全队英雄重新部署的冷却时间 −20%。"
+
+msgid "RELIC_CROWN_OF_THE_FALLEN_NAME"
+msgstr "陨落者王冠"
+
+msgid "RELIC_CROWN_OF_THE_FALLEN_DESCRIPTION"
+msgstr "防御塔初始生命上限 +30%。"
+
+msgid "RELIC_ETERNAL_EMBER_NAME"
+msgstr "永恒余烬"
+
+msgid "RELIC_ETERNAL_EMBER_DESCRIPTION"
+msgstr "防御塔生命值低于上限的 50% 时，伤害 +30%。"
+
+msgid "RELIC_SANCTUARY_STONE_NAME"
+msgstr "圣所之石"
+
+msgid "RELIC_SANCTUARY_STONE_DESCRIPTION"
+msgstr "击败首领时，为仍屹立的防御塔恢复 15% 生命上限。"
+
+msgid "RELIC_LAST_BASTION_NAME"
+msgstr "最后的堡垒"
+
+msgid "RELIC_LAST_BASTION_DESCRIPTION"
+msgstr "没有已招募英雄存活时，防御塔攻击频率 +50%。"
+
+msgid "RELIC_ANCIENT_GRIMOIRE_NAME"
+msgstr "远古魔典"
+
+msgid "RELIC_ANCIENT_GRIMOIRE_DESCRIPTION"
+msgstr "主动攻击卡牌伤害 +25%，涵盖冲击和脉冲。"
+
+msgid "RELIC_ASTRAL_PRISM_NAME"
+msgstr "星界棱镜"
+
+msgid "RELIC_ASTRAL_PRISM_DESCRIPTION"
+msgstr "指定区域的主动卡牌作用半径 +20%。"
+
+msgid "RELIC_RUNIC_TALISMAN_NAME"
+msgstr "符文护符"
+
+msgid "RELIC_RUNIC_TALISMAN_DESCRIPTION"
+msgstr "英雄技能冷却缩减 +10 个百分点。"
+
+msgid "RELIC_ECHO_OF_ETERNITY_NAME"
+msgstr "永恒回响"
+
+msgid "RELIC_ECHO_OF_ETERNITY_DESCRIPTION"
+msgstr "主动卡牌留下的区域及其临时增益的持续时间 +25%。"
+
+msgid "RELIC_SOULBOUND_RING_NAME"
+msgstr "缚魂之戒"
+
+msgid "RELIC_SOULBOUND_RING_DESCRIPTION"
+msgstr "英雄共享经验 +25%。"
+
+msgid "RELIC_ASHEN_LANTERN_NAME"
+msgstr "灰烬提灯"
+
+msgid "RELIC_ASHEN_LANTERN_DESCRIPTION"
+msgstr "灵魂槽各档阈值 −10%，灰烬获取量保持不变。"
+
+msgid "RELIC_PACT_OF_REBIRTH_NAME"
+msgstr "重生之契"
+
+msgid "RELIC_PACT_OF_REBIRTH_DESCRIPTION"
+msgstr "英雄招募卡与灵魂契约卡的抽选权重 +40%。"
+
+msgid "RELIC_SOUL_OF_THE_ANCIENTS_NAME"
+msgstr "先祖之魂"
+
+msgid "RELIC_SOUL_OF_THE_ANCIENTS_DESCRIPTION"
+msgstr "存活的 5 级英雄攻击力 +15%。"
+
+msgid "UI_HERO_TIER"
+msgstr "{tier} 阶"
+
+msgid "UI_HERO_TIER_STATUS"
+msgstr "{tier} 阶 · {status}"
+
+msgid "UI_HERO_PREPARATION_STATS"
+msgstr "{tier} 阶 · {hp} 生命"
+
+msgid "UI_LEGACY_TOWER_HP"
+msgstr "+5 生命"
+
+msgid "UI_LEGACY_TOWER_ATK"
+msgstr "+1 攻击"

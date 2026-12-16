@@ -2,8 +2,9 @@ class_name HeroProgression
 extends RefCounted
 
 const MAX_LEVEL := 5
+const BALANCE := preload("res://data/progression_balance.tres")
 
-var thresholds := PackedFloat64Array([15.0, 40.0, 75.0, 120.0])
+var thresholds: PackedFloat64Array = BALANCE.xp_thresholds()
 var common_xp := 1.0
 var boss_xp := 10.0
 ## HP/ATK, movimento, redução de intervalo por evolução.
@@ -30,7 +31,7 @@ func award_base(heroes: Array[CombatHero], amount: float) -> void:
 
 
 func grant(hero: CombatHero, amount: float) -> bool:
-	if not hero.is_targetable() or hero.summoner_id != 0 or hero.run_level >= MAX_LEVEL \
+	if not hero.health.is_alive() or hero.summoner_id != 0 or hero.run_level >= MAX_LEVEL \
 			or not is_finite(amount) or amount <= 0.0:
 		return false
 	var xp := minf(thresholds[-1], hero.run_xp + amount)

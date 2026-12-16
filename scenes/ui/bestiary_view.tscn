@@ -1,0 +1,9 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/ui/cinematic_collection.tscn" id="base"]
+[ext_resource type="Script" path="res://scripts/ui/bestiary_view.gd" id="view"]
+[ext_resource type="Texture2D" path="res://assets/runtime/ui/cinematic/bestiary-background.png" id="art"]
+
+[node name="Bestiary" instance=ExtResource("base")]
+script = ExtResource("view")
+background_art = ExtResource("art")

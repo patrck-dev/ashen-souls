@@ -31,7 +31,7 @@ func confirmed_receipt() -> Dictionary:
 
 
 func stage(journey: CombatJourney, context: ArenaCombat.Context, rng: RandomNumberGenerator = null) -> Dictionary:
-	if context != ArenaCombat.Context.DIAGNOSTIC or journey.state != CombatJourney.State.REWARD \
+	if context not in [ArenaCombat.Context.RUN, ArenaCombat.Context.DIAGNOSTIC] or journey.state != CombatJourney.State.REWARD \
 			or journey.paused or not _eligible_encounter(journey) or _cancelled:
 		return {}
 	if not _planned.is_empty():
@@ -52,7 +52,7 @@ func stage(journey: CombatJourney, context: ArenaCombat.Context, rng: RandomNumb
 
 
 func confirm(journey: CombatJourney, context: ArenaCombat.Context) -> bool:
-	if context != ArenaCombat.Context.DIAGNOSTIC or _cancelled or not _confirmed.is_empty() \
+	if context not in [ArenaCombat.Context.RUN, ArenaCombat.Context.DIAGNOSTIC] or _cancelled or not _confirmed.is_empty() \
 			or journey.paused or not _matches(journey) \
 			or journey.state not in [CombatJourney.State.REWARD_CHOICES, CombatJourney.State.TRANSITION]:
 		return false

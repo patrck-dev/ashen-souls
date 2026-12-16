@@ -1,12 +1,16 @@
 extends CanvasLayer
 
-static var enabled := OS.is_debug_build()
+static var enabled: bool
+static var _initialized := false
 
 @onready var _label: Label = $Label
 @onready var _timer: Timer = $Timer
 
 
 func _ready() -> void:
+	if not _initialized:
+		enabled = OS.is_debug_build()
+		_initialized = true
 	_timer.timeout.connect(_refresh)
 	_apply_visibility()
 

@@ -1,0 +1,49 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/sanctuary_loading.gd" id="script"]
+[ext_resource type="Theme" path="res://data/ui/sanctuary_home_theme.tres" id="theme"]
+[ext_resource type="PackedScene" path="res://scenes/ui/cinematic_backdrop.tscn" id="back"]
+[ext_resource type="Texture2D" path="res://assets/runtime/ui/cinematic/entry/forgotten-knowledge.png" id="art"]
+
+[node name="SanctuaryLoading" type="Control"]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme = ExtResource("theme")
+script = ExtResource("script")
+
+[node name="Backdrop" parent="." instance=ExtResource("back")]
+reveal_duration = 0.0
+
+[node name="Art" parent="Backdrop" index="0"]
+texture = ExtResource("art")
+
+[node name="Readout" type="VBoxContainer" parent="."]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = -158.0
+offset_right = 158.0
+offset_top = -88.0
+offset_bottom = -22.0
+
+[node name="Label" type="Label" parent="Readout"]
+layout_mode = 2
+theme_type_variation = &"OfferTitle"
+horizontal_alignment = 1
+text = "MENU_LOADING"
+
+[node name="Progress" type="ProgressBar" parent="Readout"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 8)
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"SoulMeter"
+max_value = 1.0
+step = 0.0
+show_percentage = false
+indeterminate = true
+
+[editable path="Backdrop"]

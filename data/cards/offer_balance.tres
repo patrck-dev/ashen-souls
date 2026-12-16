@@ -1,0 +1,8 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/soul_offer_balance.gd" id="1_balance"]
+
+[resource]
+script = ExtResource("1_balance")
+base_weights = PackedFloat32Array(25, 15, 10, 15, 15, 20)
+army_multipliers = PackedVector2Array(0, 5, 1, 4, 2, 3, 3, 2, 6, 1.5, 11, 1, 16, 0.75)

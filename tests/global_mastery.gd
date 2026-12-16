@@ -72,11 +72,11 @@ func _observe(profile: SoulContractProfile, id: StringName) -> void:
 		var choices := arena.combat.soul_choices
 		var steps := 2 if id.ends_with("_2") else 1
 		if id.begins_with("tower_hp"):
-			_near(tower.health.maximum, 30 + 4.5 * steps, id)
+			_near(tower.health.maximum, 120.0 * (1.0 + 0.15 * steps), id)
 		elif id.begins_with("tower_atk_spd"):
-			_near(tower.attack_interval, 2.0 / (1.0 + 0.1 * steps), id)
+			_near(tower.attack_interval, 0.6 / (1.0 + 0.1 * steps), id)
 		elif id.begins_with("tower_atk"):
-			_near(tower.effective_attack_damage(), 1.0 + 0.1 * steps, id)
+			_near(tower.effective_attack_damage(), 3.0 * (1.0 + 0.1 * steps), id)
 		elif id.begins_with("soul_attunement"):
 			_near(choices.threshold, 10.0 - 0.5 * steps, id)
 			choices.absorb(11)
@@ -92,12 +92,19 @@ func _observe(profile: SoulContractProfile, id: StringName) -> void:
 
 func _meteor(arena: AshenArena, damage: float, offset: float) -> void:
 	var combat := arena.combat
-	var point := arena.tower.global_position + Vector2(120, 50)
+	var choices := combat.soul_choices
+	var rng := RandomNumberGenerator.new()
+	rng.state = choices._casting._rng.state
+	var effect := SoulChoices.active_effect(Card.METEOR)
+	var point := SoulCardTargeting.resolve(combat, effect.target,
+		choices.effective_radius(Card.METEOR), rng).center
 	var stats := EnemyStats.new()
 	stats.max_hp = 50
 	var enemy := combat.lightweight_enemies.spawn(CATALOG.lightweight_pool[0], point + Vector2(offset, 0), 1, stats)
-	_pick(combat, Card.METEOR, point)
-	_near(enemy.current_hp(), 50.0 - damage, "Meteor")
+	_pick(combat, Card.METEOR, Vector2.ZERO)
+	_near(enemy.current_hp(), 50.0, "Meteor aguarda o impacto")
+	combat.advance(effect.sprite.event_delay())
+	_near(enemy.current_hp(), 50.0 - damage, "dano do primeiro Meteor com maestria")
 
 
 func _check_composition(profile: SoulContractProfile) -> void:
@@ -131,29 +138,29 @@ func _check_composition(profile: SoulContractProfile) -> void:
 	combat.apply_run_passives(choices)
 	combat._award_collective_xp(1, &"boss", EnemySpecies.Kind.BOSS, ArenaCombat.Context.DIAGNOSTIC)
 	_near(hero.run_xp, 13.5, "XP coletiva")
-	combat.hero_progression.grant(hero, 120)
+	combat.hero_progression.grant(hero, combat.hero_progression.thresholds[-1])
 	_near(hero.effective_attack(), 5.1, "Knight nível 5")
 	_near(choices.effective_radius(Card.METEOR), 110, "mira")
 	_meteor(arena, 6.0, 105.0)
 	var health := arena.tower.health
 	health.current = 1.0
 	_pick(combat, Card.TOWER_RESTORATION, Vector2.ZERO)
-	_near(health.current, 1.0 + health.maximum * 0.275, "cura de carta")
+	_near(health.current, 1.0 + health.maximum * 0.30 * 1.10, "cura da torre com maestria")
 	hero.health.current = 1.0
-	_pick(combat, Card.DIVINE_HEALING, hero.global_position)
-	_near(hero.health.current, 1.0 + hero.health.maximum * 0.66, "cura produzida")
-	hero.health.current = 1.0
-	_pick(combat, Card.SACRED_GROUND, hero.global_position)
-	_near(hero.health.current, 1.0, "sem pulso inicial")
+	_pick(combat, Card.DIVINE_HEALING, Vector2.ZERO)
+	_near(hero.health.current, 1.0, "Divine Healing aguarda o primeiro pulso")
 	combat.advance(1.0)
-	_near(hero.health.current, 1.0 + hero.health.maximum * 0.11, "pulso de cura")
+	_near(hero.health.current, 1.0 + hero.health.maximum * 0.10 * 1.10, "pulso de cura com maestria")
+	hero.health.current = 1.0
+	_pick(combat, Card.SACRED_GROUND, Vector2.ZERO)
+	_near(hero.health.current, hero.health.maximum, "Sacred Ground completa o HP imediatamente")
 	choices.stacks[Card.ARCANE_MASTERY] = 3
 	choices.stacks[Card.BATTLE_TEMPO] = 2
 	choices.stacks[Card.TOWER_MIGHT] = 1
 	combat.apply_run_passives(choices)
 	_near(hero.skill_cdr, 0.20, "CDR aditivo")
 	_near(hero.attack_rate_multiplier(), 1.30, "frequência aditiva")
-	_near(arena.tower.effective_attack_damage(), 1.35, "torre e passiva somadas")
+	_near(arena.tower.effective_attack_damage(), 4.05, "torre e passiva somadas")
 	_near(hero.basic_interval(), setup.attack_interval * 0.80, "redução direta aplicada uma vez")
 	profile.mastery.global_tree.attunement_cap = 0.06
 	_near(SoulChoices.new(profile.mastery, 704).threshold, 9.4, "cap configurável da barra")
@@ -171,7 +178,7 @@ func _check_compatibility() -> void:
 	for second in [false, true]:
 		_expect(progress.restore_isolated(rights, ["tower_hp_2", "tower_atk_2"] if second else []), "direitos")
 		var arena := _make_arena(progress)
-		_near(arena.tower.health.maximum, 39.5 if second else 35.0, "compatibilidade HP")
-		_near(arena.tower.effective_attack_damage(), 2.1 if second else 2.0, "compatibilidade ATK")
+		_near(arena.tower.health.maximum, 156.0 if second else 138.0, "compatibilidade HP")
+		_near(arena.tower.effective_attack_damage(), 4.3 if second else 4.0, "compatibilidade ATK")
 		_expect(progress.acquired().size() == 58 and not progress.global_tree.available(&"tower_atk"), "56 direitos")
 		arena.free()

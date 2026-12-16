@@ -13,7 +13,10 @@ const SECTORS := [
 	[&"relic_slot_2"],
 ]
 const RADIUS := 30.0
-const EMBER := Color("#ef9054")
+enum Purchase { AVAILABLE, NO_FUNDS, LOCKED, COMPLETE }
+const PURCHASE_STATES := [Purchase.AVAILABLE, Purchase.NO_FUNDS, Purchase.LOCKED, Purchase.COMPLETE]
+const PURCHASE_MARKS := ["+", "–", "×", "✓"]
+const PURCHASE_LABELS := [&"SANCTUARY_AVAILABLE", &"P094_NO_FUNDS", &"P04_LOCKED", &"CINEMATIC_MASTERY_COMPLETE"]
 var profile: SoulContractProfile
 var centers := {}
 var edges: Array[Array] = []
@@ -30,6 +33,8 @@ var _drag_start := Vector2.ZERO
 var _held := false
 var _dragging := false
 var _bounds := Rect2()
+var _hover_id: StringName
+var _purchase_states: Dictionary[StringName, int] = {}
 
 
 func build_layout() -> void:
@@ -86,7 +91,7 @@ func _ready() -> void:
 		button.pressed.connect(_select.bind(id))
 		board.add_child(button)
 		buttons[id] = button
-		var icon := _icon(id)
+		var icon := icon_for(id)
 		if icon != null:
 			button.icon = icon
 			button.expand_icon = true
@@ -103,12 +108,13 @@ func _ready() -> void:
 			button.add_child(rank)
 			ranks[id] = rank
 		button.add_theme_font_size_override("font_size", 15)
-		button.add_theme_color_override("font_color", Color("#e5d9cc"))
+		button.focus_entered.connect(_ensure_in_view.bind(id))
+	mouse_exited.connect(func() -> void: _update_hover(&""))
 	resized.connect(_place_board)
 	refresh()
 
 
-func _icon(id: StringName) -> Texture2D:
+func icon_for(id: StringName) -> Texture2D:
 	var node := profile.mastery.find(id)
 	if node != null:
 		return node.icon
@@ -128,24 +134,46 @@ func stages(first: StringName) -> Array[StringName]:
 	return result
 
 
+static func state_caption(state: int) -> String:
+	return "%s  %s" % [PURCHASE_MARKS[state], TranslationServer.translate(PURCHASE_LABELS[state])]
+
+
+func purchase_state(id: StringName) -> int:
+	return _purchase_states.get(id, Purchase.LOCKED)
+
+
 func refresh() -> void:
 	if not is_node_ready():
 		return
 	for id: StringName in buttons:
 		var button: Button = buttons[id]
 		button.visible = id == ROOT or filter == -1 or groups.get(id, -1) == filter
-		button.modulate = EMBER if id == focus_id else Color.WHITE
 		if id == ROOT or id.begins_with("region_"):
 			button.text = tr("P094_ROOT" if id == ROOT else "P094_" + id.to_upper())
 			button.text = "" if button.icon else button.text
 			button.tooltip_text = tr("P094_ROOT" if id == ROOT else "P094_" + id.to_upper())
+			button.accessibility_name = button.tooltip_text
 			continue
 		var chain := stages(id)
 		var count := 0
+		var next: StringName
 		for stage in chain:
-			count += int(profile.mastery.global_tree.owns(stage))
-		ranks[id].text = "%d/%d" % [count, chain.size()]
-		button.tooltip_text = tr("P092_" + id.to_upper())
+			if profile.mastery.global_tree.owns(stage):
+				count += 1
+			elif next.is_empty():
+				next = stage
+		var state := Purchase.COMPLETE
+		if not next.is_empty():
+			if not profile.mastery.global_tree.available(next):
+				state = Purchase.LOCKED
+			elif profile.ashes < MasteryProgress.GlobalTree.NODES[next][0]:
+				state = Purchase.NO_FUNDS
+			else:
+				state = Purchase.AVAILABLE
+		_purchase_states[id] = state
+		ranks[id].text = "%s %d/%d" % [PURCHASE_MARKS[state], count, chain.size()]
+		button.tooltip_text = "%s · %s" % [tr("P092_" + id.to_upper()), state_caption(state)]
+		button.accessibility_name = button.tooltip_text
 	board.queue_redraw()
 	_place_board()
 
@@ -162,20 +190,43 @@ func _place_board() -> void:
 	board.position = size * 0.5 + pan - _bounds.get_center() * board.scale
 
 
-func _draw() -> void:
-	draw_rect(Rect2(Vector2.ZERO, size), get_theme_color(&"background_color", &"Label"))
-
-
 func _draw_links() -> void:
+	var accent := get_theme_color(&"font_color", &"AccentText")
+	var parchment := get_theme_color(&"font_color", &"Value")
+	var branch := get_theme_color(&"mastery_link", &"Control")
+	var seal := get_theme_color(&"mastery_seal", &"Control")
+	var sector: int = groups.get(focus_id, -1)
 	for edge in edges:
 		if not buttons[edge[1]].visible:
 			continue
 		var segment := endpoints(edge)
-		board.draw_line(segment[0], segment[1], EMBER if focus_id in edge else Color("#74716e"), 2.0, true)
+		var on_path: bool = edge[1] == focus_id or (sector >= 0 and edge[0] == ROOT and edge[1] == region_id(sector))
+		board.draw_line(segment[0], segment[1], accent if on_path else branch, 2.0, true)
 	for id: StringName in buttons:
-		if buttons[id].visible:
-			board.draw_circle(centers[id], RADIUS, EMBER if focus_id == id else Color("#74716e"), true, -1.0, true)
-			board.draw_circle(centers[id], RADIUS - 2, Color("#202021"), true, -1.0, true)
+		if not buttons[id].visible:
+			continue
+		var tint := branch
+		if id == focus_id or purchase_state(id) == Purchase.COMPLETE:
+			tint = accent
+		elif id == _hover_id or id == ROOT:
+			tint = parchment
+		board.draw_circle(centers[id], RADIUS - 1.0, tint, true, -1.0, true)
+		board.draw_circle(centers[id], RADIUS - 3.0, seal, true, -1.0, true)
+
+
+func _update_hover(id: StringName) -> void:
+	if id != _hover_id:
+		_hover_id = id
+		board.queue_redraw()
+
+
+func _ensure_in_view(id: StringName) -> void:
+	var location: Vector2 = board.position + centers[id] * board.scale
+	var margin := (RADIUS + 8.0) * board.scale.x
+	var safe := Rect2(Vector2.ONE * margin, (size - Vector2.ONE * margin * 2.0).max(Vector2.ZERO))
+	if not safe.has_point(location):
+		pan += location.clamp(safe.position, safe.end) - location
+		_place_board()
 
 
 func _select(id: StringName) -> void:
@@ -217,10 +268,12 @@ func _gui_input(event: InputEvent) -> void:
 			pan = event.position - size * 0.5 - (anchor - _bounds.get_center()) * board.scale
 			_place_board()
 		accept_event()
-	elif event is InputEventMouseMotion and _held:
-		var shift: Vector2 = event.position - _origin
-		_dragging = _dragging or shift.length() >= 5.0
-		if _dragging:
-			pan = _drag_start + shift
-			_place_board()
-		accept_event()
+	elif event is InputEventMouseMotion:
+		if _held:
+			var shift: Vector2 = event.position - _origin
+			_dragging = _dragging or shift.length() >= 5.0
+			if _dragging:
+				pan = _drag_start + shift
+				_place_board()
+			accept_event()
+		_update_hover(_node_at(event.position) if not _held else &"")

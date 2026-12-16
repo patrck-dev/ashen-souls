@@ -1,0 +1,68 @@
+[gd_scene format=3]
+
+[ext_resource type="Theme" path="res://data/ui/sanctuary_home_theme.tres" id="theme"]
+[ext_resource type="Script" path="res://scripts/ui/arena_pause.gd" id="script"]
+
+[node name="ArenaPause" type="ColorRect"]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme = ExtResource("theme")
+color = Color(0.024, 0.018, 0.023, 0.48)
+script = ExtResource("script")
+
+[node name="Center" type="CenterContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="Panel" type="PanelContainer" parent="Center"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(340, 0)
+theme_type_variation = &"Surface"
+
+[node name="Body" type="VBoxContainer" parent="Center/Panel"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Title" type="Label" parent="Center/Panel/Body"]
+layout_mode = 2
+theme_type_variation = &"SectionTitle"
+horizontal_alignment = 1
+text = "P132_PAUSED"
+
+[node name="Rule" type="HSeparator" parent="Center/Panel/Body"]
+layout_mode = 2
+
+[node name="Resume" type="Button" parent="Center/Panel/Body"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(0, 46)
+theme_type_variation = &"Primary"
+text = "JOURNEY_RESUME"
+mouse_default_cursor_shape = 2
+
+[node name="Settings" type="Button" parent="Center/Panel/Body"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(0, 38)
+theme_type_variation = &"NavButton"
+text = "UI_SETTINGS"
+mouse_default_cursor_shape = 2
+
+[node name="Abandon" type="Button" parent="Center/Panel/Body"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(0, 38)
+theme_type_variation = &"NavButton"
+text = "P05_ABANDON"
+mouse_default_cursor_shape = 2
+
+[node name="Hint" type="Label" parent="Center/Panel/Body"]
+layout_mode = 2
+theme_type_variation = &"Footnote"
+horizontal_alignment = 1
+text = "MENU_ESC_RESUME"

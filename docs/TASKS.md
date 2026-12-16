@@ -1,5 +1,152 @@
 # Roadmap do protótipo
 
+## Time Distortion, Freeze e Black Hole · aguardando aceite
+
+O relógio agora antecede a Distorção Temporal. Freeze aumentou para 230 px e interrompe ataques dos comuns congelados. Black Hole desenha o sprite acima dos inimigos e mantém a área de influência no chão. Passaram o smoke da cena inicial, o teste focal de cartas e a inspeção renderizada. O próximo passo é o aceite em **F5 → Santuário → Hero Lab → Roguelike Cards**, com **F6** para conferir a geometria. [Parâmetros e procedimento](ROGUELIKE_CARDS_UI.md)
+
+## Revisão das sete cartas ofensivas · aguardando aceite
+
+Os VFX oficiais e as regras revisadas estão disponíveis no F5 em **Santuário → Hero Lab → Roguelike Cards**. Skeleton Army e Raise the Dead compartilham a unidade e a resolução de atributos. A próxima tarefa é validar pelo F5 o visual das cartas, a leitura das áreas e a referência de atributos de Skeleton Army. [Parâmetros, configuração e procedimento](ROGUELIKE_CARDS_UI.md)
+
+Ashen Cinematic UI concluída e aprovada em 16/12/2026. [Registro consolidado](ASHEN_CINEMATIC_UI.md)
+
+O novo 1× usa o ritmo do antigo 2×. Os controles de playtest oferecem 1×, 2× e 3× relativos a essa base. Passaram `GODOT_RUN_SPEED_OK`, `GODOT_SMOKE_OK` e a revisão renderizada da HUD nas três resoluções. O validador geral parou na importação do preview B01, que referencia `assets/runtime/tower/sprite.png` ausente. Próxima conferência pelo F5 em uma partida com a horda ativa.
+
+## Refinamento da HUD de combate · aguardando aprovação
+
+A faixa superior da [HUD](../scenes/ui/arena_run_hud.tscn) mantém profundidade, marcos, relógio e encontro à esquerda, a Barra de Almas centralizada e recursos e pausa à direita. Os marcos dividem a linha do valor da profundidade. O painel da torre usa uma barra de 5 px e a orientação de reposicionamento fica junto à vida. A barra global do chefe e o painel contextual sobem para acompanhar a faixa. Velocidade e FPS ficam alinhados à direita, em duas linhas.
+
+| Elemento | Antes | Depois |
+| --- | --- | --- |
+| Faixa superior | 1232 × 87 | 1248 × 48 |
+| Barra de Almas | 410 × 12 | 214 × 6 |
+| Painel da torre | 266 × 82 | 204 × 54 |
+| Controles de velocidade | 200 × 40 | 125 × 30 |
+| Rótulo de FPS | 96 × 24 | 68 × 17 |
+
+Medidas em pixels lógicos. As três resoluções mantêm a composição lógica de 1280 × 720. As variações `HUDPlate`, `HUDCaption`, `HUDValue` e `HUDButton` no [Theme compartilhado](../data/ui/sanctuary_home_theme.tres) concentram estilo e tipografia. Os espaçamentos, âncoras e tamanhos mínimos estão na cena e podem ser ajustados pelo Inspector. O encaixe dos controles de velocidade e FPS no fluxo da arena está em `scripts/session/sanctuary_flow.gd`.
+
+O [teste visual](../tests/hud_visual_review.gd) passa pelo menu, Santuário, compra de contrato e confirmação da arena com perfil descartável. Capturas comparativas e medições em 1280 × 720, 1600 × 900 e 1920 × 1080. A verificação confere os limites da tela, a faixa de leitura nas três zonas, a centralização da Barra de Almas e a separação entre velocidade e FPS. Resultados `GODOT_HUD_VISUAL_OK` e `GODOT_SOUL_CARD_PRESENTATION_OK`, incluindo pausa, retomada, cartas e HUD de chefe.
+
+## UI-R06 · Menu principal, carregamento, configurações e pausa
+
+O F5 inicia com a splash oficial, seguida do [menu principal](../scenes/ui/main_menu.tscn). **Jogar/Continuar** usa o perfil existente e abre o Santuário. **Configurações** está disponível no menu, no Santuário e na pausa. **Sair** encerra pela ação nativa. O Santuário tem retorno ao menu e **Continuar** recupera o perfil já aberto.
+
+- **Carregamento e transições.** A [cena de carregamento](../scenes/ui/sanctuary_loading.tscn) usa Forgotten Knowledge durante a leitura em segundo plano do Santuário. O indicador acompanha o progresso do recurso e pode aparecer por poucos quadros. A arena começa na instância já preparada e as profundidades reutilizam a arena. As entradas do menu, do Santuário e dos modais usam transições curtas de opacidade, com duração ajustável no Inspector.
+- **Configurações, pausa e acabamento.** As [Configurações](../scenes/ui/settings_screen.tscn) reaproveitam o serviço de vídeo, idiomas, presets e confirmação de 15 segundos. O [painel de pausa](../scenes/ui/arena_pause.tscn) usa o estado existente da jornada. Esc volta ao painel a partir de Configurações, restaura o foco e retoma somente na ação seguinte. O Theme cobre tooltips, seletores e confirmações. O atlas oficial alimenta os quatro cursores nativos, com hotspots de ponteiro na ponta e retículo no centro. A revisão também aplicou o cursor de seleção aos controles interativos das telas aprovadas.
+- **PNGs desta etapa.** `ruined-abbey.png`, `pixel-wordmark.png`, `forgotten-knowledge.png`, `splash-screen.png` e `cursors.png` em [assets/runtime/ui/cinematic/entry](../assets/runtime/ui/cinematic/entry/), conferidos por SHA-256 com as origens oficiais. [Biblioteca oficial](https://github.com/patrck-dev/codex-game-studio/tree/main/ashen-souls/visual-assets)
+
+| Etapa | Interfaces | Arte usada |
+| --- | --- | --- |
+| UI-R01 | Santuário, loja, reservas e loadout | Candlelight e atlas de recursos e contratos |
+| UI-R02 | Heróis e Maestria Global | Dois fundos, dois emblemas e 28 ícones de ataques e habilidades |
+| UI-R03 | Relíquias e Bestiário | Dois fundos, cinco estados e um emblema. Ícones de relíquias e sprites de combate reaproveitados |
+| UI-R04 | Preparação, HUD, cartas e prévia de reposicionamento | Frente, verso e atlas oficial das cartas já importados |
+| UI-R05 | Chefes, eventos, baús e resultados | Atlas do baú e fundos de vitória e derrota |
+| UI-R06 | Menu, splash, carregamento, transições, Configurações e pausa | Cinco PNGs de entrada e cursores |
+
+As seis etapas compartilham o [Theme](../data/ui/sanctuary_home_theme.tres), a [cena de fundo](../scenes/ui/cinematic_backdrop.tscn), controles de navegação e foco, estilos de botões e painéis, slots, coleções, barras e tooltips.
+
+- **Validação da UI-R06.** `GODOT_SMOKE_OK`, `GODOT_CINEMATIC_NAVIGATION_OK`, `GODOT_SANCTUARY_HOME_OK`, `GODOT_SOUL_CARD_PRESENTATION_OK`, `GODOT_WORLD_EVENTS_MAIN_OK` e `GODOT_CINEMATIC_ENCOUNTERS_OK` em perfis descartáveis. O [teste de navegação](../tests/cinematic_navigation.gd) cobre teclado e mouse, retorno às coleções, foco dos modais, mudança e persistência de idioma, prévia, reversão e confirmação de vídeo, preparação, pausa, retomada e retorno ao Santuário. Menu conferido em 1280 × 720, 1600 × 900, 1920 × 1080 e 1600 × 720. Configurações verificadas nos 12 idiomas disponíveis. O teste de derrota passou a conferir o tamanho da textura de ruína configurada na cena, que agora mede 128 × 160.
+- **Limitações conhecidas.** O modo de vídeo do jogo é testável na janela separada do Godot. As chaves novas têm EN e PT-BR com fallback em inglês. A referência antiga a `tower/sprite.png` no preview B01 e o recorte de rótulo da GameSession legada ficam fora do fluxo principal.
+- **Conferência pelo F5.** Abra Configurações, navegue por Tab e volte com Esc. Use **Jogar/Continuar** e percorra Heróis, Maestria, Relíquias e Bestiário pelo Santuário. Adquira um contrato, confirme **Batalhar**, pressione Esc, abra Configurações e use Esc para voltar à pausa e retomar. O retorno ao menu fica no rodapé do Santuário.
+- **Aceite.** UI-R06 aprovada pelo desenvolvedor. Ciclo UI-R01 a UI-R06 encerrado em 16/12/2026.
+
+## UI-R05 · Chefes, eventos, recompensas e resultados
+
+O F5 apresenta avisos breves de chegada e derrota, com o nome e a barra de vida do chefe no HUD quando a entidade entra na arena. A [cena de encontro](../scenes/ui/arena_encounter_view.tscn) usa o Theme compartilhado e expõe duração dos avisos e quadros do baú. Os eventos mantêm [painel próprio](../scenes/ui/world_event_hud.tscn), com objetivo, tempo, estado e recompensa. Uma oferta de cartas tem prioridade visual e o painel do evento volta após a escolha.
+
+- **Recompensas.** O baú intermediário usa os quatro quadros oficiais e mostra carga garantida e relíquia pendente somente quando o serviço a oferece. **Continuar** confirma uma única vez e entrega o controle à fila e à transição existentes.
+- **Resultados.** Vitória e derrota compartilham uma [cena com arte própria](../scenes/ui/run_results_view.tscn) e dados do resultado terminal. A ficha mostra profundidade, duração, baixas, recursos e progresso confirmado. Quando a escrita falha, o resultado sinaliza pendência e permite tentar salvar de novo antes de retornar.
+- **Arte.** Três PNGs oficiais em [assets/runtime/ui/cinematic](../assets/runtime/ui/cinematic/), com `boss-reward-chest.png` e `results/{victory,defeat}.png`. Os ícones existentes de eventos, recursos, contratos e relíquias foram reaproveitados. [Biblioteca oficial](https://codex-game-studio.vercel.app/ashen-souls/visual-assets/)
+- **Validação.** `GODOT_SMOKE_OK`, `GODOT_CINEMATIC_ENCOUNTERS_OK`, `GODOT_WORLD_EVENTS_MAIN_OK` e `GODOT_DEMON_LORD_TERMINAL_OK`. Testes focais no perfil descartável cobriram chegada, HP, evento natural, crédito único do baú, fila, derrota com falha de escrita e nova tentativa, vitória, retorno, recarga e derrota simultânea no encontro final. Capturas EN e PT-BR em 1280 × 720, 1600 × 900 e 1920 × 1080.
+- **Aceite.** UI-R05 aprovada pelo desenvolvedor. [Entrega seguinte](#ui-r06--menu-principal-carregamento-configurações-e-pausa)
+
+## UI-R04 · Preparação da arena, HUD e cartas
+
+O F5 usa a [faixa de preparação](../scenes/ui/arena_preparation.tscn) sobre a arena, com retratos dos heróis reencarnados, categoria, PV, carga de relíquias e confirmação **Batalhar**. A arena mantém a mesma instância entre a preparação e o combate. O [HUD](../scenes/ui/arena_run_hud.tscn) mostra profundidade, marcos, relógio, próximo chefe, Barra de Almas e recursos da jornada. Vida da torre e do chefe reagem a sinais. Os demais valores usam amostragem de 0,1 s e atualizações imediatas de fase e pausa. Os indicadores de mundo e a prévia de reposicionamento usam a implementação da arena.
+
+- **Cartas.** A oferta se abre sobre a arena escurecida, com título e atalhos separados do HUD. Entradas, flip, hover, saída e Ashen Burn mantêm as animações e a fila vigentes. A frente, o verso e o atlas já presentes são iguais aos PNGs oficiais. [Biblioteca oficial](https://codex-game-studio.vercel.app/ashen-souls/visual-assets/)
+- **Mira.** O wireframe descreve confirmação e cancelamento para cartas com mira. A revisão funcional vigente resolve automaticamente as 13 ativas no F5. A oferta mantém o mesmo ID e as mesmas cartas quando recebe Esc ou clique direito, e o reposicionamento conserva a prévia e a validação do destino. [Direção de interface](https://codex-game-studio.vercel.app/ashen-souls/ui-direction/) · [Regras vigentes](ROGUELIKE_CARDS_UI.md)
+- **Validação.** `GODOT_SMOKE_OK` e `GODOT_SOUL_CARD_PRESENTATION_OK` em perfil descartável, com preparação, HUD EN/PT-BR, chegada e HP do chefe, pausa, retomada, reposicionamento, ofertas consecutivas e um ensaio visual curto com 180 inimigos E11. Capturas em 1280 × 720, 1600 × 900, 1920 × 1080 e redimensionamento.
+- **Aceite.** UI-R04 aprovada pelo desenvolvedor. [Entrega seguinte](#ui-r05--chefes-eventos-recompensas-e-resultados)
+
+## UI-R03 · Relíquias e Bestiário
+
+As entradas **Relíquias** e **Bestiário** estão disponíveis pelo F5. A [cena de coleção compartilhada](../scenes/ui/cinematic_collection.tscn) usa o Theme e o fundo configurável aprovados, com grade navegável, slots, filtros, painel de detalhes e retorno de Configurações.
+
+- **Relíquias.** Forgotten Vault enquadra a grade de 20 itens, os slots vazios, bloqueados ou equipados e a capacidade real da Maestria Global. A ficha mostra a especialidade e o efeito do catálogo após a descoberta. Ações de equipar e remover passam pelo serviço de carga existente. A novidade vem do recibo da última jornada concluída.
+- **Bestiário.** Forbidden Archive reúne 30 monstros e 9 chefes com filtros de nível e classificação, silhuetas para entradas desconhecidas e sprites oficiais no palco. As fichas leem o histórico, os atributos e as habilidades já existentes. Nos monstros, a barra satura no marco e o total de eliminações continua visível, com a passiva e o selo adquirido. Chefes têm ficha e histórico.
+- **Arte.** Oito PNGs oficiais em [assets/runtime/ui/cinematic](../assets/runtime/ui/cinematic/), com os fundos finais, cinco ícones de estado em `states/` e o selo `bestiary-emblem-01.png`. Os 20 ícones individuais de relíquias e os sprites de combate já estavam no projeto e foram reaproveitados. [Biblioteca oficial](https://codex-game-studio.vercel.app/ashen-souls/visual-assets/)
+- **Validação.** `GODOT_SMOKE_OK` e `GODOT_CINEMATIC_COLLECTIONS_OK`. Em janela e com perfil descartável, a verificação cobriu descoberta, carga, capacidade, persistência, filtros, histórico, maestria, retorno e foco. Capturas EN/PT-BR e inspeção em 1280 × 720, 1600 × 900, 1920 × 1080 e redimensionamento.
+- **Aceite.** UI-R03 aprovada pelo desenvolvedor. [Entrega seguinte](#ui-r04--preparação-da-arena-hud-e-cartas)
+
+## UI-R02 · Heróis e Maestria Global
+
+Aprovada a UI-R01, as entradas **Heróis** e **Maestria Global** do Santuário passaram à composição Ashen Cinematic UI. A [cena compartilhada](../scenes/ui/metaprogression_view.tscn) reutiliza o Theme e o fundo configurável da UI-R01. Configurações está disponível nas duas telas e retorna ao contexto aberto.
+
+- **Heróis.** Galeria filtrável por categoria e nome, idle oficial sobre o círculo ritual, silhueta para classe desconhecida e ficha de descoberta. Atributos base e efetivos permanentes, ataque e habilidade vêm do resolver. A trilha I–V mostra estágio, efeito, custo e requisitos. A confirmação usa o serviço de compra existente.
+- **Maestria Global.** Seis filtros, arraste, zoom ancorado, legenda e caminho em destaque. A geometria preserva a topologia de 26 nós visuais e 25 conexões, que representa 42 compras em cadeias, e o painel usa os custos, requisitos, saldos e efeitos do progresso real.
+- **Arte.** Em [assets/runtime/ui/cinematic](../assets/runtime/ui/cinematic/), os fundos `heroes-background.png` e `mastery-tree-background.png`, dois emblemas estáticos de alma e os 28 ícones em `basic-attacks/` e `hero-skills/` são os PNGs oficiais. Os dois fundos finais estavam disponíveis. [Biblioteca oficial](https://codex-game-studio.vercel.app/ashen-souls/visual-assets/)
+- **Validação.** `GODOT_SMOKE_OK`, `GODOT_CINEMATIC_METAPROGRESSION_OK` e teste exclusivo de geometria com 0 cruzamentos e 0 travessias, incluindo o grafo completo atrás dos filtros. Teste em janela com perfil descartável, EN/PT-BR, compras confirmadas nas duas moedas, retorno e foco, 1280 × 720, 1600 × 900, 1920 × 1080 e redimensionamento.
+- **Aceite.** UI-R02 aprovada pelo desenvolvedor. [Entrega seguinte](#ui-r03--relíquias-e-bestiário)
+
+## UI-R01 · Ashen Cinematic UI
+
+Após Jogar/Continuar no F5, o Santuário abre com Candlelight em tela cheia, preparação à esquerda e loja à direita. O [Theme compartilhado](../data/ui/sanctuary_home_theme.tres) reúne tipografia, espaçamento, botões, navegação, listas, painéis, slots e tooltip. A [cena de fundo](../scenes/ui/cinematic_backdrop.tscn) permite ajustar o enquadramento, os gradientes e a duração da entrada no Inspector. A interface apresenta as reservas, o loadout e o estoque do perfil, com compra confirmada pelo botão Adquirir e início explícito após a preparação. [Direção Ashen Cinematic UI](https://codex-game-studio.vercel.app/ashen-souls/ui-direction/)
+
+- **Arte.** Os PNGs oficiais `candlelight.png` e `ashes-souls-gold-contracts.png` estão em [assets/runtime/ui/cinematic](../assets/runtime/ui/cinematic/), iguais aos arquivos de origem. As regiões `*_cinematic.tres` em [data/ui](../data/ui/) usam uma única textura para moedas, cinzas, almas e contratos. Os slots de relíquias reaproveitam os ícones existentes e o fallback por especialidade. [Biblioteca oficial](https://codex-game-studio.vercel.app/ashen-souls/visual-assets/)
+- **Validação.** `GODOT_SMOKE_OK` na cena inicial e `GODOT_SANCTUARY_HOME_OK` em janela com perfil descartável. Navegação e foco, hover, compra, recarga, preparação, estados das ofertas, rolagem de dez itens, EN/PT-BR e fallback EN em alemão. Inspeção de capturas em 1280 × 720, 1600 × 900 e 1920 × 1080, com testes adicionais de redimensionamento. A suíte geral parou na falha já registrada de enquadramento de um rótulo da GameSession legada.
+- **Aceite.** UI-R01 aprovada pelo desenvolvedor. [Entrega seguinte](#ui-r02--heróis-e-maestria-global)
+
+## Áreas elípticas
+
+Implementação disponível no F5. Os limites, os pulsos, o Freeze, a atração do Black Hole e a seleção automática usam a geometria compartilhada. O F6 mostra as áreas reais das ações e das cartas em conjunto com os alcances. Próxima tarefa é a validação manual conforme o [roteiro do Hero Lab](HERO_LAB.md#áreas-elípticas).
+
+- Geometria e alcance em `ground_area.gd`, `ground_area_settings.gd`, `data/ground_area_settings.tres`, `hero_action_area.gd`, `combat_target.gd` e `hero.gd`.
+- Aplicação em `hero_skills.gd`, `persistent_damage_areas.gd`, `soul_card_targeting.gd`, `soul_card_casting.gd`, `lightweight_enemy_group.gd`, `boss_special.gd` e `world_event_director.gd`.
+- Apresentação em `skill_visuals.gd`, `soul_card_visuals.gd`, `hero_action_effect.gd`, `hero_action_visuals.gd`, `enemy_foundation_lab.gd` e `data/heroes/actions/bard/skill.tres`.
+- Validação em `tests/soul_choices.gd` e `tests/hero_skills.gd`. Passaram a importação isolada, `GODOT_SMOKE_OK`, `GODOT_SOUL_CHOICES_OK`, a suíte de chefes supremos e a inspeção renderizada do Hero Lab. Os testes de alcance de Divine Reach e Echoing Anthem passaram após adaptar as posições à elipse. A suíte completa de heróis ainda reproduz falhas também observadas com a proporção circular de 1,0.
+
+Na proporção padrão a superfície coberta cai pela metade, com possível redução de alvos quando eles se distribuem pelo eixo vertical. A regra de dano, cura e cadência permanece a mesma. As verificações usam os candidatos já disponíveis, com fator vertical em cache e sem novas consultas físicas ou loops de atualização. O impacto em FPS ainda aguarda observação pelo F5.
+
+## Time Distortion
+
+A 48ª carta usa lentidão experimental por arena. Próxima etapa é o aceite pelo F5. [Parâmetros e validação](ROGUELIKE_CARDS_UI.md#time-distortion--efeito-experimental)
+
+## Black Hole e Freeze
+
+Cartas experimentais com controle integrado ao E11. Próxima tarefa é o aceite pelo F5. [Parâmetros e validação](ROGUELIKE_CARDS_UI.md#black-hole-e-freeze--efeitos-experimentais)
+
+## Cartas roguelike · efeitos automáticos
+
+As 48 cartas resolvem automaticamente após o Ashen Burn e a retomada da simulação. Ofertas consecutivas mantêm a pausa e registram as escolhas em ordem. As 13 ativas usam seleção automática, parâmetros em Resource e VFX geométricos provisórios. Próxima tarefa: aceite pelo F5. [Catálogo, Inspector e roteiro do Hero Lab](ROGUELIKE_CARDS_UI.md)
+
+## Enemy Hit Flash
+
+Os inimigos comuns do E11 recebem uma mistura de 75% de branco por 0,10 s após dano efetivo, com intervalo mínimo de 0,12 s entre flashes. Quando a pose de impacto começa com um flash, ela permanece por mais 0,20 s na cor original. O material é compartilhado e removido antes do Ashen Fade. A próxima tarefa é a conferência manual pelo F5.
+
+## Torre animada
+
+A arena usa `tower-idle.png` na escala nativa, com quatro quadros em loop a 8 FPS e colisão de 80 × 30 px alinhada à base. A máscara de oclusão acompanha o quadro atual. Passaram a inicialização da cena principal, os testes de arena e reposicionamento e a conferência visual com o contorno da colisão. A próxima conferência é no F5, durante uma partida.
+
+## World Events · revisão de 14/12/2026
+
+A cena principal aberta por **F5** usa o World Event Director para os quatro eventos naturais. O catálogo tem 47 cartas em seis categorias, com os pesos relativos anteriores. O Hero Lab oferece os eventos em uma aba própria e usa o mesmo executor de objetivos, HUD e recompensas.
+
+Abra [WorldEventDirector](../scenes/world_event_director.tscn) no Inspector para editar as chances por profundidade (30%, 40%, 50%, 60%, 60%), a janela da Profundidade I (120 a 180 s), a janela das demais (60 a 120 s), o aquecimento de 120 s, o bloqueio final de 60 s, o intervalo de 30 s e os parâmetros dos encontros. A tentativa usa o relógio ativo e exige que uma horda já tenha sido emitida. Uma ocorrência iniciada consome a vaga da profundidade mesmo se falhar. Um único tipo pode ocorrer duas vezes por run.
+
+Passaram a importação, o smoke da cena principal, os testes focais de World Events e o teste da cena principal com os quatro botões do Hero Lab, ocorrência natural, HUD e crédito único na Soul Bar. A inspeção visual em 1280 × 720 conferiu o Tesouro Esquecido no laboratório e o Altar Amaldiçoado na run. A suíte de cartas também foi executada e registrou uma divergência no cenário de cura de Sacred Devotion, fora do escopo da revisão.
+
+Para conferir, abra **F5 → Hero Lab → Unidades**, adicione heróis e acione cada encontro na aba **Eventos mundiais**. Use **Cancelar evento mundial** entre testes e retome a simulação para avançar o objetivo. Para conferir a ocorrência natural, reserve um contrato no Santuário, inicie a batalha e observe a janela ativa de 120 a 180 s da primeira profundidade. A chance é de 30% nessa tentativa. A próxima tarefa é a conferência manual e o aceite do desenvolvedor.
+
+## Ataques, skills e VFX 2.0
+
+Os 14 básicos e as 14 skills usam o mesmo runtime na partida e no Hero Lab. O [guia da entrega](HERO_ACTION_RESOURCES.md) reúne os Resources, o inventário dos 30 PNGs, os valores provisórios e o fluxo de teste manual. Nature’s Grasp seleciona o centro por concentração de inimigos e cria quatro círculos de dano sincronizados aos espinhos, inclusive contra chefes. Area Shield usa a proteção coletiva como única aplicação.
+
+A importação no Godot 4.7.2, a inicialização com `GODOT_SMOKE_OK`, o carregamento dos 28 Resources e dos 30 atlas e a abertura do Hero Lab em pausa passaram. A revisão seguinte ajusta a animação dos básicos, as posições e escalas de VFX, as cadências de Whirlwind e Fury Attack e as áreas de Arrow Rain, Fire Nova e Nature’s Grasp. A revisão passou na importação, na inicialização com `GODOT_SMOKE_OK`, no carregamento de Resources, na triangulação da área desenhada e na abertura do Hero Lab em pausa. Na revisão seguinte, Arrow Rain passou a usar um retângulo, Nature’s Grasp ganhou quatro áreas locais, Fury Attack passou a 1,6 s e os efeitos de chão passaram a acompanhar a ordenação por Y da torre. O Hero Lab voltou a mostrar barras nos inimigos feridos. Importação, GODOT_SMOKE_OK, geometria, relógio dos círculos e abertura do laboratório em pausa passaram. O atalho F6 reúne contornos, marcas de impacto e trajetórias. A revisão ampliou a cobertura de Whirlwind, aproximou o Bard, acelerou Fury Attack e ajustou a oclusão da nuvem pela torre. A importação, GODOT_SMOKE_OK, a abertura do Hero Lab em pausa e a alternância por F6 passaram. A revisão de alinhamento elevou as áreas solicitadas e reduziu Poison Flask de 70 para 50 u, preservando a posição da fumaça. Passaram a importação, a inicialização, o carregamento dos Resources e a checagem geométrica no laboratório em pausa. A revisão seguinte elevou Holy Bolt em 22 u, alinhou as faixas do Lancer aos 55 u visíveis nos quadros de acerto e baixou a aterrissagem de Poison Flask em 26 u. A importação, a inicialização e a checagem geométrica no laboratório em pausa passaram. A próxima tarefa é a conferência visual e funcional com F5.
+
+
 ## Resolver de atributos · P02
 
 P02.1 (baseline) e P02.2 (resolver isolado) aprovadas. A P02.3 integra o caminho legado de resolução à Run e ao Hero Lab. O teste funcional dos 56 efeitos compara as saídas do combate com a fixture congelada. A P02 aguarda o playtest e o aceite do desenvolvedor antes da P03.
@@ -304,7 +451,7 @@ As runs foram automáticas. O primeiro resultado financiou as três melhorias da
 
 Próximo checkpoint: playtest físico no editor e feedback sobre economia, tempo até a primeira baixa e efeito do reposicionamento. D07 permanece aberto à avaliação. A entrega fica no projeto Godot.
 
-**Controle de playtest.** A HUD do combate no Godot oferece velocidade 1×, 2× e 4×. A frequência física acompanha o multiplicador para preservar a duração lógica de cada tick. O seletor volta a 1× no fim ou ao sair da arena. `tests/run_speed.gd` valida o avanço do relógio, a prioridade do botão sobre o arraste e a restauração das configurações. Se usar também o seletor de velocidade do editor, os multiplicadores se combinam. [Documentação do Game bar do Godot](https://docs.godotengine.org/en/4.7/tutorials/editor/game_embedding.html)
+**Controle de playtest.** A HUD do combate no Godot oferece 1×, 2× e 3×. A frequência física acompanha a aceleração para preservar a duração lógica de cada tick. Ao encerrar ou sair da arena, o motor recupera os valores anteriores. `tests/run_speed.gd` valida o avanço do relógio, a prioridade do botão sobre o arraste e a restauração das configurações. Se usar também o seletor de velocidade do editor, os multiplicadores se combinam. [Documentação do Game bar do Godot](https://docs.godotengine.org/en/4.7/tutorials/editor/game_embedding.html)
 
 ## Histórico do protótipo 0.1
 
@@ -509,3 +656,13 @@ A torre voltou à escala 1:1 (162 × 186 px), com sombra, barra de vida e marcad
 ### Avisos de GDScript
 
 Corrigidos os cinco avisos apontados no depurador. A validação dedicada carrega os quatro scripts tratando sombreamento de propriedades herdadas e tipos incompatíveis no operador ternário como erros.
+
+### Documentação final de combate — 14/12/2026
+
+Catálogos de básicos e skills, guia de animações e referência de uso dos VFX atualizados no checkout local do Studio. A referência local é gerada por `tools/update_hero_docs.py` a partir dos 28 Resources de ação.
+
+Verificação estrutural concluída para os 28 recursos, os 14 cartões e diagramas de cada catálogo e a integridade do diff. Nenhum teste de gameplay foi executado. Próxima tarefa, manter a referência sincronizada ao alterar os Resources.
+
+### Avisos do Godot — 14/12/2026
+
+Renomeadas variáveis locais e parâmetros em três scripts de apresentação para eliminar os quatro avisos de sombreamento e declaração ambígua. Importação e inicialização headless passaram com `GODOT_SMOKE_OK`, sem avisos no log. Próxima tarefa, nenhuma pendência desta correção.

@@ -94,7 +94,7 @@ static func resolve_hero(config: HeroConfig, rarity: int, basic_reference: HeroS
 
 	var tier_index := config.tier - 1
 	var baseline: Dictionary[StringName, float] = {
-		&"ATTRIBUTE.max_hp": HeroConfig.TIER_HP[tier_index],
+		&"ATTRIBUTE.max_hp": config.base_max_hp if config.base_max_hp > 0.0 else HeroConfig.TIER_HP[tier_index],
 		&"ATTRIBUTE.attack_damage": HeroConfig.TIER_ATK[tier_index],
 		&"ATTRIBUTE.attack_interval": config.attack_interval,
 		&"ATTRIBUTE.move_speed": config.move_speed,
@@ -255,7 +255,6 @@ static func remaining_at_charge(cooldown: float, charge: float) -> float:
 static func _class_operations(config: HeroConfig, rarity: int) -> Array[R.Modifier]:
 	var factor := config.percent_per_point
 	var result: Array[R.Modifier] = [
-		R.Modifier.new(config.id, R.Scope.ATTRIBUTE, &"max_hp", R.Operation.ADD, config.hp_points),
 		R.Modifier.new(config.id, R.Scope.ATTRIBUTE, &"attack_damage", R.Operation.ADD, config.attack_points),
 		R.Modifier.new(config.id, R.Scope.ATTRIBUTE, &"attack_interval", R.Operation.FREQUENCY,
 			config.attack_speed_points * factor),
@@ -264,6 +263,8 @@ static func _class_operations(config: HeroConfig, rarity: int) -> Array[R.Modifi
 		R.Modifier.new(config.id, R.Scope.ATTRIBUTE, &"attack_reach", R.Operation.ADD_PERCENT,
 			config.reach_points * factor),
 	]
+	if config.base_max_hp == 0.0 and config.hp_points > 0:
+		result.append(R.Modifier.new(config.id, R.Scope.ATTRIBUTE, &"max_hp", R.Operation.ADD, config.hp_points))
 	if rarity > 0:
 		result.append(R.Modifier.new(&"legacy_rarity", R.Scope.ATTRIBUTE, &"max_hp", R.Operation.ADD, rarity))
 		result.append(R.Modifier.new(&"legacy_rarity", R.Scope.ATTRIBUTE, &"attack_damage", R.Operation.ADD, rarity))
@@ -343,6 +344,12 @@ static func _copy_action(attributes: R.Resolution, scope: R.Scope, baseline: Her
 			copy.set(field, int(value))
 		else:
 			copy.set(field, value)
+	if copy.action == HeroSkill.Action.RECTANGLE and baseline.radius > 0.0:
+		copy.area_size *= copy.radius / baseline.radius
+	elif copy.action == HeroSkill.Action.CIRCLE and baseline.reach > 0.0:
+		copy.radius += copy.reach - baseline.reach
+	copy.radius += baseline.area_radius_bonus
+	copy.width += baseline.area_width_bonus
 	return copy
 
 

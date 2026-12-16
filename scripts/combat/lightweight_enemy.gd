@@ -10,7 +10,10 @@ const SWAY := deg_to_rad(3.0)
 const BOB := 2.0
 const CADENCE := PI * 2.5
 const SETTLE_SECONDS := 0.08
-const HIT_SECONDS := 0.10
+const FLASH_SECONDS := 0.10
+const HIT_COLOR_SECONDS := 0.20
+const FLASH_INTERVAL := 0.12
+const HIT_FLASH := preload("res://data/enemies/hit_flash_material.tres")
 const COMMON_ENEMY_LAYER := 2
 const MIN_PROGRESS_RATIO_SQUARED := 0.15 * 0.15
 const BLOCKED_AFTER := 3
@@ -39,10 +42,15 @@ var _retry_at: float
 var _blocked_direction: Vector2
 var _hp: float
 var _hit_remaining: float
+var _flash_remaining: float
 var _attack_remaining: float
 var _phase: float
 var _weight: float
 var _sprite: Sprite2D
+var freeze_remaining := 0.0
+var freeze_motion := 1.0
+var _freeze_damage := 1.0
+var _freeze_material: ShaderMaterial
 
 
 func configure(definition: EnemySpecies, id: int, spawn_stats: EnemyStats, level: int) -> void:
@@ -89,9 +97,10 @@ func plan_approach(entry: Vector2) -> void:
 	approaching = true
 
 
-func advance_approach(delta: float, retry_clock: float) -> bool:
+func advance_approach(delta: float, retry_clock: float, speed := -1.0) -> bool:
+	speed = stats.move_speed if speed < 0.0 else speed
 	approach_elapsed += delta
-	var step := clampf(approach_elapsed - SPAWN_WAIT, 0.0, delta) * stats.move_speed
+	var step := clampf(approach_elapsed - SPAWN_WAIT, 0.0, delta) * speed
 	var origin := global_position
 	var attempted := advance(origin.move_toward(approach_entry, step) - origin, delta, stats.move_speed, retry_clock)
 	if global_position.distance_squared_to(approach_entry) <= 0.000001:
@@ -99,14 +108,47 @@ func advance_approach(delta: float, retry_clock: float) -> bool:
 	return attempted
 
 
+func freeze(duration: float, movement: float, damage_received: float, ice_material: ShaderMaterial) -> void:
+	if duration <= 0.0:
+		return
+	freeze_remaining = duration
+	freeze_motion = movement
+	_freeze_damage = damage_received
+	_freeze_material = ice_material
+	if _attack_remaining > 0.0:
+		_attack_remaining = 0.0
+		_sprite.frame = Frame.IDLE
+	if freeze_motion <= 0.0:
+		velocity = Vector2.ZERO
+	if _sprite.material != HIT_FLASH:
+		_sprite.material = _freeze_material
+
+
+func advance_freeze(delta: float) -> void:
+	freeze_remaining -= delta
+	if freeze_remaining <= 0.000001:
+		_clear_freeze()
+
+
+func _clear_freeze() -> void:
+	freeze_remaining = 0.0
+	freeze_motion = 1.0
+	_freeze_damage = 1.0
+	if _sprite.material == _freeze_material:
+		_sprite.material = null
+	_freeze_material = null
+
+
 ## Retorna o dano efetivo. Pode ser chamado por produtores de dano durante a física.
 func take_damage(amount: float) -> float:
 	if not is_targetable() or not is_finite(amount) or amount <= 0.0:
 		return 0.0
-	var applied := minf(amount, _hp)
+	var applied := minf(amount * _freeze_damage, _hp)
 	_hp -= applied
 	damaged.emit()
 	if _hp == 0.0:
+		if freeze_remaining > 0.0:
+			_clear_freeze()
 		pursuit_target = null
 		detour_corner = -1
 		velocity = Vector2.ZERO
@@ -115,17 +157,26 @@ func take_damage(amount: float) -> float:
 		hide()
 		collision_layer = 0
 		collision_mask = 0
+		if _flash_remaining > FLASH_INTERVAL - FLASH_SECONDS:
+			_sprite.material = null
 		_sprite.frame = Frame.DEAD
 		_sprite.rotation = 0.0
 		_sprite.position.y = 0.0
 		defeated.emit()
 		reset_congestion()
 		queue_free()
-	elif _attack_remaining == 0.0 and _hit_remaining == 0.0:
-		_hit_remaining = HIT_SECONDS
-		_sprite.frame = Frame.HIT
-		_sprite.rotation = 0.0
-		_sprite.position.y = 0.0
+	else:
+		var starts_flash := _flash_remaining <= 0.0 and _hit_remaining <= 0.0
+		if starts_flash:
+			_flash_remaining = FLASH_INTERVAL
+			_sprite.material = HIT_FLASH
+		if _attack_remaining == 0.0 and _hit_remaining == 0.0:
+			_hit_remaining = HIT_COLOR_SECONDS
+			if starts_flash:
+				_hit_remaining += FLASH_SECONDS
+			_sprite.frame = Frame.HIT
+			_sprite.rotation = 0.0
+			_sprite.position.y = 0.0
 	return applied
 
 
@@ -150,6 +201,8 @@ func reset_congestion() -> void:
 
 
 func advance(motion: Vector2, delta: float, nominal_speed: float, retry_clock := -1.0) -> bool:
+	if freeze_motion != 1.0:
+		motion *= lerpf(freeze_motion, 1.0, clampf(1.0 - freeze_remaining / maxf(delta, 0.000001), 0.0, 1.0))
 	if motion.is_zero_approx():
 		reset_congestion()
 		_advance_walk(0.0, delta, nominal_speed)
@@ -214,6 +267,11 @@ func _changed_direction(motion: Vector2) -> bool:
 
 
 func _advance_walk(distance: float, delta: float, nominal_speed: float) -> void:
+	if _flash_remaining > 0.0:
+		var was_flashing := _flash_remaining > FLASH_INTERVAL - FLASH_SECONDS
+		_flash_remaining = maxf(0.0, _flash_remaining - delta)
+		if was_flashing and _flash_remaining <= FLASH_INTERVAL - FLASH_SECONDS:
+			_sprite.material = _freeze_material
 	if delta <= 0.0:
 		return
 	var walking := distance > delta and nominal_speed > 0.0

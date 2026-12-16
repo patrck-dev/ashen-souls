@@ -18,6 +18,8 @@ var hits_caused: int
 var hits_received: int
 var deaths: int
 var running := true
+## Zero deixa a população a cargo dos presets de diagnóstico.
+var live_limit: int
 var ashen_fade_enabled := true
 var crystal_drop_enabled := true
 var death_effects: DeathEffects
@@ -90,6 +92,8 @@ func spawn(species: EnemySpecies, point: Vector2, level := 1, stats: EnemyStats 
 
 
 func _add_enemy(species: EnemySpecies, point: Vector2, level: int, stats: EnemyStats = null, id := 0) -> Enemy:
+	if live_limit > 0 and count() >= live_limit:
+		return null
 	_spawn_id = maxi(_spawn_id + 1, id)
 	var enemy: Enemy = ENEMY.instantiate()
 	enemy.configure(species, _spawn_id, stats if stats != null else profile, level)
@@ -140,7 +144,8 @@ func spawn_approaching(species: EnemySpecies, origin: Vector2, entry: Vector2,
 	if not is_spawn_clear(origin):
 		return null
 	var enemy := _add_enemy(species, to_local(origin), level, stats, id)
-	enemy.plan_approach(entry)
+	if enemy != null:
+		enemy.plan_approach(entry)
 	return enemy
 
 
@@ -157,7 +162,8 @@ func replenish() -> void:
 		if common_collisions and not is_spawn_clear(point):
 			continue
 		# Os pontos distintos da grade já têm folga entre si, inclusive no mesmo lote.
-		_add_enemy(pool[_spawn_id % pool.size()], to_local(point), 1)
+		if _add_enemy(pool[_spawn_id % pool.size()], to_local(point), 1) == null:
+			return
 		missing -= 1
 		if missing == 0:
 			return
@@ -219,7 +225,7 @@ func damage_area(center: Vector2, radius: float, amount: float) -> void:
 	var radius_squared := radius * radius
 	for index in range(_enemies.size() - 1, -1, -1):
 		var enemy := _enemies[index]
-		if enemy.global_position.distance_squared_to(center) <= radius_squared:
+		if GroundArea.contains(enemy.global_position, center, radius_squared):
 			damage_enemy(enemy, amount)
 
 
@@ -227,28 +233,86 @@ func damage_enemy(enemy: Enemy, amount: float) -> void:
 	enemy.take_damage(amount)
 
 
-func advance(delta: float, move_and_attack := true) -> void:
+var black_holes: Array[PersistentDamageAreas.Area] = []
+var _ice_material: ShaderMaterial
+
+
+func freeze_area(center: Vector2, radius: float, duration: float, rule: SoulCardEffect, show_tint: bool) -> void:
+	if show_tint:
+		if _ice_material == null:
+			_ice_material = ShaderMaterial.new()
+			_ice_material.shader = preload("res://scripts/combat/enemy_freeze.gdshader")
+		_ice_material.set_shader_parameter(&"ice_color", rule.freeze_tint_color)
+		_ice_material.set_shader_parameter(&"strength", rule.freeze_tint_strength)
+	var squared := radius * radius
+	for enemy: Enemy in _enemies:
+		if enemy.species.kind == EnemySpecies.Kind.COMMON and enemy.is_targetable() \
+				and GroundArea.contains(enemy.global_position, center, squared):
+			enemy.freeze(duration, rule.freeze_movement, rule.freeze_damage_received, _ice_material if show_tint else null)
+
+
+func _black_hole_motion(origin: Vector2, delta: float) -> Vector2:
+	var nearest: PersistentDamageAreas.Area
+	var nearest_squared := INF
+	for area in black_holes:
+		var offset := origin - area.center
+		var squared := offset.length_squared()
+		if squared < nearest_squared and GroundArea.distance_squared(offset) <= area.radius_squared:
+			nearest = area
+			nearest_squared = squared
+	if nearest == null:
+		return Vector2.INF
+	var rule := nearest.card_effect
+	if nearest_squared <= rule.pull_stop_radius * rule.pull_stop_radius:
+		return Vector2.ZERO
+	var step := rule.pull_speed * minf(delta, nearest.duration - nearest.elapsed)
+	var distance := sqrt(nearest_squared)
+	return (nearest.center - origin) * (minf(step, distance - rule.pull_stop_radius) / distance)
+
+
+func advance(delta: float, move_and_attack := true, common_speed := -1.0,
+		slow_fraction := 1.0, can_attack := true) -> void:
 	_simulation_time += delta
+	for index in range(black_holes.size() - 1, -1, -1):
+		var area := black_holes[index]
+		if area.elapsed + PersistentDamageAreas.EPSILON >= area.duration:
+			black_holes.remove_at(index)
+	var pulling := not black_holes.is_empty()
+	var retry_clock := _simulation_time if common_collisions and congestion_aware else -1.0
 	if not move_and_attack:
+		var pull_attempts := 0
 		for enemy: Enemy in _enemies:
-			enemy.advance(Vector2.ZERO, delta, enemy.stats.move_speed)
+			var pull := Vector2.INF
+			if pulling and enemy.freeze_motion > 0.0 and enemy.is_targetable() \
+					and enemy.species.kind == EnemySpecies.Kind.COMMON:
+				pull = _black_hole_motion(enemy.global_position, delta)
+			if enemy.advance(pull if pull.is_finite() else Vector2.ZERO, delta, enemy.stats.move_speed, retry_clock):
+				pull_attempts += 1
+			if enemy.freeze_remaining > 0.0:
+				enemy.advance_freeze(delta)
 		blocked_enemies = 0
 		if common_collisions:
-			_sample_movement(0)
+			_sample_movement(pull_attempts)
 		return
 	var search_ticks := maxi(1, roundi(profile.target_search_interval / maxf(delta, 0.000001)))
 	var search_slot := _search_tick % search_ticks
 	_search_tick += 1
 	var detection_squared := profile.detection_radius * profile.detection_radius
-	var retry_clock := _simulation_time if common_collisions and congestion_aware else -1.0
 	var attempts := 0
 	var blocked := 0
 	for enemy: Enemy in _enemies:
 		if not running:
 			break
+		if enemy.freeze_remaining > 0.0 and enemy.freeze_motion <= 0.0 and enemy.freeze_remaining >= delta:
+			enemy.advance(Vector2.ZERO, delta, enemy.stats.move_speed, retry_clock)
+			enemy.advance_freeze(delta)
+			continue
 		var attempted: bool
+		var speed := enemy.stats.move_speed
+		if common_speed >= 0.0 and enemy.species.kind == EnemySpecies.Kind.COMMON:
+			speed = lerpf(speed, common_speed, slow_fraction)
 		if enemy.approaching:
-			attempted = enemy.advance_approach(delta, retry_clock)
+			attempted = enemy.advance_approach(delta, retry_clock, speed)
 		else:
 			var origin := enemy.global_position
 			var target := enemy.pursuit_target
@@ -262,7 +326,12 @@ func advance(delta: float, move_and_attack := true) -> void:
 			if target != previous_target:
 				enemy.pursuit_target = target
 				enemy.reset_congestion()
-			attempted = _advance_pursuit(enemy, origin, target, delta, enemy.stats.move_speed, retry_clock)
+			var pull := Vector2.INF
+			if pulling and enemy.freeze_motion > 0.0 and enemy.species.kind == EnemySpecies.Kind.COMMON:
+				pull = _black_hole_motion(origin, delta)
+			attempted = _advance_pursuit(enemy, origin, target, delta, speed, retry_clock, pull, can_attack)
+			if enemy.freeze_remaining > 0.0:
+				enemy.advance_freeze(delta)
 		if attempted and common_collisions:
 			attempts += 1
 		if retry_clock >= 0.0 and enemy.locomotion == Enemy.Locomotion.BLOCKED:
@@ -292,7 +361,7 @@ func _nearest_target(origin: Vector2, limit: float) -> LightweightEnemyTarget:
 
 
 func _advance_pursuit(enemy: Enemy, origin: Vector2, target: LightweightEnemyTarget,
-		delta: float, speed: float, retry_clock: float) -> bool:
+		delta: float, speed: float, retry_clock: float, pull := Vector2.INF, can_attack := true) -> bool:
 	var reach := enemy.attack_reach
 	var step := speed * delta
 	var destination: Vector2
@@ -300,8 +369,7 @@ func _advance_pursuit(enemy: Enemy, origin: Vector2, target: LightweightEnemyTar
 	if target == null:
 		target = _tower_target
 		if not target.active:
-			enemy.advance(Vector2.ZERO, delta, speed)
-			return false
+			return enemy.advance(pull if pull.is_finite() else Vector2.ZERO, delta, enemy.stats.move_speed, retry_clock)
 		destination = origin.clamp(_tower.position, _tower.end)
 	else:
 		destination = target.position
@@ -313,17 +381,20 @@ func _advance_pursuit(enemy: Enemy, origin: Vector2, target: LightweightEnemyTar
 				corner = _next_corner(origin, destination)
 				enemy.detour_corner = corner
 			if corner >= 0:
-				return enemy.advance(origin.move_toward(_corners[corner], step) - origin, delta, speed, retry_clock)
+				var detour_motion := pull if pull.is_finite() else origin.move_toward(_corners[corner], step) - origin
+				return enemy.advance(detour_motion, delta, enemy.stats.move_speed, retry_clock)
 		enemy.detour_corner = -1
 	var distance_squared := origin.distance_squared_to(destination)
 	var stop := reach + 0.001
 	if distance_squared <= stop * stop:
-		enemy.advance(Vector2.ZERO, delta, speed)
-		if not route_blocked and enemy.next_attack_at <= _simulation_time + 0.000001:
+		var moved := enemy.advance(pull if pull.is_finite() else Vector2.ZERO, delta, enemy.stats.move_speed, retry_clock)
+		if can_attack and enemy.freeze_remaining <= 0.0 and not route_blocked \
+				and enemy.next_attack_at <= _simulation_time + 0.000001 \
+				and (not moved or enemy.global_position.distance_squared_to(destination) <= stop * stop):
 			_try_attack(enemy, target, destination.x - origin.x)
-		return false
-	var motion := origin.move_toward(destination, minf(step, sqrt(distance_squared) - reach)) - origin
-	return enemy.advance(motion, delta, speed, retry_clock)
+		return moved
+	var motion := pull if pull.is_finite() else origin.move_toward(destination, minf(step, sqrt(distance_squared) - reach)) - origin
+	return enemy.advance(motion, delta, enemy.stats.move_speed, retry_clock)
 
 
 func _try_attack(enemy: Enemy, target: LightweightEnemyTarget, horizontal: float) -> void:

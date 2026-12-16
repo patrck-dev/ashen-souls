@@ -94,6 +94,25 @@ func play_hero(source: Node2D, shadow: Node2D = null, faint_hold := 0.0) -> void
 		_hero_tweens.append(tween)
 
 
+func play_summon_death(source: Sprite2D, animation: HeroAnimation) -> void:
+	var image := _freeze(source, null)
+	if image == null:
+		return
+	var tween := image.create_tween()
+	for frame in animation.death_frames:
+		tween.tween_callback(_show_summon_death_frame.bind(image, animation, frame))
+		tween.tween_interval(1.0 / animation.death_fps)
+	tween.tween_callback(image.queue_free)
+	if manual_hero_clock:
+		tween.pause()
+		_hero_tweens.append(tween)
+
+
+func _show_summon_death_frame(image: Sprite2D, animation: HeroAnimation, frame: int) -> void:
+	image.texture = animation.frame_texture(HeroAnimation.Pose.FAINT, frame)
+	image.offset = animation.frame_offset(HeroAnimation.Pose.FAINT, frame, image.flip_h)
+
+
 func advance_heroes(delta: float) -> void:
 	for index: int in range(_hero_tweens.size() - 1, -1, -1):
 		if not _hero_tweens[index].custom_step(delta):

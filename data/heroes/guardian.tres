@@ -23,6 +23,8 @@ filter_clip = true
 [resource]
 script = ExtResource("1")
 id = &"guardian"
+base_max_hp = 40.0
+attack_interval = 1.2
 texture = SubResource("Portrait")
 sprite_offset_y = -29
 animation = SubResource("Animation")

@@ -59,14 +59,13 @@ func _lifecycle() -> bool:
 	combat.hero_defeated.connect(func(id: int) -> void: hero_events.append(id))
 	combat.enemy_defeated.connect(func(id: int) -> void: enemy_events.append(id))
 	combat.visuals.selected = hero
-	hero.twin_target = enemy
-	hero.twin_hits = 2
+	hero.action_execution = HeroSkills.Execution.new()
 	var projectile := combat._fire_projectile(hero, hero.global_position, enemy, 1.0, 1.0)
 	if not await _capture("01-vivos"):
 		return false
 	hero.health.take_damage(hero.health.maximum)
 	if not hero.is_queued_for_deletion() or hero.visible or hero.is_targetable() \
-			or hero.collision_layer != 0 or hero.collision_mask != 0 or hero.twin_hits != 0 \
+			or hero.collision_layer != 0 or hero.collision_mask != 0 or hero.action_execution != null \
 			or combat.visuals.selected != null or combat.pick_hero(hero.global_position) != null \
 			or combat.check_drop(hero, hero.global_position) != ArenaCombat.Drop.UNAVAILABLE:
 		return _fail("O herói precisa sair do combate, da seleção e do reposicionamento no mesmo quadro.")
@@ -75,8 +74,8 @@ func _lifecycle() -> bool:
 	if hero.health.current != 0.0 or hero.health.take_damage(1.0) or hero_events != [hero.spawn_id]:
 		return _fail("Dano, cura ou reentrada na morte atingiram o herói.")
 	projectile.advance(STEP)
-	if projectile.is_queued_for_deletion():
-		return _fail("O projétil lançado precisa continuar com o alvo vivo após a morte do atirador.")
+	if not projectile.is_queued_for_deletion():
+		return _fail("A baixa do atirador precisa cancelar o projétil pendente.")
 	enemy.take_damage(enemy.stats.max_hp)
 	if enemy.is_targetable() or enemy.visible or enemy.collision_layer != 0 \
 			or enemy_events != [enemy.spawn_id] or combat.progress.enemy_kills != 1 \

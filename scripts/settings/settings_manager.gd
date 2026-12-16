@@ -7,6 +7,7 @@ signal locale_changed
 enum DisplayMode { WINDOWED, BORDERLESS, FULLSCREEN }
 
 const SAVE_PATH := "user://ashen-souls-settings.cfg"
+const GAME_SAVE_PATH := SoulContractProfile.GAME_DIRECTORY + "/settings.cfg"
 const LOCALES: Array[String] = ["en", "pt_BR", "es_ES", "es_MX", "fr", "zh_Hans", "zh_Hant",
 	"de", "ru", "it", "pl", "tr"]
 const LANGUAGE_NAMES: Array[String] = ["English", "Português (Brasil)", "Español (España)",
@@ -34,13 +35,27 @@ var _requested_size: Vector2i
 var _decorations := Vector2i.ZERO
 var native_window_available := false
 var _locale := "en"
+var _config_path := SAVE_PATH
 
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	set_process(false)
+	_load_preferences()
+
+
+func use_game_preferences() -> void:
+	_config_path = GAME_SAVE_PATH
+	_load_preferences()
+
+
+func uses_game_preferences() -> bool:
+	return _config_path == GAME_SAVE_PATH
+
+
+func _load_preferences() -> void:
 	var config := ConfigFile.new()
-	if config.load(SAVE_PATH) != OK:
+	if config.load(_config_path) != OK:
 		config.clear()
 	_locale = supported_locale(config.get_value("language", "locale", "en"))
 	_apply_locale(_locale)
@@ -109,7 +124,7 @@ func select_locale(value: String) -> bool:
 	if locale == _locale and TranslationServer.get_locale() == locale:
 		return true
 	var config := ConfigFile.new()
-	var error := config.load(SAVE_PATH)
+	var error := config.load(_config_path)
 	if error != OK:
 		config.clear()
 	config.set_value("language", "locale", locale)
@@ -198,7 +213,7 @@ func confirm_preview() -> void:
 		revert_preview("UI_DISPLAY_MODE_LOST")
 		return
 	var config := ConfigFile.new()
-	if config.load(SAVE_PATH) != OK:
+	if config.load(_config_path) != OK:
 		config.clear()
 	if config.has_section_key("display", "texture_filtering"):
 		config.erase_section_key("display", "texture_filtering")
@@ -212,9 +227,9 @@ func confirm_preview() -> void:
 
 
 func _store_config(config: ConfigFile) -> Error:
-	var temporary := "%s.%d.tmp" % [SAVE_PATH, OS.get_process_id()]
+	var temporary := "%s.%d.tmp" % [_config_path, OS.get_process_id()]
 	var error := config.save(temporary)
-	return DirAccess.rename_absolute(temporary, SAVE_PATH) if error == OK else error
+	return DirAccess.rename_absolute(temporary, _config_path) if error == OK else error
 
 
 func revert_preview(message: String = "UI_DISPLAY_RESTORED") -> void:

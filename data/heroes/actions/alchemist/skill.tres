@@ -1,0 +1,52 @@
+[gd_resource type="Resource" script_class="HeroSkill" format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/hero_skill.gd" id="1_skill"]
+[ext_resource type="Script" path="res://scripts/combat/hero_action_effect.gd" id="2_effect"]
+[ext_resource type="Texture2D" path="res://assets/runtime/vfx/alchemist/flask-skill.png" id="3_sheet"]
+[ext_resource type="Texture2D" path="res://assets/runtime/vfx/alchemist/poison-cloud.png" id="4_sheet"]
+
+[sub_resource type="Resource" id="Effect_1"]
+script = ExtResource("2_effect")
+resource_name = "flask-skill"
+texture = ExtResource("3_sheet")
+frame_size = Vector2i(32, 32)
+frame_count = 1
+fps = 24.0
+event = 2
+origin = 2
+follow = true
+spin_degrees_per_second = 540.0
+
+[sub_resource type="Resource" id="Effect_2"]
+script = ExtResource("2_effect")
+resource_name = "poison-cloud"
+texture = ExtResource("4_sheet")
+frame_size = Vector2i(64, 48)
+frame_count = 24
+fps = 24.0
+event = 3
+origin = 3
+use_action_duration = true
+offset = Vector2(0, -53)
+scale = Vector2(1.75, 2.35)
+foreground_tower_occlusion = true
+
+[resource]
+script = ExtResource("1_skill")
+id = &"corrosive_flask"
+title = "Poison Flask"
+description = "Arremessa um frasco que deixa uma nuvem venenosa com dano periódico."
+localize_metadata = false
+color = Color(0.7882353, 0.9333333, 0.4156863, 1)
+action = 11
+damage = 0.75
+cooldown = 7.0
+radius = 50.0
+area_world_offset = Vector2(0, -30)
+area_uses_impact_point = true
+limit = 8
+duration = 5.0
+secondary = 0.35
+projectile_arc = 40.0
+projectile_landing_offset = Vector2(0, 26)
+effects = Array[ExtResource("2_effect")]([SubResource("Effect_1"), SubResource("Effect_2")])

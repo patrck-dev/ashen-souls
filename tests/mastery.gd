@@ -225,6 +225,7 @@ func _test() -> void:
 		return
 	game.arena.combat.progress.collect_crystal(1)
 	game.arena.tower.health.take_damage(35)
+	await game.arena.tower.destruction_display.timeout
 	if game.result.mastery_awarded != 1 or game.shop.coins != 20:
 		_fail("Crédito bruto, sem Maestria I, com renovação de moedas.")
 		return
@@ -236,7 +237,7 @@ func _test() -> void:
 	if fresh.mastery_crystals != 0 or fresh.shop.coins != 5 or not fresh.mastery.acquired().is_empty():
 		_fail("O reinício deve persistir a ficha limpa.")
 		return
-	if not _check_interrupted_run(fresh) or not _check_protected_backup(fresh):
+	if not await _check_interrupted_run(fresh) or not _check_protected_backup(fresh):
 		return
 	print("GODOT_MASTERY_OK")
 	quit()
@@ -283,6 +284,7 @@ func _check_interrupted_run(game: GameSession) -> bool:
 		_fail("Sair da run antes de baixas deve recuperar a reserva sem pagar cristais.")
 		return false
 	game.arena.tower.health.take_damage(game.arena.tower.health.maximum)
+	await game.arena.tower.destruction_display.timeout
 	if game.result.mastery_awarded != 0 or game.mastery_crystals != 0:
 		_fail("Derrota imediata sem participação deve render zero.")
 		return false

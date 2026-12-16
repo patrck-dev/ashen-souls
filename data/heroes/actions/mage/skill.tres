@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="HeroSkill" format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/hero_skill.gd" id="1_skill"]
+[ext_resource type="Script" path="res://scripts/combat/hero_action_effect.gd" id="2_effect"]
+[ext_resource type="Texture2D" path="res://assets/runtime/vfx/mage/arcane-bolt-flight.png" id="3_sheet"]
+[ext_resource type="Texture2D" path="res://assets/runtime/vfx/mage/arcane-bolt-impact.png" id="4_sheet"]
+
+[sub_resource type="Resource" id="Effect_1"]
+script = ExtResource("2_effect")
+resource_name = "arcane-bolt-flight"
+texture = ExtResource("3_sheet")
+frame_size = Vector2i(68, 32)
+frame_count = 8
+fps = 24.0
+event = 2
+origin = 2
+scale = Vector2(0.75, 0.75)
+world_offset = Vector2(0, -4)
+aim = true
+follow = true
+
+[sub_resource type="Resource" id="Effect_2"]
+script = ExtResource("2_effect")
+resource_name = "arcane-bolt-impact"
+texture = ExtResource("4_sheet")
+frame_size = Vector2i(66, 64)
+frame_count = 14
+fps = 24.0
+event = 3
+origin = 5
+
+[resource]
+script = ExtResource("1_skill")
+id = &"arcane_bolt"
+title = "Arcane Bolt"
+description = "Projétil de dano direto."
+color = Color(0.6392157, 0.572549, 1, 1)
+action = 1
+damage = 1.7
+cooldown = 6.0
+effects = Array[ExtResource("2_effect")]([SubResource("Effect_1"), SubResource("Effect_2")])

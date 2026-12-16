@@ -18,7 +18,7 @@ func _open_slice() -> void:
 		quit(1)
 		return
 	_check_slots()
-	_check_rewards()
+	await _check_rewards()
 	await _check_interface()
 	if not _failed:
 		print("GODOT_RELIC_INTEGRATION_OK 42/9905 SLOTS 1-4 EN/PT-BR 1280x720 1600x900")
@@ -79,7 +79,7 @@ func _check_rewards() -> void:
 	_check(choices.chest_relic == Crown and choices.chest_tier(_journey) == 2
 		and combat.living_heroes()[0].run_xp == 10.0, "Greater fixa relíquia depois do XP")
 	_refresh()
-	_check(_chest_details.text.contains(Catalog.localized(Crown, "name")), "baú apresenta descoberta pendente")
+	_check(_encounter.summary.text.contains(Catalog.localized(Crown, "name")), "baú apresenta descoberta pendente")
 	var before := _profile.snapshot()
 	var count := combat.living_heroes().size()
 	_proceed()
@@ -104,14 +104,15 @@ func _check_rewards() -> void:
 	_proceed()
 	_arena.tower.health.take_damage(1000.0)
 	_block_write = true
+	await _arena.tower.destruction_display.timeout
 	_refresh()
 	_check(not _settled and _profile.snapshot() == before
-		and not _status.text.contains(Catalog.localized(Crown, "name")), "derrota com falha não anuncia como consolidado")
+		and not _results.discoveries.text.contains(Catalog.localized(Crown, "name")), "derrota com falha não anuncia como consolidado")
 	_block_write = false
 	_check(_finish_profile(), "retry consolida a derrota normal")
 	_settled = true
 	_refresh()
-	_check(_status.text.contains(Catalog.localized(Crown, "name")) and _profile.relic_collection() == [Crown]
+	_check(_results.discoveries.text.contains(Catalog.localized(Crown, "name")) and _profile.relic_collection() == [Crown]
 		and _profile.ashes == 10 and _profile.hero_souls == 10 and not _finish_profile(), "resultado e terminal idempotentes")
 	_return_to_shop()
 

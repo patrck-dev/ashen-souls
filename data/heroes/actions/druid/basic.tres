@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="HeroSkill" format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/hero_skill.gd" id="1_skill"]
+[ext_resource type="Script" path="res://scripts/combat/hero_action_effect.gd" id="2_effect"]
+[ext_resource type="Texture2D" path="res://assets/runtime/vfx/druid/thorn-wall.png" id="3_sheet"]
+
+[sub_resource type="Resource" id="Effect_1"]
+script = ExtResource("2_effect")
+resource_name = "thorn-wall"
+texture = ExtResource("3_sheet")
+frame_size = Vector2i(128, 70)
+frame_count = 24
+fps = 24.0
+event = 1
+origin = 1
+offset = Vector2(0, -17)
+sort_on_ground = true
+scale = Vector2(0.6, 0.75)
+
+[resource]
+script = ExtResource("1_skill")
+id = &"thorn_burst"
+title = "Thorn Burst"
+color = Color(0.6470588, 0.8745098, 0.3960784, 1)
+action = 12
+damage = 0.7
+reach = 64.0
+radius = 32
+limit = 4
+effects = Array[ExtResource("2_effect")]([SubResource("Effect_1")])

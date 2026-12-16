@@ -22,6 +22,7 @@ filter_clip = true
 [resource]
 script = ExtResource("1")
 id = &"firemage"
+base_max_hp = 20.0
 texture = SubResource("Portrait")
 sprite_offset_y = -31
 animation = SubResource("Animation")
@@ -29,7 +30,7 @@ tier = 2
 attack_points = 1
 reach_points = 1
 attack = 1
-attack_interval = 2.0
+attack_interval = 1.6
 attack_reach = 140.0
 move_speed = 60.0
 projectile_speed = 240.0

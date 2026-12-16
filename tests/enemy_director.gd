@@ -1,6 +1,7 @@
 extends SceneTree
 
 const SLICE := preload("res://tools/playtest_p03_1.gd")
+const LightweightEnemy := preload("res://scripts/combat/lightweight_enemy.gd")
 const FIXTURE := "res://tests/fixtures/p03_2_enemy_catalog.json"
 const STEP := 1.0 / 60.0
 
@@ -12,6 +13,12 @@ func _initialize() -> void:
 
 
 func _test() -> void:
+	if "--har-03" in OS.get_cmdline_user_args():
+		_check_har03()
+		if not _failed:
+			print("GODOT_HAR03_OK")
+		quit(int(_failed))
+		return
 	var arena: AshenArena = SLICE.ARENA.instantiate()
 	var journey := SLICE.prepare(arena, 3)
 	_check_catalog()
@@ -77,7 +84,9 @@ func _check_director(journey: CombatJourney) -> void:
 		var upper_appeared := false
 		for trial in 32:
 			depth.emit_group(0.0, 0, rng, accept)
-			_expect(emitted.size() == 1 and emitted[0].catalog_level < highest, "entrada gradual")
+			_expect(not emitted.is_empty() and emitted.size() <= depth.initial_group_limit
+				and emitted.all(func(species: EnemySpecies) -> bool: return species.catalog_level < highest),
+				"entrada gradual")
 			emitted.clear()
 			depth.emit_group(240.0, depth.common_capacity - 1, rng, accept)
 			_expect(emitted.size() == 1, "cap limita grupo no último slot")
@@ -96,7 +105,145 @@ func _check_director(journey: CombatJourney) -> void:
 			return false)
 		_expect(refused.size() == depth.final_group_limit, "rotas recusadas têm tentativas limitadas")
 		depth.emit_group(0.0, 0, rng, accept)
-		_expect(emitted.size() == depth.initial_group_limit, "sem dívida após recusas")
+		_expect(not emitted.is_empty() and emitted.size() <= depth.initial_group_limit,
+			"sem emissões extras após recusas")
+
+
+func _check_har03() -> void:
+	var arena: AshenArena = SLICE.ARENA.instantiate()
+	var journey := SLICE.prepare(arena)
+	_check_director(journey)
+	for depth: JourneyDepth in journey.depths:
+		_expect(depth.horde_seconds == 240.0 and depth.common_capacity == 150, "quatro minutos e teto por partida")
+		_expect(depth.interval_at(45.6) < depth.interval_at(81.6)
+			and depth.interval_at(124.8) < depth.interval_at(163.2), "dois momentos de alívio")
+	(arena.get_node(^"Combat") as ArenaCombat).common_enemy_limit = 12
+	var smaller := SLICE.prepare(arena)
+	_expect(smaller.current_depth().common_capacity == 12 and journey.current_depth().common_capacity == 150,
+		"teto configurável, perfis independentes por partida")
+	arena.free()
+	var summons := 0
+	for index in CombatJourney.DEPTH_COUNT:
+		summons += _sample_horde(index + 1, 0.0)
+		summons += _sample_horde(index + 1, 201.6)
+	_expect(summons > 0, "amostras com invocações reais")
+	_check_shared_capacity()
+
+
+func _sample_horde(depth_number: int, elapsed: float) -> int:
+	var arena: AshenArena = SLICE.ARENA.instantiate()
+	var journey := SLICE.prepare(arena, depth_number)
+	root.add_child(arena)
+	var combat := arena.combat
+	combat.start(ArenaCombat.Context.DIAGNOSTIC)
+	combat.set_physics_process(false)
+	journey.begin()
+	journey.horde_seconds = elapsed
+	journey._remaining = journey.current_depth().interval_at(elapsed)
+	var necromancer := HeroLoadout.new()
+	necromancer.hero_class = preload("res://data/heroes/necromancer.tres")
+	var caster := combat.add_hero(necromancer, arena.tower.global_position + Vector2(100, 65))
+	var summons: Array[CombatUnit] = []
+	combat.unit_added.connect(func(unit: CombatUnit) -> void:
+		if unit is CombatHero and unit.summoner_id == caster.spawn_id:
+			summons.append(unit))
+	var group := combat.lightweight_enemies
+	var spawned: Array[LightweightEnemy] = []
+	group.enemy_added.connect(func(enemy: LightweightEnemy) -> void: spawned.append(enemy))
+	var peak := 0
+	var sides: Dictionary[int, bool] = {}
+	for tick in 240:
+		combat.advance(1.0 / 30.0)
+		peak = maxi(peak, group.count())
+		var emission_rects: Array[Rect2] = []
+		for enemy in spawned:
+			var rect := enemy.get_sprite_rect()
+			rect.position += enemy.approach_origin
+			_expect(not arena.get_visible_world_rect().intersects(rect), "spawn fora do viewport")
+			_expect(not emission_rects.any(func(other: Rect2) -> bool: return other.intersects(rect)),
+				"sem sobreposição na emissão")
+			emission_rects.append(rect)
+			var bounds := arena.combat_bounds
+			var side := 3
+			if enemy.approach_origin.x < bounds.position.x:
+				side = 0
+			elif enemy.approach_origin.x >= bounds.end.x:
+				side = 1
+			elif enemy.approach_origin.y < bounds.position.y:
+				side = 2
+			sides[side] = true
+		spawned.clear()
+	var count := group.count() + group.deaths
+	_expect(count > 0 and peak <= 150, "emissão real limitada")
+	if elapsed > 0.0:
+		_expect(sides.size() >= (3 if depth_number == 1 else 4), "pressão distribuída pelos lados")
+	print("HAR03_AMOSTRA depth=%d t=%.1f spawns=%d mortes=%d pico=%d lados=%d invocacoes=%d" %
+		[depth_number, elapsed, count, group.deaths, peak, sides.size(), summons.size()])
+	arena.free()
+	return summons.size()
+
+
+func _check_shared_capacity() -> void:
+	var arena: AshenArena = SLICE.ARENA.instantiate()
+	var journey := SLICE.prepare(arena, 5)
+	root.add_child(arena)
+	var combat := arena.combat
+	combat.start(ArenaCombat.Context.DIAGNOSTIC)
+	combat.set_physics_process(false)
+	journey.begin()
+	journey.horde_seconds = 201.6
+	var group := combat.lightweight_enemies
+	var species := _species(&"frost_wraith")
+	var grid_origin := arena.combat_bounds.position + Vector2(40, 40)
+	for index in 149:
+		var point := grid_origin + Vector2(index % 30, floori(index / 30.0)) * 23.0
+		_expect(combat.spawn_reinforcement(point, species, 0.0) != null, "preencher 149 vagas")
+	_expect(group.count() == 149, "149 antes da disputa")
+	journey._remaining = 0.0
+	combat._advance_journey(0.0)
+	_expect(group.count() == 150, "director usa a última vaga")
+	var point := arena.combat_bounds.get_center() + Vector2(200, 160)
+	var boss_points := PackedVector2Array([point])
+	var boss_ids: Array[StringName] = [species.id]
+	_expect(combat.spawn_reinforcement(point, species, 0.0) == null
+		and combat.spawn_boss_reinforcements(boss_points, boss_ids) == 0, "reforços disputam o teto global")
+	for tick in 4:
+		combat._advance_journey(1.5)
+	_expect(group.count() == 150, "saturação mantém os sobreviventes")
+	group.live_targets()[0].take_damage(999.0)
+	_expect(group.count() == 149 and combat.spawn_reinforcement(point, species, 0.0) != null,
+		"morte lógica libera uma vaga para evento")
+	group.live_targets()[-1].take_damage(999.0)
+	_expect(combat.spawn_boss_reinforcements(boss_points, boss_ids) == 1 and group.count() == 150,
+		"morte lógica libera uma vaga para reforço de chefe")
+	for index in 12:
+		group.live_targets()[0].take_damage(999.0)
+	var remaining := journey._remaining
+	journey.paused = true
+	combat._advance_journey(8.0)
+	_expect(group.count() == 138 and journey._remaining == remaining, "pausa preserva relógio de emissão")
+	journey.paused = false
+	combat._advance_journey(remaining * 0.5)
+	_expect(group.count() == 138, "sem reposição antecipada ao reabrir vagas")
+	combat._advance_journey(remaining * 0.5)
+	var replacement := group.count() - 138
+	_expect(replacement > 0 and replacement <= journey.current_depth().final_group_limit,
+		"apenas uma emissão após a saturação")
+	var before := group.count()
+	journey.horde_seconds = 239.9
+	journey._remaining = 0.0
+	combat._advance_journey(0.2)
+	combat._advance_journey(2.0)
+	_expect(journey.state == CombatJourney.State.BOSS and journey.boss_id > 0
+		and group.count() == before, "chefe nasce sem emissão ordinária")
+	journey.boss_fallen = true
+	combat._advance_journey(0.1)
+	journey.confirm_reward()
+	combat._advance_journey(1.0)
+	_expect(journey.state == CombatJourney.State.TRANSITION and group.count() == before,
+		"transição sem emissão ordinária")
+	print("HAR03_CAP pico=150 mortes=%d reposicao=%d comuns_na_transicao=%d" % [group.deaths, replacement, before])
+	arena.free()
 
 
 func _check_attacks(arena: AshenArena) -> void:

@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="HeroConfig" format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/hero_config.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/combat/hero_animation.gd" id="2"]
+[ext_resource type="Texture2D" path="res://assets/runtime/heroes/necro_skeleton.png" id="3"]
+[ext_resource type="Texture2D" path="res://assets/runtime/heroes/necro_skeleton-attack.png" id="4"]
+
+[sub_resource type="AtlasTexture" id="Skeleton_Idle"]
+atlas = ExtResource("3")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="Resource" id="Skeleton_Animation"]
+script = ExtResource("2")
+sheet = ExtResource("3")
+attack_sheet = ExtResource("4")
+basic_duration = 0.333333
+death_frames = 2
+death_fps = 10.0
+main_pivots = PackedVector2Array(31, 62, 30, 62, 31, 62, 31, 62, 31, 61, 30, 62, 32, 60, 31, 63, 31, 62, 31, 63, 31, 63)
+attack_pivots = PackedVector2Array(66, 94, 66, 94, 66, 94, 66, 94)
+
+[resource]
+script = ExtResource("1")
+id = &"skeleton_summon"
+texture = SubResource("Skeleton_Idle")
+sprite_offset_y = -30
+animation = SubResource("Skeleton_Animation")

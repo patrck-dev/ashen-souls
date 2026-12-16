@@ -1,0 +1,137 @@
+diff --git a/ashen-souls/card-illustrations-manifest.json b/ashen-souls/card-illustrations-manifest.json
+--- a/ashen-souls/card-illustrations-manifest.json
++++ b/ashen-souls/card-illustrations-manifest.json
+@@ -1,7 +1,7 @@
+ {
+   "schema_version": 1,
+   "source_filename": "cards-illustrations.png",
+-  "source_sha256": "933619d920a50b66bed7b6a0d78767da39d0d23ed2de45e3286235b47621b00f",
++  "source_sha256": "42e389af5366b2e4c4a3464fe36931e9120ad2369ce47116b51a5a6b09b856f5",
+   "sheet_size": [
+     256,
+     512
+@@ -21,7 +21,6 @@
+     "height"
+   ],
+   "empty_frames": [
+-    30,
+     31
+   ],
+   "cards": [
+@@ -68,9 +67,9 @@
+       ]
+     },
+     {
+-      "name": "Divine Judgment",
+-      "category": "active-offensive",
+-      "asset_key": "divine-judgment",
++      "name": "Freeze",
++      "category": "active-offensive",
++      "asset_key": "freeze",
+       "frame": 3,
+       "column": 3,
+       "row": 0,
+@@ -82,9 +81,9 @@
+       ]
+     },
+     {
+-      "name": "Abyssal Rift",
+-      "category": "active-offensive",
+-      "asset_key": "abyssal-rift",
++      "name": "Black Hole",
++      "category": "active-offensive",
++      "asset_key": "black-hole",
+       "frame": 4,
+       "column": 0,
+       "row": 1,
+@@ -440,6 +439,20 @@
+       "row": 7,
+       "region": [
+         64,
++        448,
++        64,
++        64
++      ]
++    },
++    {
++      "name": "Time Distortion",
++      "category": "active-offensive",
++      "asset_key": "time-distortion",
++      "frame": 30,
++      "column": 2,
++      "row": 7,
++      "region": [
++        128,
+         448,
+         64,
+         64
+diff --git a/ashen-souls/card-illustrations.md b/ashen-souls/card-illustrations.md
+--- a/ashen-souls/card-illustrations.md
++++ b/ashen-souls/card-illustrations.md
+@@ -5,9 +5,9 @@
+ ## Arquivo e geometria
+ 
+ - Arquivo original: `cards-illustrations.png` (PNG indexado com transparência binária; 256 × 512 px).
+-- SHA-256 do original: `933619d920a50b66bed7b6a0d78767da39d0d23ed2de45e3286235b47621b00f`.
++- SHA-256 do original: `42e389af5366b2e4c4a3464fe36931e9120ad2369ce47116b51a5a6b09b856f5`.
+ - Grade: 4 colunas × 8 linhas; célula 64 × 64 px; sem espaçamento entre células ou offset externo.
+-- Origem superior esquerda; frame, linha e coluna começam em zero. Ordem por linha, da esquerda para a direita. 30 células ocupadas; frames 30 e 31 totalmente transparentes.
++- Origem superior esquerda; frame, linha e coluna começam em zero. Ordem por linha, da esquerda para a direita. 31 células ocupadas; frame 31 totalmente transparente.
+ - Manifesto de máquina: [card-illustrations-manifest.json](card-illustrations-manifest.json). `asset_key` é a chave do asset, não uma afirmação sobre os IDs internos existentes no runtime.
+ - O PNG original foi verificado no arquivo anexado pelo desenvolvedor. Caso ainda não esteja disponível no checkout local, importar esse arquivo sem recorte ou reordenação e conferir o hash acima antes da integração.
+ 
+@@ -18,8 +18,8 @@
+ | 0 | 0 | 0 | Meteor Shower | active-offensive | `Rect2i(0, 0, 64, 64)` |
+ | 1 | 0 | 1 | Thunderstrike | active-offensive | `Rect2i(64, 0, 64, 64)` |
+ | 2 | 0 | 2 | Inferno | active-offensive | `Rect2i(128, 0, 64, 64)` |
+-| 3 | 0 | 3 | Divine Judgment | active-offensive | `Rect2i(192, 0, 64, 64)` |
+-| 4 | 1 | 0 | Abyssal Rift | active-offensive | `Rect2i(0, 64, 64, 64)` |
++| 3 | 0 | 3 | Freeze | active-offensive | `Rect2i(192, 0, 64, 64)` |
++| 4 | 1 | 0 | Black Hole | active-offensive | `Rect2i(0, 64, 64, 64)` |
+ | 5 | 1 | 1 | Arrow Rain | active-offensive | `Rect2i(64, 64, 64, 64)` |
+ | 6 | 1 | 2 | Divine Healing | active-support | `Rect2i(128, 64, 64, 64)` |
+ | 7 | 1 | 3 | Sacred Ground | active-support | `Rect2i(192, 64, 64, 64)` |
+@@ -45,11 +45,11 @@
+ | 27 | 6 | 3 | Watchtower | passive-tower | `Rect2i(192, 384, 64, 64)` |
+ | 28 | 7 | 0 | Reinforced Walls | passive-tower | `Rect2i(0, 448, 64, 64)` |
+ | 29 | 7 | 1 | Sacred Repairs | passive-tower | `Rect2i(64, 448, 64, 64)` |
+-| 30 | 7 | 2 | Vazio | — | `Rect2i(128, 448, 64, 64)` |
++| 30 | 7 | 2 | Time Distortion | active-offensive | `Rect2i(128, 448, 64, 64)` |
+ | 31 | 7 | 3 | Vazio | — | `Rect2i(192, 448, 64, 64)` |
+ 
+ ## Integração Godot
+ 
+-Usar uma única textura compartilhada e uma `AtlasTexture` por ilustração, com região exata de 64 × 64. Fórmula: `x = (frame % 4) * 64`, `y = floor(frame / 4) * 64`. Ativar `filter_clip` na AtlasTexture e manter filtro nearest no controle que desenha a imagem. Não usar recorte automático da área opaca, margem adicional, rotação, reordenação ou duplicação do PNG. Vincular as chaves de asset aos IDs reais do catálogo de cartas (não inferir IDs internos a partir dos nomes traduzidos). Não confundir Divine Judgment de carta com skill de herói. Resolver o caminho real do asset no projeto Godot antes de integrar; este documento não presume que o PNG foi importado no runtime.
++Usar uma única textura compartilhada e uma `AtlasTexture` por ilustração, com região exata de 64 × 64. Fórmula: `x = (frame % 4) * 64`, `y = floor(frame / 4) * 64`. Ativar `filter_clip` na AtlasTexture e manter filtro nearest no controle que desenha a imagem. Não usar recorte automático da área opaca, margem adicional, rotação, reordenação ou duplicação do PNG. Vincular as chaves de asset aos IDs reais do catálogo de cartas (não inferir IDs internos a partir dos nomes traduzidos). Os IDs internos de Freeze e Black Hole reaproveitam os slots das cartas anteriores. Resolver o caminho real do asset no projeto Godot antes de integrar; este documento não presume que o PNG foi importado no runtime.
+ 
+-As 14 cartas de recrutamento e os 3 Soul Contracts não pertencem ao atlas; preservar seus assets próprios. World Events não são cartas. Nunca usar frames vazios como cartas. Validar visualmente os 30 mapeamentos na UI, especialmente transições de linha (3/4, 15/16, 23/24, 27/28). Não alterar catálogo de ícones legados nem regras de combate por consequência.
++As 14 cartas de recrutamento e os 3 Soul Contracts não pertencem ao atlas; preservar seus assets próprios. World Events não são cartas. Nunca usar frames vazios como cartas. Validar visualmente os 31 mapeamentos na UI, especialmente transições de linha (3/4, 15/16, 23/24, 27/28). Não alterar catálogo de ícones legados nem regras de combate por consequência.
+diff --git a/ashen-souls/roguelike-cards.md b/ashen-souls/roguelike-cards.md
+--- a/ashen-souls/roguelike-cards.md
++++ b/ashen-souls/roguelike-cards.md
+@@ -1,6 +1,6 @@
+ # Ashen Souls — Soul Bar, Roguelike Cards & Active Spells 1.3
+ 
+-**15/12/2026 — Catálogo de design de 48 cartas (47 anteriores + Time Distortion); World Events permanecem fora das cartas.** Time Distortion autorizada para implementação experimental, pendente de validação e aceite. As definições anteriores de mira e das cartas substituídas ainda requerem reconciliação documental com o runtime relatado pelo desenvolvedor. [Master GDD 0.27](index.html) · [Ashes](ashes-system.md) · [Soul Contracts](soul-contracts.md) · [Hero Progression](hero-progression.md) · [Persistent Damage Area](damage-area-system.md).
++**15/12/2026 — Catálogo de design de 48 cartas (47 anteriores + Time Distortion); World Events permanecem fora das cartas.** Time Distortion disponível como implementação experimental e pendente de aceite pelo F5. As definições anteriores de mira e das cartas substituídas ainda requerem reconciliação documental com o runtime relatado pelo desenvolvedor. [Master GDD 0.27](index.html) · [Ashes](ashes-system.md) · [Soul Contracts](soul-contracts.md) · [Hero Progression](hero-progression.md) · [Persistent Damage Area](damage-area-system.md).
+ 
+ ## Soul Bar
+ Barra de Almas no topo do HUD, com preenchimento progressivo sem números: não exibir Ashes atuais na barra, capacidade, limiar, quantidade faltante ou contagem numérica de nível da barra. O saldo de recursos pode aparecer separadamente. A cada limiar, pausar simulação e oferecer exatamente três cartas distintas; escolher exatamente uma, sem custo, sem limite de tempo e sem reroll inicialmente.
+@@ -174,7 +174,7 @@
+ 
+ ## Time Distortion — nova carta experimental (15/12/2026)
+ 
+-Estado: design autorizado para implementação pelo desenvolvedor; runtime e aceite pendentes. Esta seção prevalece sobre regras anteriores de mira, dano obrigatório ou ausência de controle nos inimigos comuns exclusivamente para Time Distortion. Não autoriza a reintrodução de um framework de status. Black Hole e Freeze foram relatados pelo desenvolvedor como implementados e com bom desempenho, sem queda de FPS percebida; não há benchmark independente nesta revisão. As descrições antigas de Abyssal Rift/Divine Judgment e mira no restante deste arquivo são anteriores às mudanças relatadas; a reconciliação completa fica pendente, sem alterar outras cartas nesta etapa.
++Estado: implementação experimental disponível na partida e no Hero Lab, pendente de aceite. A passagem de cor pelas bordas é uma separação cromática procedural na vinheta do chão. A locomoção normal do chefe passa a 15% e os comuns usam 5 px/s e as habilidades roteirizadas mantêm sua execução. Esta seção prevalece sobre regras anteriores de mira, dano obrigatório ou ausência de controle nos inimigos comuns exclusivamente para Time Distortion. Não autoriza a reintrodução de um framework de status. Black Hole e Freeze foram relatados pelo desenvolvedor como implementados e com bom desempenho, sem queda de FPS percebida; não há benchmark independente nesta revisão. As descrições antigas de Abyssal Rift/Divine Judgment e mira no restante deste arquivo são anteriores às mudanças relatadas; a reconciliação completa fica pendente, sem alterar outras cartas nesta etapa.
+ 
+ | Propriedade | Baseline experimental configurável |
+ |---|---|
+diff --git a/ashen-souls/operational-development-plan.md b/ashen-souls/operational-development-plan.md
+--- a/ashen-souls/operational-development-plan.md
++++ b/ashen-souls/operational-development-plan.md
+@@ -783,4 +783,4 @@
+ 
+ ## Refinamento pós-P14 — Time Distortion (15/12/2026)
+ 
+-Design autorizado para implementação experimental, com runtime e aceite pendentes. Adicionar Time Distortion como sétima carta Active Offensive, catálogo alvo de 48 IDs em seis categorias, sem mudar os pesos de categoria. Controle global de locomoção por 8 s: comuns a 20 px/s, chefes a 50% da velocidade normal; heróis e torre intactos. Estado único por arena, sem status individuais; filtro roxo leve, heróis/HUD sem modulação, aberração cromática opcional desligada por padrão. Prioridade Freeze e preservação do deslocamento forçado Black Hole. Ver [especificação da carta](roguelike-cards.md#time-distortion--nova-carta-experimental-15122026). Hero Lab e partida real compartilham runtime; teste manual F5 e validações focais, sem migração ou novo rebalanceamento. Não altera aceite histórico P00–P14. Aguardar aprovação do desenvolvedor.
++Implementação experimental disponível pelo F5, com aceite pendente. Adicionar Time Distortion como sétima carta Active Offensive, catálogo alvo de 48 IDs em seis categorias, sem mudar os pesos de categoria. Controle global de locomoção por 8 s: comuns a 5 px/s, chefes a 15% da velocidade normal; heróis e torre intactos. Estado único por arena, sem status individuais; filtro roxo leve, heróis/HUD sem modulação, separação cromática opcional na vinheta do chão, desligada por padrão. Prioridade Freeze e preservação do deslocamento forçado Black Hole. Ver [especificação da carta](roguelike-cards.md#time-distortion--nova-carta-experimental-15122026). Hero Lab e partida real compartilham runtime; teste manual F5 e validações focais, sem migração ou novo rebalanceamento. Não altera aceite histórico P00–P14. Aguardar aprovação do desenvolvedor.

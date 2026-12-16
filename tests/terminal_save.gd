@@ -181,6 +181,7 @@ func _check_terminal() -> bool:
 	_boss(game)
 	_fault = Fault.AFTER_WRITE
 	game.arena.tower.health.take_damage(999)
+	await game.arena.tower.destruction_display.timeout
 	await process_frame
 	_fault = Fault.NONE
 	var defeat := _read(game)
@@ -201,6 +202,7 @@ func _check_terminal() -> bool:
 	_launch(game)
 	_kill_common(game)
 	game.arena.tower.health.take_damage(999)
+	await game.arena.tower.destruction_display.timeout
 	var ordinary := _read(game)
 	assert(ordinary.species_totals.size() == 1 and ordinary.species_totals.get("bone_spider") == 3 and ordinary.mastery > defeat.mastery)
 	game.return_to_menu()
@@ -209,6 +211,7 @@ func _check_terminal() -> bool:
 	game.arena.combat._session_context = ArenaCombat.Context.DIAGNOSTIC
 	_kill_common(game)
 	game.arena.tower.health.take_damage(999)
+	await game.arena.tower.destruction_display.timeout
 	assert(game.result.context == ArenaCombat.Context.DIAGNOSTIC and not game.has_pending_terminal_save())
 	assert(_read(game) == before_diagnostic and game.mastery_crystals == before_diagnostic.mastery)
 	game.free()

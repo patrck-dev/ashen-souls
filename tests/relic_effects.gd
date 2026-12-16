@@ -89,7 +89,7 @@ func _veteran(ids: Array) -> void:
 	_combat.grant_event_xp(10.0)
 	_near(other.run_xp, expected_xp * 11.0, "XP coletiva do chefe e duplicata")
 	_near(hero.health.passive_reduction, 0.0, "Ídolo inativo antes de nível 5")
-	_combat.hero_progression.grant(hero, 120.0)
+	_combat.hero_progression.grant(hero, _combat.hero_progression.thresholds[-1])
 	_near(hero.effective_attack(), power * (1.85 if &"soul_of_the_ancients" in ids else 1.70),
 		"Ancestrais aditivo com nível e três Warrior's Might")
 	if &"soul_of_the_ancients" in ids:
@@ -118,22 +118,20 @@ func _arcane(ids: Array) -> void:
 	var prism := &"astral_prism" in ids
 	var lantern := &"ashen_lantern" in ids
 	var center := Vector2(650, 350)
-	var boss := _combat.add_boss(center + Vector2.RIGHT * (125.0 if prism else 105.0))
-	var before := boss.health.current
-	_expect(_choices._apply(_combat, Card.METEOR, center), "Meteor aplicado")
-	_near(before - boss.health.current, 7.25 if grimoire else 6.0, "Meteor combina dano e raio")
-	_near(_choices.effective_radius(Card.METEOR), 130.0 if prism else 110.0, "raio da mira")
-	_choices._apply(_combat, Card.INFERNO, center)
+	_combat.add_boss(center + Vector2.RIGHT * (125.0 if prism else 105.0))
+	_near(_choices.effective_damage(Card.METEOR), 7.25 if grimoire else 6.0, "Meteor combina dano")
+	_near(_choices.effective_radius(Card.METEOR), 130.0 if prism else 110.0, "raio por impacto")
+	_choices._casting.activate(_combat, Card.INFERNO, _choices)
 	var area := _combat.skills.persistent_areas.active[0]
-	_near(area.duration, 7.5 if echo else 6.0, "duração de Inferno")
+	_near(area.duration, 6.25 if echo else 5.0, "duração do Fire Tornado")
 	var count := [0]
-	var pulse := func(_area: PersistentDamageAreas.Area) -> void: count[0] += 1
+	var pulse := func(_area: PersistentDamageAreas.Area, _amount: float, _periodic: bool) -> void: count[0] += 1
 	_combat.skills.persistent_areas.advance(0.0, pulse)
 	_expect(count[0] == 0, "sem pulso em t=0")
 	_combat.skills.persistent_areas.advance(8.0, pulse)
-	_expect(count[0] == (7 if echo else 6), "somente pulsos completos")
+	_expect(count[0] == (15 if echo else 12), "somente pulsos completos")
 	var hero := _recruit()
-	_choices._apply(_combat, Card.BATTLE_FURY, hero.global_position)
+	_choices._casting.activate(_combat, Card.BATTLE_FURY, _choices)
 	_near(hero.statuses[&"battle_fury"].remaining, 12.5 if echo else 10.0, "duração do buff de carta")
 	var threshold := 8.0 if lantern else 9.0
 	_near(_choices.threshold, threshold, "limiar inicial com Attunement")
@@ -146,8 +144,6 @@ func _arcane(ids: Array) -> void:
 		if offer.is_empty():
 			return
 		_choices.select(_combat, offer[0], _choices.offer_id)
-		if _choices.aiming >= 0:
-			_choices.confirm_target(_combat, center)
 		_near(_choices.threshold, threshold * float(index + 2), "próximo limiar aditivo")
 
 
@@ -189,14 +185,16 @@ func _hunters(ids: Array) -> void:
 	var boss := _combat.add_boss(Vector2(660, 350))
 	var archer := _recruit(&"archer")
 	var shot := archer.effective_attack() * archer.basic.damage * scale
-	_combat.skills.attack(archer, boss, archer.basic, _combat)
+	_combat.skills.basic_attack(archer, _combat, boss, true)
 	archer.set_status(&"blessing", SkillStatus.new(5.0, 0, 0.75))
 	var projectile := _combat.projectiles_layer.get_child(-1) as CombatProjectile
 	var before_shot := boss.health.current
 	projectile.advance(100.0)
 	_near(before_shot - boss.health.current, shot, "snapshot do projétil preserva ATK e escopo do Sigilo")
 	var before := boss.health.current
-	_combat.skills.attack(hero, boss, null, _combat)
+	boss.global_position = hero.global_position + Vector2(20, 0)
+	_combat.skills.basic_attack(hero, _combat, boss, true)
+	_combat.advance(hero.time_to_action_hit())
 	_near(before - boss.health.current, hero.effective_attack() * scale * blade, "básico melee e bônus de chefe")
 	var cdr := 0.15 if &"runic_talisman" in ids else 0.05
 	_near(hero.skill_cdr, cdr, "Runic Talisman soma pontos de CDR")
@@ -243,7 +241,8 @@ func _remaining(id: StringName) -> void:
 			_choices.stacks[Card.SACRED_DEVOTION] = 1
 			hero.health.take_damage(hero.health.maximum * 0.9)
 			var hp := hero.health.current
-			_combat.skills.special(cleric, cleric.skill, _combat)
+			_combat.skills.cast(cleric, _combat, true)
+			_combat.advance(cleric.time_to_action_hit())
 			_near(hero.health.current - hp, hero.health.maximum * cleric.skill.magnitude *
 				(1.0 + _choices.amount(Card.SACRED_DEVOTION)) * 1.25, "cura produzida e recebida compõem")
 			_combat.hero_progression.grant(hero, 15.0)

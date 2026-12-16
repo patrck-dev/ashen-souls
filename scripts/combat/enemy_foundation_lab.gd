@@ -204,8 +204,8 @@ func active_crystals() -> int:
 
 func _draw_targets() -> void:
 	if _has_area:
-		_markers.draw_circle(_area_center, area_radius, Color(0.93, 0.61, 0.21, 0.10))
-		_markers.draw_arc(_area_center, area_radius, 0.0, TAU, 72, Color("ed9d3f"), 2.0, true)
+		GroundArea.draw_fill(_markers, _area_center, area_radius, Color(0.93, 0.61, 0.21, 0.10))
+		GroundArea.draw_ring(_markers, _area_center, area_radius, Color("ed9d3f"), 2.0)
 	for target: LightweightEnemyTarget in _targets:
 		var color := Color("a5eee4") if target == _selected_target else Color("65bbae")
 		if target.hp == 0:

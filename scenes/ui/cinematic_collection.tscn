@@ -1,0 +1,160 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/cinematic_collection.gd" id="script"]
+[ext_resource type="PackedScene" path="res://scenes/ui/cinematic_backdrop.tscn" id="backdrop"]
+[ext_resource type="Theme" path="res://data/ui/sanctuary_home_theme.tres" id="theme"]
+
+[node name="CinematicCollection" type="Control"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("theme")
+script = ExtResource("script")
+
+[node name="Backing" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0.063, 0.067, 0.075, 1)
+
+[node name="Backdrop" parent="." instance=ExtResource("backdrop")]
+layout_mode = 1
+
+[node name="EdgeShade" parent="Backdrop" index="1"]
+anchor_right = 0.34
+self_modulate = Color(1, 1, 1, 0.55)
+
+[node name="Margins" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_constants/margin_left = 36
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 36
+theme_override_constants/margin_bottom = 16
+
+[node name="Page" type="VBoxContainer" parent="Margins"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Header" type="HBoxContainer" parent="Margins/Page"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 42)
+
+[node name="Back" type="Button" parent="Margins/Page/Header"]
+mouse_default_cursor_shape = 2
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"NavButton"
+size_flags_vertical = 4
+text = "P094_ROOT"
+
+[node name="Heading" type="Label" parent="Margins/Page/Header"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"SectionTitle"
+size_flags_horizontal = 3
+
+[node name="Summary" type="Label" parent="Margins/Page/Header"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Value"
+
+[node name="Settings" type="Button" parent="Margins/Page/Header"]
+mouse_default_cursor_shape = 2
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"NavButton"
+size_flags_vertical = 4
+text = "UI_SETTINGS"
+
+[node name="HeaderRule" type="HSeparator" parent="Margins/Page"]
+layout_mode = 2
+
+[node name="Utility" type="HBoxContainer" parent="Margins/Page"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+
+[node name="Split" type="HBoxContainer" parent="Margins/Page"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 18
+
+[node name="CollectionFrame" type="PanelContainer" parent="Margins/Page/Split"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"Surface"
+
+[node name="Collection" type="VBoxContainer" parent="Margins/Page/Split/CollectionFrame"]
+layout_mode = 2
+
+[node name="CollectionTools" type="VBoxContainer" parent="Margins/Page/Split/CollectionFrame/Collection"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="GridScroll" type="ScrollContainer" parent="Margins/Page/Split/CollectionFrame/Collection"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+follow_focus = true
+horizontal_scroll_mode = 0
+
+[node name="Grid" type="GridContainer" parent="Margins/Page/Split/CollectionFrame/Collection/GridScroll"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/h_separation = 7
+theme_override_constants/v_separation = 7
+columns = 4
+
+[node name="Stage" type="Control" parent="Margins/Page/Split"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="DetailFrame" type="PanelContainer" parent="Margins/Page/Split"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"Surface"
+
+[node name="DetailScroll" type="ScrollContainer" parent="Margins/Page/Split/DetailFrame"]
+unique_name_in_owner = true
+layout_mode = 2
+follow_focus = true
+horizontal_scroll_mode = 0
+
+[node name="Detail" type="VBoxContainer" parent="Margins/Page/Split/DetailFrame/DetailScroll"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 9
+
+[node name="FooterRule" type="HSeparator" parent="Margins/Page"]
+layout_mode = 2
+
+[node name="Footer" type="HBoxContainer" parent="Margins/Page"]
+layout_mode = 2
+
+[node name="Help" type="Label" parent="Margins/Page/Footer"]
+layout_mode = 2
+theme_type_variation = &"Footnote"
+size_flags_horizontal = 3
+text = "SANCTUARY_SHORTCUTS"
+
+[node name="BackHint" type="Label" parent="Margins/Page/Footer"]
+layout_mode = 2
+theme_type_variation = &"Footnote"
+text = "CINEMATIC_BACK_HINT"
+
+[editable path="Backdrop"]
