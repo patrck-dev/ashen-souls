@@ -19,9 +19,9 @@ attack_pivots = PackedVector2Array(60, 95, 60, 95, 60, 95, 60, 95)
 [resource]
 script = ExtResource("1")
 id = &"knight"
-base_max_hp = 25.0
-attack_interval = 1.2
 texture = ExtResource("5")
 sprite_offset_y = -31
 animation = SubResource("Animation")
+base_max_hp = 25.0
 hp_points = 1
+attack_interval = 1.2

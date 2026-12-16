@@ -22,10 +22,10 @@ filter_clip = true
 [resource]
 script = ExtResource("1")
 id = &"barbarian"
-base_max_hp = 30.0
-attack_interval = 1.2
 texture = SubResource("Portrait")
 sprite_offset_y = -30
 animation = SubResource("Animation")
 tier = 2
+base_max_hp = 30.0
 attack_points = 1
+attack_interval = 1.2

@@ -23,11 +23,11 @@ filter_clip = true
 [resource]
 script = ExtResource("1")
 id = &"lancer"
-base_max_hp = 35.0
-attack_interval = 1.2
 texture = SubResource("Portrait")
 sprite_offset_y = -31
 animation = SubResource("Animation")
 tier = 3
+base_max_hp = 35.0
 attack_points = 1
 move_speed_points = 1
+attack_interval = 1.2

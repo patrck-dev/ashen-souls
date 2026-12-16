@@ -1,15 +1,15 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://bbnf1tqhf8j1u"]
 
-[ext_resource type="Texture2D" path="res://assets/runtime/tower/tower_1.png" id="1"]
-[ext_resource type="Script" path="res://scripts/combat/tower.gd" id="2"]
-[ext_resource type="Script" path="res://scripts/combat/health.gd" id="3"]
-[ext_resource type="Script" path="res://scripts/ui/tower_health_bar.gd" id="4"]
-[ext_resource type="Texture2D" path="res://assets/runtime/tower/tower_destroyed.png" id="5"]
+[ext_resource type="Texture2D" uid="uid://fqakvm4n0yoq" path="res://assets/runtime/tower/tower_1.png" id="1"]
+[ext_resource type="Script" uid="uid://dixqhturl67gs" path="res://scripts/combat/tower.gd" id="2"]
+[ext_resource type="Script" uid="uid://bi0jpf6sbhhuu" path="res://scripts/combat/health.gd" id="3"]
+[ext_resource type="Script" uid="uid://im5rninfff2k" path="res://scripts/ui/tower_health_bar.gd" id="4"]
+[ext_resource type="Texture2D" uid="uid://wwlfcscxu0w7" path="res://assets/runtime/tower/tower_destroyed.png" id="5"]
 
 [sub_resource type="RectangleShape2D" id="Footprint"]
 size = Vector2(80, 30)
 
-[node name="Tower" type="StaticBody2D"]
+[node name="Tower" type="StaticBody2D" unique_id=9568412]
 collision_mask = 0
 script = ExtResource("2")
 attack_damage = 3
@@ -17,30 +17,32 @@ attack_interval = 0.6
 attack_radius = 220.0
 destroyed_texture = ExtResource("5")
 
-[node name="Footprint" type="CollisionShape2D" parent="."]
+[node name="Footprint" type="CollisionShape2D" parent="." unique_id=1658466920]
 shape = SubResource("Footprint")
 
-[node name="Shadow" type="Polygon2D" parent="."]
+[node name="Shadow" type="Polygon2D" parent="." unique_id=872337109]
 color = Color(0.06, 0.065, 0.078, 0.55)
 polygon = PackedVector2Array(-44, -2, -30, -12, 29, -12, 44, -2, 34, 10, 0, 19, -34, 10)
 
-[node name="Sprite2D" type="Sprite2D" parent="."]
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=519304034]
+position = Vector2(0, -4)
+scale = Vector2(1.5, 1.5)
 texture = ExtResource("1")
 offset = Vector2(0, -47)
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1357088633]
 
-[node name="ArrowOrigin" type="Marker2D" parent="."]
+[node name="ArrowOrigin" type="Marker2D" parent="." unique_id=1755365832]
 position = Vector2(0, -77)
 
-[node name="CrystalCollectPoint" type="Marker2D" parent="."]
+[node name="CrystalCollectPoint" type="Marker2D" parent="." unique_id=268111233]
 position = Vector2(0, -5)
 
-[node name="Health" type="Node" parent="."]
+[node name="Health" type="Node" parent="." unique_id=769118640]
 script = ExtResource("3")
 maximum = 120
 
-[node name="HealthBar" type="Node2D" parent="."]
-position = Vector2(0, -120)
+[node name="HealthBar" type="Node2D" parent="." unique_id=832192580]
 z_index = 11
+position = Vector2(0, -120)
 script = ExtResource("4")

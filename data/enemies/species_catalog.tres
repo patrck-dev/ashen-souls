@@ -1,102 +1,38 @@
-[gd_resource type="Resource" script_class="EnemySpeciesCatalog" format=3]
+[gd_resource type="Resource" script_class="EnemySpeciesCatalog" format=3 uid="uid://c2ecucl141i2y"]
 
-[ext_resource type="Script" path="res://scripts/combat/enemy_species_catalog.gd" id="1_catalog"]
-[ext_resource type="Script" path="res://scripts/combat/enemy_species.gd" id="2_species"]
-[ext_resource type="Script" path="res://scripts/combat/enemy_stats.gd" id="3_stats"]
-[ext_resource type="Texture2D" path="res://assets/runtime/enemies/bone_spider.png" id="sheet_bone_spider"]
-[ext_resource type="Texture2D" path="res://assets/runtime/enemies/branch_golem.png" id="sheet_branch_golem"]
-[ext_resource type="Texture2D" path="res://assets/runtime/enemies/coffin_slug.png" id="sheet_coffin_slug"]
-[ext_resource type="Texture2D" path="res://assets/runtime/enemies/crystal_beast.png" id="sheet_crystal_beast"]
-[ext_resource type="Texture2D" path="res://assets/runtime/enemies/cursed_scarecrow.png" id="sheet_cursed_scarecrow"]
-[ext_resource type="Texture2D" path="res://assets/runtime/enemies/evil_treant.png" id="sheet_evil_treant"]
-[ext_resource type="Texture2D" path="res://assets/runtime/enemies/frost_wraith.png" id="sheet_frost_wraith"]
-[ext_resource type="Texture2D" path="res://assets/runtime/enemies/goblin_archer.png" id="sheet_goblin_archer"]
-[ext_resource type="Texture2D" path="res://assets/runtime/enemies/goblin_assassin.png" id="sheet_goblin_assassin"]
-[ext_resource type="Texture2D" path="res://assets/runtime/enemies/goblin_mage.png" id="sheet_goblin_mage"]
-[ext_resource type="Texture2D" path="res://assets/runtime/enemies/goblin_warrior.png" id="sheet_goblin_warrior"]
-[ext_resource type="Texture2D" path="res://assets/runtime/enemies/headless_warrior.png" id="sheet_headless_warrior"]
-[ext_resource type="Texture2D" path="res://assets/runtime/enemies/kobold_archer.png" id="sheet_kobold_archer"]
-[ext_resource type="Texture2D" path="res://assets/runtime/enemies/lantern_wraith.png" id="sheet_lantern_wraith"]
-[ext_resource type="Texture2D" path="res://assets/runtime/enemies/mushroom_monster.png" id="sheet_mushroom_monster"]
-[ext_resource type="Texture2D" path="res://assets/runtime/enemies/orc_warrior.png" id="sheet_orc_warrior"]
-[ext_resource type="Texture2D" path="res://assets/runtime/enemies/plague_doctor.png" id="sheet_plague_doctor"]
-[ext_resource type="Texture2D" path="res://assets/runtime/enemies/purple_insect_demon.png" id="sheet_purple_insect_demon"]
-[ext_resource type="Texture2D" path="res://assets/runtime/enemies/skeletal_bishop.png" id="sheet_skeletal_bishop"]
-[ext_resource type="Texture2D" path="res://assets/runtime/enemies/skeleton_butcher.png" id="sheet_skeleton_butcher"]
-[ext_resource type="Texture2D" path="res://assets/runtime/enemies/skeleton_chain_whipper.png" id="sheet_skeleton_chain_whipper"]
-[ext_resource type="Texture2D" path="res://assets/runtime/enemies/skeleton_crawler.png" id="sheet_skeleton_crawler"]
-[ext_resource type="Texture2D" path="res://assets/runtime/enemies/skeleton_dagger_thrower.png" id="sheet_skeleton_dagger_thrower"]
-[ext_resource type="Texture2D" path="res://assets/runtime/enemies/skeleton_warrior.png" id="sheet_skeleton_warrior"]
-[ext_resource type="Texture2D" path="res://assets/runtime/enemies/skull_crab.png" id="sheet_skull_crab"]
-[ext_resource type="Texture2D" path="res://assets/runtime/enemies/sorcerer.png" id="sheet_sorcerer"]
-[ext_resource type="Texture2D" path="res://assets/runtime/enemies/spectral_jellyfish.png" id="sheet_spectral_jellyfish"]
-[ext_resource type="Texture2D" path="res://assets/runtime/enemies/spiked_toad.png" id="sheet_spiked_toad"]
-[ext_resource type="Texture2D" path="res://assets/runtime/enemies/undead_hound.png" id="sheet_undead_hound"]
-[ext_resource type="Texture2D" path="res://assets/runtime/enemies/werewolf.png" id="sheet_werewolf"]
-
-[sub_resource type="Resource" id="stats_mushroom_monster"]
-script = ExtResource("3_stats")
-max_hp = 2
-attack_damage = 0.5
-attack_interval = 1.1
-move_speed = 35.0
-attack_type = 1
-
-[sub_resource type="Resource" id="stats_goblin_warrior"]
-script = ExtResource("3_stats")
-max_hp = 3
-attack_damage = 0.7
-attack_interval = 1
-move_speed = 45.0
-attack_type = 1
-
-[sub_resource type="Resource" id="stats_orc_warrior"]
-script = ExtResource("3_stats")
-max_hp = 3
-attack_damage = 0.8
-attack_interval = 1.2
-move_speed = 40.0
-attack_type = 1
-
-[sub_resource type="Resource" id="stats_goblin_archer"]
-script = ExtResource("3_stats")
-max_hp = 2
-attack_damage = 0.7
-attack_interval = 1.2
-move_speed = 40.0
-attack_type = 2
-
-[sub_resource type="Resource" id="stats_skeleton_warrior"]
-script = ExtResource("3_stats")
-max_hp = 4
-attack_damage = 0.8
-attack_interval = 1.1
-move_speed = 38.0
-attack_type = 1
-
-[sub_resource type="Resource" id="stats_werewolf"]
-script = ExtResource("3_stats")
-max_hp = 3
-attack_damage = 0.7
-attack_interval = 0.8
-move_speed = 72.0
-attack_type = 1
-
-[sub_resource type="Resource" id="stats_goblin_assassin"]
-script = ExtResource("3_stats")
-max_hp = 3
-attack_damage = 0.9
-attack_interval = 0.8
-move_speed = 68.0
-attack_type = 1
-
-[sub_resource type="Resource" id="stats_kobold_archer"]
-script = ExtResource("3_stats")
-max_hp = 3
-attack_damage = 0.9
-attack_interval = 1.15
-move_speed = 45.0
-attack_type = 2
+[ext_resource type="Script" uid="uid://dugeybf1dauey" path="res://scripts/combat/enemy_species_catalog.gd" id="1_catalog"]
+[ext_resource type="Script" uid="uid://cxn0h1hob6gm0" path="res://scripts/combat/enemy_species.gd" id="2_species"]
+[ext_resource type="Script" uid="uid://reolc2ribdj" path="res://scripts/combat/enemy_stats.gd" id="3_stats"]
+[ext_resource type="Texture2D" uid="uid://bw67061ksumh1" path="res://assets/runtime/enemies/bone_spider.png" id="sheet_bone_spider"]
+[ext_resource type="Texture2D" uid="uid://okmmcf7ux2mr" path="res://assets/runtime/enemies/branch_golem.png" id="sheet_branch_golem"]
+[ext_resource type="Texture2D" uid="uid://kgdg6yt2ss4s" path="res://assets/runtime/enemies/coffin_slug.png" id="sheet_coffin_slug"]
+[ext_resource type="Texture2D" uid="uid://bor4rl2yduilx" path="res://assets/runtime/enemies/crystal_beast.png" id="sheet_crystal_beast"]
+[ext_resource type="Texture2D" uid="uid://cgm04qroeapky" path="res://assets/runtime/enemies/cursed_scarecrow.png" id="sheet_cursed_scarecrow"]
+[ext_resource type="Texture2D" uid="uid://bsjv3fbh8dsd8" path="res://assets/runtime/enemies/evil_treant.png" id="sheet_evil_treant"]
+[ext_resource type="Texture2D" uid="uid://c7sgyv8igklbc" path="res://assets/runtime/enemies/frost_wraith.png" id="sheet_frost_wraith"]
+[ext_resource type="Texture2D" uid="uid://cybjq1867jgx6" path="res://assets/runtime/enemies/goblin_archer.png" id="sheet_goblin_archer"]
+[ext_resource type="Texture2D" uid="uid://eblapuqmjxay" path="res://assets/runtime/enemies/goblin_assassin.png" id="sheet_goblin_assassin"]
+[ext_resource type="Texture2D" uid="uid://duaiw3nvklgj4" path="res://assets/runtime/enemies/goblin_mage.png" id="sheet_goblin_mage"]
+[ext_resource type="Texture2D" uid="uid://dcu2ab0jp1tui" path="res://assets/runtime/enemies/goblin_warrior.png" id="sheet_goblin_warrior"]
+[ext_resource type="Texture2D" uid="uid://bhxbsoaxi87ur" path="res://assets/runtime/enemies/headless_warrior.png" id="sheet_headless_warrior"]
+[ext_resource type="Texture2D" uid="uid://gpo8ew4w53m5" path="res://assets/runtime/enemies/kobold_archer.png" id="sheet_kobold_archer"]
+[ext_resource type="Texture2D" uid="uid://c8w6fl1nmsua4" path="res://assets/runtime/enemies/lantern_wraith.png" id="sheet_lantern_wraith"]
+[ext_resource type="Texture2D" uid="uid://dx5m7hikvhlwm" path="res://assets/runtime/enemies/mushroom_monster.png" id="sheet_mushroom_monster"]
+[ext_resource type="Texture2D" uid="uid://c64kcjta6nuby" path="res://assets/runtime/enemies/orc_warrior.png" id="sheet_orc_warrior"]
+[ext_resource type="Texture2D" uid="uid://c86pkmxkw8n81" path="res://assets/runtime/enemies/plague_doctor.png" id="sheet_plague_doctor"]
+[ext_resource type="Texture2D" uid="uid://wycxdljgyd1f" path="res://assets/runtime/enemies/purple_insect_demon.png" id="sheet_purple_insect_demon"]
+[ext_resource type="Texture2D" uid="uid://d3tomkxsohfdm" path="res://assets/runtime/enemies/skeletal_bishop.png" id="sheet_skeletal_bishop"]
+[ext_resource type="Texture2D" uid="uid://bhhtxgx78d3ch" path="res://assets/runtime/enemies/skeleton_butcher.png" id="sheet_skeleton_butcher"]
+[ext_resource type="Texture2D" uid="uid://ck051sk1ad0xq" path="res://assets/runtime/enemies/skeleton_chain_whipper.png" id="sheet_skeleton_chain_whipper"]
+[ext_resource type="Texture2D" uid="uid://3dqalmuklvnn" path="res://assets/runtime/enemies/skeleton_crawler.png" id="sheet_skeleton_crawler"]
+[ext_resource type="Texture2D" uid="uid://dg20ctxds42h4" path="res://assets/runtime/enemies/skeleton_dagger_thrower.png" id="sheet_skeleton_dagger_thrower"]
+[ext_resource type="Texture2D" uid="uid://bcbhlcspc7iag" path="res://assets/runtime/enemies/skeleton_warrior.png" id="sheet_skeleton_warrior"]
+[ext_resource type="Texture2D" uid="uid://dof6grmegy7rj" path="res://assets/runtime/enemies/skull_crab.png" id="sheet_skull_crab"]
+[ext_resource type="Texture2D" uid="uid://cbybxr6kxic10" path="res://assets/runtime/enemies/sorcerer.png" id="sheet_sorcerer"]
+[ext_resource type="Texture2D" uid="uid://cb8wrwno48cnh" path="res://assets/runtime/enemies/spectral_jellyfish.png" id="sheet_spectral_jellyfish"]
+[ext_resource type="Texture2D" uid="uid://d2duptbag4h6f" path="res://assets/runtime/enemies/spiked_toad.png" id="sheet_spiked_toad"]
+[ext_resource type="Texture2D" uid="uid://d17vtq3wwndth" path="res://assets/runtime/enemies/undead_hound.png" id="sheet_undead_hound"]
+[ext_resource type="Texture2D" uid="uid://dfcg5pctgvbgs" path="res://assets/runtime/enemies/werewolf.png" id="sheet_werewolf"]
 
 [sub_resource type="Resource" id="stats_bone_spider"]
 script = ExtResource("3_stats")
@@ -106,85 +42,15 @@ attack_interval = 0.95
 move_speed = 52.0
 attack_type = 1
 
-[sub_resource type="Resource" id="stats_goblin_mage"]
-script = ExtResource("3_stats")
-max_hp = 3
-attack_damage = 1.2
-attack_interval = 1.3
-move_speed = 38.0
-attack_type = 2
-
-[sub_resource type="Resource" id="stats_skeleton_dagger_thrower"]
-script = ExtResource("3_stats")
-max_hp = 4
-attack_damage = 1.0
-attack_interval = 1
-move_speed = 48.0
-attack_type = 2
-
-[sub_resource type="Resource" id="stats_spiked_toad"]
-script = ExtResource("3_stats")
-max_hp = 5
-attack_damage = 1.1
-attack_interval = 1.15
-move_speed = 38.0
-attack_type = 1
-
-[sub_resource type="Resource" id="stats_skeleton_crawler"]
-script = ExtResource("3_stats")
-max_hp = 5
-attack_damage = 1.0
-attack_interval = 0.9
-move_speed = 55.0
-attack_type = 1
-
-[sub_resource type="Resource" id="stats_skull_crab"]
-script = ExtResource("3_stats")
-max_hp = 7
-attack_damage = 1.0
-attack_interval = 1.1
-move_speed = 34.0
-attack_type = 1
-
-[sub_resource type="Resource" id="stats_cursed_scarecrow"]
-script = ExtResource("3_stats")
-max_hp = 5
-attack_damage = 1.1
-attack_interval = 0.95
-move_speed = 52.0
-attack_type = 1
-
-[sub_resource type="Resource" id="stats_skeleton_chain_whipper"]
-script = ExtResource("3_stats")
-max_hp = 6
-attack_damage = 1.3
-attack_interval = 1
-move_speed = 44.0
-attack_type = 1
-
-[sub_resource type="Resource" id="stats_coffin_slug"]
-script = ExtResource("3_stats")
-max_hp = 9
-attack_damage = 1.3
-attack_interval = 1.2
-move_speed = 30.0
-attack_type = 1
-
-[sub_resource type="Resource" id="stats_spectral_jellyfish"]
-script = ExtResource("3_stats")
-max_hp = 7
-attack_damage = 1.4
-attack_interval = 1.1
-move_speed = 46.0
-attack_type = 1
-
-[sub_resource type="Resource" id="stats_headless_warrior"]
-script = ExtResource("3_stats")
-max_hp = 8
-attack_damage = 1.7
-attack_interval = 1.15
-move_speed = 43.0
-attack_type = 1
+[sub_resource type="Resource" id="bone_spider"]
+script = ExtResource("2_species")
+id = &"bone_spider"
+runtime = 1
+bestiary_eligible = true
+legacy_sheet = ExtResource("sheet_bone_spider")
+catalog_level = 3
+threat_cost = 3
+catalog_stats = SubResource("stats_bone_spider")
 
 [sub_resource type="Resource" id="stats_branch_golem"]
 script = ExtResource("3_stats")
@@ -194,53 +60,33 @@ attack_interval = 1.3
 move_speed = 30.0
 attack_type = 1
 
-[sub_resource type="Resource" id="stats_plague_doctor"]
-script = ExtResource("3_stats")
-max_hp = 6
-attack_damage = 1.5
-attack_interval = 1.25
-move_speed = 42.0
-attack_type = 2
+[sub_resource type="Resource" id="branch_golem"]
+script = ExtResource("2_species")
+id = &"branch_golem"
+runtime = 1
+bestiary_eligible = true
+legacy_sheet = ExtResource("sheet_branch_golem")
+catalog_level = 7
+threat_cost = 7
+catalog_stats = SubResource("stats_branch_golem")
 
-[sub_resource type="Resource" id="stats_undead_hound"]
-script = ExtResource("3_stats")
-max_hp = 8
-attack_damage = 1.5
-attack_interval = 0.85
-move_speed = 65.0
-attack_type = 1
-
-[sub_resource type="Resource" id="stats_evil_treant"]
-script = ExtResource("3_stats")
-max_hp = 12
-attack_damage = 1.9
-attack_interval = 1.35
-move_speed = 32.0
-attack_type = 1
-
-[sub_resource type="Resource" id="stats_sorcerer"]
-script = ExtResource("3_stats")
-max_hp = 7
-attack_damage = 1.9
-attack_interval = 1.35
-move_speed = 38.0
-attack_type = 2
-
-[sub_resource type="Resource" id="stats_frost_wraith"]
-script = ExtResource("3_stats")
-max_hp = 8
-attack_damage = 1.8
-attack_interval = 1.15
-move_speed = 49.0
-attack_type = 2
-
-[sub_resource type="Resource" id="stats_lantern_wraith"]
+[sub_resource type="Resource" id="stats_coffin_slug"]
 script = ExtResource("3_stats")
 max_hp = 9
-attack_damage = 2.0
-attack_interval = 1.3
-move_speed = 40.0
-attack_type = 2
+attack_damage = 1.3
+attack_interval = 1.2
+move_speed = 30.0
+attack_type = 1
+
+[sub_resource type="Resource" id="coffin_slug"]
+script = ExtResource("2_species")
+id = &"coffin_slug"
+runtime = 1
+bestiary_eligible = true
+legacy_sheet = ExtResource("sheet_coffin_slug")
+catalog_level = 6
+threat_cost = 6
+catalog_stats = SubResource("stats_coffin_slug")
 
 [sub_resource type="Resource" id="stats_crystal_beast"]
 script = ExtResource("3_stats")
@@ -250,13 +96,244 @@ attack_interval = 1.3
 move_speed = 36.0
 attack_type = 1
 
-[sub_resource type="Resource" id="stats_skeleton_butcher"]
+[sub_resource type="Resource" id="crystal_beast"]
+script = ExtResource("2_species")
+id = &"crystal_beast"
+runtime = 1
+bestiary_eligible = true
+legacy_sheet = ExtResource("sheet_crystal_beast")
+catalog_level = 9
+threat_cost = 9
+catalog_stats = SubResource("stats_crystal_beast")
+
+[sub_resource type="Resource" id="stats_cursed_scarecrow"]
 script = ExtResource("3_stats")
-max_hp = 13
-attack_damage = 2.5
-attack_interval = 1.25
-move_speed = 38.0
+max_hp = 5
+attack_damage = 1.1
+attack_interval = 0.95
+move_speed = 52.0
 attack_type = 1
+
+[sub_resource type="Resource" id="cursed_scarecrow"]
+script = ExtResource("2_species")
+id = &"cursed_scarecrow"
+runtime = 1
+bestiary_eligible = true
+legacy_sheet = ExtResource("sheet_cursed_scarecrow")
+catalog_level = 5
+threat_cost = 5
+catalog_stats = SubResource("stats_cursed_scarecrow")
+
+[sub_resource type="Resource" id="stats_evil_treant"]
+script = ExtResource("3_stats")
+max_hp = 12
+attack_damage = 1.9
+attack_interval = 1.35
+move_speed = 32.0
+attack_type = 1
+
+[sub_resource type="Resource" id="evil_treant"]
+script = ExtResource("2_species")
+id = &"evil_treant"
+runtime = 1
+bestiary_eligible = true
+legacy_sheet = ExtResource("sheet_evil_treant")
+catalog_level = 8
+threat_cost = 8
+catalog_stats = SubResource("stats_evil_treant")
+
+[sub_resource type="Resource" id="stats_frost_wraith"]
+script = ExtResource("3_stats")
+max_hp = 8
+attack_damage = 1.8
+attack_interval = 1.15
+move_speed = 49.0
+attack_type = 2
+
+[sub_resource type="Resource" id="frost_wraith"]
+script = ExtResource("2_species")
+id = &"frost_wraith"
+runtime = 1
+bestiary_eligible = true
+legacy_sheet = ExtResource("sheet_frost_wraith")
+catalog_level = 9
+threat_cost = 9
+catalog_stats = SubResource("stats_frost_wraith")
+
+[sub_resource type="Resource" id="stats_goblin_archer"]
+script = ExtResource("3_stats")
+attack_damage = 0.7
+attack_interval = 1.2
+attack_type = 2
+
+[sub_resource type="Resource" id="goblin_archer"]
+script = ExtResource("2_species")
+id = &"goblin_archer"
+runtime = 1
+bestiary_eligible = true
+legacy_sheet = ExtResource("sheet_goblin_archer")
+catalog_level = 2
+threat_cost = 2
+catalog_stats = SubResource("stats_goblin_archer")
+
+[sub_resource type="Resource" id="stats_goblin_assassin"]
+script = ExtResource("3_stats")
+max_hp = 3
+attack_damage = 0.9
+attack_interval = 0.8
+move_speed = 68.0
+attack_type = 1
+
+[sub_resource type="Resource" id="goblin_assassin"]
+script = ExtResource("2_species")
+id = &"goblin_assassin"
+runtime = 1
+bestiary_eligible = true
+legacy_sheet = ExtResource("sheet_goblin_assassin")
+catalog_level = 3
+threat_cost = 3
+catalog_stats = SubResource("stats_goblin_assassin")
+
+[sub_resource type="Resource" id="stats_goblin_mage"]
+script = ExtResource("3_stats")
+max_hp = 3
+attack_damage = 1.2
+attack_interval = 1.3
+move_speed = 38.0
+attack_type = 2
+
+[sub_resource type="Resource" id="goblin_mage"]
+script = ExtResource("2_species")
+id = &"goblin_mage"
+runtime = 1
+bestiary_eligible = true
+legacy_sheet = ExtResource("sheet_goblin_mage")
+catalog_level = 4
+threat_cost = 4
+catalog_stats = SubResource("stats_goblin_mage")
+
+[sub_resource type="Resource" id="stats_goblin_warrior"]
+script = ExtResource("3_stats")
+max_hp = 3
+attack_damage = 0.7
+attack_interval = 1
+move_speed = 45.0
+attack_type = 1
+
+[sub_resource type="Resource" id="goblin_warrior"]
+script = ExtResource("2_species")
+id = &"goblin_warrior"
+runtime = 1
+bestiary_eligible = true
+legacy_sheet = ExtResource("sheet_goblin_warrior")
+catalog_level = 1
+threat_cost = 1
+catalog_stats = SubResource("stats_goblin_warrior")
+
+[sub_resource type="Resource" id="stats_headless_warrior"]
+script = ExtResource("3_stats")
+max_hp = 8
+attack_damage = 1.7
+attack_interval = 1.15
+move_speed = 43.0
+attack_type = 1
+
+[sub_resource type="Resource" id="headless_warrior"]
+script = ExtResource("2_species")
+id = &"headless_warrior"
+runtime = 1
+bestiary_eligible = true
+legacy_sheet = ExtResource("sheet_headless_warrior")
+catalog_level = 7
+threat_cost = 7
+catalog_stats = SubResource("stats_headless_warrior")
+
+[sub_resource type="Resource" id="stats_kobold_archer"]
+script = ExtResource("3_stats")
+max_hp = 3
+attack_damage = 0.9
+attack_interval = 1.15
+move_speed = 45.0
+attack_type = 2
+
+[sub_resource type="Resource" id="kobold_archer"]
+script = ExtResource("2_species")
+id = &"kobold_archer"
+runtime = 1
+bestiary_eligible = true
+legacy_sheet = ExtResource("sheet_kobold_archer")
+catalog_level = 3
+threat_cost = 3
+catalog_stats = SubResource("stats_kobold_archer")
+
+[sub_resource type="Resource" id="stats_lantern_wraith"]
+script = ExtResource("3_stats")
+max_hp = 9
+attack_damage = 2.0
+attack_interval = 1.3
+attack_type = 2
+
+[sub_resource type="Resource" id="lantern_wraith"]
+script = ExtResource("2_species")
+id = &"lantern_wraith"
+runtime = 1
+bestiary_eligible = true
+legacy_sheet = ExtResource("sheet_lantern_wraith")
+catalog_level = 9
+threat_cost = 9
+catalog_stats = SubResource("stats_lantern_wraith")
+
+[sub_resource type="Resource" id="stats_mushroom_monster"]
+script = ExtResource("3_stats")
+attack_damage = 0.5
+attack_interval = 1.1
+move_speed = 35.0
+attack_type = 1
+
+[sub_resource type="Resource" id="mushroom_monster"]
+script = ExtResource("2_species")
+id = &"mushroom_monster"
+runtime = 1
+bestiary_eligible = true
+legacy_sheet = ExtResource("sheet_mushroom_monster")
+catalog_level = 1
+threat_cost = 1
+catalog_stats = SubResource("stats_mushroom_monster")
+
+[sub_resource type="Resource" id="stats_orc_warrior"]
+script = ExtResource("3_stats")
+max_hp = 3
+attack_damage = 0.8
+attack_interval = 1.2
+attack_type = 1
+
+[sub_resource type="Resource" id="orc_warrior"]
+script = ExtResource("2_species")
+id = &"orc_warrior"
+runtime = 1
+bestiary_eligible = true
+legacy_sheet = ExtResource("sheet_orc_warrior")
+catalog_level = 1
+threat_cost = 1
+catalog_stats = SubResource("stats_orc_warrior")
+
+[sub_resource type="Resource" id="stats_plague_doctor"]
+script = ExtResource("3_stats")
+max_hp = 6
+attack_damage = 1.5
+attack_interval = 1.25
+move_speed = 42.0
+attack_type = 2
+
+[sub_resource type="Resource" id="plague_doctor"]
+script = ExtResource("2_species")
+id = &"plague_doctor"
+runtime = 1
+bestiary_eligible = true
+legacy_sheet = ExtResource("sheet_plague_doctor")
+catalog_level = 7
+threat_cost = 7
+catalog_stats = SubResource("stats_plague_doctor")
 
 [sub_resource type="Resource" id="stats_purple_insect_demon"]
 script = ExtResource("3_stats")
@@ -266,6 +343,16 @@ attack_interval = 0.9
 move_speed = 70.0
 attack_type = 1
 
+[sub_resource type="Resource" id="purple_insect_demon"]
+script = ExtResource("2_species")
+id = &"purple_insect_demon"
+runtime = 1
+bestiary_eligible = true
+legacy_sheet = ExtResource("sheet_purple_insect_demon")
+catalog_level = 10
+threat_cost = 10
+catalog_stats = SubResource("stats_purple_insect_demon")
+
 [sub_resource type="Resource" id="stats_skeletal_bishop"]
 script = ExtResource("3_stats")
 max_hp = 9
@@ -274,359 +361,264 @@ attack_interval = 1.45
 move_speed = 36.0
 attack_type = 2
 
-[sub_resource type="Resource" id="bone_spider"]
-script = ExtResource("2_species")
-id = &"bone_spider"
-catalog_level = 3
-threat_cost = 3
-catalog_stats = SubResource("stats_bone_spider")
-bestiary_eligible = true
-runtime = 1
-legacy_sheet = ExtResource("sheet_bone_spider")
-
-[sub_resource type="Resource" id="branch_golem"]
-script = ExtResource("2_species")
-id = &"branch_golem"
-catalog_level = 7
-threat_cost = 7
-catalog_stats = SubResource("stats_branch_golem")
-bestiary_eligible = true
-runtime = 1
-legacy_sheet = ExtResource("sheet_branch_golem")
-
-[sub_resource type="Resource" id="coffin_slug"]
-script = ExtResource("2_species")
-id = &"coffin_slug"
-catalog_level = 6
-threat_cost = 6
-catalog_stats = SubResource("stats_coffin_slug")
-bestiary_eligible = true
-runtime = 1
-legacy_sheet = ExtResource("sheet_coffin_slug")
-
-[sub_resource type="Resource" id="crystal_beast"]
-script = ExtResource("2_species")
-id = &"crystal_beast"
-catalog_level = 9
-threat_cost = 9
-catalog_stats = SubResource("stats_crystal_beast")
-bestiary_eligible = true
-runtime = 1
-legacy_sheet = ExtResource("sheet_crystal_beast")
-
-[sub_resource type="Resource" id="cursed_scarecrow"]
-script = ExtResource("2_species")
-id = &"cursed_scarecrow"
-catalog_level = 5
-threat_cost = 5
-catalog_stats = SubResource("stats_cursed_scarecrow")
-bestiary_eligible = true
-runtime = 1
-legacy_sheet = ExtResource("sheet_cursed_scarecrow")
-
-[sub_resource type="Resource" id="evil_treant"]
-script = ExtResource("2_species")
-id = &"evil_treant"
-catalog_level = 8
-threat_cost = 8
-catalog_stats = SubResource("stats_evil_treant")
-bestiary_eligible = true
-runtime = 1
-legacy_sheet = ExtResource("sheet_evil_treant")
-
-[sub_resource type="Resource" id="frost_wraith"]
-script = ExtResource("2_species")
-id = &"frost_wraith"
-catalog_level = 9
-threat_cost = 9
-catalog_stats = SubResource("stats_frost_wraith")
-bestiary_eligible = true
-runtime = 1
-legacy_sheet = ExtResource("sheet_frost_wraith")
-
-[sub_resource type="Resource" id="goblin_archer"]
-script = ExtResource("2_species")
-id = &"goblin_archer"
-catalog_level = 2
-threat_cost = 2
-catalog_stats = SubResource("stats_goblin_archer")
-bestiary_eligible = true
-runtime = 1
-legacy_sheet = ExtResource("sheet_goblin_archer")
-
-[sub_resource type="Resource" id="goblin_assassin"]
-script = ExtResource("2_species")
-id = &"goblin_assassin"
-catalog_level = 3
-threat_cost = 3
-catalog_stats = SubResource("stats_goblin_assassin")
-bestiary_eligible = true
-runtime = 1
-legacy_sheet = ExtResource("sheet_goblin_assassin")
-
-[sub_resource type="Resource" id="goblin_mage"]
-script = ExtResource("2_species")
-id = &"goblin_mage"
-catalog_level = 4
-threat_cost = 4
-catalog_stats = SubResource("stats_goblin_mage")
-bestiary_eligible = true
-runtime = 1
-legacy_sheet = ExtResource("sheet_goblin_mage")
-
-[sub_resource type="Resource" id="goblin_warrior"]
-script = ExtResource("2_species")
-id = &"goblin_warrior"
-catalog_level = 1
-threat_cost = 1
-catalog_stats = SubResource("stats_goblin_warrior")
-bestiary_eligible = true
-runtime = 1
-legacy_sheet = ExtResource("sheet_goblin_warrior")
-
-[sub_resource type="Resource" id="headless_warrior"]
-script = ExtResource("2_species")
-id = &"headless_warrior"
-catalog_level = 7
-threat_cost = 7
-catalog_stats = SubResource("stats_headless_warrior")
-bestiary_eligible = true
-runtime = 1
-legacy_sheet = ExtResource("sheet_headless_warrior")
-
-[sub_resource type="Resource" id="kobold_archer"]
-script = ExtResource("2_species")
-id = &"kobold_archer"
-catalog_level = 3
-threat_cost = 3
-catalog_stats = SubResource("stats_kobold_archer")
-bestiary_eligible = true
-runtime = 1
-legacy_sheet = ExtResource("sheet_kobold_archer")
-
-[sub_resource type="Resource" id="lantern_wraith"]
-script = ExtResource("2_species")
-id = &"lantern_wraith"
-catalog_level = 9
-threat_cost = 9
-catalog_stats = SubResource("stats_lantern_wraith")
-bestiary_eligible = true
-runtime = 1
-legacy_sheet = ExtResource("sheet_lantern_wraith")
-
-[sub_resource type="Resource" id="mushroom_monster"]
-script = ExtResource("2_species")
-id = &"mushroom_monster"
-catalog_level = 1
-threat_cost = 1
-catalog_stats = SubResource("stats_mushroom_monster")
-bestiary_eligible = true
-runtime = 1
-legacy_sheet = ExtResource("sheet_mushroom_monster")
-
-[sub_resource type="Resource" id="orc_warrior"]
-script = ExtResource("2_species")
-id = &"orc_warrior"
-catalog_level = 1
-threat_cost = 1
-catalog_stats = SubResource("stats_orc_warrior")
-bestiary_eligible = true
-runtime = 1
-legacy_sheet = ExtResource("sheet_orc_warrior")
-
-[sub_resource type="Resource" id="plague_doctor"]
-script = ExtResource("2_species")
-id = &"plague_doctor"
-catalog_level = 7
-threat_cost = 7
-catalog_stats = SubResource("stats_plague_doctor")
-bestiary_eligible = true
-runtime = 1
-legacy_sheet = ExtResource("sheet_plague_doctor")
-
-[sub_resource type="Resource" id="purple_insect_demon"]
-script = ExtResource("2_species")
-id = &"purple_insect_demon"
-catalog_level = 10
-threat_cost = 10
-catalog_stats = SubResource("stats_purple_insect_demon")
-bestiary_eligible = true
-runtime = 1
-legacy_sheet = ExtResource("sheet_purple_insect_demon")
-
 [sub_resource type="Resource" id="skeletal_bishop"]
 script = ExtResource("2_species")
 id = &"skeletal_bishop"
+runtime = 1
+bestiary_eligible = true
+legacy_sheet = ExtResource("sheet_skeletal_bishop")
 catalog_level = 10
 threat_cost = 10
 catalog_stats = SubResource("stats_skeletal_bishop")
-bestiary_eligible = true
-runtime = 1
-legacy_sheet = ExtResource("sheet_skeletal_bishop")
+
+[sub_resource type="Resource" id="stats_skeleton_butcher"]
+script = ExtResource("3_stats")
+max_hp = 13
+attack_damage = 2.5
+attack_interval = 1.25
+move_speed = 38.0
+attack_type = 1
 
 [sub_resource type="Resource" id="skeleton_butcher"]
 script = ExtResource("2_species")
 id = &"skeleton_butcher"
+runtime = 1
+bestiary_eligible = true
+legacy_sheet = ExtResource("sheet_skeleton_butcher")
 catalog_level = 10
 threat_cost = 10
 catalog_stats = SubResource("stats_skeleton_butcher")
-bestiary_eligible = true
-runtime = 1
-legacy_sheet = ExtResource("sheet_skeleton_butcher")
+
+[sub_resource type="Resource" id="stats_skeleton_chain_whipper"]
+script = ExtResource("3_stats")
+max_hp = 6
+attack_damage = 1.3
+attack_interval = 1
+move_speed = 44.0
+attack_type = 1
 
 [sub_resource type="Resource" id="skeleton_chain_whipper"]
 script = ExtResource("2_species")
 id = &"skeleton_chain_whipper"
+runtime = 1
+bestiary_eligible = true
+legacy_sheet = ExtResource("sheet_skeleton_chain_whipper")
 catalog_level = 6
 threat_cost = 6
 catalog_stats = SubResource("stats_skeleton_chain_whipper")
-bestiary_eligible = true
-runtime = 1
-legacy_sheet = ExtResource("sheet_skeleton_chain_whipper")
+
+[sub_resource type="Resource" id="stats_skeleton_crawler"]
+script = ExtResource("3_stats")
+max_hp = 5
+attack_interval = 0.9
+move_speed = 55.0
+attack_type = 1
 
 [sub_resource type="Resource" id="skeleton_crawler"]
 script = ExtResource("2_species")
 id = &"skeleton_crawler"
+runtime = 1
+bestiary_eligible = true
+legacy_sheet = ExtResource("sheet_skeleton_crawler")
 catalog_level = 5
 threat_cost = 5
 catalog_stats = SubResource("stats_skeleton_crawler")
-bestiary_eligible = true
-runtime = 1
-legacy_sheet = ExtResource("sheet_skeleton_crawler")
+
+[sub_resource type="Resource" id="stats_skeleton_dagger_thrower"]
+script = ExtResource("3_stats")
+max_hp = 4
+attack_interval = 1
+move_speed = 48.0
+attack_type = 2
 
 [sub_resource type="Resource" id="skeleton_dagger_thrower"]
 script = ExtResource("2_species")
 id = &"skeleton_dagger_thrower"
+runtime = 1
+bestiary_eligible = true
+legacy_sheet = ExtResource("sheet_skeleton_dagger_thrower")
 catalog_level = 4
 threat_cost = 4
 catalog_stats = SubResource("stats_skeleton_dagger_thrower")
-bestiary_eligible = true
-runtime = 1
-legacy_sheet = ExtResource("sheet_skeleton_dagger_thrower")
+
+[sub_resource type="Resource" id="stats_skeleton_warrior"]
+script = ExtResource("3_stats")
+max_hp = 4
+attack_damage = 0.8
+attack_interval = 1.1
+move_speed = 38.0
+attack_type = 1
 
 [sub_resource type="Resource" id="skeleton_warrior"]
 script = ExtResource("2_species")
 id = &"skeleton_warrior"
+runtime = 1
+bestiary_eligible = true
+legacy_sheet = ExtResource("sheet_skeleton_warrior")
 catalog_level = 2
 threat_cost = 2
 catalog_stats = SubResource("stats_skeleton_warrior")
-bestiary_eligible = true
-runtime = 1
-legacy_sheet = ExtResource("sheet_skeleton_warrior")
+
+[sub_resource type="Resource" id="stats_skull_crab"]
+script = ExtResource("3_stats")
+max_hp = 7
+attack_interval = 1.1
+move_speed = 34.0
+attack_type = 1
 
 [sub_resource type="Resource" id="skull_crab"]
 script = ExtResource("2_species")
 id = &"skull_crab"
+runtime = 1
+bestiary_eligible = true
+legacy_sheet = ExtResource("sheet_skull_crab")
 catalog_level = 5
 threat_cost = 5
 catalog_stats = SubResource("stats_skull_crab")
-bestiary_eligible = true
-runtime = 1
-legacy_sheet = ExtResource("sheet_skull_crab")
+
+[sub_resource type="Resource" id="stats_sorcerer"]
+script = ExtResource("3_stats")
+max_hp = 7
+attack_damage = 1.9
+attack_interval = 1.35
+move_speed = 38.0
+attack_type = 2
 
 [sub_resource type="Resource" id="sorcerer"]
 script = ExtResource("2_species")
 id = &"sorcerer"
+runtime = 1
+bestiary_eligible = true
+legacy_sheet = ExtResource("sheet_sorcerer")
 catalog_level = 8
 threat_cost = 8
 catalog_stats = SubResource("stats_sorcerer")
-bestiary_eligible = true
-runtime = 1
-legacy_sheet = ExtResource("sheet_sorcerer")
+
+[sub_resource type="Resource" id="stats_spectral_jellyfish"]
+script = ExtResource("3_stats")
+max_hp = 7
+attack_damage = 1.4
+attack_interval = 1.1
+move_speed = 46.0
+attack_type = 1
 
 [sub_resource type="Resource" id="spectral_jellyfish"]
 script = ExtResource("2_species")
 id = &"spectral_jellyfish"
+runtime = 1
+bestiary_eligible = true
+legacy_sheet = ExtResource("sheet_spectral_jellyfish")
 catalog_level = 6
 threat_cost = 6
 catalog_stats = SubResource("stats_spectral_jellyfish")
-bestiary_eligible = true
-runtime = 1
-legacy_sheet = ExtResource("sheet_spectral_jellyfish")
+
+[sub_resource type="Resource" id="stats_spiked_toad"]
+script = ExtResource("3_stats")
+max_hp = 5
+attack_damage = 1.1
+attack_interval = 1.15
+move_speed = 38.0
+attack_type = 1
 
 [sub_resource type="Resource" id="spiked_toad"]
 script = ExtResource("2_species")
 id = &"spiked_toad"
+runtime = 1
+bestiary_eligible = true
+legacy_sheet = ExtResource("sheet_spiked_toad")
 catalog_level = 4
 threat_cost = 4
 catalog_stats = SubResource("stats_spiked_toad")
-bestiary_eligible = true
-runtime = 1
-legacy_sheet = ExtResource("sheet_spiked_toad")
+
+[sub_resource type="Resource" id="stats_undead_hound"]
+script = ExtResource("3_stats")
+max_hp = 8
+attack_damage = 1.5
+attack_interval = 0.85
+move_speed = 65.0
+attack_type = 1
 
 [sub_resource type="Resource" id="undead_hound"]
 script = ExtResource("2_species")
 id = &"undead_hound"
+runtime = 1
+bestiary_eligible = true
+legacy_sheet = ExtResource("sheet_undead_hound")
 catalog_level = 8
 threat_cost = 8
 catalog_stats = SubResource("stats_undead_hound")
-bestiary_eligible = true
-runtime = 1
-legacy_sheet = ExtResource("sheet_undead_hound")
+
+[sub_resource type="Resource" id="stats_werewolf"]
+script = ExtResource("3_stats")
+max_hp = 3
+attack_damage = 0.7
+attack_interval = 0.8
+move_speed = 72.0
+attack_type = 1
 
 [sub_resource type="Resource" id="werewolf"]
 script = ExtResource("2_species")
 id = &"werewolf"
+runtime = 1
+bestiary_eligible = true
+legacy_sheet = ExtResource("sheet_werewolf")
 catalog_level = 2
 threat_cost = 2
 catalog_stats = SubResource("stats_werewolf")
-bestiary_eligible = true
-runtime = 1
-legacy_sheet = ExtResource("sheet_werewolf")
 
 [sub_resource type="Resource" id="varkhan"]
 script = ExtResource("2_species")
 id = &"varkhan"
-bestiary_eligible = true
 kind = 1
+bestiary_eligible = true
 
 [sub_resource type="Resource" id="ghorvak"]
 script = ExtResource("2_species")
 id = &"ghorvak"
-bestiary_eligible = true
 kind = 1
+bestiary_eligible = true
 
 [sub_resource type="Resource" id="morghast"]
 script = ExtResource("2_species")
 id = &"morghast"
-bestiary_eligible = true
 kind = 1
+bestiary_eligible = true
 
 [sub_resource type="Resource" id="zyrax"]
 script = ExtResource("2_species")
 id = &"zyrax"
-bestiary_eligible = true
 kind = 1
+bestiary_eligible = true
 
 [sub_resource type="Resource" id="dolmorr"]
 script = ExtResource("2_species")
 id = &"dolmorr"
-bestiary_eligible = true
 kind = 1
+bestiary_eligible = true
 
 [sub_resource type="Resource" id="nethrion"]
 script = ExtResource("2_species")
 id = &"nethrion"
-bestiary_eligible = true
 kind = 1
+bestiary_eligible = true
 
 [sub_resource type="Resource" id="aureth"]
 script = ExtResource("2_species")
 id = &"aureth"
-bestiary_eligible = true
 kind = 1
+bestiary_eligible = true
 
 [sub_resource type="Resource" id="thal_zerath"]
 script = ExtResource("2_species")
 id = &"thal_zerath"
-bestiary_eligible = true
 kind = 1
+bestiary_eligible = true
 
 [sub_resource type="Resource" id="demon_lord"]
 script = ExtResource("2_species")
 id = &"demon_lord"
-bestiary_eligible = true
 kind = 1
+bestiary_eligible = true
 
 [sub_resource type="Resource" id="provisional_skeleton_boss"]
 script = ExtResource("2_species")
