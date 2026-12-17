@@ -2,6 +2,7 @@ extends "res://scripts/ui/metaprogression_view.gd"
 
 const Radial := preload("res://scripts/ui/mastery_radial_canvas.gd")
 var _floating: PanelContainer
+var _acquired_check: Label
 const M3_BACKGROUND := preload("res://assets/runtime/ui/cinematic/mastery-tree-background.png")
 
 func _ready() -> void:
@@ -27,9 +28,22 @@ func _build_mastery(split: HBoxContainer) -> void:
 	_floating.z_index = 5
 	var body := VBoxContainer.new()
 	_floating.add_child(body)
-	var close := _button(body, "×", _floating.hide)
+	var header := HBoxContainer.new()
+	body.add_child(header)
+	_acquired_check = Label.new()
+	_acquired_check.text = "✓"
+	_acquired_check.add_theme_color_override("font_color", Color("#79c98a"))
+	_acquired_check.add_theme_font_size_override("font_size", 25)
+	header.add_child(_acquired_check)
+	var spacer := Control.new()
+	spacer.size_flags_horizontal = SIZE_EXPAND_FILL
+	header.add_child(spacer)
+	var close := _button(header, "×", _floating.hide)
 	close.size_flags_horizontal = SIZE_SHRINK_END
 	_details = _scroll(body)
+	var scroll: ScrollContainer = _details.get_parent() as ScrollContainer
+	scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_AUTO
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	_details.size_flags_vertical = SIZE_EXPAND_FILL
 	_details.add_theme_constant_override("separation", 8)
 	_floating.hide()
@@ -102,3 +116,56 @@ func _commit() -> void:
 	super()
 	if _floating.visible:
 		_show_node(_selected)
+
+
+func _mastery_details() -> void:
+	var icon := _canvas.icon_for(_selected)
+	if icon != null:
+		_mastery_emblem(icon)
+	var steps := _canvas.chain_for(_selected)
+	var count := 0
+	for id in steps:
+		count += int(profile.mastery.global_tree.owns(id))
+	var region := _section(_details, tr("P094_REGION_%d" % int(_canvas.groups[_selected])), &"AccentText")
+	region.add_theme_color_override("font_color", MasteryLook.GOLD)
+	region.add_theme_font_size_override("font_size", 15)
+	var title := _section(_details, tr("P092_" + _selected.to_upper()))
+	title.add_theme_font_size_override("font_size", 24)
+	title.add_theme_color_override("font_color", MasteryLook.PARCHMENT)
+	var progress_caption := _label(_details, tr("P094_PROGRESS") % [count, steps.size()], 16)
+	progress_caption.add_theme_color_override("font_color", MasteryLook.PARCHMENT)
+	var progress := ProgressBar.new()
+	progress.show_percentage = false
+	progress.max_value = steps.size()
+	progress.value = count
+	progress.custom_minimum_size.y = 5
+	var track := StyleBoxFlat.new()
+	track.bg_color = Color("#272129")
+	track.border_color = Color("#69533a")
+	track.set_border_width_all(1)
+	var fill := StyleBoxFlat.new()
+	fill.bg_color = Color("#c9934c")
+	progress.add_theme_stylebox_override("background", track)
+	progress.add_theme_stylebox_override("fill", fill)
+	progress.mouse_filter = MOUSE_FILTER_IGNORE
+	_details.add_child(progress)
+	var state := _canvas.purchase_state(_selected)
+	_acquired_check.visible = state == Canvas.Purchase.COMPLETE
+	_mastery_divider()
+	var first: StringName = steps[0]
+	if first in profile.mastery.global_tree.legacy and first in [&"tower_hp", &"tower_atk"]:
+		var adjustment := tr("UI_LEGACY_TOWER_HP") if first == &"tower_hp" else tr("UI_LEGACY_TOWER_ATK")
+		_label(_details, tr("P094_LEGACY") % adjustment, 16)
+	# Locked future stages expose their rank, price and prerequisite, not their effect.
+	if state != Canvas.Purchase.LOCKED:
+		var effect := _label(_details, tr("P092_" + _selected.to_upper() + "_EFFECT"), 18)
+		effect.add_theme_color_override("font_color", MasteryLook.PARCHMENT)
+	if state == Canvas.Purchase.COMPLETE:
+		return
+	var row: Array = GLOBAL_TREE.NODES[_selected]
+	if row[1] != &"" and not profile.mastery.global_tree.owns(row[1]):
+		_label(_details, tr("P092_LOCK") % tr("P092_" + String(row[1]).to_upper()), 16)
+	_mastery_purchase(_selected, tr("P092_" + _selected.to_upper()), row[0],
+		profile.mastery.global_tree.available(_selected))
+
+
