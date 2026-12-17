@@ -84,7 +84,7 @@ func refresh(profile: SoulContractProfile, _selected: int) -> void:
 	_clear_preview()
 	var stock := profile.shop
 	_real_offer_count = stock.offer_count()
-	%CoinsValue.text = "%d / %d" % [stock.coins, stock.max_coins]
+	%CoinsValue.text = str(stock.coins)
 	%AshesValue.text = str(profile.ashes)
 	%SoulsValue.text = str(profile.hero_souls)
 	var relics := profile.equipped_relics()
