@@ -53,7 +53,17 @@ func _ready() -> void:
 	_build_preparation()
 	for button: Button in actions.values():
 		_animate_button(button)
-	_animate_button(%MainMenu)
+	var gear := Image.new()
+	gear = Image.create(32, 32, false, Image.FORMAT_RGBA8)
+	for y in 32:
+		for x in 32:
+			var point := Vector2(x - 15.5, y - 15.5)
+			var radius := point.length()
+			var tooth := cos(point.angle() * 8.0) > 0.25
+			if radius >= 5.0 and (radius <= 10.5 or (tooth and radius <= 14.0)):
+				gear.set_pixel(x, y, Color("#d6bc89"))
+	%Settings.icon = ImageTexture.create_from_image(gear)
+	%Settings.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
 
 
 func _resize_grid() -> void:
@@ -61,8 +71,7 @@ func _resize_grid() -> void:
 
 
 func enable_main_menu() -> void:
-	%MainMenu.show()
-	%MainMenu.pressed.connect(menu_requested.emit)
+	pass
 
 
 func reveal_entry() -> void:
@@ -314,6 +323,12 @@ func _add_slot(container: HFlowContainer, caption: String, texture: Texture2D = 
 
 
 # Debug-only visual stock preview. Real offers and purchase signals are untouched.
+func _unhandled_input(event: InputEvent) -> void:
+	if is_visible_in_tree() and event.is_action_pressed(&"ui_cancel"):
+		get_viewport().set_input_as_handled()
+		%Settings.pressed.emit()
+
+
 func _input(event: InputEvent) -> void:
 	if not OS.is_debug_build() or not is_visible_in_tree():
 		return
