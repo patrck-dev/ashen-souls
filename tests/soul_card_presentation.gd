@@ -96,6 +96,30 @@ func _test_lab() -> void:
 	_expect(SoulCardContent.description_for(Card.TOWER_RESTORATION, choices, Color.GOLD).begins_with("Instantly"),
 		"Untranslated card copy falls back to English")
 	TranslationServer.set_locale("pt_BR")
+	# All individual recruitment cards use the catalog tier in both localized strings.
+	for language in ["en", "pt_BR"]:
+		TranslationServer.set_locale(language)
+		var seen_tiers := {}
+		for recruit_card: int in SoulChoices.RECRUIT_CLASSES:
+			var config := SoulRecruitment.CATALOG.find_class(SoulChoices.RECRUIT_CLASSES[recruit_card])
+			var class_name_text := TranslationServer.translate(HeroConfig.name_key(config.id))
+			var expected_color := Color.WHITE if config.tier == 1 else config.tier_color()
+			var expected_markup := "[color=#%s]%s[/color]" % [expected_color.to_html(false), class_name_text]
+			var title_markup := SoulCardContent.title_markup_for(recruit_card)
+			var description_markup := SoulCardContent.description_for(recruit_card, choices, Color.GOLD)
+			_expect(title_markup.count("[color=") == 1 and expected_markup in title_markup
+				and title_markup.replace(expected_markup, class_name_text) == SoulCardContent.title_for(recruit_card),
+				"Only the translated class name is tier-colored in the title")
+			_expect(description_markup.count("[color=") == 1 and expected_markup in description_markup
+				and description_markup.replace(expected_markup, class_name_text) ==
+					TranslationServer.translate(&"CARD_DESC_RECRUIT").format({"hero": class_name_text}),
+				"Only the translated class name is tier-colored in the description")
+			seen_tiers[config.tier] = true
+		_expect(seen_tiers.size() == 3, "Recruitment colors cover all three tiers")
+		_expect(SoulCardContent.title_markup_for(Card.COMMON) == SoulCardContent.title_for(Card.COMMON)
+			and SoulCardContent.title_markup_for(Card.METEOR) == SoulCardContent.title_for(Card.METEOR),
+			"Non-recruitment titles stay unchanged")
+	TranslationServer.set_locale("pt_BR")
 	var atlas_regions := {}
 	for index in lab._diagnostic_cards.item_count:
 		var card := lab._diagnostic_cards.get_item_id(index)
@@ -133,9 +157,16 @@ func _test_lab() -> void:
 	lab._diagnostic_cards.select(lab._diagnostic_cards.get_item_index(Card.NECROMANCER))
 	lab._show_diagnostic_cards(1, true)
 	if await _phase(overlay, Phase.WAITING):
-		_expect(overlay._views[0]._title.get_minimum_size().y <= overlay._views[0]._title.size.y
+		_expect(overlay._views[0]._title.get_content_height() <= overlay._views[0]._title.size.y
 			and overlay._views[0]._description.get_content_height() <= overlay._views[0]._description.size.y,
 			"Long recruitment title and description fit")
+		var recruit_view := overlay._views[0]
+		_expect(recruit_view._title.get_parsed_text() == SoulCardContent.title_for(Card.NECROMANCER),
+			"Title markup renders as plain visible text")
+		var light := recruit_view._highlight.get_theme_stylebox(&"panel") as StyleBoxFlat
+		_expect(light != null and light.draw_center and light.bg_color.a > 0.0
+			and recruit_view._highlight.get_index() == 0 and recruit_view._highlight.size == recruit_view.size,
+			"Filled full-card glow sits behind the front texture")
 		await _capture("lab-recruitment")
 		_key(KEY_ESCAPE)
 	await _phase(overlay, Phase.CLOSED)

@@ -17,7 +17,7 @@ var _style: SoulCardStyle
 var _face: Control
 var _back: TextureRect
 var _highlight: Panel
-var _title: Label
+var _title: RichTextLabel
 var _description: RichTextLabel
 var _detail: Label
 var _tag: Label
@@ -35,12 +35,13 @@ func setup(id: int, choices: SoulChoices, style: SoulCardStyle) -> void:
 	_face.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_face)
 	_back = _texture(self, BACK, Rect2(Vector2.ZERO, size))
-	_texture(_face, FRONT, Rect2(Vector2.ZERO, size))
+	# Draw a filled light surface before the artwork, independent of its PNG alpha.
 	_highlight = Panel.new()
 	_highlight.size = size
 	_highlight.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var rim := StyleBoxFlat.new()
-	rim.draw_center = false
+	rim.draw_center = true
+	rim.bg_color = Color("#e1a7467d")
 	rim.set_border_width_all(2)
 	rim.set_corner_radius_all(11)
 	rim.border_color = Color("#e9b669")
@@ -49,8 +50,20 @@ func setup(id: int, choices: SoulChoices, style: SoulCardStyle) -> void:
 	_highlight.add_theme_stylebox_override(&"panel", rim)
 	_highlight.modulate.a = 0.0
 	_face.add_child(_highlight)
+	_texture(_face, FRONT, Rect2(Vector2.ZERO, size))
 
-	_title = _label(_face, _region(style.title_region), TITLE_FONT, style.title_font_size, Color("#f5deb0"))
+	_title = RichTextLabel.new()
+	_title.bbcode_enabled = true
+	_title.scroll_active = false
+	_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_title.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	_title.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_title.add_theme_font_override(&"normal_font", TITLE_FONT)
+	_title.add_theme_color_override(&"default_color", Color("#f5deb0"))
+	var title_rect := _region(style.title_region)
+	_title.position = title_rect.position
+	_title.size = title_rect.size
+	_face.add_child(_title)
 	var art_rect := _region(style.illustration_region)
 	var art_size := art_rect.size * style.illustration_scale
 	var art := _texture(_face, SoulCardContent.art_for(card),
@@ -99,13 +112,13 @@ func setup(id: int, choices: SoulChoices, style: SoulCardStyle) -> void:
 
 
 func refresh(choices: SoulChoices) -> void:
-	_title.text = SoulCardContent.title_for(card)
-	_title.add_theme_font_size_override(&"font_size", _style.title_font_size)
-	var font_size := _style.title_font_size
-	while font_size > 10 and _title.get_minimum_size().y > _region(_style.title_region).size.y:
-		font_size -= 1
-		_title.add_theme_font_size_override(&"font_size", font_size)
+	_title.add_theme_font_size_override(&"normal_font_size", _style.title_font_size)
 	_title.size = _region(_style.title_region).size
+	_title.text = SoulCardContent.title_markup_for(card)
+	var font_size := _style.title_font_size
+	while font_size > 10 and _title.get_content_height() > _title.size.y:
+		font_size -= 1
+		_title.add_theme_font_size_override(&"normal_font_size", font_size)
 	_description.text = SoulCardContent.description_for(card, choices, _style.emphasis_color)
 	font_size = _style.body_font_size
 	_description.add_theme_font_size_override(&"normal_font_size", font_size)

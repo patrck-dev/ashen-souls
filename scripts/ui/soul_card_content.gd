@@ -56,6 +56,23 @@ static func title_for(card: int) -> String:
 	return TranslationServer.translate(TITLES[card])
 
 
+## Only the class name receives the tier color. Plain titles remain available for menus.
+static func title_markup_for(card: int) -> String:
+	if SoulChoices.RECRUIT_CLASSES.has(card):
+		return TranslationServer.translate(&"P071_REINCARNATE") % _colored_class_name(card)
+	return title_for(card)
+
+
+static func recruitment_color(card: int) -> Color:
+	var config := SoulRecruitment.CATALOG.find_class(SoulChoices.RECRUIT_CLASSES[card])
+	# The ordinary text is warm ivory, so use white for Tier 1 to distinguish it.
+	return Color.WHITE if config.tier == 1 else config.tier_color()
+
+
+static func _colored_class_name(card: int) -> String:
+	return "[color=#%s]%s[/color]" % [recruitment_color(card).to_html(false), _class_name(card)]
+
+
 static func art_for(card: int) -> Texture2D:
 	var frame := FRAMES.find(card)
 	if frame >= 0:
@@ -104,7 +121,7 @@ static func description_for(card: int, choices: SoulChoices, emphasis: Color) ->
 			description += " " + TranslationServer.translate(key).format(values)
 		return description
 	if SoulChoices.RECRUIT_CLASSES.has(card):
-		return TranslationServer.translate(&"CARD_DESC_RECRUIT").format({"hero": _class_name(card)})
+		return TranslationServer.translate(&"CARD_DESC_RECRUIT").format({"hero": _colored_class_name(card)})
 	if SoulChoices.category_of(card) == Category.CONTRACT:
 		return TranslationServer.translate(&"CARD_DESC_CONTRACT").format({
 			"tier": _highlight(card - Card.COMMON + 1, emphasis),
