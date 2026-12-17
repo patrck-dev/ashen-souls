@@ -140,7 +140,7 @@ func _build_tab_header() -> void:
 	_tab_title.theme_type_variation = &"SectionTitle"
 	_tab_title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	left.add_child(_tab_title)
-	for id: StringName in [&"P094_ROOT", &"P092_TREE", &"M2", &"M3", &"P06_HEROES", &"P112_RELIC_TAB", &"P12_BESTIARY"]:
+	for id: StringName in [&"P094_ROOT", &"P092_TREE", &"P06_HEROES", &"P112_RELIC_TAB", &"P12_BESTIARY"]:
 		var button := Button.new()
 		button.text = &"SANCTUARY_TAB_MASTERY" if id == &"P092_TREE" else id
 		button.theme_type_variation = &"NavButton"
@@ -221,7 +221,6 @@ func _switch_tab(id: StringName, animate := true) -> void:
 	_tab_id = id
 	match id:
 		&"P092_TREE": _open_metaprogression(false)
-		&"M2", &"M3": _open_metaprogression(false)
 		&"P06_HEROES": _open_metaprogression(true)
 		&"P112_RELIC_TAB": _open_relics()
 		&"P12_BESTIARY": _open_bestiary()
@@ -347,9 +346,7 @@ func _mount_collection(view: CollectionView, remember: Callable, _reopen: Callab
 
 func _open_metaprogression(heroes: bool, focus_settings := false) -> void:
 	var view := META_SCENE.instantiate() as MetaView
-	if _tab_id == &"M2":
-		view.set_script(preload("res://scripts/ui/mastery_atlas_view.gd"))
-	elif _tab_id == &"M3":
+	if not heroes:
 		view.set_script(preload("res://scripts/ui/mastery_radial_view.gd"))
 	view.profile = _profile
 	view.show_heroes = heroes
@@ -361,7 +358,7 @@ func _open_metaprogression(heroes: bool, focus_settings := false) -> void:
 	view._tier = _heroes_tier
 	view._query = _heroes_query
 	_present_tab(view, func() -> void:
-		if _tab_id not in [&"M2", &"M3"]:
+		if heroes:
 			_remember_meta(view)
 	)
 
