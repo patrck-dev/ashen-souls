@@ -1,6 +1,7 @@
 extends "res://scripts/ui/journey_presentation.gd"
 
 const HUD_THEME := preload("res://data/ui/sanctuary_home_theme.tres")
+const TAB_CONTENT_TOP_MARGIN := 96
 
 var _profile := SoulContractProfile.new()
 var _arena: AshenArena
@@ -175,7 +176,7 @@ func _build_tab_header() -> void:
 	right.add_child(settings)
 	original.hide()
 	_home.get_node("Margins/Frame/Page/HeaderRule").hide()
-	_home.get_node("Margins").add_theme_constant_override("margin_top", 82)
+	_home.get_node("Margins").add_theme_constant_override("margin_top", TAB_CONTENT_TOP_MARGIN)
 
 
 func _update_tab_wallet() -> void:
@@ -244,7 +245,7 @@ func _present_tab(id: StringName, view: Control) -> void:
 	view.get_node("Margins/Page/HeaderRule").hide()
 	view.get_node("Margins/Page/Footer").hide()
 	view.get_node("Margins/Page/FooterRule").hide()
-	view.get_node("Margins").add_theme_constant_override("margin_top", 82)
+	view.get_node("Margins").add_theme_constant_override("margin_top", TAB_CONTENT_TOP_MARGIN)
 
 
 func _mount_settings(host: Node) -> void:
