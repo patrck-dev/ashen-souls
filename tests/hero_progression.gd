@@ -222,8 +222,10 @@ func _check_level_feedback(profile: SoulContractProfile) -> void:
 	_expect(hero.run_level == 2 and badge.text == old_text, "nível real imediato, texto aguarda pico")
 	hero.advance_hit_and_animation(0.0)
 	_expect(fx._active.size() == 1, "um VFX na evolução")
-	fx.advance(0.24)
-	hero.advance_hit_and_animation(0.24)
+	var duration := HeroLevelBadge.EFFECT.sequence_duration()
+	var peak_time := duration * HeroLevelBadge.PEAK_FRACTION
+	fx.advance(peak_time)
+	hero.advance_hit_and_animation(peak_time)
 	_expect(badge.text == new_text and is_equal_approx(badge.scale.x, 1.4), "troca no pico")
 	curve.grant(hero, 1.0)
 	hero.advance_hit_and_animation(0.0)
@@ -231,8 +233,8 @@ func _check_level_feedback(profile: SoulContractProfile) -> void:
 	curve.grant(hero, 300.0)
 	hero.advance_hit_and_animation(0.0)
 	_expect(hero.run_level == 5 and fx._active.size() == 1, "salto de níveis sem sobrepor VFX")
-	fx.advance(0.8)
-	hero.advance_hit_and_animation(0.8)
+	fx.advance(duration)
+	hero.advance_hit_and_animation(duration)
 	_expect(badge.text == TranslationServer.translate(&"P06_LEVEL_SHORT") % 5
 		and badge.scale == Vector2.ONE and badge.modulate == Color("#fff0ae")
 		and fx._active.is_empty(), "finaliza no nível real, cor máxima e sem VFX residual")
