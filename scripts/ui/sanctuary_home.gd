@@ -11,7 +11,6 @@ const CONTRACT_ICONS: Array[Texture2D] = [
 	preload("res://data/ui/contract_rare_cinematic.tres"),
 	preload("res://data/ui/contract_epic_cinematic.tres"),
 ]
-const COIN_ICON := preload("res://data/ui/coins_cinematic.tres")
 const RELIC_ICONS := preload("res://scripts/ui/relic_icons.gd")
 const RELIC_CATALOG := SoulContractProfile.Relics.Catalog
 const Reveal := preload("res://scripts/ui/cinematic_reveal.gd")
@@ -206,11 +205,10 @@ func _refresh_offer(stock: ShopStock, index: int) -> void:
 	var button := purchase_button(index)
 	icon.texture = CONTRACT_ICONS[definition.type]
 	name_label.text = tr(&"SANCTUARY_CONTRACT_NAME") % tr(TIER_LABELS[definition.type])
-	button.text = str(definition.price)
-	button.icon = COIN_ICON
 	button.disabled = state != ShopStock.OfferState.AVAILABLE
 	button.remove_theme_stylebox_override(&"disabled")
 	button.remove_theme_color_override(&"font_disabled_color")
+	_show_price(button, definition.price)
 	_tween_tint(button, Color.WHITE, 0.1)
 	_tween_scale(button, Vector2.ONE, 0.1)
 	_tween_scale(icon, Vector2.ONE, 0.15)
@@ -219,12 +217,11 @@ func _refresh_offer(stock: ShopStock, index: int) -> void:
 		ShopStock.OfferState.RESERVED:
 			state_label.text = &"P04_RESERVED"
 			button.text = "✓"
-			button.icon = null
+			button.get_node("PriceContent").hide()
 			button.add_theme_stylebox_override(&"disabled", _reserved_style)
 			button.add_theme_color_override(&"font_disabled_color", Color("#c1e1a7"))
 		ShopStock.OfferState.UNAFFORDABLE:
-			state_label.text = &"P04_NO_COINS"
-			icon_color = Color(0.75, 0.75, 0.75)
+			state_label.text = ""
 		ShopStock.OfferState.LOCKED:
 			state_label.text = &"P04_LOCKED"
 			icon_color = Color(0.55, 0.55, 0.55)
@@ -237,8 +234,25 @@ func _refresh_offer(stock: ShopStock, index: int) -> void:
 	else:
 		button.tooltip_text = tr(&"P04_TIER_INFO") % [definition.type + 1, definition.price]
 	tile.tooltip_text = button.tooltip_text
+	var accessible_state := tr(&"P04_NO_COINS") if state == ShopStock.OfferState.UNAFFORDABLE else tr(state_label.text)
 	button.accessibility_name = "%s · %s · %s" % [name_label.text,
-		tr(&"SANCTUARY_COIN_PRICE") % definition.price, tr(state_label.text)]
+		tr(&"SANCTUARY_COIN_PRICE") % definition.price, accessible_state]
+
+
+func _show_price(button: Button, price: int) -> void:
+	button.text = ""
+	button.icon = null
+	var content := button.get_node("PriceContent") as CenterContainer
+	var coin := content.get_node("Row/Coin") as TextureRect
+	var amount := content.get_node("Row/Amount") as Label
+	var header_coin := %CoinsValue.get_parent().get_parent().get_node("Icon") as TextureRect
+	coin.texture = header_coin.texture
+	coin.modulate = Color(0.65, 0.65, 0.65) if button.disabled else Color.WHITE
+	amount.text = str(price)
+	amount.add_theme_font_override(&"font", button.get_theme_font(&"font"))
+	amount.add_theme_font_size_override(&"font_size", button.get_theme_font_size(&"font_size"))
+	amount.add_theme_color_override(&"font_color", button.get_theme_color(&"font_disabled_color" if button.disabled else &"font_color"))
+	content.show()
 
 
 func _animate_button(button: Button, artwork: TextureRect = null) -> void:
@@ -371,13 +385,13 @@ func _append_preview() -> void:
 		var state_label := tile.get_node("%State") as Label
 		state_label.text = &"SANCTUARY_AVAILABLE"
 		var button := tile.get_node("%Purchase") as Button
-		button.text = str(tier + 2)
-		button.icon = COIN_ICON
+		_show_price(button, tier + 2)
+		button.accessibility_name = "%s · %s" % [name_label.text, tr(&"SANCTUARY_COIN_PRICE") % (tier + 2)]
 		_animate_button(button, icon)
 		button.pressed.connect(func() -> void:
 			button.disabled = true
 			button.text = "✓"
-			button.icon = null
+			button.get_node("PriceContent").hide()
 			button.add_theme_stylebox_override(&"disabled", _reserved_style)
 			button.add_theme_color_override(&"font_disabled_color", Color("#c1e1a7"))
 			state_label.text = &"P04_RESERVED"

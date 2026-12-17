@@ -40,6 +40,31 @@ unique_name_in_owner = true
 layout_mode = 2
 custom_minimum_size = Vector2(0, 34)
 mouse_default_cursor_shape = 2
-icon_alignment = 2
-expand_icon = true
-theme_override_constants/icon_max_width = 22
+alignment = 1
+
+[node name="PriceContent" type="CenterContainer" parent="Body/Purchase"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Row" type="HBoxContainer" parent="Body/Purchase/PriceContent"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 5
+
+[node name="Coin" type="TextureRect" parent="Body/Purchase/PriceContent/Row"]
+custom_minimum_size = Vector2(22, 22)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Amount" type="Label" parent="Body/Purchase/PriceContent/Row"]
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2

@@ -62,8 +62,14 @@ func _run() -> void:
 	var purchased := _home.purchase_button(0)
 	var unaffordable := _home.purchase_button(1)
 	_check(purchased.disabled and purchased.text == "✓" and purchased.icon == null and (_home.offers.get_child(0).get_node("%State") as Label).text == "P04_RESERVED"
-		and unaffordable.disabled and (_home.offers.get_child(1).get_node("%State") as Label).text == "P04_NO_COINS",
-		"Estados de oferta comprada e sem saldo.")
+		and unaffordable.disabled and (_home.offers.get_child(1).get_node("%State") as Label).text.is_empty(),
+		"Estados de oferta comprada e sem saldo, sem aviso visual redundante.")
+	var price_content := unaffordable.get_node("PriceContent") as CenterContainer
+	var header_coin := _home.get_node("%CoinsValue").get_parent().get_parent().get_node("Icon") as TextureRect
+	_check(price_content.visible and not purchased.get_node("PriceContent").visible
+		and (price_content.get_node("Row/Coin") as TextureRect).texture == header_coin.texture
+		and (price_content.get_node("Row/Amount") as Label).text == str(stock.price(1)),
+		"Preço e moeda da loja permanecem visíveis no botão desabilitado.")
 	var after_purchase := _profile.snapshot()
 	_click(purchased)
 	await _settle()
