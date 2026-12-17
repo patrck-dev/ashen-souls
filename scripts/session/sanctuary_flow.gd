@@ -41,6 +41,15 @@ var _near_greater := false
 var _near_demon_lord := false
 var _phoenix_until := -1.0
 var _interface_layer: CanvasLayer
+var _tab_header: PanelContainer
+var _tab_title: Label
+var _tab_buttons: Dictionary = {}
+var _tab_wallet: HBoxContainer
+var _tab_view: Control
+var _tab_remember := Callable()
+var _tab_id: StringName = &"P094_ROOT"
+var _tab_transition: Tween
+var _tab_switching := false
 var _hero_class: StringName = &"knight"
 var _tree_focus: StringName = &"sanctuary"
 var _tree_filter := -1
@@ -96,7 +105,153 @@ func _mount_sanctuary(host: Node, home_scene: PackedScene = null) -> void:
 		)
 	_home.purchase_requested.connect(_purchase_offer)
 	_mount_settings(host)
+	_build_tab_header()
 	_render_shop()
+
+
+
+func _build_tab_header() -> void:
+	var original := _home.get_node("Margins/Frame/Page/Header") as HBoxContainer
+	_tab_header = PanelContainer.new()
+	_tab_header.theme = HUD_THEME
+	_tab_header.theme_type_variation = &"Surface"
+	_tab_header.set_anchors_and_offsets_preset(Control.PRESET_TOP_WIDE)
+	_tab_header.offset_left = 36
+	_tab_header.offset_right = -36
+	_tab_header.offset_top = 16
+	_tab_header.offset_bottom = 68
+	_interface_layer.add_child(_tab_header)
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 6)
+	_tab_header.add_child(row)
+	_tab_title = Label.new()
+	_tab_title.theme_type_variation = &"SectionTitle"
+	_tab_title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	row.add_child(_tab_title)
+	for id: StringName in [&"P094_ROOT", &"P092_TREE", &"P06_HEROES", &"P112_RELIC_TAB", &"P12_BESTIARY"]:
+		var button := Button.new()
+		button.text = &"SANCTUARY_TAB_MASTERY" if id == &"P092_TREE" else id
+		button.theme_type_variation = &"NavButton"
+		button.toggle_mode = true
+		button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+		button.pressed.connect(_switch_tab.bind(id))
+		row.add_child(button)
+		_tab_buttons[id] = button
+	var lab := Button.new()
+	lab.text = &"P092_LAB"
+	lab.theme_type_variation = &"HUDButton"
+	lab.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	lab.pressed.connect(func() -> void:
+		if _tab_switching:
+			return
+		_switch_tab(&"P094_ROOT", false)
+		_open_lab()
+	)
+	row.add_child(lab)
+	_tab_wallet = original.get_node("Wallet").duplicate(0) as HBoxContainer
+	row.add_child(_tab_wallet)
+	var settings := Button.new()
+	settings.theme_type_variation = &"HUDButton"
+	settings.icon = _home.actions[&"UI_SETTINGS"].icon
+	settings.custom_minimum_size = Vector2(42, 42)
+	settings.tooltip_text = &"UI_SETTINGS"
+	settings.accessibility_name = &"UI_SETTINGS"
+	settings.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	settings.pressed.connect(_tab_settings)
+	row.add_child(settings)
+	original.hide()
+	_home.get_node("Margins/Frame/Page/HeaderRule").hide()
+	_home.get_node("Margins").add_theme_constant_override("margin_top", 82)
+	var tree := _tab_header.get_tree()
+	if not tree.process_frame.is_connected(_update_tab_wallet):
+		tree.process_frame.connect(_update_tab_wallet)
+
+
+func _update_tab_wallet() -> void:
+	if not is_instance_valid(_tab_header) or not _tab_header.visible:
+		return
+	(_tab_wallet.get_node("Coins/Stack/CoinsValue") as Label).text = "%d / %d" % [_profile.shop.coins, _profile.shop.max_coins]
+	(_tab_wallet.get_node("Ashes/Stack/AshesValue") as Label).text = str(_profile.ashes)
+	(_tab_wallet.get_node("Souls/Stack/SoulsValue") as Label).text = str(_profile.hero_souls)
+
+
+func _update_tab_header() -> void:
+	_tab_title.text = &"SANCTUARY_TITLE_MASTERY" if _tab_id == &"P092_TREE" else _tab_id
+	for id in _tab_buttons:
+		var button: Button = _tab_buttons[id]
+		button.set_pressed_no_signal(id == _tab_id)
+		button.modulate = Color("#f4d18b") if id == _tab_id else Color.WHITE
+	_update_tab_wallet()
+
+
+func _tab_settings() -> void:
+	if _tab_switching:
+		return
+	if is_instance_valid(_tab_view):
+		_tab_view.hide()
+		_settings_return = func() -> void:
+			_tab_view.show()
+			_tab_header.show()
+			_update_tab_header()
+	_open_settings(false)
+
+
+func _switch_tab(id: StringName, animate := true) -> void:
+	if _tab_switching:
+		return
+	if id == _tab_id:
+		_update_tab_header()
+		return
+	var old: Control = _tab_view if is_instance_valid(_tab_view) else _home
+	if _tab_remember.is_valid():
+		_tab_remember.call()
+	_tab_remember = Callable()
+	_tab_view = null
+	_tab_id = id
+	match id:
+		&"P092_TREE": _open_metaprogression(false)
+		&"P06_HEROES": _open_metaprogression(true)
+		&"P112_RELIC_TAB": _open_relics()
+		&"P12_BESTIARY": _open_bestiary()
+		_: _render_shop()
+	var incoming: Control = _tab_view if is_instance_valid(_tab_view) else _home
+	_interface_layer.move_child(incoming, _interface_layer.get_child_count() - 1)
+	_interface_layer.move_child(_tab_header, _interface_layer.get_child_count() - 1)
+	_update_tab_header()
+	if not animate:
+		_retire_tab(old)
+		return
+	_tab_switching = true
+	old.process_mode = Node.PROCESS_MODE_DISABLED
+	incoming.modulate.a = 0.0
+	_tab_transition = incoming.create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	_tab_transition.tween_property(incoming, "modulate:a", 1.0, 0.24)
+	_tab_transition.finished.connect(func() -> void:
+		_retire_tab(old)
+		_tab_switching = false
+	)
+
+
+func _retire_tab(old: Control) -> void:
+	if old == _home:
+		old.hide()
+		old.process_mode = Node.PROCESS_MODE_INHERIT
+	else:
+		old.hide()
+		old.queue_free()
+
+
+func _present_tab(view: Control, remember: Callable) -> void:
+	_tab_view = view
+	_tab_remember = remember
+	view.connect(&"closed", _tab_settings)
+	_interface_layer.add_child(view)
+	view.get_node("Margins/Page/Header").hide()
+	view.get_node("Margins/Page/HeaderRule").hide()
+	view.get_node("Margins/Page/Footer").hide()
+	view.get_node("Margins/Page/FooterRule").hide()
+	view.get_node("Margins").add_theme_constant_override("margin_top", 82)
+	_tab_header.show()
 
 
 func _mount_settings(host: Node) -> void:
@@ -112,12 +267,18 @@ func _mount_settings(host: Node) -> void:
 
 func _render_shop() -> void:
 	_screen.hide()
+	if is_instance_valid(_tab_header):
+		_tab_id = &"P094_ROOT"
+		_update_tab_header()
+		_tab_header.show()
 	_home.show()
 	_home.refresh(_profile, _selected)
 	_home.focus_action(_shop_focus)
 
 
 func _open_settings(from_pause: bool) -> void:
+	if is_instance_valid(_tab_header):
+		_tab_header.hide()
 	if not from_pause and is_instance_valid(_home):
 		_home.hide()
 	_settings.open(from_pause)
@@ -140,7 +301,6 @@ func _close_settings() -> void:
 
 
 func _open_bestiary(focus_settings := false) -> void:
-	_home.hide()
 	var view := BESTIARY_SCENE.instantiate() as BestiaryView
 	view.book = _profile.bestiary
 	if _settled:
@@ -156,7 +316,6 @@ func _open_bestiary(focus_settings := false) -> void:
 
 
 func _open_relics(focus_settings := false) -> void:
-	_home.hide()
 	var view := RELIC_SCENE.instantiate() as RelicView
 	view.profile = _profile
 	view.selected = _relic_selection
@@ -170,27 +329,11 @@ func _open_relics(focus_settings := false) -> void:
 	_mount_collection(view, remember, _open_relics.bind(true), focus_settings)
 
 
-func _mount_collection(view: CollectionView, remember: Callable, reopen: Callable, focus_settings: bool) -> void:
-	view.closed.connect(func() -> void:
-		remember.call()
-		view.hide()
-		view.queue_free()
-		_render_shop()
-	, CONNECT_ONE_SHOT)
-	view.settings_requested.connect(func() -> void:
-		remember.call()
-		view.hide()
-		view.queue_free()
-		_settings_return = reopen
-		_open_settings(false)
-	, CONNECT_ONE_SHOT)
-	_interface_layer.add_child(view)
-	if focus_settings:
-		view.settings_button.grab_focus()
+func _mount_collection(view: CollectionView, remember: Callable, _reopen: Callable, _focus_settings: bool) -> void:
+	_present_tab(view, remember)
 
 
 func _open_metaprogression(heroes: bool, focus_settings := false) -> void:
-	_home.hide()
 	var view := META_SCENE.instantiate() as MetaView
 	view.profile = _profile
 	view.show_heroes = heroes
@@ -201,21 +344,10 @@ func _open_metaprogression(heroes: bool, focus_settings := false) -> void:
 	view.tree_zoom = _tree_zoom
 	view._tier = _heroes_tier
 	view._query = _heroes_query
-	view.closed.connect(func() -> void:
-		_close_metaprogression(view)
-		_render_shop()
-	, CONNECT_ONE_SHOT)
-	view.settings_requested.connect(func() -> void:
-		_close_metaprogression(view)
-		_settings_return = _open_metaprogression.bind(heroes, true)
-		_open_settings(false)
-	, CONNECT_ONE_SHOT)
-	_interface_layer.add_child(view)
-	if focus_settings:
-		view.settings_button.grab_focus()
+	_present_tab(view, func() -> void: _remember_meta(view))
 
 
-func _close_metaprogression(view: MetaView) -> void:
+func _remember_meta(view: MetaView) -> void:
 	_hero_class = view.class_id
 	_tree_focus = view.tree_focus
 	_tree_filter = view.tree_filter
@@ -225,11 +357,11 @@ func _close_metaprogression(view: MetaView) -> void:
 	else:
 		_tree_pan = view._canvas.pan
 		_tree_zoom = view._canvas.zoom
-	view.hide()
-	view.queue_free()
 
 
 func _open_lab() -> void:
+	if is_instance_valid(_tab_header):
+		_tab_header.hide()
 	_profile.in_combat = true
 	var lab := HeroLab.new()
 	lab.classes = SoulRecruitment.CATALOG.classes
@@ -239,6 +371,8 @@ func _open_lab() -> void:
 		lab.queue_free()
 		_profile.in_combat = false
 		_home.show()
+		if is_instance_valid(_tab_header):
+			_tab_header.show()
 		_home.focus_action(_shop_focus)
 	, CONNECT_ONE_SHOT)
 	_flow_host.add_child(lab)
@@ -279,6 +413,8 @@ func _prepare_team() -> void:
 	_arena.get_node("CombatFeedback/RunProgress").hide()
 	_layout_diagnostics()
 	_home.hide()
+	if is_instance_valid(_tab_header):
+		_tab_header.hide()
 	_screen.present(_profile.team(), _prepared_relics, 4 if _relic_override else _profile.relic_capacity())
 
 func _layout_diagnostics() -> void:
