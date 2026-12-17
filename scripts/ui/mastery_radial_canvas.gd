@@ -183,7 +183,9 @@ func _draw_links() -> void:
 
 func reset_view() -> void:
 	_stop_zoom()
-	zoom = clampf(0.85 / _base_scale(), 1.0, 4.0)
+	# Fit the visible tree to the canvas, even when the Lobby mounts it hidden.
+	# The inherited resize handler recalculates the base scale as layout settles.
+	zoom = 1.0
 	_target_zoom = zoom
 	pan = Vector2.ZERO
 	_place_board()
