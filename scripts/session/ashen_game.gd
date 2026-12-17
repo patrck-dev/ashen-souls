@@ -163,7 +163,6 @@ func _reset_game_progress() -> void:
 	_heroes_query = ""
 	_relic_selection = &""
 	_bestiary_selection = &""
-	_bestiary_filter = 0
 	_bestiary_bosses = false
 	_bestiary_before = {}
 	_settled = false

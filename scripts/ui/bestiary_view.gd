@@ -14,12 +14,10 @@ const DemonLord := preload("res://scripts/combat/demon_lord_spec.gd")
 var book: Book
 var prior_book: Dictionary
 var _bosses := false
-var filter_index := 0
 var selected_id: StringName
 var _category_buttons: Array[Button] = []
 var _totals: Dictionary
 var _unlocked: Array
-var _filter := OptionButton.new()
 var _entries: Array[EnemySpecies] = []
 var _tiles: Array[Tile] = []
 var _portraits: Dictionary[StringName, Texture2D] = {}
@@ -46,13 +44,7 @@ func _ready() -> void:
 		button.pressed.connect(_category.bind(index == 1))
 		tabs.add_child(button)
 		_category_buttons.append(button)
-	_filter.theme_type_variation = &"CinematicSelect"
-	tools.add_child(_filter)
-	_filter.item_selected.connect(func(index: int) -> void:
-		filter_index = index
-		%GridScroll.scroll_vertical = 0
-		_refresh()
-	)
+	_stage_sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	_stage_sprite.mouse_filter = MOUSE_FILTER_IGNORE
 	_stage_sprite.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	_stage_sprite.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
@@ -63,17 +55,10 @@ func _ready() -> void:
 
 func _category(bosses: bool) -> void:
 	if _bosses != bosses:
-		filter_index = 0
 		selected_id = &""
 	_bosses = bosses
 	_category_buttons[0].set_pressed_no_signal(not bosses)
 	_category_buttons[1].set_pressed_no_signal(bosses)
-	_filter.clear()
-	_filter.accessibility_name = tr(&"CINEMATIC_BOSS_FILTER" if bosses else &"CINEMATIC_MONSTER_FILTER")
-	_filter.add_item(tr("P094_ALL"))
-	for value in range(1, (5 if bosses else 11)):
-		_filter.add_item(_rank_caption(value) if bosses else tr("P12_LEVEL").format({"level": value}))
-	_filter.select(filter_index)
 	%GridScroll.scroll_vertical = 0
 	_refresh()
 
@@ -98,16 +83,20 @@ func _refresh() -> void:
 		tile.queue_free()
 	_entries.clear()
 	_tiles.clear()
-	var source := Book.CATALOG.planned_bosses if _bosses else Book.CATALOG.lightweight_pool
+	# Sort a copy for display only, preserving the original catalog and its order within each rank.
+	var source: Array[EnemySpecies] = []
+	var catalog := Book.CATALOG.planned_bosses if _bosses else Book.CATALOG.lightweight_pool
+	for group in range(1, 5 if _bosses else 11):
+		for species in catalog:
+			if (_rank(species) if _bosses else species.catalog_level) == group:
+				source.append(species)
 	var discovered := 0
 	for species in source:
 		var id := String(species.id)
 		var known := _totals.has(id)
 		discovered += int(known)
-		var group := _rank(species) if _bosses else species.catalog_level
-		if filter_index > 0 and filter_index != group:
-			continue
 		var tile := _tile(grid, _show.bind(_entries.size()))
+		tile.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 		var caption := _name_for(species) if known else tr("P12_UNKNOWN")
 		if id in _unlocked:
 			caption += " · " + tr(&"P12_MASTERED")
@@ -149,7 +138,6 @@ func _show(index: int) -> void:
 	var id := String(species.id)
 	var known := _totals.has(id)
 	_stage_visual_scale = 1.0 if _bosses else species.visual_scale
-	_stage_sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST if not is_equal_approx(_stage_visual_scale, 1.0) else CanvasItem.TEXTURE_FILTER_PARENT_NODE
 	_stage_sprite.texture = _display_texture(species, known)
 	_stage_sprite.visible = _stage_sprite.texture != null
 	_place_sprite()

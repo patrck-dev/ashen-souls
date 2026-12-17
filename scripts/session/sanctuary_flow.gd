@@ -27,7 +27,6 @@ const RelicCatalog := SoulContractProfile.Relics.Catalog
 var _relic_selection: StringName
 var _bestiary_before: Dictionary
 var _bestiary_bosses := false
-var _bestiary_filter := 0
 var _bestiary_selection: StringName
 var _heroes_tier := 0
 var _heroes_query := ""
@@ -312,7 +311,6 @@ func _build_bestiary(scene: PackedScene) -> void:
 	if _settled:
 		view.prior_book = _bestiary_before
 	view._bosses = _bestiary_bosses
-	view.filter_index = _bestiary_filter
 	view.selected_id = _bestiary_selection
 	_present_tab(&"P12_BESTIARY", view)
 
@@ -359,7 +357,6 @@ func _unmount_lobby() -> void:
 	_relic_selection = relics.selected
 	var bestiary = _tabs[&"P12_BESTIARY"]
 	_bestiary_bosses = bestiary._bosses
-	_bestiary_filter = bestiary.filter_index
 	_bestiary_selection = bestiary.selected_id
 	_settings_return = Callable()
 	_tabs.clear()

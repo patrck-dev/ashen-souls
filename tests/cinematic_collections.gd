@@ -92,15 +92,28 @@ func _run() -> void:
 	await _settle()
 	_check(bestiary.detail.get_child_count() == 2 and bestiary._stage_sprite.texture != null,
 		"Silhueta sem nome, atributos ou histórico antes da descoberta.")
-	bestiary._filter.select(1)
-	bestiary._filter.item_selected.emit(1)
-	_check(bestiary._entries.size() == 3 and bestiary._entries[0].catalog_level == 1, "Filtro de nível.")
+	for index in bestiary._entries.size():
+		_check(bestiary._tiles[index].texture_filter == CanvasItem.TEXTURE_FILTER_LINEAR,
+			"Miniatura de monstro com filtro linear.")
+		if index > 0:
+			_check(bestiary._entries[index - 1].catalog_level <= bestiary._entries[index].catalog_level,
+				"Monstros ordenados por nível.")
+	_check(bestiary.find_children("*", "OptionButton", true, false).is_empty()
+		and bestiary._stage_sprite.texture_filter == CanvasItem.TEXTURE_FILTER_NEAREST,
+		"Sem seletor de nível e retrato central nítido.")
 	_click(bestiary._category_buttons[1])
 	_check(bestiary._entries.size() == 9, "Oito chefes regulares e Demon Lord.")
-	bestiary._filter.select(4)
-	bestiary._filter.item_selected.emit(4)
+	for index in bestiary._entries.size():
+		_check(bestiary._tiles[index].texture_filter == CanvasItem.TEXTURE_FILTER_LINEAR,
+			"Miniatura de chefe com filtro linear.")
+		if index > 0:
+			_check(bestiary._rank(bestiary._entries[index - 1]) <= bestiary._rank(bestiary._entries[index]),
+				"Chefes ordenados por categoria.")
+	_select_species(bestiary, &"demon_lord")
 	await _settle()
-	_check(bestiary._entries.size() == 1 and bestiary.selected_id == &"demon_lord"
+	_check(bestiary._entries.size() == 9 and bestiary._entries[-1].id == &"demon_lord"
+		and bestiary.selected_id == &"demon_lord"
+		and bestiary._stage_sprite.texture_filter == CanvasItem.TEXTURE_FILTER_NEAREST
 		and bestiary.find_children("*", "ProgressBar", true, false).is_empty()
 		and bestiary._stage_sprite.texture != null, "Chefe final tem retrato próprio e ficha sem maestria.")
 
@@ -113,7 +126,7 @@ func _run() -> void:
 	await _settle()
 	bestiary = _interface_layer.get_child(-1) as BestiaryView
 	_check(bestiary.settings_button.has_focus() and bestiary.selected_id == &"demon_lord"
-		and bestiary.filter_index == 4, "Contexto e foco restaurados.")
+		and bestiary._bosses, "Contexto e foco restaurados.")
 	await _inspect_sizes(bestiary, "bestiary-boss-pt_BR")
 	_click(bestiary._category_buttons[0])
 	_select_species(bestiary, &"goblin_warrior")
