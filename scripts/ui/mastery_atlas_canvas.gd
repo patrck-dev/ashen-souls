@@ -21,6 +21,7 @@ func _ready() -> void:
 		font.antialiasing = TextServer.FONT_ANTIALIASING_GRAY
 	texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 	super()
+	reset_view.call_deferred()
 
 
 func _make_node(id: StringName) -> void:
@@ -125,10 +126,60 @@ func _local_center(id: StringName) -> Vector2:
 	return Vector2(centers[id])
 
 
+var _zoom_tween: Tween
+var _target_zoom: float = 1.0
+
+func _base_scale() -> float:
+	return maxf(0.01, minf(size.x / atlas_size.x, size.y / atlas_size.y))
+
+
+func _bounded_position(position_value: Vector2, scale_value: float) -> Vector2:
+	var extent: Vector2 = atlas_size * scale_value
+	var result: Vector2 = position_value
+	for axis in range(2):
+		if extent[axis] <= size[axis]:
+			result[axis] = (size[axis] - extent[axis]) * 0.5
+		else:
+			result[axis] = clampf(result[axis], size[axis] - extent[axis], 0.0)
+	return result
+
+
 func _place_board() -> void:
-	var fit: float = maxf(0.78, size.x / atlas_size.x)
-	board.scale = Vector2.ONE * maxf(0.01, fit * zoom)
-	board.position = Vector2(maxf(0.0, (size.x - atlas_size.x * board.scale.x) * 0.5), 0) + pan
+	var scale_value: float = _base_scale() * zoom
+	board.scale = Vector2.ONE * scale_value
+	board.position = _bounded_position(pan, scale_value)
+	pan = board.position
+
+
+func reset_view() -> void:
+	_stop_zoom()
+	zoom = clampf(0.78 / _base_scale(), 1.0, 3.0)
+	_target_zoom = zoom
+	pan = Vector2.ZERO
+	_place_board()
+
+
+func _stop_zoom() -> void:
+	if _zoom_tween != null and _zoom_tween.is_valid():
+		_zoom_tween.kill()
+	_target_zoom = zoom
+
+
+func _zoom_step(value: float, anchor: Vector2, cursor: Vector2) -> void:
+	zoom = value
+	pan = cursor - anchor * (_base_scale() * zoom)
+	_place_board()
+
+
+func _wheel_zoom(cursor: Vector2, direction: float) -> void:
+	var anchor: Vector2 = (cursor - board.position) / board.scale
+	var next_zoom: float = clampf(_target_zoom * pow(1.08, direction), 1.0, 4.0)
+	if is_equal_approx(next_zoom, _target_zoom):
+		return
+	_stop_zoom()
+	_target_zoom = next_zoom
+	_zoom_tween = create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	_zoom_tween.tween_method(_zoom_step.bind(anchor, cursor), zoom, next_zoom, 0.16)
 
 
 func _draw_links() -> void:
@@ -170,6 +221,7 @@ func _gui_input(event: InputEvent) -> void:
 		if event.button_index == MOUSE_BUTTON_LEFT:
 			_held = event.pressed
 			if _held:
+				_stop_zoom()
 				_origin = event.position
 				_drag_start = pan
 				_dragging = false
@@ -179,11 +231,7 @@ func _gui_input(event: InputEvent) -> void:
 					buttons[id].grab_focus()
 					_select(id)
 		elif event.pressed and event.button_index in [MOUSE_BUTTON_WHEEL_UP, MOUSE_BUTTON_WHEEL_DOWN]:
-			var anchor: Vector2 = (event.position - board.position) / board.scale
-			zoom = clampf(zoom * (1.16 if event.button_index == MOUSE_BUTTON_WHEEL_UP else 1.0 / 1.16), 0.75, 3.0)
-			_place_board()
-			pan = event.position - Vector2((size.x - atlas_size.x * board.scale.x) * 0.5, 0) - anchor * board.scale
-			_place_board()
+			_wheel_zoom(event.position, 1.0 if event.button_index == MOUSE_BUTTON_WHEEL_UP else -1.0)
 		accept_event()
 	elif event is InputEventMouseMotion:
 		if _held:
