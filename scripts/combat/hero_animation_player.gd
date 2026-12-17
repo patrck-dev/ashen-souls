@@ -30,8 +30,6 @@ func setup(config: HeroConfig) -> void:
 	texture = config.texture
 	offset.y = config.sprite_offset_y
 	if profile:
-		if profile.death_frames > 1:
-			texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 		profile.prepare()
 		_show_pose(Pose.IDLE, 0)
 
