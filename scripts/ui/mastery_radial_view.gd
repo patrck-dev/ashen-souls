@@ -125,13 +125,22 @@ func _buy_direct(id: StringName, cost: int) -> void:
 
 func _commit() -> void:
 	var radial: Radial = _canvas as Radial
-	if not radial.experimental_available(_pending):
-		_pending = &""
+	var purchased_id: StringName = _pending
+	_pending = &""
+	if purchased_id.is_empty() or not radial.experimental_available(purchased_id):
 		_update_details()
 		return
-	super()
+	if profile.buy_upgrade(purchased_id):
+		_canvas.play_acquired(purchased_id)
+	_selected = purchased_id
+	tree_focus = purchased_id
+	_canvas.focus_id = purchased_id
+	_canvas.refresh()
+	_refresh_mastery_tabs()
 	if _floating.visible:
-		_show_node(_selected)
+		_show_node(purchased_id)
+	else:
+		_update_details()
 
 
 func _mastery_details() -> void:
