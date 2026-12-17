@@ -170,7 +170,6 @@ func _build_tab_header() -> void:
 func _update_tab_wallet() -> void:
 	if not is_instance_valid(_tab_header) or not _tab_header.visible:
 		return
-	(_tab_wallet.get_node("Coins/Stack/CoinsValue") as Label).text = "%d / %d" % [_profile.shop.coins, _profile.shop.max_coins]
 	(_tab_wallet.get_node("Ashes/Stack/AshesValue") as Label).text = str(_profile.ashes)
 	(_tab_wallet.get_node("Souls/Stack/SoulsValue") as Label).text = str(_profile.hero_souls)
 
