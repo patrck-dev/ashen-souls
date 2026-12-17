@@ -60,10 +60,41 @@ layout_mode = 2
 size_flags_horizontal = 3
 alignment = 0
 
-[node name="Game" type="Label" parent="Margins/Frame/Page/Header/Identity"]
+[node name="Mastery" type="Button" parent="Margins/Frame/Page/Header/Identity"]
+mouse_default_cursor_shape = 2
+unique_name_in_owner = true
 layout_mode = 2
-theme_type_variation = &"Brand"
-text = "ASHEN SOULS"
+theme_type_variation = &"NavButton"
+text = "P092_TREE"
+custom_minimum_size = Vector2(0, 36)
+size_flags_vertical = 4
+
+[node name="Heroes" type="Button" parent="Margins/Frame/Page/Header/Identity"]
+mouse_default_cursor_shape = 2
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"NavButton"
+text = "P06_HEROES"
+custom_minimum_size = Vector2(0, 36)
+size_flags_vertical = 4
+
+[node name="Relics" type="Button" parent="Margins/Frame/Page/Header/Identity"]
+mouse_default_cursor_shape = 2
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"NavButton"
+text = "P112_RELIC_TAB"
+custom_minimum_size = Vector2(0, 36)
+size_flags_vertical = 4
+
+[node name="Bestiary" type="Button" parent="Margins/Frame/Page/Header/Identity"]
+mouse_default_cursor_shape = 2
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"NavButton"
+text = "P12_BESTIARY"
+custom_minimum_size = Vector2(0, 36)
+size_flags_vertical = 4
 
 [node name="HeroLab" type="Button" parent="Margins/Frame/Page/Header/Identity"]
 mouse_default_cursor_shape = 2
@@ -163,8 +194,11 @@ theme_type_variation = &"Value"
 mouse_default_cursor_shape = 2
 unique_name_in_owner = true
 layout_mode = 2
-theme_type_variation = &"NavButton"
-text = "UI_SETTINGS"
+custom_minimum_size = Vector2(42, 42)
+text = ""
+tooltip_text = "UI_SETTINGS"
+accessibility_name = "UI_SETTINGS"
+theme_type_variation = &"HUDButton"
 size_flags_vertical = 4
 
 [node name="HeaderRule" type="HSeparator" parent="Margins/Frame/Page"]
@@ -230,46 +264,6 @@ size_flags_stretch_ratio = 0.5
 [node name="Body" type="VBoxContainer" parent="Margins/Frame/Page/MainContent/Preparation"]
 layout_mode = 2
 
-[node name="Navigation" type="HBoxContainer" parent="Margins/Frame/Page/MainContent/Preparation/Body"]
-layout_mode = 2
-theme_type_variation = &"Nav"
-
-[node name="Mastery" type="Button" parent="Margins/Frame/Page/MainContent/Preparation/Body/Navigation"]
-mouse_default_cursor_shape = 2
-unique_name_in_owner = true
-layout_mode = 2
-theme_type_variation = &"NavButton"
-text = "P092_TREE"
-custom_minimum_size = Vector2(0, 36)
-size_flags_horizontal = 3
-
-[node name="Heroes" type="Button" parent="Margins/Frame/Page/MainContent/Preparation/Body/Navigation"]
-mouse_default_cursor_shape = 2
-unique_name_in_owner = true
-layout_mode = 2
-theme_type_variation = &"NavButton"
-text = "P06_HEROES"
-custom_minimum_size = Vector2(0, 36)
-size_flags_horizontal = 3
-
-[node name="Relics" type="Button" parent="Margins/Frame/Page/MainContent/Preparation/Body/Navigation"]
-mouse_default_cursor_shape = 2
-unique_name_in_owner = true
-layout_mode = 2
-theme_type_variation = &"NavButton"
-text = "P112_RELIC_TAB"
-custom_minimum_size = Vector2(0, 36)
-size_flags_horizontal = 3
-
-[node name="Bestiary" type="Button" parent="Margins/Frame/Page/MainContent/Preparation/Body/Navigation"]
-mouse_default_cursor_shape = 2
-unique_name_in_owner = true
-layout_mode = 2
-theme_type_variation = &"NavButton"
-text = "P12_BESTIARY"
-custom_minimum_size = Vector2(0, 36)
-size_flags_horizontal = 3
-
 [node name="ArtworkSpace" type="Control" parent="Margins/Frame/Page/MainContent/Preparation/Body"]
 layout_mode = 2
 size_flags_vertical = 3
@@ -313,25 +307,5 @@ theme_type_variation = &"Primary"
 text = "SANCTUARY_BATTLE"
 custom_minimum_size = Vector2(260, 52)
 size_flags_horizontal = 8
-
-[node name="FooterRule" type="HSeparator" parent="Margins/Frame/Page"]
-layout_mode = 2
-
-[node name="Footer" type="HBoxContainer" parent="Margins/Frame/Page"]
-layout_mode = 2
-
-[node name="Shortcuts" type="Label" parent="Margins/Frame/Page/Footer"]
-layout_mode = 2
-theme_type_variation = &"Footnote"
-text = "SANCTUARY_SHORTCUTS"
-size_flags_horizontal = 3
-
-[node name="MainMenu" type="Button" parent="Margins/Frame/Page/Footer"]
-unique_name_in_owner = true
-visible = false
-layout_mode = 2
-theme_type_variation = &"NavButton"
-mouse_default_cursor_shape = 2
-text = "MENU_MAIN"
 
 [editable path="Backdrop"]
