@@ -6,6 +6,34 @@ const ROW_HEIGHT: float = 104.0
 const HEADER_HEIGHT: float = 72.0
 var atlas_size: Vector2 = Vector2(1752, 1200)
 var sector_rects: Dictionary = {}
+var _display_font: FontFile
+var _serif_font: FontFile
+
+
+func _ready() -> void:
+	# Local font copies keep the pixel-art renderer and original Mastery untouched.
+	_display_font = Look.DISPLAY.duplicate() as FontFile
+	_serif_font = Look.SERIF.duplicate() as FontFile
+	for font: FontFile in [_display_font, _serif_font]:
+		font.multichannel_signed_distance_field = true
+		font.msdf_size = 64
+		font.msdf_pixel_range = 8
+		font.antialiasing = TextServer.FONT_ANTIALIASING_GRAY
+	texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+	super()
+
+
+func _make_node(id: StringName) -> void:
+	super(id)
+	var button: Button = buttons[id]
+	button.add_theme_font_override("font", _display_font)
+	var price: Label = ranks[id]
+	price.add_theme_font_override("font", _serif_font)
+	# Keep the actual pixel-art icons crisp independently of text filtering.
+	if button.icon != null:
+		button.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		price.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+
 
 func build_layout() -> void:
 	centers.clear()
@@ -46,6 +74,7 @@ func _make_row(first: StringName) -> void:
 	_row_controls[first] = row
 	var art := TextureRect.new()
 	art.texture = icon_for(first)
+	art.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	art.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	art.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	art.position = Vector2(0, -22)
@@ -53,7 +82,7 @@ func _make_row(first: StringName) -> void:
 	art.mouse_filter = MOUSE_FILTER_IGNORE
 	row.add_child(art)
 	var title := Label.new()
-	title.add_theme_font_override("font", Look.DISPLAY)
+	title.add_theme_font_override("font", _display_font)
 	title.add_theme_font_size_override("font_size", 19)
 	title.add_theme_color_override("font_color", Look.PARCHMENT)
 	title.text = _chain_title(first)
@@ -108,9 +137,9 @@ func _draw_links() -> void:
 		var origin: Vector2 = rect.position
 		board.draw_rect(rect, Color(0.07, 0.06, 0.05, 0.82))
 		board.draw_rect(rect, Color(Look.BRONZE, 0.7), false, 1.5)
-		board.draw_string(Look.DISPLAY, origin + Vector2(24, 36), tr("P094_REGION_%d" % sector), HORIZONTAL_ALIGNMENT_LEFT, -1, 25, Look.GOLD)
+		board.draw_string(_display_font, origin + Vector2(24, 36), tr("P094_REGION_%d" % sector), HORIZONTAL_ALIGNMENT_LEFT, -1, 25, Look.GOLD)
 		var progress: Vector2i = region_progress(sector)
-		board.draw_string(Look.SERIF, origin + Vector2(rect.size.x - 100, 36), "%d/%d" % [progress.x, progress.y], HORIZONTAL_ALIGNMENT_LEFT, -1, 21, Look.PARCHMENT)
+		board.draw_string(_serif_font, origin + Vector2(rect.size.x - 100, 36), "%d/%d" % [progress.x, progress.y], HORIZONTAL_ALIGNMENT_LEFT, -1, 21, Look.PARCHMENT)
 		var ratio: float = float(progress.x) / maxf(1.0, float(progress.y))
 		board.draw_rect(Rect2(origin + Vector2(24, 52), Vector2(rect.size.x - 48, 3)), Color(Look.BRONZE, 0.35))
 		board.draw_rect(Rect2(origin + Vector2(24, 52), Vector2((rect.size.x - 48) * ratio, 3)), Look.GOLD)
