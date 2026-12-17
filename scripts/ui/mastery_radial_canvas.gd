@@ -1,7 +1,7 @@
 extends "res://scripts/ui/mastery_atlas_canvas.gd"
 
-const ROOT_RADIUS: float = 420.0
-const STEP: float = 104.0
+const STEP: float = 100.0
+var experimental_previous: Dictionary = {}
 
 func build_layout() -> void:
 	centers.clear()
@@ -9,30 +9,42 @@ func build_layout() -> void:
 	groups.clear()
 	_chain_roots.clear()
 	_row_origins.clear()
-	var count: int = 0
-	var longest: int = 1
+	experimental_previous.clear()
+	var longest: int = 0
 	for sector in SECTORS.size():
-		count += SECTORS[sector].size()
+		var chains: Array = []
+		var depth: int = 0
 		for first: StringName in SECTORS[sector]:
-			longest = maxi(longest, stages(first).size())
-	var outer: float = ROOT_RADIUS + STEP * float(longest - 1) + 100.0
-	atlas_size = Vector2.ONE * outer * 2.0
-	board.size = atlas_size
-	var center: Vector2 = atlas_size * 0.5
-	var spoke: int = 0
-	for sector in SECTORS.size():
-		for first: StringName in SECTORS[sector]:
-			var angle: float = -PI * 0.5 + TAU * float(spoke) / float(count)
-			var direction: Vector2 = Vector2.from_angle(angle)
 			var chain: Array[StringName] = stages(first)
-			for index in chain.size():
-				var id: StringName = chain[index]
-				centers[id] = center + direction * (ROOT_RADIUS + STEP * float(index))
-				groups[id] = sector
-				_chain_roots[id] = first
-				if index > 0:
-					edges.append([chain[index - 1], id])
-			spoke += 1
+			chains.append(chain)
+			depth = maxi(depth, chain.size())
+		var ordered: Array[StringName] = []
+		for rank in range(depth):
+			for chain: Array in chains:
+				if rank < chain.size():
+					ordered.append(chain[rank])
+		longest = maxi(longest, ordered.size())
+		for index in ordered.size():
+			var id: StringName = ordered[index]
+			centers[id] = Vector2(110.0 + index * STEP, 100.0 + sector * 140.0)
+			groups[id] = sector
+			for chain: Array in chains:
+				if id in chain:
+					_chain_roots[id] = chain[0]
+					break
+			if index > 0:
+				experimental_previous[id] = ordered[index - 1]
+				edges.append([ordered[index - 1], id])
+	atlas_size = Vector2(220.0 + float(longest - 1) * STEP, 200.0 + float(SECTORS.size() - 1) * 140.0)
+	board.size = atlas_size
+
+
+func experimental_available(id: StringName) -> bool:
+	if not profile.mastery.global_tree.available(id):
+		return false
+	if experimental_previous.has(id):
+		return profile.mastery.global_tree.owns(experimental_previous[id])
+	return true
 
 
 func _make_node(id: StringName) -> void:
@@ -53,6 +65,10 @@ func refresh() -> void:
 	for id: StringName in buttons:
 		var button: Button = buttons[id]
 		var state: int = purchase_state(id)
+		if not profile.mastery.global_tree.owns(id) and not experimental_available(id):
+			state = Purchase.LOCKED
+			_purchase_states[id] = state
+			_style_node(id)
 		button.modulate = Color(0.65, 0.65, 0.65) if state == Purchase.LOCKED else Color.WHITE
 		var caption: String = tr("P092_" + id.to_upper())
 		if state != Purchase.LOCKED:
@@ -61,16 +77,10 @@ func refresh() -> void:
 
 
 func _draw_links() -> void:
-	var center: Vector2 = atlas_size * 0.5
-	board.draw_circle(center, 58.0, Color(0.12, 0.09, 0.06, 0.9), true, -1.0, true)
-	board.draw_arc(center, 58.0, 0, TAU, 64, Look.GOLD, 2.0, true)
-	board.draw_texture_rect(Look.sigil(), Rect2(center - Vector2.ONE * 48, Vector2.ONE * 96), false)
-	for id: StringName in centers:
-		if _chain_roots[id] != id:
-			continue
-		var point: Vector2 = centers[id]
-		var direction: Vector2 = center.direction_to(point)
-		board.draw_line(center + direction * 60.0, point - direction * RADIUS, Color(Look.BRONZE, 0.42), 2.0, true)
+	for sector in SECTORS.size():
+		var y: float = 100.0 + sector * 140.0
+		board.draw_rect(Rect2(32, y - 57, atlas_size.x - 64, 114), Color(0.07, 0.06, 0.05, 0.65))
+		board.draw_string(_display_font, Vector2(48, y - 38), tr("P094_REGION_%d" % sector), HORIZONTAL_ALIGNMENT_LEFT, -1, 19, Look.GOLD)
 	for edge in edges:
 		var segment: PackedVector2Array = endpoints(edge)
 		var active: bool = purchase_state(edge[0]) == Purchase.COMPLETE
