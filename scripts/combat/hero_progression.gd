@@ -51,7 +51,7 @@ func grant(hero: CombatHero, amount: float) -> bool:
 func track(hero: CombatHero) -> void:
 	if hero.has_node("RunLevelBadge"):
 		return
-	var badge := Label.new()
+	var badge := HeroLevelBadge.new()
 	badge.name = "RunLevelBadge"
 	badge.position = Vector2(18, hero.get_sprite_rect().position.y - 14)
 	badge.z_index = 10
@@ -59,15 +59,15 @@ func track(hero: CombatHero) -> void:
 	badge.add_theme_font_size_override(&"font_size", 11)
 	badge.add_theme_constant_override(&"outline_size", 4)
 	hero.add_child(badge)
+	hero.level_badge = badge
 	# Evita que o indicador mantenha o herói vivo por referência.
 	hero.progression_changed.connect(_update_badge.bind(badge))
 	_update_badge(badge)
 
 
-func _update_badge(badge: Label) -> void:
+func _update_badge(badge: HeroLevelBadge) -> void:
 	var hero := badge.get_parent() as CombatHero
-	badge.text = TranslationServer.translate(&"P06_LEVEL_SHORT") % hero.run_level
-	badge.modulate = Color("#fff0ae") if hero.run_level == MAX_LEVEL else Color.WHITE
+	badge.present_level(hero.run_level, MAX_LEVEL)
 	badge.tooltip_text = xp_tooltip(hero)
 
 

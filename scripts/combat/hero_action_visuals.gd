@@ -86,6 +86,14 @@ func cancel_owner(source_hero: CombatHero) -> void:
 			_remove_at(index)
 
 
+## Reinicia somente a sequência solicitada, sem cancelar ataques ou skills do herói.
+func cancel_effect(source_hero: CombatHero, effect: HeroActionEffect) -> void:
+	for index in range(_active.size() - 1, -1, -1):
+		var playback := _active[index]
+		if playback.owner == source_hero and playback.effect == effect:
+			_remove_at(index)
+
+
 func clear() -> void:
 	while not _active.is_empty():
 		_remove_at(_active.size() - 1)

@@ -30,6 +30,7 @@ var run_level := 1
 var run_xp := 0.0
 var level_flash := 0.0
 var awakening_flash := 0.0
+var level_badge: HeroLevelBadge
 
 @onready var animation_player: HeroAnimationPlayer = $Sprite2D
 var _effective_attack: float
@@ -341,6 +342,10 @@ func _react_to_hit() -> void:
 
 
 func advance_hit_and_animation(delta: float) -> void:
+	if level_badge != null and level_badge.advance(delta):
+		var action_visuals := skill_arena.visuals.action_visuals
+		action_visuals.cancel_effect(self, HeroLevelBadge.EFFECT)
+		action_visuals.emit_effect(HeroLevelBadge.EFFECT, self, Vector2.ZERO, Vector2.RIGHT, self)
 	if level_flash > 0.0:
 		level_flash = maxf(0.0, level_flash - delta)
 	if awakening_flash > 0.0:

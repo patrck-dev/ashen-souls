@@ -83,6 +83,7 @@ func _test() -> void:
 	_expect(fresh.ashes == 0 and fresh.mastery_crystals == 0, "despertar sem pagamento")
 	_check_lab(fresh)
 	_check_defeat_order(fresh)
+	_check_level_feedback(fresh)
 	if not _failed:
 		print("GODOT_HERO_PROGRESSION_OK")
 	quit(1 if _failed else 0)
@@ -200,6 +201,42 @@ func _check_defeat_order(profile: SoulContractProfile) -> void:
 	_expect(known_hero.run_level == 5 and known_hero.awakening_flash == 0.0
 		and fresh.combat.hero_progression.awakenings.is_empty(), "nível 5 sem repetir despertar já salvo")
 	fresh.free()
+
+
+func _check_level_feedback(profile: SoulContractProfile) -> void:
+	var arena := _arena(profile)
+	var combat := arena.combat
+	var hero := combat.living_heroes()[0]
+	var curve := combat.hero_progression
+	var badge := hero.get_node("RunLevelBadge") as HeroLevelBadge
+	var fx := combat.visuals.action_visuals
+	var old_text := TranslationServer.translate(&"P06_LEVEL_SHORT") % 1
+	var new_text := TranslationServer.translate(&"P06_LEVEL_SHORT") % 2
+	_expect(HeroLevelBadge.EFFECT.valid_sheet() and HeroLevelBadge.EFFECT.frame_count == 24,
+		"spritesheet de evolução válido")
+	_expect(badge.text == old_text and fx._active.is_empty(), "spawn não anima")
+	curve.grant(hero, 14.0)
+	hero.advance_hit_and_animation(0.0)
+	_expect(badge.text == old_text and fx._active.is_empty(), "XP sem evolução não anima")
+	curve.grant(hero, 1.0)
+	_expect(hero.run_level == 2 and badge.text == old_text, "nível real imediato, texto aguarda pico")
+	hero.advance_hit_and_animation(0.0)
+	_expect(fx._active.size() == 1, "um VFX na evolução")
+	fx.advance(0.24)
+	hero.advance_hit_and_animation(0.24)
+	_expect(badge.text == new_text and is_equal_approx(badge.scale.x, 1.4), "troca no pico")
+	curve.grant(hero, 1.0)
+	hero.advance_hit_and_animation(0.0)
+	_expect(fx._active.size() == 1 and is_equal_approx(badge.scale.x, 1.4), "XP não reinicia")
+	curve.grant(hero, 300.0)
+	hero.advance_hit_and_animation(0.0)
+	_expect(hero.run_level == 5 and fx._active.size() == 1, "salto de níveis sem sobrepor VFX")
+	fx.advance(0.8)
+	hero.advance_hit_and_animation(0.8)
+	_expect(badge.text == TranslationServer.translate(&"P06_LEVEL_SHORT") % 5
+		and badge.scale == Vector2.ONE and badge.modulate == Color("#fff0ae")
+		and fx._active.is_empty(), "finaliza no nível real, cor máxima e sem VFX residual")
+	arena.free()
 
 
 func _near(actual: float, expected: float, message: String) -> void:
