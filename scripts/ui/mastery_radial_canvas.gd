@@ -60,7 +60,7 @@ func _make_node(id: StringName) -> void:
 	button.expand_icon = true
 	button.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	button.add_theme_constant_override("icon_max_width", 38)
-	button.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	button.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 	var price: Label = ranks[id]
 	price.get_parent().hide()
 	if _lock_texture == null:
