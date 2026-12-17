@@ -2735,3 +2735,30 @@ msgstr "Skeletons: {value}"
 
 msgid "CARD_TARGET_CLOSEST_TO_TOWER"
 msgstr "Starts at the enemy nearest the tower"
+
+msgid "UI_GAME_PROGRESS"
+msgstr "Game progress"
+
+msgid "UI_RESET_PROGRESS"
+msgstr "Delete Save"
+
+msgid "UI_RESET_PROGRESS_UNAVAILABLE"
+msgstr "Return to the Sanctuary or main menu to reset progress."
+
+msgid "UI_RESET_PROGRESS_TITLE"
+msgstr "Start over?"
+
+msgid "UI_RESET_PROGRESS_WARNING"
+msgstr "All game progress will be reset, including Mastery, heroes, relics, Bestiary, currency and contracts. Video and language settings will be kept. A recovery archive will be kept locally, but will not be loaded automatically."
+
+msgid "UI_RESET_PROGRESS_CANCEL"
+msgstr "Cancel"
+
+msgid "UI_RESET_PROGRESS_CONFIRM"
+msgstr "Delete Save"
+
+msgid "UI_RESET_PROGRESS_DONE"
+msgstr "Progress reset. Start a new game."
+
+msgid "UI_RESET_PROGRESS_FAILED"
+msgstr "Could not reset the save. Please try again."

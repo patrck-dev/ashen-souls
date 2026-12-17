@@ -2690,3 +2690,30 @@ msgstr "Esqueletos: {value}"
 
 msgid "CARD_TARGET_CLOSEST_TO_TOWER"
 msgstr "Começa no inimigo mais próximo da torre"
+
+msgid "UI_GAME_PROGRESS"
+msgstr "Progresso do jogo"
+
+msgid "UI_RESET_PROGRESS"
+msgstr "Apagar save"
+
+msgid "UI_RESET_PROGRESS_UNAVAILABLE"
+msgstr "Volte ao Santuário ou menu principal para apagar o progresso."
+
+msgid "UI_RESET_PROGRESS_TITLE"
+msgstr "Começar do zero?"
+
+msgid "UI_RESET_PROGRESS_WARNING"
+msgstr "Todo o progresso será reiniciado, incluindo Maestria, heróis, relíquias, Bestiário, moedas e contratos. As configurações de vídeo e idioma serão mantidas. Uma cópia local de recuperação será preservada, mas não será carregada automaticamente."
+
+msgid "UI_RESET_PROGRESS_CANCEL"
+msgstr "Cancelar"
+
+msgid "UI_RESET_PROGRESS_CONFIRM"
+msgstr "Apagar save"
+
+msgid "UI_RESET_PROGRESS_DONE"
+msgstr "Progresso reiniciado. Comece um novo jogo."
+
+msgid "UI_RESET_PROGRESS_FAILED"
+msgstr "Não foi possível apagar o save. Tente novamente."

@@ -1,6 +1,9 @@
 extends ColorRect
 
 signal closed
+signal progress_reset_requested
+
+var progress_reset_enabled := false
 
 const Reveal := preload("res://scripts/ui/cinematic_reveal.gd")
 const ModalFocus := preload("res://scripts/ui/modal_focus.gd")
@@ -47,6 +50,9 @@ func _ready() -> void:
 	_apply_button.pressed.connect(_apply)
 	%RestoreDefaults.pressed.connect(_restore_defaults)
 	%Back.pressed.connect(_back)
+	%ResetProgress.pressed.connect(_confirm_progress_reset)
+	%CancelReset.pressed.connect(_cancel_progress_reset)
+	%ConfirmReset.pressed.connect(_request_progress_reset)
 	%Keep.pressed.connect(_manager.confirm_preview)
 	%Revert.pressed.connect(func() -> void: _manager.revert_preview())
 	_manager.preview_finished.connect(_preview_finished)
@@ -55,6 +61,12 @@ func _ready() -> void:
 func open(from_pause: bool) -> void:
 	color = Color(0.024, 0.018, 0.023, 0.72 if from_pause else 0.86)
 	_notice.hide()
+	%ResetConfirmation.hide()
+	_pages.show()
+	_actions.show()
+	%ProgressRow.visible = _manager.uses_game_preferences()
+	%ResetProgress.disabled = from_pause or not progress_reset_enabled
+	%ResetProgress.tooltip_text = "" if not %ResetProgress.disabled else "UI_RESET_PROGRESS_UNAVAILABLE"
 	_languages.select(maxi(0, _offered_locales.find(AshenSettings.supported_locale(TranslationServer.get_locale()))))
 	show()
 	_load_current()
@@ -71,6 +83,8 @@ func open(from_pause: bool) -> void:
 
 
 func _process(_delta: float) -> void:
+	if %ResetConfirmation.visible:
+		return
 	if _manager.preview_active():
 		var seconds := _manager.seconds_left()
 		if seconds != _displayed_seconds:
@@ -166,7 +180,7 @@ func _select_language(index: int) -> void:
 func _update_apply() -> void:
 	_apply_button.disabled = not _manager.native_window_available or _choices.is_empty() \
 		or not _manager.window_change_pending(_mode, _resolution)
-	ModalFocus.cycle([_modes, _resolutions, _languages, %Back, %RestoreDefaults, _apply_button])
+	ModalFocus.cycle([_modes, _resolutions, _languages, %ResetProgress, %Back, %RestoreDefaults, _apply_button])
 
 
 func _restore_defaults() -> void:
@@ -210,7 +224,45 @@ func _preview_finished(message: String) -> void:
 		_modes.grab_focus()
 
 
+func _confirm_progress_reset() -> void:
+	if not progress_reset_enabled or %ResetProgress.disabled or _manager.preview_active():
+		return
+	_notice.hide()
+	_pages.hide()
+	_actions.hide()
+	%ResetConfirmation.show()
+	ModalFocus.cycle([%CancelReset, %ConfirmReset])
+	%CancelReset.grab_focus()
+
+
+func _cancel_progress_reset() -> void:
+	%ResetConfirmation.hide()
+	_pages.show()
+	_actions.show()
+	_load_current()
+	%ResetProgress.grab_focus()
+
+
+func _request_progress_reset() -> void:
+	if %ResetConfirmation.visible and progress_reset_enabled:
+		progress_reset_requested.emit()
+
+
+func finish_progress_reset(success: bool) -> void:
+	if success:
+		%ResetConfirmation.hide()
+		hide()
+		set_process(false)
+	else:
+		_cancel_progress_reset()
+		_notice.text = "UI_RESET_PROGRESS_FAILED"
+		_notice.show()
+
+
 func _back() -> void:
+	if %ResetConfirmation.visible:
+		_cancel_progress_reset()
+		return
 	if _manager.preview_active():
 		_manager.revert_preview()
 		return

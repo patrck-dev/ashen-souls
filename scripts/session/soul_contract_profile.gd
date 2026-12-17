@@ -66,6 +66,28 @@ func open_game() -> bool:
 	return _open_at(GAME_PATH, "", Callable())
 
 
+## Reset only the current game profile. Archives are never read automatically.
+static func reset_game_save() -> Error:
+	var archive := "%s.reinicio-%d-%d" % [GAME_PATH, int(Time.get_unix_time_from_system()), Time.get_ticks_usec()]
+	var backup := GAME_PATH + ".bak"
+	var moved_backup := false
+	# Move the fallback first: until the primary is moved, the old game can still load.
+	if FileAccess.file_exists(backup):
+		var error := DirAccess.rename_absolute(backup, archive + ".bak")
+		if error != OK:
+			return error
+		moved_backup = true
+	if FileAccess.file_exists(GAME_PATH):
+		var error := DirAccess.rename_absolute(GAME_PATH, archive)
+		if error != OK:
+			if moved_backup:
+				var rollback := DirAccess.rename_absolute(archive + ".bak", backup)
+				if rollback != OK:
+					push_error("Save reset: backup retained at " + archive + ".bak")
+			return error
+	return OK
+
+
 func _open_at(path: String, fixture: String, writer: Callable) -> bool:
 	if _opened:
 		return false

@@ -1,0 +1,5 @@
+# Settings — Delete Save (2026-12-16)
+
+Game settings expose Delete Save in the main menu and Sanctuary, disabled during runs. Confirmation defaults focus to Cancel; Escape cancels. Confirm moves the active profile and automatic backup to timestamped recovery archives using fixed game paths, leaving display and locale settings intact. Archives are not automatically loaded. The previous in-memory profile and Sanctuary views are discarded; the main menu returns to Play and opens the default profile on the next start. No reset during live or diagnostic runs. No migration or real-save testing performed.
+
+Validation pending in Godot: cancel/Escape; confirm from menu and Sanctuary; Play starts with default stock, no permanent progression; restart does not resurrect backup; preferences retained; pause action disabled; simulate file operation failure in isolated user root.
