@@ -30,6 +30,9 @@ var _reserved_style: StyleBoxFlat
 var _preview_count := 0
 var _preview_tiles: Array[PanelContainer] = []
 var _real_offer_count := 0
+var _preparation_items: HBoxContainer
+var _preparation_count: Label
+var _preparation_counts: Array[int] = []
 
 @export_range(0.05, 0.5, 0.01) var hover_duration := 0.18
 @export_range(0.1, 0.8, 0.01) var purchase_duration := 0.36
@@ -47,6 +50,7 @@ func _ready() -> void:
 	_reserved_style.content_margin_bottom = 4.0
 	offer_scroll.resized.connect(_resize_grid)
 	_resize_grid.call_deferred()
+	_build_preparation()
 	for button: Button in actions.values():
 		_animate_button(button)
 	_animate_button(%MainMenu)
@@ -82,6 +86,7 @@ func refresh(profile: SoulContractProfile, _selected: int) -> void:
 		_add_slot(%RelicsSlots, RELIC_CATALOG.localized(relic, "name"), RELIC_VIEW.icon_for(relic))
 	for index in range(relics.size(), capacity):
 		_add_slot(%RelicsSlots, tr(&"SANCTUARY_EMPTY_SLOT"))
+	_refresh_preparation(stock)
 	%Battle.disabled = stock.reservation_count() == 0
 	%Battle.tooltip_text = tr(&"SANCTUARY_NO_CONTRACTS") if %Battle.disabled else ""
 
@@ -101,6 +106,73 @@ func refresh(profile: SoulContractProfile, _selected: int) -> void:
 	%Notice.visible = not profile.notice.is_empty()
 	%Notice.text = tr(profile.notice) if %Notice.visible else ""
 	_append_preview()
+
+
+
+# Read-only summary of the real reserved stock; no changes to purchase or save state.
+func _build_preparation() -> void:
+	var loadout := %RelicsSlots.get_parent().get_parent().get_parent() as Control
+	var column := loadout.get_parent() as VBoxContainer
+	var panel := PanelContainer.new()
+	panel.theme_type_variation = &"Summary"
+	column.add_child(panel)
+	column.move_child(panel, loadout.get_index())
+	var body := VBoxContainer.new()
+	panel.add_child(body)
+	var heading := HBoxContainer.new()
+	body.add_child(heading)
+	var title := Label.new()
+	title.text = &"JOURNEY_PREPARATION"
+	title.theme_type_variation = &"Secondary"
+	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	heading.add_child(title)
+	_preparation_count = Label.new()
+	_preparation_count.theme_type_variation = &"AccentText"
+	heading.add_child(_preparation_count)
+	_preparation_items = HBoxContainer.new()
+	_preparation_items.custom_minimum_size.y = 48
+	body.add_child(_preparation_items)
+
+
+func _refresh_preparation(stock: ShopStock) -> void:
+	var counts: Array[int] = [0, 0, 0]
+	for index in stock.offer_count():
+		if stock.state(index) == ShopStock.OfferState.RESERVED:
+			counts[stock.offer(index).type] += 1
+	if counts == _preparation_counts:
+		return
+	var previous := _preparation_counts.duplicate()
+	_preparation_counts = counts
+	_preparation_count.text = str(stock.reservation_count())
+	_clear(_preparation_items)
+	if stock.reservation_count() == 0:
+		var empty := Label.new()
+		empty.text = &"SANCTUARY_NO_CONTRACTS"
+		empty.theme_type_variation = &"Footnote"
+		empty.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		_preparation_items.add_child(empty)
+		return
+	for tier in counts.size():
+		if counts[tier] == 0:
+			continue
+		var group := HBoxContainer.new()
+		_preparation_items.add_child(group)
+		var slot := ITEM_SLOT.instantiate() as PanelContainer
+		group.add_child(slot)
+		slot.get_node("Icon").texture = CONTRACT_ICONS[tier]
+		slot.get_node("EmptyMark").hide()
+		var caption := tr(&"SANCTUARY_CONTRACT_NAME") % tr(TIER_LABELS[tier])
+		group.tooltip_text = "%s ×%d" % [caption, counts[tier]]
+		slot.tooltip_text = group.tooltip_text
+		slot.accessibility_name = group.tooltip_text
+		var quantity := Label.new()
+		quantity.text = "×%d" % counts[tier]
+		quantity.theme_type_variation = &"AccentText"
+		quantity.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		group.add_child(quantity)
+		if not previous.is_empty() and counts[tier] > previous[tier]:
+			group.modulate = Color(1.25, 1.35, 1.05, 0.35)
+			_tween_tint(group, Color.WHITE, purchase_duration)
 
 
 func purchase_button(index: int) -> Button:
