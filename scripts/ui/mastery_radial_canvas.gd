@@ -190,7 +190,11 @@ func reset_view() -> void:
 
 
 func icon_for(id: StringName) -> Texture2D:
-	var root: StringName = _chain_roots.get(id, id)
-	if root in [&"capacity_1", &"offer_1"]:
-		return preload("res://data/ui/contract_common_cinematic.tres")
+	match id:
+		&"offer_1", &"offer_3", &"offer_5", &"offer_7":
+			return preload("res://data/ui/contract_rare_cinematic.tres")
+		&"offer_2", &"offer_6":
+			return preload("res://data/ui/contract_common_cinematic.tres")
+		&"offer_4", &"offer_8":
+			return preload("res://data/ui/contract_epic_cinematic.tres")
 	return super(id)
