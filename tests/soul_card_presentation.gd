@@ -111,6 +111,17 @@ func _test_lab() -> void:
 				and region.size == Vector2(64, 64), "Atlas cell %s" % index)
 			atlas_regions[region] = true
 	_expect(atlas_regions.size() == 31 and lab._diagnostic_cards.item_count == 48, "Complete catalog")
+	var contract_paths := {
+		Card.COMMON: "res://assets/runtime/ui/contracts/common.png",
+		Card.RARE: "res://assets/runtime/ui/contracts/rare.png",
+		Card.EPIC: "res://assets/runtime/ui/contracts/epic.png",
+	}
+	for contract: int in contract_paths:
+		var contract_art := SoulCardContent.art_for(contract)
+		_expect(contract_art != null and contract_art.resource_path == contract_paths[contract],
+			"Full-color contract illustration for card %s" % contract)
+		_expect(contract_art != SoulCardContent.TAG_ICONS[SoulChoices.Category.CONTRACT],
+			"Contract illustration is separate from category icon")
 
 	lab._diagnostic_cards.select(lab._diagnostic_cards.get_item_index(Card.COMMON))
 	lab._show_diagnostic_cards(1, true)

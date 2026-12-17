@@ -36,7 +36,13 @@ const TAG_ICONS: Array[Texture2D] = [
 	preload("res://assets/runtime/ui/cards/soul-contract/common-soul-contract.png"),
 	preload("res://assets/runtime/ui/cards/hero-recruitment/reincarnate-knight.png"),
 ]
-const CONTRACT_ART := preload("res://scripts/ui/battle_card_icons.gd")
+# Full-color contract illustrations, separate from the monochrome category icons.
+const CONTRACT_TEXTURES := {
+	Card.COMMON: preload("res://assets/runtime/ui/contracts/common.png"),
+	Card.RARE: preload("res://assets/runtime/ui/contracts/rare.png"),
+	Card.EPIC: preload("res://assets/runtime/ui/contracts/epic.png"),
+}
+const LEGACY_ART := preload("res://scripts/ui/battle_card_icons.gd")
 static var _frames: Dictionary[int, AtlasTexture] = {}
 
 
@@ -62,7 +68,9 @@ static func art_for(card: int) -> Texture2D:
 		return _frames[frame]
 	if SoulChoices.RECRUIT_CLASSES.has(card):
 		return SoulRecruitment.CATALOG.find_class(SoulChoices.RECRUIT_CLASSES[card]).texture
-	return CONTRACT_ART.get_icon(card)
+	if CONTRACT_TEXTURES.has(card):
+		return CONTRACT_TEXTURES[card]
+	return LEGACY_ART.get_icon(card)
 
 
 static func description_for(card: int, choices: SoulChoices, emphasis: Color) -> String:
