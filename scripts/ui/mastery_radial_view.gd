@@ -88,11 +88,27 @@ func _mastery_purchase(id: StringName, title: String, cost: int, eligible: bool)
 		var previous: StringName = radial.experimental_previous[id]
 		if not profile.mastery.global_tree.owns(previous):
 			_label(_details, tr("P092_LOCK") % tr("P092_" + previous.to_upper()), 16)
-	var buy: Button = _button(_details, str(cost), _buy_direct.bind(id, cost), not eligible or not radial.experimental_available(id) or profile.ashes < cost)
-	buy.icon = ASH_ICON
-	buy.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	buy.expand_icon = true
-	buy.add_theme_constant_override("icon_max_width", 26)
+	var buy: Button = _button(_details, "", _buy_direct.bind(id, cost), not eligible or not radial.experimental_available(id) or profile.ashes < cost)
+	var price_row := HBoxContainer.new()
+	buy.add_child(price_row)
+	price_row.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	price_row.alignment = BoxContainer.ALIGNMENT_CENTER
+	price_row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	price_row.add_theme_constant_override("separation", 8)
+	var ash := TextureRect.new()
+	ash.texture = ASH_ICON
+	ash.custom_minimum_size = Vector2(26, 26)
+	ash.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	ash.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	ash.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	ash.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	price_row.add_child(ash)
+	var amount := Label.new()
+	amount.text = str(cost)
+	amount.add_theme_font_size_override("font_size", 22)
+	amount.add_theme_color_override("font_color", MasteryLook.MUTED if buy.disabled else MasteryLook.PARCHMENT)
+	amount.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	price_row.add_child(amount)
 	buy.theme_type_variation = &"Primary"
 	MasteryLook.apply_button(buy, "action")
 	buy.custom_minimum_size.y = 56
