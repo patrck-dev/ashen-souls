@@ -108,7 +108,7 @@ func _draw_links() -> void:
 	for sector in SECTORS.size():
 		var origin: Vector2 = SECTOR_ORIGINS[sector]
 		var width := 444.0 if sector in [2, 3, 5] else 790.0
-		var height := 52.0 + SECTORS[sector].size() * 82.0
+		var height: float = 52.0 + float(SECTORS[sector].size()) * 82.0
 		board.draw_rect(Rect2(origin, Vector2(width, height)), Color(0.07, 0.06, 0.05, 0.88))
 		board.draw_rect(Rect2(origin, Vector2(width, height)), Color(Look.BRONZE, 0.7), false, 1.5)
 		board.draw_string(Look.DISPLAY, origin + Vector2(18, 29), tr("P094_REGION_%d" % sector), HORIZONTAL_ALIGNMENT_LEFT, -1, 22, Look.GOLD)
