@@ -2,6 +2,14 @@ extends "res://scripts/ui/metaprogression_view.gd"
 
 const Radial := preload("res://scripts/ui/mastery_radial_canvas.gd")
 var _floating: PanelContainer
+const M3_BACKGROUND := preload("res://assets/runtime/ui/cinematic/mastery-tree-background.png")
+
+func _ready() -> void:
+	mastery_background = M3_BACKGROUND
+	super()
+	var art: TextureRect = $Backdrop/Art
+	art.texture = M3_BACKGROUND
+	art.show()
 
 func _build_mastery(split: HBoxContainer) -> void:
 	_canvas = Radial.new()
