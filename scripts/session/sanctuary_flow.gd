@@ -1,7 +1,9 @@
 extends "res://scripts/ui/journey_presentation.gd"
 
 const HUD_THEME := preload("res://data/ui/sanctuary_home_theme.tres")
-const TAB_CONTENT_TOP_MARGIN := 96
+const TAB_HEADER_HEIGHT := 88
+const TAB_CONTENT_GAP := 32
+const TAB_CONTENT_TOP_MARGIN := TAB_HEADER_HEIGHT + TAB_CONTENT_GAP
 
 var _profile := SoulContractProfile.new()
 var _arena: AshenArena
@@ -119,10 +121,10 @@ func _build_tab_header() -> void:
 	_tab_header.theme = HUD_THEME
 	_tab_header.theme_type_variation = &"Surface"
 	_tab_header.set_anchors_and_offsets_preset(Control.PRESET_TOP_WIDE)
-	_tab_header.offset_left = 36
-	_tab_header.offset_right = -36
-	_tab_header.offset_top = 16
-	_tab_header.offset_bottom = 68
+	_tab_header.offset_left = 0
+	_tab_header.offset_right = 0
+	_tab_header.offset_top = 0
+	_tab_header.offset_bottom = TAB_HEADER_HEIGHT
 	_interface_layer.add_child(_tab_header)
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 6)
