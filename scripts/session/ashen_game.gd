@@ -30,9 +30,8 @@ func enter_sanctuary(host: Node) -> void:
 	_menu.play_requested.connect(_play)
 	_menu.settings_requested.connect(_open_menu_settings)
 	_menu.exit_requested.connect(quit)
-	_show_main_menu()
-	if "--studio-validate" in OS.get_cmdline_user_args():
-		_play.call_deferred()
+	_menu.hide()
+	_play.call_deferred()
 
 
 func _show_main_menu(problem: StringName = &"") -> void:
@@ -73,8 +72,6 @@ func _show_load_error(problem: StringName) -> void:
 func _enter_loaded_sanctuary(scene: PackedScene) -> void:
 	_launching = false
 	_mount_sanctuary(_boot_host, scene)
-	_home.enable_main_menu()
-	_home.menu_requested.connect(_show_main_menu)
 	_home.reveal_entry()
 	if "--studio-validate" in OS.get_cmdline_user_args():
 		print("GODOT_SMOKE_OK")
@@ -125,4 +122,5 @@ func _reset_game_progress() -> void:
 	_terminal_attempted = false
 	_terminal_cycle = 0
 	_settings.finish_progress_reset(true)
-	_show_main_menu(&"UI_RESET_PROGRESS_DONE")
+	_menu.hide()
+	_play.call_deferred()
