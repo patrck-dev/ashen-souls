@@ -58,3 +58,23 @@ func _unhandled_input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 		return
 	super(event)
+
+
+func _mastery_purchase(id: StringName, title: String, cost: int, eligible: bool) -> void:
+	var radial: Radial = _canvas as Radial
+	if radial.experimental_previous.has(id):
+		var previous: StringName = radial.experimental_previous[id]
+		if not profile.mastery.global_tree.owns(previous):
+			_label(_details, tr("P092_LOCK") % tr("P092_" + previous.to_upper()), 16)
+	super(id, title, cost, eligible and radial.experimental_available(id))
+
+
+func _commit() -> void:
+	var radial: Radial = _canvas as Radial
+	if not radial.experimental_available(_pending):
+		_pending = &""
+		_update_details()
+		return
+	super()
+	if _floating.visible:
+		_show_node(_selected)
