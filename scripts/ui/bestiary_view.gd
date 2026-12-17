@@ -77,6 +77,20 @@ func _category(bosses: bool) -> void:
 	_refresh()
 
 
+func refresh_locale() -> void:
+	_category(_bosses)
+
+
+func refresh_book(current: Book) -> void:
+	var snapshot := current.snapshot()
+	book = current
+	if _totals == snapshot.totals and _unlocked == snapshot.unlocked:
+		return
+	_totals = snapshot.totals
+	_unlocked = snapshot.unlocked
+	_refresh()
+
+
 func _refresh() -> void:
 	for tile in _tiles:
 		grid.remove_child(tile)

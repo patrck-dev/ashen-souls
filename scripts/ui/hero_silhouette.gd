@@ -3,6 +3,10 @@ extends RefCounted
 static var _cache: Dictionary[Texture2D, Texture2D] = {}
 
 
+static func clear_cache() -> void:
+	_cache.clear()
+
+
 static func shade(texture: Texture2D) -> Texture2D:
 	if _cache.has(texture):
 		return _cache[texture]

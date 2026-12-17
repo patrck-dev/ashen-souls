@@ -12,7 +12,7 @@ const CONTRACT_ICONS: Array[Texture2D] = [
 	preload("res://data/ui/contract_epic_cinematic.tres"),
 ]
 const COIN_ICON := preload("res://data/ui/coins_cinematic.tres")
-const RELIC_VIEW := preload("res://scripts/ui/relic_loadout_view.gd")
+const RELIC_ICONS := preload("res://scripts/ui/relic_icons.gd")
 const RELIC_CATALOG := SoulContractProfile.Relics.Catalog
 const Reveal := preload("res://scripts/ui/cinematic_reveal.gd")
 
@@ -91,14 +91,7 @@ func refresh(profile: SoulContractProfile, _selected: int) -> void:
 		coin_icon.texture = reserves_node.icon
 	%AshesValue.text = str(profile.ashes)
 	%SoulsValue.text = str(profile.hero_souls)
-	var relics := profile.equipped_relics()
-	var capacity := profile.relic_capacity()
-	%RelicsCount.text = "%d / %d" % [relics.size(), capacity]
-	_clear(%RelicsSlots)
-	for relic in relics:
-		_add_slot(%RelicsSlots, RELIC_CATALOG.localized(relic, "name"), RELIC_VIEW.icon_for(relic))
-	for index in range(relics.size(), capacity):
-		_add_slot(%RelicsSlots, tr(&"SANCTUARY_EMPTY_SLOT"))
+	refresh_relics(profile)
 	_refresh_preparation(stock)
 	%Battle.disabled = stock.reservation_count() == 0
 	%Battle.tooltip_text = tr(&"SANCTUARY_NO_CONTRACTS") if %Battle.disabled else ""
@@ -120,6 +113,17 @@ func refresh(profile: SoulContractProfile, _selected: int) -> void:
 	%Notice.text = tr(profile.notice) if %Notice.visible else ""
 	_append_preview()
 
+
+
+func refresh_relics(profile: SoulContractProfile) -> void:
+	var relics := profile.equipped_relics()
+	var capacity := profile.relic_capacity()
+	%RelicsCount.text = "%d / %d" % [relics.size(), capacity]
+	_clear(%RelicsSlots)
+	for relic in relics:
+		_add_slot(%RelicsSlots, RELIC_CATALOG.localized(relic, "name"), RELIC_ICONS.icon_for(relic))
+	for index in range(relics.size(), capacity):
+		_add_slot(%RelicsSlots, tr(&"SANCTUARY_EMPTY_SLOT"))
 
 
 # Read-only summary of the real reserved stock; no changes to purchase or save state.

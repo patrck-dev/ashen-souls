@@ -4,7 +4,7 @@ extends Control
 signal claim_requested
 
 const RELICS := preload("res://scripts/session/relic_catalog.gd")
-const RELIC_VIEW := preload("res://scripts/ui/relic_loadout_view.gd")
+const RELIC_ICONS := preload("res://scripts/ui/relic_icons.gd")
 const CONTRACTS := [
 	preload("res://data/ui/contract_common_cinematic.tres"),
 	preload("res://data/ui/contract_rare_cinematic.tres"),
@@ -83,7 +83,7 @@ func present_chest(tier: int, relic: StringName, boss_name: String) -> void:
 	summary.text = ""
 	summary.visible = not relic.is_empty()
 	%RelicIcon.visible = summary.visible
-	%RelicIcon.texture = RELIC_VIEW.icon_for(relic)
+	%RelicIcon.texture = RELIC_ICONS.icon_for(relic)
 	if summary.visible:
 		summary.text = tr(&"P113_PENDING") % RELICS.localized(relic, "name")
 	claim_button.disabled = false

@@ -1,5 +1,6 @@
 extends Control
 
+signal progress_changed
 signal closed
 signal settings_requested
 
@@ -72,6 +73,12 @@ func _ready() -> void:
 	_dialog.get_cancel_button().mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	add_child(_dialog)
 	_dialog.confirmed.connect(_commit)
+	_update_details()
+
+
+func refresh_locale() -> void:
+	if show_heroes:
+		_refresh_roster()
 	_update_details()
 
 
@@ -582,6 +589,7 @@ func _commit() -> void:
 	if show_heroes:
 		if profile.buy_hero_upgrade(_pending):
 			_hero_rank = &""
+			progress_changed.emit()
 		_refresh_roster()
 	else:
 		if profile.buy_upgrade(_pending):

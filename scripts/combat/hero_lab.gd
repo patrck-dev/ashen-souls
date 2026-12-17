@@ -3,7 +3,7 @@ extends Node2D
 
 signal closed
 
-const ARENA := preload("res://scenes/arena.tscn")
+const ARENA_PATH := "res://scenes/arena.tscn"
 const MINIMAL_BENCHMARK := preload("res://scripts/combat/minimal_enemy_benchmark.gd")
 const ENEMY_FOUNDATION := preload("res://scripts/combat/enemy_foundation_lab.gd")
 const LightweightGroup := preload("res://scripts/combat/lightweight_enemy_group.gd")
@@ -201,7 +201,7 @@ func reset(team: Array[HeroLoadout] = [], lightweight_count := 0, lightweight_wa
 	_moving = false
 	_accumulator = 0.0
 	_step_pending = false
-	arena = ARENA.instantiate()
+	arena = (load(ARENA_PATH) as PackedScene).instantiate()
 	arena.auto_start = false
 	add_child(arena)
 	_drag = arena.get_node(^"HeroDrag")

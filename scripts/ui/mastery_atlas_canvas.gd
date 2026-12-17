@@ -242,4 +242,3 @@ func _gui_input(event: InputEvent) -> void:
 				_place_board()
 			accept_event()
 		_update_hover(_node_at(event.position) if not _held else &"")
-

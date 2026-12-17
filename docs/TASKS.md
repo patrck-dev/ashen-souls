@@ -1,5 +1,9 @@
 # Roadmap do protótipo
 
+## Ciclo de vida do Lobby e da Arena · aguardando aceite
+
+Implementados o fluxo da Splash Screen ao Sanctuary, o carregamento prévio das cinco abas, o fade de 0,24 s e a liberação das interfaces na confirmação da batalha. O retorno reconstrói o Lobby a partir da sessão preservada. A entrega passou por verificação estática de GDScript e do diff. Próxima tarefa do desenvolvedor no F5: conferir abertura, troca de abas, cancelamento da preparação e ciclos sucessivos de combate e retorno, incluindo progressão e memória. [Decisão](DECISIONS.md#17122026--ciclo-de-vida-do-lobby-e-da-arena)
+
 ## Time Distortion, Freeze e Black Hole · aguardando aceite
 
 O relógio agora antecede a Distorção Temporal. Freeze aumentou para 230 px e interrompe ataques dos comuns congelados. Black Hole desenha o sprite acima dos inimigos e mantém a área de influência no chão. Passaram o smoke da cena inicial, o teste focal de cartas e a inspeção renderizada. O próximo passo é o aceite em **F5 → Santuário → Hero Lab → Roguelike Cards**, com **F6** para conferir a geometria. [Parâmetros e procedimento](ROGUELIKE_CARDS_UI.md)

@@ -5,7 +5,7 @@ signal confirmed
 signal returned
 
 const RELICS := preload("res://scripts/session/relic_catalog.gd")
-const RELIC_VIEW := preload("res://scripts/ui/relic_loadout_view.gd")
+const RELIC_ICONS := preload("res://scripts/ui/relic_icons.gd")
 
 @onready var back_button: Button = %Back
 @onready var fight_button: Button = %Battle
@@ -37,7 +37,7 @@ func present(team: Array[HeroLoadout], relics: Array[StringName], capacity: int)
 		layout.add_child(details)
 		%Lineup.add_child(card)
 	for id in relics:
-		var art := _icon(RELIC_VIEW.icon_for(id), 24.0)
+		var art := _icon(RELIC_ICONS.icon_for(id), 24.0)
 		art.mouse_filter = Control.MOUSE_FILTER_PASS
 		art.tooltip_text = RELICS.localized(id, "name")
 		%Relics.add_child(art)

@@ -1,5 +1,13 @@
 # Decisões
 
+## 17/12/2026 — Ciclo de vida do Lobby e da Arena
+
+A Splash Screen oficial cobre a entrada direta no Sanctuary. O loading existente aparece quando o carregamento assíncrono ainda está em andamento, informa o progresso dos recursos e da preparação e fica visível por pelo menos 1,5 s. O menu anterior serve de recuperação em caso de erro ao abrir o perfil ou carregar o Lobby.
+
+O Lobby monta Sanctuary, Masteries, Heroes, Relics e Bestiary antes de liberar a navegação. A camada conserva cada aba e sua seleção. A troca usa o fade de 0,24 s na interface inteira e desativa a entrada durante a transição. Compras e equipamentos atualizam as telas afetadas no momento da alteração. Settings continua disponível a partir do Lobby e da pausa.
+
+A preparação e seu cancelamento mantêm as instâncias do Lobby. A confirmação de Batalhar remove a camada e libera seus caches visuais. Ao sair da Arena, a sessão remove a cena e suas referências de HUD e jornada, preserva o perfil e prepara novamente o Lobby conforme o resultado da partida.
+
 ## 16/12/2026 — Ritmo padrão da partida
 
 Adotar o ritmo do antigo 2× como novo 1×. Os modos 2× e 3× multiplicam essa base, correspondendo a 4× e 6× da base anterior. Usar o relógio de simulação e os ticks físicos em conjunto. O Hero Lab mantém seu relógio de diagnóstico.

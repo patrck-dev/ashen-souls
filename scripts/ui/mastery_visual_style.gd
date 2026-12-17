@@ -12,6 +12,11 @@ static var _textures: Dictionary[String, Texture2D] = {}
 static var _boxes: Dictionary[String, StyleBoxTexture] = {}
 
 
+static func clear_cache() -> void:
+	_boxes.clear()
+	_textures.clear()
+
+
 static func _texture(key: String, width: int, height: int, body: String) -> Texture2D:
 	if _textures.has(key):
 		return _textures[key]

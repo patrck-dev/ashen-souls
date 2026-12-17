@@ -1,13 +1,9 @@
 extends "res://scripts/ui/cinematic_collection.gd"
 
+signal equipment_changed
+
 const Catalog := preload("res://scripts/session/relic_catalog.gd")
-const ICONS := {
-	&"war": preload("res://data/mastery/icons/heroes_atk.tres"),
-	&"protection": preload("res://data/mastery/icons/heroes_hp.tres"),
-	&"sanctuary": preload("res://data/mastery/icons/tower_hp.tres"),
-	&"arcane": preload("res://data/mastery/icons/heroes_reach.tres"),
-	&"soul": preload("res://data/mastery/icons/offer_1.tres"),
-}
+const Icons := preload("res://scripts/ui/relic_icons.gd")
 const EMPTY_SLOT := preload("res://assets/runtime/ui/cinematic/states/empty-slot.png")
 const LOCKED_SLOT := preload("res://assets/runtime/ui/cinematic/states/locked-slot.png")
 const EQUIPPED := preload("res://assets/runtime/ui/cinematic/states/equipped.png")
@@ -44,7 +40,7 @@ func _ready() -> void:
 	heading.alignment = BoxContainer.ALIGNMENT_CENTER
 	heading.theme_type_variation = &"Stack"
 	row.add_child(heading)
-	_label(heading, tr(&"CINEMATIC_RELIC_LOADOUT"), &"OfferTitle").autowrap_mode = TextServer.AUTOWRAP_OFF
+	_label(heading, &"CINEMATIC_RELIC_LOADOUT", &"OfferTitle").autowrap_mode = TextServer.AUTOWRAP_OFF
 	_capacity = _label(heading, "", &"Eyebrow")
 	_capacity.autowrap_mode = TextServer.AUTOWRAP_OFF
 	for index in 4:
@@ -55,7 +51,7 @@ func _ready() -> void:
 
 	var toolbar := HBoxContainer.new()
 	tools.add_child(toolbar)
-	var heading_collection := _label(toolbar, tr(&"P113_COLLECTION"), &"OfferTitle")
+	var heading_collection := _label(toolbar, &"P113_COLLECTION", &"OfferTitle")
 	heading_collection.size_flags_horizontal = SIZE_EXPAND_FILL
 	heading_collection.autowrap_mode = TextServer.AUTOWRAP_OFF
 	_filter.theme_type_variation = &"CinematicSelect"
@@ -66,7 +62,7 @@ func _ready() -> void:
 	toolbar.add_child(_filter)
 	_filter.select(specialty_filter)
 	_filter.item_selected.connect(_filter_specialty)
-	_empty = _label(tools, tr(&"CINEMATIC_FILTER_EMPTY"))
+	_empty = _label(tools, &"CINEMATIC_FILTER_EMPTY")
 	for id in Catalog.ids():
 		_tiles[id] = _tile(grid, _select.bind(id))
 
@@ -90,6 +86,14 @@ func _ready() -> void:
 	_refresh()
 
 
+func refresh_locale() -> void:
+	_filter.accessibility_name = tr(&"CINEMATIC_RELIC_FILTER")
+	_filter.set_item_text(0, tr(&"P094_ALL"))
+	for index in range(1, SPECIALTIES.size()):
+		_filter.set_item_text(index, _specialty_name(SPECIALTIES[index]))
+	_refresh()
+
+
 func _refresh() -> void:
 	var owned := profile.relic_collection()
 	var equipped := profile.equipped_relics()
@@ -102,7 +106,7 @@ func _refresh() -> void:
 		var id: StringName = equipped[index] if index < equipped.size() else &""
 		slot.disabled = id.is_empty()
 		if not id.is_empty():
-			slot.present(icon_for(id), Catalog.localized(id, "name") + " · " + tr(&"P113_EQUIPPED"), EQUIPPED)
+			slot.present(Icons.icon_for(id), Catalog.localized(id, "name") + " · " + tr(&"P113_EQUIPPED"), EQUIPPED)
 		elif index < capacity:
 			slot.present(EMPTY_SLOT, tr(&"SANCTUARY_EMPTY_SLOT"))
 		else:
@@ -121,7 +125,7 @@ func _refresh() -> void:
 			caption += " · " + tr(&"P113_EQUIPPED")
 		if is_recent:
 			caption += " · " + tr(&"CINEMATIC_NEW_DISCOVERY")
-		tile.present(icon_for(id) if known else UNKNOWN, caption, EQUIPPED if is_equipped else null,
+		tile.present(Icons.icon_for(id) if known else UNKNOWN, caption, EQUIPPED if is_equipped else null,
 			NEW if is_recent else null)
 		tile.set_pressed_no_signal(id == selected)
 	_empty.visible = visible_count == 0
@@ -132,7 +136,7 @@ func _show_details(owned: Array[StringName], equipped: Array[StringName], capaci
 	var known := selected in owned
 	var is_equipped := selected in equipped
 	var full := not is_equipped and equipped.size() >= capacity
-	_icon.texture = icon_for(selected) if known else (UNKNOWN if not selected.is_empty() else null)
+	_icon.texture = Icons.icon_for(selected) if known else (UNKNOWN if not selected.is_empty() else null)
 	_icon.visible = _icon.texture != null
 	_title.text = Catalog.localized(selected, "name") if known else tr("P113_UNKNOWN" if not selected.is_empty() else "P113_SELECT")
 	_specialty.text = _specialty_name(Catalog.ENTRIES[selected].specialty) if known else ""
@@ -177,7 +181,8 @@ func _change_equipment() -> void:
 		next.erase(selected)
 	else:
 		next.append(selected)
-	profile.set_relic_equipment(next)
+	if profile.set_relic_equipment(next):
+		equipment_changed.emit()
 	_refresh()
 
 
@@ -195,15 +200,3 @@ func _select_slot(index: int) -> void:
 			specialty_filter = 0
 			_filter.select(0)
 		_select(id)
-
-
-static func icon_for(id: StringName) -> Texture2D:
-	if not Catalog.ENTRIES.has(id):
-		return null
-	var specialty: StringName = Catalog.ENTRIES[id].specialty
-	var path := "res://assets/runtime/ui/relics/%s/%s.png" % [specialty, String(id).replace("_", "-")]
-	if ResourceLoader.exists(path, "Texture2D"):
-		var texture := load(path) as Texture2D
-		if texture != null:
-			return texture
-	return ICONS[specialty]

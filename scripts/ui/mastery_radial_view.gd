@@ -132,6 +132,7 @@ func _commit() -> void:
 		return
 	if profile.buy_upgrade(purchased_id):
 		_canvas.play_acquired(purchased_id)
+		progress_changed.emit()
 	_selected = purchased_id
 	tree_focus = purchased_id
 	_canvas.focus_id = purchased_id

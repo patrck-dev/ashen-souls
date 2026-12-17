@@ -1,7 +1,6 @@
 extends SceneTree
 
-const ARENA := preload("res://scenes/arena.tscn")
-const ARENA_HUD := preload("res://scenes/ui/arena_run_hud.tscn")
+const ARENA_PATH := "res://scenes/arena.tscn"
 const CATALOG := preload("res://data/enemies/species_catalog.tres")
 const DEPTH_PROFILES: Array[JourneyDepth] = [
 	preload("res://data/journey/depth_1.tres"),
@@ -54,7 +53,7 @@ func _attach_journey_hud(arena: AshenArena, cinematic := false) -> void:
 	arena.add_child(overlay)
 	_hud_arena = arena
 	if cinematic:
-		_run_hud = ARENA_HUD.instantiate() as ArenaRunHUD
+		_run_hud = (load("res://scenes/ui/arena_run_hud.tscn") as PackedScene).instantiate() as ArenaRunHUD
 		overlay.add_child(_run_hud)
 		_run_hud.bind_combat(arena)
 		_hud = _run_hud.context

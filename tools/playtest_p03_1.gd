@@ -12,7 +12,7 @@ func _initialize() -> void:
 
 
 func _open_slice() -> void:
-	var arena: AshenArena = ARENA.instantiate()
+	var arena: AshenArena = (load(ARENA_PATH) as PackedScene).instantiate()
 	var start_depth := 1
 	var arguments := OS.get_cmdline_user_args()
 	for argument in arguments:

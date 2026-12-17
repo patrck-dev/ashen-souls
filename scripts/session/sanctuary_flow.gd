@@ -4,38 +4,31 @@ const HUD_THEME := preload("res://data/ui/sanctuary_home_theme.tres")
 
 var _profile := SoulContractProfile.new()
 var _arena: AshenArena
-const ENCOUNTER_SCENE := preload("res://scenes/ui/arena_encounter_view.tscn")
-const RESULTS_SCENE := preload("res://scenes/ui/run_results_view.tscn")
-const PREPARATION_SCENE := preload("res://scenes/ui/arena_preparation.tscn")
 var _screen: ArenaPreparation
-var _home: HomeView
-const HomeView := preload("res://scripts/ui/sanctuary_home.gd")
-const HOME_PATH := "res://scenes/ui/sanctuary_home.tscn"
-const PAUSE_SCENE := preload("res://scenes/ui/arena_pause.tscn")
+var _home
+const LOBBY_PATHS: Array[String] = [
+	"res://scenes/ui/sanctuary_home.tscn",
+	"res://scenes/ui/metaprogression_view.tscn",
+	"res://scripts/ui/mastery_radial_view.gd",
+	"res://scenes/ui/relic_loadout_view.tscn",
+	"res://scenes/ui/bestiary_view.tscn",
+	"res://scenes/ui/arena_preparation.tscn",
+]
 const SETTINGS_SCENE := preload("res://scenes/ui/settings_screen.tscn")
 var _settings: Control
 var _pause_settings: Button
 var _pause_view: ArenaPause
 var _selected := -1
-const MetaView := preload("res://scripts/ui/metaprogression_view.gd")
-const META_SCENE := preload("res://scenes/ui/metaprogression_view.tscn")
 var _settings_return := Callable()
-const CollectionView := preload("res://scripts/ui/cinematic_collection.gd")
-const RelicView := preload("res://scripts/ui/relic_loadout_view.gd")
-const RELIC_SCENE := preload("res://scenes/ui/relic_loadout_view.tscn")
 const RelicCatalog := SoulContractProfile.Relics.Catalog
 var _relic_selection: StringName
 var _relic_filter := 0
-const BestiaryView := preload("res://scripts/ui/bestiary_view.gd")
-const BESTIARY_SCENE := preload("res://scenes/ui/bestiary_view.tscn")
 var _bestiary_before: Dictionary
 var _bestiary_bosses := false
 var _bestiary_filter := 0
 var _bestiary_selection: StringName
 var _heroes_tier := 0
 var _heroes_query := ""
-var _tree_pan := Vector2.ZERO
-var _tree_zoom := 1.0
 var _shop_focus: StringName
 var _near_greater := false
 var _near_demon_lord := false
@@ -46,13 +39,11 @@ var _tab_title: Label
 var _tab_buttons: Dictionary = {}
 var _tab_wallet: HBoxContainer
 var _tab_view: Control
-var _tab_remember := Callable()
+var _tabs: Dictionary[StringName, Control] = {}
 var _tab_id: StringName = &"P094_ROOT"
 var _tab_transition: Tween
 var _tab_switching := false
 var _hero_class: StringName = &"knight"
-var _tree_focus: StringName = &"sanctuary"
-var _tree_filter := -1
 var _terminal_cycle := 0
 var _settled := false
 var _terminal_attempted := false
@@ -61,7 +52,7 @@ var _seen_awakenings := 0
 var _awakening_until := 0.0
 var _shown_relic: StringName
 var _relic_notice_until := 0.0
-var _encounter: ArenaEncounterView
+var _encounter
 var _results: RunResultsView
 var _terminal_result: RunResult
 var _encounter_name := ""
@@ -76,24 +67,29 @@ var _flow_host: Node
 var _run_context := ArenaCombat.Context.DIAGNOSTIC
 
 
-func _mount_sanctuary(host: Node, home_scene: PackedScene = null) -> void:
+func _mount_sanctuary(host: Node, resources: Array[Resource] = []) -> void:
 	_flow_host = host
+	if resources.is_empty():
+		resources = []
+		for path in LOBBY_PATHS:
+			resources.append(load(path))
 	var layer := CanvasLayer.new()
 	_interface_layer = layer
 	layer.layer = 6
 	layer.process_mode = Node.PROCESS_MODE_ALWAYS
 	_flow_host.add_child(layer)
-	_screen = PREPARATION_SCENE.instantiate() as ArenaPreparation
-	_screen.hide()
+	_screen = (resources[5] as PackedScene).instantiate() as ArenaPreparation
+	_set_tab_active(_screen, false)
 	layer.add_child(_screen)
 	_screen.confirmed.connect(_battle)
 	_screen.returned.connect(_return_to_shop)
-	var scene := home_scene if home_scene != null else load(HOME_PATH) as PackedScene
-	_home = scene.instantiate() as HomeView
+	_home = (resources[0] as PackedScene).instantiate()
+	_set_tab_active(_home, false)
+	_home.get_node("Backdrop").set("reveal_duration", 0.0)
 	layer.add_child(_home)
 	var actions: Dictionary[StringName, Callable] = {
-		&"P092_TREE": _open_metaprogression.bind(false), &"P06_HEROES": _open_metaprogression.bind(true),
-		&"P112_RELIC_TAB": _open_relics, &"P12_BESTIARY": _open_bestiary,
+		&"P092_TREE": _switch_tab.bind(&"P092_TREE"), &"P06_HEROES": _switch_tab.bind(&"P06_HEROES"),
+		&"P112_RELIC_TAB": _switch_tab.bind(&"P112_RELIC_TAB"), &"P12_BESTIARY": _switch_tab.bind(&"P12_BESTIARY"),
 		&"P092_LAB": _open_lab, &"UI_SETTINGS": _open_settings.bind(false),
 		&"SANCTUARY_BATTLE": _prepare_team,
 	}
@@ -106,6 +102,13 @@ func _mount_sanctuary(host: Node, home_scene: PackedScene = null) -> void:
 	_home.purchase_requested.connect(_purchase_offer)
 	_mount_settings(host)
 	_build_tab_header()
+	_tabs[&"P094_ROOT"] = _home
+	var meta := resources[1] as PackedScene
+	_build_meta(meta, false, resources[2] as Script)
+	_build_meta(meta, true)
+	_build_relics(resources[3] as PackedScene)
+	_build_bestiary(resources[4] as PackedScene)
+	_interface_layer.move_child(_tab_header, _interface_layer.get_child_count() - 1)
 	_render_shop()
 
 
@@ -174,9 +177,6 @@ func _build_tab_header() -> void:
 	original.hide()
 	_home.get_node("Margins/Frame/Page/HeaderRule").hide()
 	_home.get_node("Margins").add_theme_constant_override("margin_top", 82)
-	var tree := _tab_header.get_tree()
-	if not tree.process_frame.is_connected(_update_tab_wallet):
-		tree.process_frame.connect(_update_tab_wallet)
 
 
 func _update_tab_wallet() -> void:
@@ -196,65 +196,49 @@ func _update_tab_header() -> void:
 
 
 func _tab_settings() -> void:
-	if _tab_switching:
-		return
-	if is_instance_valid(_tab_view):
-		_tab_view.hide()
-		_settings_return = func() -> void:
-			_tab_view.show()
-			_tab_header.show()
-			_update_tab_header()
-	_open_settings(false)
+	if not _tab_switching:
+		_open_settings(false)
 
 
 func _switch_tab(id: StringName, animate := true) -> void:
-	if _tab_switching:
+	if _tab_switching or id == _tab_id:
 		return
-	if id == _tab_id:
-		_update_tab_header()
-		return
-	var old: Control = _tab_view if is_instance_valid(_tab_view) else _home
-	if _tab_remember.is_valid():
-		_tab_remember.call()
-	_tab_remember = Callable()
-	_tab_view = null
+	var old := _tab_view
+	var incoming := _tabs[id]
 	_tab_id = id
-	match id:
-		&"P092_TREE": _open_metaprogression(false)
-		&"P06_HEROES": _open_metaprogression(true)
-		&"P112_RELIC_TAB": _open_relics()
-		&"P12_BESTIARY": _open_bestiary()
-		_: _render_shop()
-	var incoming: Control = _tab_view if is_instance_valid(_tab_view) else _home
+	_tab_view = incoming
 	_interface_layer.move_child(incoming, _interface_layer.get_child_count() - 1)
 	_interface_layer.move_child(_tab_header, _interface_layer.get_child_count() - 1)
 	_update_tab_header()
+	_set_tab_active(old, false)
 	if not animate:
-		_retire_tab(old)
+		_set_tab_active(incoming, true)
 		return
 	_tab_switching = true
-	old.process_mode = Node.PROCESS_MODE_DISABLED
+	# Keep the outgoing artwork behind the fade while both tabs ignore input.
+	old.show()
 	incoming.modulate.a = 0.0
-	_tab_transition = incoming.create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	incoming.show()
+	_tab_transition = incoming.create_tween().set_pause_mode(Tween.TWEEN_PAUSE_PROCESS) \
+		.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	_tab_transition.tween_property(incoming, "modulate:a", 1.0, 0.24)
 	_tab_transition.finished.connect(func() -> void:
-		_retire_tab(old)
+		old.hide()
+		_set_tab_active(incoming, true)
+		_tab_transition = null
 		_tab_switching = false
 	)
 
 
-func _retire_tab(old: Control) -> void:
-	if old == _home:
-		old.hide()
-		old.process_mode = Node.PROCESS_MODE_INHERIT
-	else:
-		old.hide()
-		old.queue_free()
+func _set_tab_active(view: Control, active: bool) -> void:
+	view.process_mode = Node.PROCESS_MODE_INHERIT if active else Node.PROCESS_MODE_DISABLED
+	view.visible = active
 
 
-func _present_tab(view: Control, remember: Callable) -> void:
-	_tab_view = view
-	_tab_remember = remember
+func _present_tab(id: StringName, view: Control) -> void:
+	_tabs[id] = view
+	_set_tab_active(view, false)
+	view.get_node("Backdrop").set("reveal_duration", 0.0)
 	view.connect(&"closed", _tab_settings)
 	_interface_layer.add_child(view)
 	view.get_node("Margins/Page/Header").hide()
@@ -262,7 +246,6 @@ func _present_tab(view: Control, remember: Callable) -> void:
 	view.get_node("Margins/Page/Footer").hide()
 	view.get_node("Margins/Page/FooterRule").hide()
 	view.get_node("Margins").add_theme_constant_override("margin_top", 82)
-	_tab_header.show()
 
 
 func _mount_settings(host: Node) -> void:
@@ -277,21 +260,34 @@ func _mount_settings(host: Node) -> void:
 
 
 func _render_shop() -> void:
-	_screen.hide()
-	if is_instance_valid(_tab_header):
-		_tab_id = &"P094_ROOT"
-		_update_tab_header()
-		_tab_header.show()
-	_home.show()
-	_home.refresh(_profile, _selected)
+	_set_tab_active(_screen, false)
+	_tab_id = &"P094_ROOT"
+	_tab_view = _home
+	_set_tab_active(_home, true)
+	_tab_header.show()
+	_refresh_home()
 	_home.focus_action(_shop_focus)
 
 
+func _refresh_home() -> void:
+	_home.refresh(_profile, _selected)
+	_update_tab_header()
+
+
 func _open_settings(from_pause: bool) -> void:
-	if is_instance_valid(_tab_header):
+	if not from_pause and is_instance_valid(_tab_view):
+		var locale := TranslationServer.get_locale()
+		_set_tab_active(_tab_view, false)
 		_tab_header.hide()
-	if not from_pause and is_instance_valid(_home):
-		_home.hide()
+		_settings_return = func() -> void:
+			if locale != TranslationServer.get_locale():
+				_refresh_home()
+				for id in _tabs:
+					if _tabs[id].has_method(&"refresh_locale"):
+						_tabs[id].call(&"refresh_locale")
+			_set_tab_active(_tab_view, true)
+			_tab_header.show()
+			_update_tab_header()
 	_settings.open(from_pause)
 	if from_pause and is_instance_valid(_pause_view):
 		_pause_view.present(false)
@@ -302,77 +298,83 @@ func _close_settings() -> void:
 		var reopen := _settings_return
 		_settings_return = Callable()
 		reopen.call()
-		return
-	if is_instance_valid(_arena) and _arena.combat.running:
+	elif is_instance_valid(_arena) and _arena.combat.running:
 		_refresh()
 		if is_instance_valid(_pause_settings):
 			_pause_settings.grab_focus()
-	else:
-		_render_shop()
 
 
-func _open_bestiary(focus_settings := false) -> void:
-	var view := BESTIARY_SCENE.instantiate() as BestiaryView
+func _build_bestiary(scene: PackedScene) -> void:
+	var view = scene.instantiate()
 	view.book = _profile.bestiary
 	if _settled:
 		view.prior_book = _bestiary_before
 	view._bosses = _bestiary_bosses
 	view.filter_index = _bestiary_filter
 	view.selected_id = _bestiary_selection
-	var remember := func() -> void:
-		_bestiary_bosses = view._bosses
-		_bestiary_filter = view.filter_index
-		_bestiary_selection = view.selected_id
-	_mount_collection(view, remember, _open_bestiary.bind(true), focus_settings)
+	_present_tab(&"P12_BESTIARY", view)
 
 
-func _open_relics(focus_settings := false) -> void:
-	var view := RELIC_SCENE.instantiate() as RelicView
+func _build_relics(scene: PackedScene) -> void:
+	var view = scene.instantiate()
 	view.profile = _profile
 	view.selected = _relic_selection
 	view.specialty_filter = _relic_filter
 	var receipt: Dictionary = _profile.snapshot().relics.receipt
 	if receipt.get("cycle", 0) == _profile.cycle - 1:
 		view.recent_id = receipt.get("id", &"")
-	var remember := func() -> void:
-		_relic_selection = view.selected
-		_relic_filter = view.specialty_filter
-	_mount_collection(view, remember, _open_relics.bind(true), focus_settings)
+	_present_tab(&"P112_RELIC_TAB", view)
+	view.equipment_changed.connect(func() -> void: _home.refresh_relics(_profile))
 
 
-func _mount_collection(view: CollectionView, remember: Callable, _reopen: Callable, _focus_settings: bool) -> void:
-	_present_tab(view, remember)
-
-
-func _open_metaprogression(heroes: bool, focus_settings := false) -> void:
-	var view := META_SCENE.instantiate() as MetaView
-	if not heroes:
-		view.set_script(preload("res://scripts/ui/mastery_radial_view.gd"))
+func _build_meta(scene: PackedScene, heroes: bool, radial: Script = null) -> void:
+	var view = scene.instantiate()
+	if radial != null:
+		view.set_script(radial)
 	view.profile = _profile
 	view.show_heroes = heroes
 	view.class_id = _hero_class
-	view.tree_focus = _tree_focus
-	view.tree_filter = _tree_filter
-	view.tree_pan = _tree_pan
-	view.tree_zoom = _tree_zoom
 	view._tier = _heroes_tier
 	view._query = _heroes_query
-	_present_tab(view, func() -> void:
-		if heroes:
-			_remember_meta(view)
-	)
-
-
-func _remember_meta(view: MetaView) -> void:
-	_hero_class = view.class_id
-	_tree_focus = view.tree_focus
-	_tree_filter = view.tree_filter
-	if view.show_heroes:
-		_heroes_tier = view._tier
-		_heroes_query = view._query
+	_present_tab(&"P06_HEROES" if heroes else &"P092_TREE", view)
+	if heroes:
+		view.progress_changed.connect(_update_tab_wallet)
 	else:
-		_tree_pan = view._canvas.pan
-		_tree_zoom = view._canvas.zoom
+		view.progress_changed.connect(_refresh_after_mastery)
+
+
+func _refresh_after_mastery() -> void:
+	_refresh_home()
+	_tabs[&"P06_HEROES"].call(&"_update_details")
+	_tabs[&"P112_RELIC_TAB"].call(&"_refresh")
+
+
+func _unmount_lobby() -> void:
+	var heroes = _tabs[&"P06_HEROES"]
+	_hero_class = heroes.class_id
+	_heroes_tier = heroes._tier
+	_heroes_query = heroes._query
+	var relics = _tabs[&"P112_RELIC_TAB"]
+	_relic_selection = relics.selected
+	_relic_filter = relics.specialty_filter
+	var bestiary = _tabs[&"P12_BESTIARY"]
+	_bestiary_bosses = bestiary._bosses
+	_bestiary_filter = bestiary.filter_index
+	_bestiary_selection = bestiary.selected_id
+	_settings_return = Callable()
+	_tabs.clear()
+	_tab_buttons.clear()
+	_tab_view = null
+	_tab_header = null
+	_tab_title = null
+	_tab_wallet = null
+	_home = null
+	_screen = null
+	_interface_layer.get_parent().remove_child(_interface_layer)
+	_interface_layer.queue_free()
+	_interface_layer = null
+	(load("res://scripts/ui/mastery_visual_style.gd") as Script).call(&"clear_cache")
+	(load("res://scripts/ui/hero_silhouette.gd") as Script).call(&"clear_cache")
 
 
 func _open_lab() -> void:
@@ -382,11 +384,11 @@ func _open_lab() -> void:
 	var lab := HeroLab.new()
 	lab.classes = SoulRecruitment.CATALOG.classes
 	lab.mastery = _profile.mastery
-	_home.hide()
+	_set_tab_active(_home, false)
 	lab.closed.connect(func() -> void:
 		lab.queue_free()
 		_profile.in_combat = false
-		_home.show()
+		_set_tab_active(_home, true)
 		if is_instance_valid(_tab_header):
 			_tab_header.show()
 		_home.focus_action(_shop_focus)
@@ -420,7 +422,7 @@ func _prepare_team() -> void:
 		_render_shop()
 		return
 	_prepared_relics = _diagnostic_relics.duplicate() if _relic_override else _profile.prepared_relics()
-	_arena = ARENA.instantiate()
+	_arena = (load(ARENA_PATH) as PackedScene).instantiate()
 	_journey = prepare(_arena, 5 if _near_demon_lord else (3 if _near_greater else 1))
 	_journey.use_lesser_bosses = true
 	_journey.use_boss_chests = true
@@ -428,9 +430,10 @@ func _prepare_team() -> void:
 	_flow_host.add_child(_arena)
 	_arena.get_node("CombatFeedback/RunProgress").hide()
 	_layout_diagnostics()
-	_home.hide()
+	_set_tab_active(_home, false)
 	if is_instance_valid(_tab_header):
 		_tab_header.hide()
+	_screen.process_mode = Node.PROCESS_MODE_INHERIT
 	_screen.present(_profile.team(), _prepared_relics, 4 if _relic_override else _profile.relic_capacity())
 
 func _layout_diagnostics() -> void:
@@ -462,7 +465,7 @@ func _battle() -> void:
 	if not _profile.configure_arena(_arena):
 		_screen.show_invalid_team()
 		return
-	_screen.hide()
+	_unmount_lobby()
 	_terminal_cycle = _profile.cycle
 	_bestiary_before = _profile.bestiary.snapshot()
 	_settled = false
@@ -506,11 +509,11 @@ func _mount_encounter() -> void:
 	layer.layer = 8
 	layer.process_mode = Node.PROCESS_MODE_ALWAYS
 	_arena.add_child(layer)
-	_encounter = ENCOUNTER_SCENE.instantiate() as ArenaEncounterView
-	_results = RESULTS_SCENE.instantiate() as RunResultsView
+	_encounter = (load("res://scenes/ui/arena_encounter_view.tscn") as PackedScene).instantiate()
+	_results = (load("res://scenes/ui/run_results_view.tscn") as PackedScene).instantiate() as RunResultsView
 	layer.add_child(_encounter)
 	layer.add_child(_results)
-	_pause_view = PAUSE_SCENE.instantiate() as ArenaPause
+	_pause_view = (load("res://scenes/ui/arena_pause.tscn") as PackedScene).instantiate() as ArenaPause
 	layer.add_child(_pause_view)
 	_abandon = _pause_view.abandon
 	_pause_settings = _pause_view.settings
@@ -646,6 +649,7 @@ func _toggle_pause() -> void:
 
 
 func _return_to_shop() -> void:
+	var lobby_was_mounted := is_instance_valid(_interface_layer)
 	_profile.leave_run()
 	if is_instance_valid(_arena):
 		_flow_host.remove_child(_arena)
@@ -657,6 +661,24 @@ func _return_to_shop() -> void:
 	_encounter = null
 	_results = null
 	_terminal_result = null
+	_hud_arena = null
+	_hud = null
+	_run_hud = null
+	_status = null
+	_continue = null
+	_pause = null
+	_boss_hp = null
+	_journey = null
+	_prepared_relics = []
 	paused = false
 	_selected = -1
-	_render_shop()
+	if lobby_was_mounted:
+		_tabs[&"P12_BESTIARY"].call(&"refresh_book", _profile.bestiary)
+		_tabs[&"P112_RELIC_TAB"].call(&"_refresh")
+		_render_shop()
+	else:
+		_rebuild_lobby.call_deferred()
+
+
+func _rebuild_lobby() -> void:
+	_mount_sanctuary(_flow_host)
