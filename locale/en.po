@@ -2762,3 +2762,9 @@ msgstr "Progress reset. Start a new game."
 
 msgid "UI_RESET_PROGRESS_FAILED"
 msgstr "Could not reset the save. Please try again."
+
+msgid "SANCTUARY_TAB_MASTERY"
+msgstr "Mastery"
+
+msgid "SANCTUARY_TITLE_MASTERY"
+msgstr "Mastery Tree"
