@@ -30,6 +30,10 @@ var _effect_panel: PanelContainer
 var _state: Label
 var _notice: Label
 var _action: Button
+var _slot_highlights: Array[Panel] = []
+var _drag_id: StringName
+var _drag_origin := -1
+var _released_outside := false
 
 
 func _ready() -> void:
@@ -68,6 +72,20 @@ func _ready() -> void:
 		slot.custom_minimum_size = Vector2(56, 54)
 		slot.toggle_mode = false
 		_slots.append(slot)
+		slot.set_drag_forwarding(_drag_slot.bind(index), _can_drop_slot.bind(index), _drop_slot.bind(index))
+		var highlight := Panel.new()
+		highlight.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		var glow := StyleBoxFlat.new()
+		glow.bg_color = Color(0.86, 0.64, 0.30, 0.09)
+		glow.border_color = Color("#e8bd69")
+		glow.set_border_width_all(2)
+		glow.shadow_color = Color(0.93, 0.67, 0.24, 0.55)
+		glow.shadow_size = 3
+		highlight.add_theme_stylebox_override("panel", glow)
+		slot.add_child(highlight)
+		highlight.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		highlight.hide()
+		_slot_highlights.append(highlight)
 
 	_build_collection()
 
@@ -143,6 +161,7 @@ func _build_collection() -> void:
 				style.bg_color = normal.bg_color.lerp(Color(accent, normal.bg_color.a), 0.07)
 				tile.add_theme_stylebox_override("normal", style)
 			_tiles[id] = tile
+			tile.set_drag_forwarding(_drag_collection.bind(id), Callable(), Callable())
 
 
 func _slot_symbol(locked: bool) -> Texture2D:
@@ -165,13 +184,18 @@ func _refresh() -> void:
 	var owned := profile.relic_collection()
 	var equipped := profile.equipped_relics()
 	var capacity := profile.relic_capacity()
+	var positions := profile.relic_slots()
 	%Summary.text = tr("P113_COUNT").format({"count": owned.size(), "total": _tiles.size()})
 	_capacity.text = "%d / %d" % [equipped.size(), capacity]
 	_capacity.accessibility_name = tr("P113_LOADOUT").format({"count": equipped.size(), "capacity": capacity})
 	for index in _slots.size():
 		var slot := _slots[index]
-		var id: StringName = equipped[index] if index < equipped.size() else &""
-		slot.disabled = id.is_empty()
+		var id: StringName = positions[index]
+		slot.disabled = index >= capacity
+		if id.is_empty() and not slot.disabled:
+			slot.add_theme_stylebox_override("normal", slot.get_theme_stylebox("disabled"))
+		else:
+			slot.remove_theme_stylebox_override("normal")
 		if not id.is_empty():
 			slot.present(Icons.icon_for(id), Catalog.localized(id, "name"))
 		elif index < capacity:
@@ -229,14 +253,125 @@ func _specialty_name(specialty: StringName) -> String:
 func _change_equipment() -> void:
 	if _action.disabled or selected not in profile.relic_collection():
 		return
-	var next := profile.equipped_relics()
-	if selected in next:
-		next.erase(selected)
+	var next := profile.relic_slots()
+	var index := next.find(selected)
+	if index >= 0:
+		next[index] = &""
 	else:
-		next.append(selected)
-	if profile.set_relic_equipment(next):
+		index = next.find(&"")
+		if index < 0 or index >= profile.relic_capacity():
+			return
+		next[index] = selected
+	_commit_slots(next)
+
+
+func _commit_slots(next: Array[StringName]) -> void:
+	if profile.set_relic_slots(next):
 		equipment_changed.emit()
 	_refresh()
+
+
+func _drag_collection(_position: Vector2, id: StringName) -> Variant:
+	if id not in profile.relic_collection():
+		return null
+	return _begin_drag(_tiles[id], id, -1)
+
+
+func _drag_slot(_position: Vector2, index: int) -> Variant:
+	if index >= profile.relic_capacity():
+		return null
+	var id: StringName = profile.relic_slots()[index]
+	if id.is_empty():
+		return null
+	return _begin_drag(_slots[index], id, index)
+
+
+func _begin_drag(source: Tile, id: StringName, origin: int) -> Variant:
+	if profile.in_combat or not _drag_id.is_empty():
+		return null
+	var art := Icons.icon_for(id)
+	if art == null:
+		return null
+	_drag_id = id
+	_drag_origin = origin
+	_released_outside = false
+	var preview := Control.new()
+	preview.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var icon := TextureRect.new()
+	icon.texture = art
+	icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	icon.position = Vector2(-28, -28)
+	icon.size = Vector2(56, 56)
+	preview.add_child(icon)
+	source.set_drag_preview(preview)
+	for index in _slot_highlights.size():
+		_slot_highlights[index].visible = index < profile.relic_capacity()
+	return {"relic": id, "view": get_instance_id(), "origin": origin}
+
+
+func _can_drop_slot(_position: Vector2, data: Variant, index: int) -> bool:
+	return (data is Dictionary and not _drag_id.is_empty()
+		and data.get("view") == get_instance_id() and data.get("relic") == _drag_id
+		and data.get("origin") == _drag_origin and index >= 0 and index < profile.relic_capacity()
+		and _drag_id in profile.relic_collection() and not profile.in_combat)
+
+
+func _drop_slot(position: Vector2, data: Variant, index: int) -> void:
+	if not _can_drop_slot(position, data, index):
+		return
+	var next := profile.relic_slots()
+	var previous := next.find(_drag_id)
+	if previous == index:
+		return
+	if previous >= 0:
+		next[previous] = &""
+	# Replacing an occupied slot unequips its old relic, without a duplicate.
+	next[index] = _drag_id
+	selected = _drag_id
+	_commit_slots(next)
+
+
+func _input(event: InputEvent) -> void:
+	if _drag_id.is_empty() or not is_visible_in_tree():
+		return
+	if event.is_action_pressed("ui_cancel"):
+		_released_outside = false
+		get_viewport().set_input_as_handled()
+		get_viewport().gui_cancel_drag()
+		return
+	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and not event.pressed:
+		var point := get_global_mouse_position()
+		_released_outside = get_global_rect().has_point(point)
+		for slot in _slots:
+			if slot.get_global_rect().has_point(point):
+				_released_outside = false
+				break
+
+
+func _notification(what: int) -> void:
+	if what != NOTIFICATION_DRAG_END or _drag_id.is_empty():
+		return
+	var id := _drag_id
+	var origin := _drag_origin
+	var remove := _released_outside and origin >= 0 and not get_viewport().gui_is_drag_successful()
+	_drag_id = &""
+	_drag_origin = -1
+	_released_outside = false
+	for highlight in _slot_highlights:
+		highlight.hide()
+	if remove and is_visible_in_tree():
+		_unequip_dragged.call_deferred(id, origin)
+
+
+func _unequip_dragged(id: StringName, origin: int) -> void:
+	if not is_visible_in_tree():
+		return
+	var next := profile.relic_slots()
+	if origin >= 0 and origin < next.size() and next[origin] == id:
+		next[origin] = &""
+		_commit_slots(next)
 
 
 func _select(id: StringName) -> void:
@@ -246,6 +381,6 @@ func _select(id: StringName) -> void:
 
 
 func _select_slot(index: int) -> void:
-	var equipped := profile.equipped_relics()
-	if index < equipped.size():
-		_select(equipped[index])
+	var positions := profile.relic_slots()
+	if index >= 0 and index < positions.size() and not positions[index].is_empty():
+		_select(positions[index])

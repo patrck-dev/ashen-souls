@@ -40,6 +40,8 @@ var _legacy_revealed := false
 var _legacy_packs: Array[PackDefinition] = []
 var _run_recruits: Dictionary[String, int] = {}
 var _relics := Relics.new()
+# Session-only slot positions; the persisted equipment list stays compact.
+var _relic_slot_layout: Array[StringName] = []
 var _relic_run: RelicRun
 var _relic_fixture := false
 
@@ -175,6 +177,41 @@ func set_relic_equipment(ids: Array) -> bool:
 	if not _relics.set_equipment(ids, relic_capacity()):
 		return false
 	return ids == previous.relics.equipped or _commit(previous)
+
+
+## Reconcile the visual slot layout with the authoritative equipped IDs.
+func relic_slots() -> Array[StringName]:
+	var equipped := equipped_relics()
+	var capacity := relic_capacity()
+	if _relic_slot_layout.size() != 4:
+		_relic_slot_layout.assign([&"", &"", &"", &""])
+	for index in 4:
+		if index >= capacity or _relic_slot_layout[index] not in equipped:
+			_relic_slot_layout[index] = &""
+	for id in equipped:
+		if id not in _relic_slot_layout:
+			var index := _relic_slot_layout.find(&"")
+			if index >= 0 and index < capacity:
+				_relic_slot_layout[index] = id
+	return _relic_slot_layout.duplicate()
+
+
+## Commit the compact list using the existing validation and atomic save path.
+func set_relic_slots(slots: Array[StringName]) -> bool:
+	if slots.size() != 4:
+		return false
+	var ids: Array[StringName] = []
+	var capacity := relic_capacity()
+	for index in 4:
+		if slots[index] == &"":
+			continue
+		if index >= capacity:
+			return false
+		ids.append(slots[index])
+	if not set_relic_equipment(ids):
+		return false
+	_relic_slot_layout.assign(slots)
+	return true
 
 
 func prepared_relics() -> Array[StringName]:
