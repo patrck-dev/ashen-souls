@@ -63,10 +63,7 @@ func configure(definition: EnemySpecies, id: int, spawn_stats: EnemyStats, level
 	_sprite = $Sprite2D
 	_sprite.texture = species.legacy_sheet
 	_sprite.scale = Vector2.ONE * species.visual_scale
-	if not is_equal_approx(species.visual_scale, 1.0):
-		_sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	else:
-		_sprite.texture_filter = CanvasItem.TEXTURE_FILTER_PARENT_NODE
+	_sprite.texture_filter = CanvasItem.TEXTURE_FILTER_PARENT_NODE
 	_sprite.frame = Frame.IDLE
 	_phase = fposmod(spawn_id * 2.39996323, TAU)
 
