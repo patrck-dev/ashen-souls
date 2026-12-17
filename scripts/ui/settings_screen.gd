@@ -50,6 +50,7 @@ func _ready() -> void:
 	_apply_button.pressed.connect(_apply)
 	%RestoreDefaults.pressed.connect(_restore_defaults)
 	%Back.pressed.connect(_back)
+	%ExitGame.pressed.connect(func() -> void: get_tree().quit())
 	%ResetProgress.pressed.connect(_confirm_progress_reset)
 	%CancelReset.pressed.connect(_cancel_progress_reset)
 	%ConfirmReset.pressed.connect(_request_progress_reset)
@@ -65,6 +66,7 @@ func open(from_pause: bool) -> void:
 	_pages.show()
 	_actions.show()
 	%ProgressRow.visible = _manager.uses_game_preferences()
+	%ExitGame.visible = _manager.uses_game_preferences() and not from_pause
 	%ResetProgress.disabled = from_pause or not progress_reset_enabled
 	%ResetProgress.tooltip_text = "" if not %ResetProgress.disabled else "UI_RESET_PROGRESS_UNAVAILABLE"
 	_languages.select(maxi(0, _offered_locales.find(AshenSettings.supported_locale(TranslationServer.get_locale()))))
@@ -180,7 +182,7 @@ func _select_language(index: int) -> void:
 func _update_apply() -> void:
 	_apply_button.disabled = not _manager.native_window_available or _choices.is_empty() \
 		or not _manager.window_change_pending(_mode, _resolution)
-	ModalFocus.cycle([_modes, _resolutions, _languages, %ResetProgress, %Back, %RestoreDefaults, _apply_button])
+	ModalFocus.cycle([_modes, _resolutions, _languages, %ResetProgress, %ExitGame, %Back, %RestoreDefaults, _apply_button])
 
 
 func _restore_defaults() -> void:
