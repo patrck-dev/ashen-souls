@@ -27,6 +27,9 @@ const Reveal := preload("res://scripts/ui/cinematic_reveal.gd")
 @onready var offers: GridContainer = %Offers
 
 var _reserved_style: StyleBoxFlat
+var _preview_count := 0
+var _preview_tiles: Array[PanelContainer] = []
+var _real_offer_count := 0
 
 @export_range(0.05, 0.5, 0.01) var hover_duration := 0.18
 @export_range(0.1, 0.8, 0.01) var purchase_duration := 0.36
@@ -65,7 +68,9 @@ func reveal_entry() -> void:
 
 
 func refresh(profile: SoulContractProfile, _selected: int) -> void:
+	_clear_preview()
 	var stock := profile.shop
+	_real_offer_count = stock.offer_count()
 	%CoinsValue.text = "%d / %d" % [stock.coins, stock.max_coins]
 	%AshesValue.text = str(profile.ashes)
 	%SoulsValue.text = str(profile.hero_souls)
@@ -95,6 +100,7 @@ func refresh(profile: SoulContractProfile, _selected: int) -> void:
 	offer_scroll.set_deferred(&"scroll_vertical", scroll_position)
 	%Notice.visible = not profile.notice.is_empty()
 	%Notice.text = tr(profile.notice) if %Notice.visible else ""
+	_append_preview()
 
 
 func purchase_button(index: int) -> Button:
@@ -208,8 +214,8 @@ func focus_action(action: StringName) -> void:
 
 
 func focus_after_purchase(start: int) -> void:
-	for offset in offers.get_child_count():
-		var button := purchase_button((start + offset) % offers.get_child_count())
+	for offset in _real_offer_count:
+		var button := purchase_button((start + offset) % _real_offer_count)
 		if not button.disabled:
 			button.grab_focus()
 			return
@@ -233,3 +239,53 @@ func _add_slot(container: HFlowContainer, caption: String, texture: Texture2D = 
 	slot.tooltip_text = caption
 	slot.accessibility_name = caption
 	container.add_child(slot)
+
+
+# Debug-only visual stock preview. Real offers and purchase signals are untouched.
+func _input(event: InputEvent) -> void:
+	if not OS.is_debug_build() or not is_visible_in_tree():
+		return
+	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_F8:
+		var counts := [0, 6, 12, 24, 48]
+		_preview_count = counts[(counts.find(_preview_count) + 1) % counts.size()]
+		_clear_preview()
+		_append_preview()
+		get_viewport().set_input_as_handled()
+
+
+func _clear_preview() -> void:
+	for tile in _preview_tiles:
+		offers.remove_child(tile)
+		tile.queue_free()
+	_preview_tiles.clear()
+
+
+func _append_preview() -> void:
+	if not OS.is_debug_build() or _preview_count == 0:
+		%OfferCount.text = tr(&"SANCTUARY_OFFER_COUNT") % _real_offer_count
+		return
+	for index in range(_real_offer_count, _preview_count):
+		var tile := OFFER.instantiate() as PanelContainer
+		offers.add_child(tile)
+		_preview_tiles.append(tile)
+		var tier := index % CONTRACT_ICONS.size()
+		var icon := tile.get_node("%ContractIcon") as TextureRect
+		icon.texture = CONTRACT_ICONS[tier]
+		var name_label := tile.get_node("%OfferName") as Label
+		name_label.text = tr(&"SANCTUARY_CONTRACT_NAME") % tr(TIER_LABELS[tier])
+		var state_label := tile.get_node("%State") as Label
+		state_label.text = &"SANCTUARY_AVAILABLE"
+		var button := tile.get_node("%Purchase") as Button
+		button.text = str(tier + 2)
+		button.icon = COIN_ICON
+		_animate_button(button, icon)
+		button.pressed.connect(func() -> void:
+			button.disabled = true
+			button.text = "✓"
+			button.icon = null
+			button.add_theme_stylebox_override(&"disabled", _reserved_style)
+			button.add_theme_color_override(&"font_disabled_color", Color("#c1e1a7"))
+			state_label.text = &"P04_RESERVED"
+			_tween_tint(tile, Color.WHITE, purchase_duration)
+		)
+	%OfferCount.text = "%s · F8" % (tr(&"SANCTUARY_OFFER_COUNT") % offers.get_child_count())
