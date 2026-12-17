@@ -231,7 +231,7 @@ size_flags_vertical = 3
 layout_mode = 2
 theme_type_variation = &"Frame"
 size_flags_horizontal = 3
-size_flags_stretch_ratio = 0.36
+size_flags_stretch_ratio = 0.5
 
 [node name="Body" type="VBoxContainer" parent="Margins/Frame/Page/MainContent/Preparation"]
 layout_mode = 2
@@ -275,7 +275,7 @@ layout_mode = 2
 layout_mode = 2
 theme_type_variation = &"Surface"
 size_flags_horizontal = 3
-size_flags_stretch_ratio = 0.64
+size_flags_stretch_ratio = 0.5
 
 [node name="Body" type="VBoxContainer" parent="Margins/Frame/Page/MainContent/Shop"]
 layout_mode = 2
