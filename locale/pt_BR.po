@@ -2717,3 +2717,9 @@ msgstr "Progresso reiniciado. Comece um novo jogo."
 
 msgid "UI_RESET_PROGRESS_FAILED"
 msgstr "Não foi possível apagar o save. Tente novamente."
+
+msgid "SANCTUARY_TAB_MASTERY"
+msgstr "Maestria"
+
+msgid "SANCTUARY_TITLE_MASTERY"
+msgstr "Árvore de Maestria"
