@@ -2323,7 +2323,7 @@ msgid "CINEMATIC_UNLOCK"
 msgstr "Unlock"
 
 msgid "CINEMATIC_RELIC_LOADOUT"
-msgstr "Equipped relics"
+msgstr "Equipped"
 
 msgid "CINEMATIC_RELIC_FILTER"
 msgstr "Filter relics by specialty"

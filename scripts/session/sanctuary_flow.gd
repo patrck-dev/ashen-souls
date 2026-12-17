@@ -22,7 +22,6 @@ var _selected := -1
 var _settings_return := Callable()
 const RelicCatalog := SoulContractProfile.Relics.Catalog
 var _relic_selection: StringName
-var _relic_filter := 0
 var _bestiary_before: Dictionary
 var _bestiary_bosses := false
 var _bestiary_filter := 0
@@ -319,7 +318,6 @@ func _build_relics(scene: PackedScene) -> void:
 	var view = scene.instantiate()
 	view.profile = _profile
 	view.selected = _relic_selection
-	view.specialty_filter = _relic_filter
 	var receipt: Dictionary = _profile.snapshot().relics.receipt
 	if receipt.get("cycle", 0) == _profile.cycle - 1:
 		view.recent_id = receipt.get("id", &"")
@@ -356,7 +354,6 @@ func _unmount_lobby() -> void:
 	_heroes_query = heroes._query
 	var relics = _tabs[&"P112_RELIC_TAB"]
 	_relic_selection = relics.selected
-	_relic_filter = relics.specialty_filter
 	var bestiary = _tabs[&"P12_BESTIARY"]
 	_bestiary_bosses = bestiary._bosses
 	_bestiary_filter = bestiary.filter_index

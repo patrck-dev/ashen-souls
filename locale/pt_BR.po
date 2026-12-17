@@ -2503,7 +2503,7 @@ msgid "CINEMATIC_UNLOCK"
 msgstr "Desbloquear"
 
 msgid "CINEMATIC_RELIC_LOADOUT"
-msgstr "Relíquias equipadas"
+msgstr "Equipadas"
 
 msgid "CINEMATIC_RELIC_FILTER"
 msgstr "Filtrar relíquias por especialidade"
