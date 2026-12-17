@@ -5,6 +5,8 @@ var experimental_previous: Dictionary = {}
 var _lock_badges: Dictionary = {}
 var _gray_icons: Dictionary = {}
 var _lock_texture: Texture2D
+var _mystery_texture: Texture2D
+var _visible_nodes: Dictionary = {}
 
 func build_layout() -> void:
 	centers.clear()
@@ -29,7 +31,7 @@ func build_layout() -> void:
 		longest = maxi(longest, ordered.size())
 		for index in ordered.size():
 			var id: StringName = ordered[index]
-			centers[id] = Vector2(110.0 + index * STEP, 100.0 + sector * 140.0)
+			centers[id] = Vector2(110.0 + sector * 180.0, 120.0 + index * STEP)
 			groups[id] = sector
 			for chain: Array in chains:
 				if id in chain:
@@ -38,7 +40,7 @@ func build_layout() -> void:
 			if index > 0:
 				experimental_previous[id] = ordered[index - 1]
 				edges.append([ordered[index - 1], id])
-	atlas_size = Vector2(220.0 + float(longest - 1) * STEP, 200.0 + float(SECTORS.size() - 1) * 140.0)
+	atlas_size = Vector2(220.0 + float(SECTORS.size() - 1) * 180.0, 220.0 + float(longest - 1) * STEP)
 	board.size = atlas_size
 
 
@@ -100,43 +102,88 @@ func _gray_icon(source: Texture2D) -> Texture2D:
 	return texture
 
 
+func _mystery_icon() -> Texture2D:
+	if _mystery_texture == null:
+		var image := Image.new()
+		image.load_svg_from_string('<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48"><path d="M24 3L42 14V34L24 45L6 34V14Z" fill="#09090b" stroke="#625b55" stroke-width="2"/><path d="M19 17a5 5 0 1 1 8 4c-3 2-3 4-3 6M24 32v2" fill="none" stroke="#827a70" stroke-width="3" stroke-linecap="round"/></svg>')
+		_mystery_texture = ImageTexture.create_from_image(image)
+	return _mystery_texture
+
+
 func refresh() -> void:
+	if not is_node_ready():
+		return
 	super()
+	_visible_nodes.clear()
+	var frontier: Dictionary = {}
+	for id: StringName in centers:
+		var sector: int = groups[id]
+		if not profile.mastery.global_tree.owns(id) and not frontier.has(sector):
+			frontier[sector] = id
 	for id: StringName in buttons:
 		var button: Button = buttons[id]
-		var state: int = purchase_state(id)
-		if not profile.mastery.global_tree.owns(id) and not experimental_available(id):
-			state = Purchase.LOCKED
-			_purchase_states[id] = state
-			_style_node(id)
-		button.modulate = Color.WHITE
-		var locked: bool = state == Purchase.LOCKED
+		var owned: bool = profile.mastery.global_tree.owns(id)
+		var current: bool = frontier.get(groups[id], &"") == id
+		var previous: StringName = experimental_previous.get(id, &"")
+		var teaser: bool = not previous.is_empty() and frontier.get(groups[id], &"") == previous
+		var revealed: bool = owned or (current and experimental_available(id))
+		var locked: bool = not revealed
+		button.visible = owned or current or teaser
+		_visible_nodes[id] = button.visible
+		button.focus_mode = Control.FOCUS_ALL if revealed and button.visible else Control.FOCUS_NONE
+		var state: int = purchase_state(id) if revealed else Purchase.LOCKED
+		_purchase_states[id] = state
+		_style_node(id)
 		var source: Texture2D = icon_for(id)
-		button.icon = _gray_icon(source) if locked else source
+		button.icon = source if owned else (_gray_icon(source) if revealed else _mystery_icon())
 		var badge: TextureRect = _lock_badges[id]
-		badge.visible = locked
-		var caption: String = tr("P092_" + id.to_upper())
-		if state != Purchase.LOCKED:
-			caption += "\n" + tr("P092_" + id.to_upper() + "_EFFECT")
+		badge.visible = locked and button.visible
+		var caption: String = ""
+		if revealed:
+			caption = tr("P092_" + id.to_upper()) + "\n" + tr("P092_" + id.to_upper() + "_EFFECT")
 		button.tooltip_text = caption
+		button.accessibility_name = caption
+	var bottom: float = 220.0
+	for id: StringName in centers:
+		if _visible_nodes.get(id, false):
+			var point: Vector2 = centers[id]
+			bottom = maxf(bottom, point.y + 100.0)
+	atlas_size.y = bottom
+	board.size = atlas_size
+	_place_board()
+	board.queue_redraw()
+
+
+func _node_at(local_point: Vector2) -> StringName:
+	var id: StringName = super(local_point)
+	if not id.is_empty() and purchase_state(id) == Purchase.LOCKED:
+		return &""
+	return id
+
+
+func _select(id: StringName) -> void:
+	if not buttons.has(id) or not buttons[id].visible or purchase_state(id) == Purchase.LOCKED:
+		return
+	super(id)
 
 
 func _draw_links() -> void:
 	for sector in SECTORS.size():
-		var y: float = 100.0 + sector * 140.0
-		board.draw_rect(Rect2(32, y - 57, atlas_size.x - 64, 114), Color(0.07, 0.06, 0.05, 0.65))
-		board.draw_string(_display_font, Vector2(48, y - 38), tr("P094_REGION_%d" % sector), HORIZONTAL_ALIGNMENT_LEFT, -1, 19, Look.GOLD)
+		var x: float = 110.0 + sector * 180.0
+		board.draw_string(_display_font, Vector2(x - 85, 48), tr("P094_REGION_%d" % sector), HORIZONTAL_ALIGNMENT_CENTER, 170, 19, Look.GOLD)
 	for edge in edges:
+		if not _visible_nodes.get(edge[0], false) or not _visible_nodes.get(edge[1], false):
+			continue
 		var segment: PackedVector2Array = endpoints(edge)
 		var active: bool = purchase_state(edge[0]) == Purchase.COMPLETE
 		board.draw_line(segment[0], segment[1], Look.GOLD if active else Color(Look.BRONZE, 0.45), 3.0 if active else 2.0, true)
-	if centers.has(focus_id):
+	if centers.has(focus_id) and _visible_nodes.get(focus_id, false) and purchase_state(focus_id) != Purchase.LOCKED:
 		board.draw_arc(centers[focus_id], RADIUS + 5, 0, TAU, 40, Look.GOLD, 2.0, true)
 
 
 func reset_view() -> void:
 	_stop_zoom()
-	zoom = 1.0
+	zoom = clampf(0.85 / _base_scale(), 1.0, 4.0)
 	_target_zoom = zoom
 	pan = Vector2.ZERO
 	_place_board()
