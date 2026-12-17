@@ -245,7 +245,7 @@ func _add_slot(container: HFlowContainer, caption: String, texture: Texture2D = 
 func _input(event: InputEvent) -> void:
 	if not OS.is_debug_build() or not is_visible_in_tree():
 		return
-	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_F8:
+	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_F3:
 		var counts := [0, 6, 12, 24, 48]
 		_preview_count = counts[(counts.find(_preview_count) + 1) % counts.size()]
 		_clear_preview()
@@ -288,4 +288,4 @@ func _append_preview() -> void:
 			state_label.text = &"P04_RESERVED"
 			_tween_tint(tile, Color.WHITE, purchase_duration)
 		)
-	%OfferCount.text = "%s · F8" % (tr(&"SANCTUARY_OFFER_COUNT") % offers.get_child_count())
+	%OfferCount.text = "%s · F3" % (tr(&"SANCTUARY_OFFER_COUNT") % offers.get_child_count())
