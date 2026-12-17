@@ -28,6 +28,9 @@ const Reveal := preload("res://scripts/ui/cinematic_reveal.gd")
 
 var _reserved_style: StyleBoxFlat
 
+@export_range(0.05, 0.5, 0.01) var hover_duration := 0.18
+@export_range(0.1, 0.8, 0.01) var purchase_duration := 0.36
+
 
 func _ready() -> void:
 	_reserved_style = StyleBoxFlat.new()
@@ -114,6 +117,8 @@ func _refresh_offer(stock: ShopStock, index: int) -> void:
 	button.remove_theme_stylebox_override(&"disabled")
 	button.remove_theme_color_override(&"font_disabled_color")
 	_tween_tint(button, Color.WHITE, 0.1)
+	_tween_scale(button, Vector2.ONE, 0.1)
+	_tween_scale(icon, Vector2.ONE, 0.15)
 	var icon_color := Color.WHITE
 	match state:
 		ShopStock.OfferState.RESERVED:
@@ -148,9 +153,11 @@ func _animate_button(button: Button, artwork: TextureRect = null) -> void:
 		var target := Color.WHITE
 		if button.is_hovered() or button.has_focus():
 			target = Color(1.16, 1.09, 0.93)
-		_tween_tint(button, target, 0.16)
+		_tween_tint(button, target, hover_duration)
+		_tween_scale(button, Vector2(1.025, 1.025) if button.is_hovered() or button.has_focus() else Vector2.ONE, hover_duration)
 		if is_instance_valid(artwork):
-			_tween_tint(artwork, target, 0.19)
+			_tween_tint(artwork, target, hover_duration)
+			_tween_scale(artwork, Vector2(1.06, 1.06) if button.is_hovered() or button.has_focus() else Vector2.ONE, hover_duration)
 	button.mouse_entered.connect(update)
 	button.mouse_exited.connect(update)
 	button.focus_entered.connect(update)
@@ -158,6 +165,7 @@ func _animate_button(button: Button, artwork: TextureRect = null) -> void:
 	button.button_down.connect(func() -> void:
 		if not button.disabled:
 			_tween_tint(button, Color(0.78, 0.69, 0.56), 0.07)
+			_tween_scale(button, Vector2(0.96, 0.96), 0.07)
 	)
 	button.button_up.connect(update)
 
@@ -172,10 +180,25 @@ func _tween_tint(item: CanvasItem, target: Color, duration: float) -> void:
 	animation.tween_property(item, "modulate", target, duration)
 
 
+func _tween_scale(item: Control, target: Vector2, duration: float) -> void:
+	item.pivot_offset = item.size * 0.5
+	if item.has_meta(&"sanctuary_scale_tween"):
+		var previous := item.get_meta(&"sanctuary_scale_tween") as Tween
+		if previous != null and previous.is_valid():
+			previous.kill()
+	var animation := item.create_tween().set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	item.set_meta(&"sanctuary_scale_tween", animation)
+	animation.tween_property(item, "scale", target, duration)
+
+
 func confirm_purchase(index: int) -> void:
 	var tile := offers.get_child(index) as PanelContainer
 	tile.modulate = Color(1.25, 1.45, 1.05)
-	_tween_tint(tile, Color.WHITE, 0.32)
+	_tween_tint(tile, Color.WHITE, purchase_duration)
+	var button := purchase_button(index)
+	button.pivot_offset = button.size * 0.5
+	button.scale = Vector2(1.08, 1.08)
+	_tween_scale(button, Vector2.ONE, purchase_duration)
 
 
 func focus_action(action: StringName) -> void:
