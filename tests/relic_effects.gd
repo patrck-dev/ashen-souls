@@ -258,6 +258,11 @@ func _remaining(id: StringName) -> void:
 			_near(weighted[0], base[0] * 1.4, "peso de reencarnação")
 			_near(weighted[1], base[1] * 1.4, "peso de contrato")
 			_near(weighted[2], base[2], "peso ofensivo preservado")
+			var chance: float = SoulChoices.OFFER_BALANCE.recruitment_probability(3)
+			var modified: float = SoulChoices.OFFER_BALANCE.recruitment_probability(3,
+				1.0 + _choices.relics.amount(id, "weight_bonus"))
+			_near(modified / (1.0 - modified), chance / (1.0 - chance) * 1.4,
+				"Pact of Rebirth preserva multiplicador nas chances do grupo")
 
 
 func _check_lab_parity() -> void:

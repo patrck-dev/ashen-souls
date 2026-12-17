@@ -337,7 +337,7 @@ func _test_run() -> void:
 	_expect(combat.skills.persistent_areas.active.is_empty() and choices.offer_id == serial + 1
 		and choices.queued_count() == 1 and _journey.choice_blocked
 		and is_equal_approx(choices.bar_ashes, ashes - cost), "First effect waits for queued offer; surplus preserved")
-	choices.offer.assign([Card.FORTIFICATION, Card.METEOR, Card.KNIGHT])
+	choices.offer.assign([Card.FORTIFICATION, Card.METEOR, Card.VITALITY])
 	if not await _phase(overlay, Phase.WAITING):
 		return
 	_key(KEY_RIGHT)

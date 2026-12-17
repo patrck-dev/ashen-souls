@@ -14,6 +14,9 @@ enum Card { METEOR, INFERNO, DIVINE_HEALING, TOWER_RESTORATION, SACRED_REPAIRS,
 	SOUL_GROWTH, IRON_WILL, VANGUARD, MARKSMANS_FOCUS, SACRED_DEVOTION, GIANT_SLAYER,
 	FORTIFICATION, TOWER_MIGHT, RAPID_FIRE, WATCHTOWER, REINFORCED_WALLS, TIME_DISTORTION }
 enum Category { OFFENSIVE, SUPPORT, TOWER, RECRUIT, CONTRACT, HERO_PASSIVE }
+enum OfferGroup { RECRUITMENT, ENHANCEMENT }
+
+const OFFER_SIZE := 3
 
 const PASSIVES := {
 	Card.VITALITY: [0.1, 5],
@@ -80,6 +83,8 @@ var total_hero_souls := 0
 var bar_ashes := 0.0
 var offer: Array[int] = []
 var offer_id := 0
+## Counts presented enhancement offers, not selections or physics ticks. Run-local only.
+var _enhancement_streak := 0
 var repairs := 0
 var stacks: Dictionary[int, int] = {}
 var cdr_cap := 0.50
@@ -279,11 +284,11 @@ func offer_if_ready(combat: ArenaCombat) -> bool:
 		combat.journey.finish_reward_choices()
 		return false
 	var eligible := _eligible(combat, combat.living_heroes().size())
-	if eligible.size() < 3:
-		push_error("P05: a oferta exige três cartas elegíveis.")
+	var generated := _build_offer(combat, eligible)
+	if generated.is_empty():
+		push_error("SoulChoices: nenhum grupo pode preencher uma oferta elegível.")
 		return false
-	while offer.size() < 3:
-		offer.append(_draw_card(combat, eligible))
+	offer.assign(generated)
 	offer_id += 1
 	combat.journey.choice_blocked = true
 	var drag := combat.arena.get_node_or_null("HeroDrag")
@@ -291,6 +296,57 @@ func offer_if_ready(combat: ArenaCombat) -> bool:
 		drag.cancel_for_choice()
 	offer_opened.emit()
 	return true
+
+
+## Select one group per offer. Only eligible contracts may repeat, after exhausting
+## distinct recruitment options. No partial or cross-group offers.
+func _build_offer(combat: ArenaCombat, eligible: Array[int]) -> Array[int]:
+	var recruitment: Array[int] = []
+	var enhancement: Array[int] = []
+	var contracts: Array[int] = []
+	for card: int in eligible:
+		if group_of(card) == OfferGroup.RECRUITMENT:
+			if not recruitment.has(card):
+				recruitment.append(card)
+				if category_of(card) == Category.CONTRACT:
+					contracts.append(card)
+		elif not enhancement.has(card):
+			enhancement.append(card)
+	var recruitment_ready := recruitment.size() >= OFFER_SIZE or not contracts.is_empty()
+	var enhancement_ready := enhancement.size() >= OFFER_SIZE
+	var result: Array[int] = []
+	if not recruitment_ready and not enhancement_ready:
+		return result
+
+	var limit: int = maxi(0, OFFER_BALANCE.max_consecutive_enhancement_offers)
+	var recruit_group := recruitment_ready and not enhancement_ready
+	if recruitment_ready and enhancement_ready:
+		if _enhancement_streak >= limit:
+			recruit_group = true
+		else:
+			var chance: float = OFFER_BALANCE.recruitment_probability(combat.living_heroes().size(),
+				1.0 + relics.amount(&"pact_of_rebirth", "weight_bonus"))
+			recruit_group = _rng.randf() < chance
+
+	var pool: Array[int] = recruitment if recruit_group else enhancement
+	while result.size() < OFFER_SIZE and not pool.is_empty():
+		result.append(_draw_card(combat, pool))
+	while recruit_group and result.size() < OFFER_SIZE:
+		# Readiness guarantees a non-empty contract pool in this branch.
+		var repeat_pool := contracts.duplicate()
+		result.append(_draw_card(combat, repeat_pool))
+
+	if recruit_group:
+		_enhancement_streak = 0
+	else:
+		# Preserve the guarantee for the next eligible offer if recruitment is unavailable.
+		_enhancement_streak = mini(limit, _enhancement_streak + 1)
+	return result
+
+
+static func group_of(card: int) -> int:
+	var category := category_of(card)
+	return OfferGroup.RECRUITMENT if category in [Category.RECRUIT, Category.CONTRACT] else OfferGroup.ENHANCEMENT
 
 
 func _draw_card(combat: ArenaCombat, eligible: Array[int]) -> int:

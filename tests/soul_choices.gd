@@ -13,6 +13,12 @@ func _initialize() -> void:
 
 func _test() -> void:
 	_check_weights()
+	if "--offer-groups" in OS.get_cmdline_user_args():
+		_check_offer_groups(MasteryProgress.new(SoulContractProfile.MASTERY_CATALOG))
+		if not _failed:
+			print("GODOT_OFFER_GROUPS_OK")
+		quit(int(_failed))
+		return
 	if "--har-04" in OS.get_cmdline_user_args():
 		_check_army_building()
 		if not _failed:
@@ -24,6 +30,7 @@ func _test() -> void:
 		push_error("P05: perfil descartável")
 		quit(1)
 		return
+	_check_offer_groups(profile.mastery)
 	_check_queue_and_terminal(profile)
 	_check_resolution_order(profile.mastery)
 	_check_effects(profile.mastery)
@@ -101,11 +108,13 @@ func _check_army_building() -> void:
 	_expect(knight.loadout.hero_class.id == &"knight", "fixture começa com Knight")
 	var eligible := choices._eligible(combat, 1)
 	var baseline_rng := choices._rng.state
+	var baseline_streak := choices._enhancement_streak
 	var baseline := _sample_army_offers(combat, eligible)
 	var summon := combat.add_hero(knight.loadout, arena.tower.global_position + Vector2(140, 120), knight.spawn_id)
 	_expect(combat.begin_reposition(knight) and combat.living_heroes().size() == 1,
 		"arrastado conta e invocação fica fora da contagem")
 	choices._rng.state = baseline_rng
+	choices._enhancement_streak = baseline_streak
 	_expect(_sample_army_offers(combat, eligible) == baseline,
 		"arrastado e invocação não mudam a distribuição")
 	combat.cancel_reposition()
@@ -114,6 +123,7 @@ func _check_army_building() -> void:
 		combat.add_hero(knight.loadout, arena.tower.global_position + Vector2(150 + index * 20, 170))
 	_expect(combat.living_heroes().size() == 16, "16 recrutados sem novo limite")
 	choices._rng.state = baseline_rng
+	choices._enhancement_streak = baseline_streak
 	var large_army := _sample_army_offers(combat, eligible)
 	_expect(baseline[0] > large_army[0] and baseline[1] > large_army[1],
 		"recrutamentos e contratos saem mais com equipe pequena")
@@ -159,13 +169,11 @@ func _check_army_building() -> void:
 func _sample_army_offers(combat: ArenaCombat, eligible: Array[int]) -> PackedInt32Array:
 	var counts := PackedInt32Array([0, 0, 0])
 	for trial in 256:
-		var remaining := eligible.duplicate()
-		var offer: Array[int] = []
+		var generated := combat.soul_choices._build_offer(combat, eligible)
+		_expect(generated.size() == 3, "oferta HAR04 completa")
 		var has_army_card := false
-		for slot in 3:
-			var card := combat.soul_choices._draw_card(combat, remaining)
-			_expect(eligible.has(card) and not offer.has(card), "três cartas elegíveis e distintas")
-			offer.append(card)
+		for card: int in generated:
+			_expect(eligible.has(card), "carta elegível")
 			match SoulChoices.category_of(card):
 				SoulChoices.Category.RECRUIT:
 					counts[0] += 1
@@ -176,6 +184,93 @@ func _sample_army_offers(combat: ArenaCombat, eligible: Array[int]) -> PackedInt
 		if not has_army_card:
 			counts[2] += 1
 	return counts
+
+
+func _check_offer_groups(mastery: MasteryProgress) -> void:
+	var arena := _make_arena(mastery)
+	var combat := arena.combat
+	var choices := combat.soul_choices
+	var all_cards := choices._eligible(combat, combat.living_heroes().size())
+	var enhancements: Array[int] = [Card.METEOR, Card.INFERNO, Card.VITALITY, Card.FORTIFICATION]
+	var mixed: Array[int] = [Card.METEOR, Card.INFERNO, Card.VITALITY, Card.KNIGHT, Card.COMMON, Card.RARE]
+	var recruitment := SoulChoices.OfferGroup.RECRUITMENT
+	var improvement := SoulChoices.OfferGroup.ENHANCEMENT
+	var balance := SoulChoices.OFFER_BALANCE
+	_near(balance.recruitment_probability(11), 0.30, "probabilidade base com multiplicador neutro")
+	_expect(balance.recruitment_probability(1) > balance.recruitment_probability(16)
+		and balance.recruitment_probability(11, 1.4) > balance.recruitment_probability(11),
+		"HAR-04 e Pact of Rebirth conservam efeito no grupo")
+	_expect(choices._enhancement_streak == 0, "nova run começa sem garantia acumulada")
+	choices._build_offer(combat, enhancements)
+	choices._build_offer(combat, enhancements)
+	_expect(choices._enhancement_streak == 2, "duas ofertas sem recrutamento armam garantia")
+	var forced := choices._build_offer(combat, mixed)
+	_expect(forced.size() == 3 and forced.has(Card.KNIGHT) and forced.has(Card.COMMON)
+		and forced.has(Card.RARE) and choices._enhancement_streak == 0,
+		"terceira oferta exclusivamente de recrutamento")
+	for index in 4:
+		choices._build_offer(combat, enhancements)
+	_expect(choices._enhancement_streak == 2, "garantia permanece pendente quando recrutamento é impossível")
+	var no_contract: Array[int] = [Card.KNIGHT, Card.ARCHER, Card.METEOR, Card.INFERNO, Card.VITALITY]
+	var fallback := choices._build_offer(combat, no_contract)
+	_expect(fallback.size() == 3 and SoulChoices.group_of(fallback[0]) == improvement
+		and choices._enhancement_streak == 2, "não duplica herói específico para preencher grupo")
+	var common_only: Array[int] = [Card.COMMON]
+	var repeated := choices._build_offer(combat, common_only)
+	_expect(repeated == [Card.COMMON, Card.COMMON, Card.COMMON] and choices._enhancement_streak == 0,
+		"três contratos comuns permitidos como fallback")
+	var two_options: Array[int] = [Card.KNIGHT, Card.COMMON]
+	var filled := choices._build_offer(combat, two_options)
+	_expect(filled.size() == 3 and filled.count(Card.KNIGHT) == 1 and filled.count(Card.COMMON) == 2,
+		"esgota opções distintas antes de repetir contrato")
+	var impossible: Array[int] = [Card.KNIGHT, Card.METEOR]
+	var streak_before := choices._enhancement_streak
+	_expect(choices._build_offer(combat, impossible).is_empty() and choices._enhancement_streak == streak_before,
+		"não gera oferta parcial nem consome garantia")
+	var rng_before := choices._rng.state
+	var count_before := choices._enhancement_streak
+	var sequence: Array = []
+	var streak := 0
+	for trial in 256:
+		var generated := choices._build_offer(combat, all_cards)
+		sequence.append(generated)
+		_expect(generated.size() == 3, "três cartas por oferta")
+		if generated.size() != 3:
+			continue
+		var group := SoulChoices.group_of(generated[0])
+		for card: int in generated:
+			_expect(all_cards.has(card) and SoulChoices.group_of(card) == group, "sem mistura nem carta inelegível")
+			_expect(generated.count(card) == 1 or SoulChoices.category_of(card) == SoulChoices.Category.CONTRACT,
+				"somente contratos podem repetir")
+		streak = 0 if group == recruitment else streak + 1
+		_expect(streak <= 2, "garantia impede terceira melhoria consecutiva")
+	choices._rng.state = rng_before
+	choices._enhancement_streak = count_before
+	for trial in 256:
+		_expect(choices._build_offer(combat, all_cards) == sequence[trial], "sorteio determinístico pela seed")
+	# Real offer stays stable across polls and consumes the counter only when opened.
+	choices._enhancement_streak = 2
+	choices.absorb(ceili(choices.threshold))
+	_expect(choices.offer_if_ready(combat), "oferta real com garantia")
+	var displayed := choices.offer.duplicate()
+	var serial := choices.offer_id
+	var streak_at_open := choices._enhancement_streak
+	var rng_at_open := choices._rng.state
+	_expect(displayed.size() == 3 and SoulChoices.group_of(displayed[0]) == recruitment,
+		"garantia também vale no fluxo real")
+	_expect(choices.offer_if_ready(combat) and choices.offer == displayed and choices.offer_id == serial
+		and choices._enhancement_streak == streak_at_open and choices._rng.state == rng_at_open,
+		"reconsultar oferta não sorteia nem conta novamente")
+	_expect(all_cards.has(Card.COMMON), "contrato comum elegível na fixture")
+	choices.offer.assign([Card.COMMON, Card.COMMON, Card.COMMON])
+	var heroes_before := combat.living_heroes().size()
+	_expect(choices.select(combat, Card.COMMON, serial) and not choices.select(combat, Card.COMMON, serial)
+		and choices.queued_count() == 1, "três contratos iguais registram uma única escolha")
+	combat.advance(0.0)
+	_expect(combat.living_heroes().size() == heroes_before + 1, "contrato repetido recruta apenas um herói")
+	var fresh := SoulChoices.new(mastery, 704)
+	_expect(fresh._enhancement_streak == 0, "nova instância reinicia garantia")
+	arena.free()
 
 
 func _check_queue_and_terminal(profile: SoulContractProfile) -> void:
@@ -199,8 +294,12 @@ func _check_queue_and_terminal(profile: SoulContractProfile) -> void:
 	for index in 3:
 		var offer := choices.offer.duplicate()
 		var id := choices.offer_id
-		_expect(offer.size() == 3 and offer[0] != offer[1] and offer[1] != offer[2]
-			and offer[0] != offer[2] and choices.threshold == (index + 1) * 10, "fila 10/20/30 e IDs distintos")
+		_expect(offer.size() == 3 and choices.threshold == (index + 1) * 10, "fila 10/20/30 e três opções")
+		if offer.size() == 3:
+			for card: int in offer:
+				_expect(SoulChoices.group_of(card) == SoulChoices.group_of(offer[0])
+					and (offer.count(card) == 1 or SoulChoices.category_of(card) == SoulChoices.Category.CONTRACT),
+					"fila preserva grupo e regra de duplicatas")
 		combat.advance(10.0)
 		_expect(combat.elapsed_seconds == combat_time and combat.journey.horde_seconds == horde_time,
 			"fila congela ambos os relógios")
