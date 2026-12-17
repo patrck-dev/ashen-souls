@@ -4,6 +4,7 @@ signal equipment_changed
 
 const Catalog := preload("res://scripts/session/relic_catalog.gd")
 const Icons := preload("res://scripts/ui/relic_icons.gd")
+const Silhouette := preload("res://scripts/ui/hero_silhouette.gd")
 const EMPTY_SLOT := preload("res://assets/runtime/ui/cinematic/states/empty-slot.png")
 const LOCKED_SLOT := preload("res://assets/runtime/ui/cinematic/states/locked-slot.png")
 const EQUIPPED := preload("res://assets/runtime/ui/cinematic/states/equipped.png")
@@ -125,7 +126,7 @@ func _refresh() -> void:
 			caption += " · " + tr(&"P113_EQUIPPED")
 		if is_recent:
 			caption += " · " + tr(&"CINEMATIC_NEW_DISCOVERY")
-		tile.present(Icons.icon_for(id) if known else UNKNOWN, caption, EQUIPPED if is_equipped else null,
+		tile.present(_collection_icon(id, known), caption, EQUIPPED if is_equipped else null,
 			NEW if is_recent else null)
 		tile.set_pressed_no_signal(id == selected)
 	_empty.visible = visible_count == 0
@@ -136,7 +137,7 @@ func _show_details(owned: Array[StringName], equipped: Array[StringName], capaci
 	var known := selected in owned
 	var is_equipped := selected in equipped
 	var full := not is_equipped and equipped.size() >= capacity
-	_icon.texture = Icons.icon_for(selected) if known else (UNKNOWN if not selected.is_empty() else null)
+	_icon.texture = _collection_icon(selected, known)
 	_icon.visible = _icon.texture != null
 	_title.text = Catalog.localized(selected, "name") if known else tr("P113_UNKNOWN" if not selected.is_empty() else "P113_SELECT")
 	_specialty.text = _specialty_name(Catalog.ENTRIES[selected].specialty) if known else ""
@@ -157,6 +158,18 @@ func _show_details(owned: Array[StringName], equipped: Array[StringName], capaci
 	_state.text = " · ".join(statuses)
 	_notice.visible = not profile.notice.is_empty()
 	_notice.text = tr(profile.notice) if _notice.visible else ""
+
+
+func _collection_icon(id: StringName, known: bool) -> Texture2D:
+	if id.is_empty():
+		return null
+	var art := Icons.icon_for(id)
+	if known:
+		return art
+	if art == null:
+		return UNKNOWN
+	var silhouette := Silhouette.shade(art)
+	return silhouette if silhouette != null else UNKNOWN
 
 
 func _specialty_name(specialty: StringName) -> String:
