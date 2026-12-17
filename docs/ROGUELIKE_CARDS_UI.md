@@ -20,13 +20,13 @@ Na oferta, cada carta responde ao cursor assim que vira. As setas ou Tab iniciam
 
 | Carta | Alvo e efeito base | Apresentação |
 | --- | --- | --- |
-| Meteor Shower | Oito posições aleatórias, com lançamentos a cada 0,75 s. Dano 5 e raio 100 px por impacto. | Dano no frame 6 |
-| Thunderstrike | Sete posições aleatórias em 7 s, com lançamentos a cada 1 s. Dano 12 e raio 40 px por impacto. | Dano no frame 2 |
+| Meteor Shower | Oito impactos dentro de 250 px da torre; primeiro na maior concentração atingível, demais aleatórios; lançamentos a cada 0,75 s. Dano 5 e raio 100 px por impacto. | Dano no frame 6 |
+| Thunderstrike | Sete impactos dentro de 250 px da torre em 7 s; primeiro na maior concentração atingível, demais aleatórios; lançamentos a cada 1 s. Dano 12 e raio 40 px por impacto. | Dano no frame 2 |
 | Fire Tornado | Começa no inimigo mais próximo da torre ou aos pés dela. Move a 30 px/s e busca alvo em até 220 px a cada 0,5 s. Causa 3 de dano em raio de 60 px a cada 0,4 s durante 5 s, com 12 pulsos completos. | Loop acompanha a área de dano |
-| Freeze | Comuns presentes em 230 px da torre ficam 5 s sem movimento ou ataques e recebem 20% a mais de dano. Cancela os projéteis em voo dos atingidos. | Gelo 20 px abaixo da âncora da torre, tint azul-claro e elipse do alcance efetivo |
-| Black Hole | Maior concentração, raio de 160 px e atração a até 56 px/s. Em 8 s, aplica 16 pulsos de 0,75. | Elipse no chão e sprite 58 px acima, com crescimento, loop e contração |
+| Freeze | Comuns presentes em 264,5 px da torre ficam 5 s sem movimento ou ataques e recebem 20% a mais de dano. Cancela os projéteis em voo dos atingidos. | Gelo 32 px abaixo da âncora da torre, tint azul-claro e elipse do alcance efetivo |
+| Black Hole | Maior concentração com centro em anel de 180–320 px da torre, raio de 160 px e atração a até 56 px/s. Em 6 s, aplica 12 pulsos de 0,75. | Elipse no chão e sprite 58 px acima, com crescimento, loop e contração |
 | Skeleton Army | Seis esqueletos em um anel elíptico ao redor da torre. | Dois portais atrás, quatro à frente. Invocação no frame 8 |
-| Time Distortion | Comuns a 5 px/s e chefes a 15% da locomoção por 7 s a partir do frame de ativação. Ataques ficam bloqueados. | Relógio acima da torre na entrada, matiz roxa, vinheta e fade de saída |
+| Time Distortion | Comuns a 5 px/s e chefes a 15% da locomoção por 6 s a partir do frame de ativação. Ataques ficam bloqueados. | Relógio acima da torre na entrada, matiz roxa, vinheta e fade de saída |
 | Divine Healing | Heróis vivos na ativação recuperam 10% do HP máximo a cada 1 s, por 10 s. Nova aplicação renova o efeito no herói. | Anel verde por pulso |
 | Sacred Ground | Cura completa instantânea em 100 px, centrada no maior grupo de feridos. Empates priorizam o maior déficit proporcional total. Com todos saudáveis, usa o maior grupo de vivos. | Círculo dourado e branco |
 | Battle Fury | Heróis vivos recebem +30% de ATK e +20% de frequência básica por 10 s. | Anel laranja que acompanha cada herói |
@@ -67,7 +67,7 @@ Os efeitos são experimentais e aguardam aprovação. O [patch da documentação
 
 Use **F5 → Hero Lab → Roguelike Cards** e selecione **Distorção Temporal**. Na aba **Arena**, a **Batalha com cartas** permite repetir o teste com respawn. Em **Roguelike Cards**, compare a vinheta com a opção **Separação cromática nas bordas** ligada e desligada.
 
-No Inspector, abra [Active Effects](../data/cards/active_effects.tres) e expanda **Time Distortion → Sprite** para editar posição, escala e **Event Frame**. O relógio roda a 24 FPS e o frame 21 inicia a distorção após 0,875 s de simulação. Em **Time Distortion Profile**, o fade de entrada dura 0,35 s e o de saída dura 0,50 s. A duração base de 7 s recebe Echo of Eternity. Uma seleção adicional durante a preparação não cria outro relógio. Se a distorção já estiver ativa, uma nova seleção renova a duração quando o novo relógio chega ao frame do evento.
+No Inspector, abra [Active Effects](../data/cards/active_effects.tres) e expanda **Time Distortion → Sprite** para editar posição, escala e **Event Frame**. O relógio roda a 18 FPS e o frame 19 (base zero) inicia a distorção após aproximadamente 1,056 s de simulação, no último quarto da animação. Em **Time Distortion Profile**, o fade de entrada dura 0,35 s e o de saída dura 0,50 s. A duração base de 6 s recebe Echo of Eternity. Uma seleção adicional durante a preparação não cria outro relógio. Se a distorção já estiver ativa, uma nova seleção renova a duração quando o novo relógio chega ao frame do evento.
 
 A arena mantém um relógio para a carta. O E11 recebe a velocidade absoluta em seu loop de movimento existente. Freeze e Black Hole conservam prioridade. Chefes recebem um fator na locomoção e nas aproximações. Durante a Distorção Temporal, inimigos ficam impedidos de atacar. Habilidades de chefes já em andamento ficam suspensas até o efeito terminar. Projéteis lançados antes da ativação seguem até o destino. O efeito alcança inimigos recém-criados pelo mesmo cálculo de velocidade. A renderização modula as camadas existentes e desenha a vinheta no plano do chão. Heróis, invocações e HUD preservam suas cores e sua ordem de desenho. O trabalho extra de renderização é uma primitiva e a atualização da modulação de três camadas.
 
@@ -78,3 +78,7 @@ Passaram o smoke do F5, o teste focal das cartas, os testes da IA comum e do Dem
 O balanço dos comuns usa a distância percorrida em relação à velocidade normal do inimigo. A locomoção reduzida da Distorção Temporal desacelera a caminhada junto com o deslocamento.
 
 O refinamento passou no smoke da cena inicial, nos testes focais de cartas e na inspeção renderizada no Hero Lab. Os testes cobriram a pausa durante a preparação, duração a partir do frame do evento, limpeza no fim da run, retomada dos ataques, interrupção de projétil pelo Freeze e geometria compartilhada dos campos. Próximo passo previsto é o aceite manual no F5.
+
+## Refinamento de 17/12/2026 — regiões de ativação
+
+Em `data/cards/active_effects.tres`, os campos `activation_min_radius`, `activation_max_radius` e `first_impact_cluster` controlam o posicionamento independentemente de `radius`. `SoulCardTargeting.resolve_near_tower` usa `combat_bounds` e `world_bounds`, sem câmera, com a geometria GroundArea. A votação em grade existente é restrita aos centros legais, inclusive refinamento; fallback aleatório uniforme com tentativas limitadas e fallback geométrico seguro. Se a região for impossível, o efeito espacial não é agendado. A seleção de concentração ocorre uma vez por ativação, antes de agendar os impactos; não há busca extra por frame. Hero Lab usa o mesmo executor. Black Hole, Time Distortion e Freeze receberam os parâmetros acima. Testes focais atualizados em `tests/soul_choices.gd`; a execução Godot e o aceite F5 permanecem pendentes nesta revisão, não confundir com os resultados históricos acima.

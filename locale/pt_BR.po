@@ -2647,13 +2647,13 @@ msgid "CARD_OFFENSIVE_TITLE_METEOR_SHOWER"
 msgstr "Chuva de Meteoros"
 
 msgid "CARD_OFFENSIVE_DESC_METEOR_SHOWER"
-msgstr "Invoca 8 meteoros em locais aleatórios, com intervalo de 0,75s."
+msgstr "Invoca 8 meteoros perto da torre, atingindo primeiro o maior grupo de inimigos e depois locais aleatórios a cada 0,75s."
 
 msgid "CARD_OFFENSIVE_TITLE_THUNDERSTRIKE"
 msgstr "Golpe Trovejante"
 
 msgid "CARD_OFFENSIVE_DESC_THUNDERSTRIKE"
-msgstr "Invoca raios em locais aleatórios do campo de batalha durante 7s."
+msgstr "Invoca raios perto da torre por 7s, atingindo primeiro o maior grupo de inimigos e depois locais aleatórios."
 
 msgid "CARD_OFFENSIVE_TITLE_FIRE_TORNADO"
 msgstr "Tornado de Fogo"
@@ -2671,7 +2671,7 @@ msgid "CARD_OFFENSIVE_TITLE_BLACK_HOLE"
 msgstr "Buraco Negro"
 
 msgid "CARD_OFFENSIVE_DESC_BLACK_HOLE"
-msgstr "Cria um buraco negro que atrai inimigos próximos, causando dano a cada 0,5s durante 8s."
+msgstr "Cria um buraco negro que atrai inimigos próximos, causando dano a cada 0,5s durante 6s."
 
 msgid "CARD_OFFENSIVE_TITLE_SKELETON_ARMY"
 msgstr "Exército de Esqueletos"
@@ -2683,7 +2683,7 @@ msgid "CARD_OFFENSIVE_TITLE_TIME_DISTORTION"
 msgstr "Distorção Temporal"
 
 msgid "CARD_OFFENSIVE_DESC_TIME_DISTORTION"
-msgstr "Pausa o tempo dos inimigos comuns e (quase) dos chefes durante 7s."
+msgstr "Pausa o tempo dos inimigos comuns e (quase) dos chefes durante 6s."
 
 msgid "CARD_STAT_SUMMON_COUNT"
 msgstr "Esqueletos: {value}"
@@ -2723,3 +2723,9 @@ msgstr "Maestrias"
 
 msgid "SANCTUARY_TITLE_MASTERY"
 msgstr "Maestrias"
+
+msgid "CARD_TARGET_TOWER_BARRAGE"
+msgstr "Primeiro impacto: maior grupo perto da torre; demais: aleatórios"
+
+msgid "CARD_STAT_ACTIVATION_REGION"
+msgstr "Distância de ativação: {minimum}–{maximum} px"

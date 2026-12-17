@@ -14,6 +14,10 @@ enum Visual { METEOR, LIGHTNING, FIRE, FREEZE, BLACK_HOLE, ARROWS, HEALING, SACR
 
 @export_group("Gameplay")
 @export var target := Target.ENEMY_CLUSTER
+## Horizontal ground-space radii around the tower. A zero maximum retains legacy targeting.
+@export_range(0, 1000, 1, "or_greater") var activation_min_radius := 0.0
+@export_range(0, 1000, 1, "or_greater") var activation_max_radius := 0.0
+@export var first_impact_cluster := false
 @export_range(0, 999, 0.01, "or_greater") var damage := 0.0
 @export_range(0, 999, 0.1, "or_greater") var boss_damage := 0.0
 @export_range(0, 1000, 1, "or_greater") var radius := 0.0

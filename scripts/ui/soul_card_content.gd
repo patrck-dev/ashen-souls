@@ -133,7 +133,12 @@ static func effective_parameters(card: int, choices: SoulChoices) -> String:
 	var target_key: String = "CARD_TARGET_" + SoulCardEffect.Target.keys()[rule.target]
 	if card == Card.INFERNO:
 		target_key = "CARD_TARGET_CLOSEST_TO_TOWER"
+	if rule.first_impact_cluster:
+		target_key = "CARD_TARGET_TOWER_BARRAGE"
 	rows.append(TranslationServer.translate(target_key))
+	if rule.activation_max_radius > 0.0:
+		rows.append(TranslationServer.translate(&"CARD_STAT_ACTIVATION_REGION").format({
+			"minimum": _number(rule.activation_min_radius), "maximum": _number(rule.activation_max_radius)}))
 	if rule.damage > 0.0:
 		var key := &"CARD_MOD_BOSS_DAMAGE" if rule.boss_damage > 0.0 else &"CARD_MOD_DAMAGE"
 		rows.append(TranslationServer.translate(key).format({"damage": _number(choices.effective_damage(card)),

@@ -30,7 +30,9 @@ func activate(combat: ArenaCombat, card: int, choices: SoulChoices) -> void:
 		var center := enemy.global_position if enemy != null else tower
 		_area(combat, rule, center, reach, duration, choices.effective_damage(card), enemy)
 		return
-	var target := SoulCardTargeting.resolve(combat, rule.target, reach, _rng)
+	var target := SoulCardTargeting.resolve_near_tower(combat, rule.target, reach, _rng,
+		rule.activation_min_radius, rule.activation_max_radius) if rule.activation_max_radius > 0.0 \
+		else SoulCardTargeting.resolve(combat, rule.target, reach, _rng)
 	var visual := combat.visuals.card_effects
 	match card:
 		Card.DIVINE_JUDGMENT:
@@ -38,7 +40,8 @@ func activate(combat: ArenaCombat, card: int, choices: SoulChoices) -> void:
 			visual.flash(rule, target.center, reach, null, true)
 			visual.play(rule.sprite, target.center)
 		Card.ABYSSAL_RIFT:
-			_area(combat, rule, target.center, reach, duration, choices.effective_damage(card))
+			if target.center.is_finite():
+				_area(combat, rule, target.center, reach, duration, choices.effective_damage(card))
 		Card.DIVINE_HEALING:
 			for hero in target.heroes:
 				var status := SkillStatus.new(duration, 0, healing)
@@ -75,7 +78,12 @@ func activate(combat: ArenaCombat, card: int, choices: SoulChoices) -> void:
 func _barrage(combat: ArenaCombat, rule: SoulCardEffect, reach: float, damage: float, count: int) -> void:
 	var event_delay := rule.sprite.event_delay() if rule.sprite != null else 0.0
 	for index in count:
-		var point := SoulCardTargeting.resolve(combat, rule.target, reach, _rng).center
+		var strategy := SoulCardEffect.Target.ENEMY_CLUSTER if index == 0 and rule.first_impact_cluster else rule.target
+		var point := SoulCardTargeting.resolve_near_tower(combat, strategy, reach, _rng,
+			rule.activation_min_radius, rule.activation_max_radius).center if rule.activation_max_radius > 0.0 \
+			else SoulCardTargeting.resolve(combat, strategy, reach, _rng).center
+		if not point.is_finite():
+			continue
 		var delay := index * rule.impact_interval
 		combat.visuals.card_effects.play(rule.sprite, point, delay)
 		combat.skills.persistent_areas.after(delay + event_delay,

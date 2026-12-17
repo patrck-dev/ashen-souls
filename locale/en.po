@@ -2692,13 +2692,13 @@ msgid "CARD_OFFENSIVE_TITLE_METEOR_SHOWER"
 msgstr "Meteor Shower"
 
 msgid "CARD_OFFENSIVE_DESC_METEOR_SHOWER"
-msgstr "Calls down 8 meteors at random locations, 0.75s apart."
+msgstr "Calls down 8 meteors near the tower, striking the largest group of enemies first, then random locations every 0.75s."
 
 msgid "CARD_OFFENSIVE_TITLE_THUNDERSTRIKE"
 msgstr "Thunderstrike"
 
 msgid "CARD_OFFENSIVE_DESC_THUNDERSTRIKE"
-msgstr "Strikes random locations across the battlefield with lightning for 7s."
+msgstr "Strikes near the tower with lightning for 7s, targeting the largest group of enemies first, then random locations."
 
 msgid "CARD_OFFENSIVE_TITLE_FIRE_TORNADO"
 msgstr "Fire Tornado"
@@ -2716,7 +2716,7 @@ msgid "CARD_OFFENSIVE_TITLE_BLACK_HOLE"
 msgstr "Black Hole"
 
 msgid "CARD_OFFENSIVE_DESC_BLACK_HOLE"
-msgstr "Creates a black hole that pulls nearby enemies in, dealing damage every 0.5s for 8s."
+msgstr "Creates a black hole that pulls nearby enemies in, dealing damage every 0.5s for 6s."
 
 msgid "CARD_OFFENSIVE_TITLE_SKELETON_ARMY"
 msgstr "Skeleton Army"
@@ -2728,7 +2728,7 @@ msgid "CARD_OFFENSIVE_TITLE_TIME_DISTORTION"
 msgstr "Time Distortion"
 
 msgid "CARD_OFFENSIVE_DESC_TIME_DISTORTION"
-msgstr "Stops time for regular enemies and (almost) for bosses for 7s."
+msgstr "Stops time for regular enemies and (almost) for bosses for 6s."
 
 msgid "CARD_STAT_SUMMON_COUNT"
 msgstr "Skeletons: {value}"
@@ -2768,3 +2768,9 @@ msgstr "Masteries"
 
 msgid "SANCTUARY_TITLE_MASTERY"
 msgstr "Masteries"
+
+msgid "CARD_TARGET_TOWER_BARRAGE"
+msgstr "First impact: largest group near the tower; others: random"
+
+msgid "CARD_STAT_ACTIVATION_REGION"
+msgstr "Activation distance: {minimum}–{maximum} px"

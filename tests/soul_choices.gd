@@ -28,6 +28,7 @@ func _test() -> void:
 	_check_resolution_order(profile.mastery)
 	_check_effects(profile.mastery)
 	_check_meteors(profile.mastery)
+	_check_activation_regions(profile.mastery)
 	_check_eligibility(profile.mastery)
 	_check_boss_gate(profile.mastery)
 	_check_expanded_catalog(profile.mastery)
@@ -323,10 +324,9 @@ func _check_effects(mastery: MasteryProgress) -> void:
 func _check_meteors(mastery: MasteryProgress) -> void:
 	var arena := _make_arena(mastery)
 	var combat := arena.combat
-	var rng := RandomNumberGenerator.new()
-	rng.state = combat.soul_choices._casting._rng.state
+	combat.lightweight_enemies.common_collisions = false
 	var radius := combat.soul_choices.effective_radius(Card.METEOR)
-	var first := SoulCardTargeting.resolve(combat, SoulCardEffect.Target.RANDOM_POSITION, radius, rng).center
+	var first := arena.tower.global_position + Vector2(120, 0)
 	var stats := EnemyStats.new()
 	stats.max_hp = 200
 	var enemy := combat.lightweight_enemies.spawn(CATALOG.lightweight_pool[0], first, 1, stats)
@@ -337,17 +337,113 @@ func _check_meteors(mastery: MasteryProgress) -> void:
 	combat.advance(vfx.event_delay() - 0.01)
 	_near(enemy.current_hp(), 200.0, "Meteor aguarda o frame de impacto")
 	combat.advance(0.01)
-	_near(enemy.current_hp(), 195.0, "primeiro meteoro usa o ponto aleatório")
+	_near(enemy.current_hp(), 195.0, "primeiro meteoro atinge a concentração próxima")
 	var meteors := 1
 	for index in 7:
 		combat.advance(0.75)
 		var cues := combat.visuals.card_effects._cues
 		_expect(cues.size() == 1 and cues[0].rule.visual == SoulCardEffect.Visual.METEOR
-			and arena.combat_bounds.has_point(cues[0].center) and cues[0].radius == radius,
+			and arena.combat_bounds.has_point(cues[0].center) and cues[0].radius == radius
+			and GroundArea.contains(cues[0].center, arena.tower.global_position, 250.0 * 250.0),
 			"cada meteoro tem VFX próprio no raio real")
 		meteors += 1
 	_expect(meteors == 8 and combat.skills.persistent_areas.active.is_empty()
 		and hero.health.current == hp, "oito impactos, sem fogo amigo ou timers órfãos")
+	arena.free()
+
+
+func _check_activation_regions(mastery: MasteryProgress) -> void:
+	var arena := _make_arena(mastery)
+	var combat := arena.combat
+	# This fixture measures targeting rather than the E08.1 spawn occupancy policy.
+	combat.lightweight_enemies.common_collisions = false
+	var tower := arena.tower.global_position
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 17122026
+	var hole_rule := SoulChoices.active_effect(Card.ABYSSAL_RIFT)
+	_near(hole_rule.duration, 6.0, "Black Hole dura seis segundos")
+	_expect(hole_rule.pulse_limit == 12, "Black Hole tem doze pulsos")
+	var freeze_rule := SoulChoices.active_effect(Card.DIVINE_JUDGMENT)
+	_near(freeze_rule.radius, 264.5, "raio adicional de Freeze")
+	_near(freeze_rule.sprite.offset.y, 32.0, "offset do gelo")
+	# Empty arena: deterministic seeded fallback and no dependency on zoom.
+	for card: int in [Card.METEOR, Card.THUNDERSTRIKE, Card.ABYSSAL_RIFT]:
+		var rule := SoulChoices.active_effect(card)
+		var minimum := rule.activation_min_radius
+		var maximum := rule.activation_max_radius
+		for index in 32:
+			var point := SoulCardTargeting.resolve_near_tower(combat, SoulCardEffect.Target.ENEMY_CLUSTER,
+				rule.radius, rng, minimum, maximum).center
+			var distance := GroundArea.distance_squared(point - tower)
+			_expect(point.is_finite() and arena.combat_bounds.has_point(point)
+				and distance >= minimum * minimum and distance <= maximum * maximum, "fallback dentro da região")
+		var state := rng.state
+		var before := SoulCardTargeting.resolve_near_tower(combat, SoulCardEffect.Target.RANDOM_POSITION,
+			rule.radius, rng, minimum, maximum).center
+		var zoom := arena.camera.zoom
+		arena.camera.zoom = zoom * 2.0
+		arena.camera.force_update_scroll()
+		rng.state = state
+		var after := SoulCardTargeting.resolve_near_tower(combat, SoulCardEffect.Target.RANDOM_POSITION,
+			rule.radius, rng, minimum, maximum).center
+		_expect(before == after, "zoom não altera sorteio em coordenadas do mundo")
+		arena.camera.zoom = zoom
+		arena.camera.force_update_scroll()
+	# Constrain the battlefield to an impossible annular intersection. Never fall back to the tower.
+	var original_bounds := arena.combat_bounds
+	arena.combat_bounds = Rect2(tower - Vector2(20, 10), Vector2(40, 20))
+	_expect(not SoulCardTargeting.resolve_near_tower(combat, SoulCardEffect.Target.ENEMY_CLUSTER,
+		hole_rule.radius, rng, 180.0, 320.0).center.is_finite(), "anel impossível não retorna centro proibido")
+	arena.combat_bounds = Rect2(tower + Vector2(0, -0.01), Vector2(400, 0.02))
+	var clipped := SoulCardTargeting.resolve_near_tower(combat, SoulCardEffect.Target.RANDOM_POSITION,
+		hole_rule.radius, rng, 180.0, 320.0).center
+	var clipped_distance := GroundArea.distance_squared(clipped - tower)
+	_expect(clipped.is_finite() and arena.combat_bounds.has_point(clipped)
+		and clipped_distance >= 180.0 * 180.0 and clipped_distance <= 320.0 * 320.0,
+		"interseção estreita tem fallback geométrico válido")
+	arena.combat_bounds = original_bounds
+	var stats := EnemyStats.new()
+	stats.max_hp = 1000
+	var near_units: Array[CombatTarget] = []
+	for index in 4:
+		var point := tower + Vector2(120 + index * 8, -12 + index * 4)
+		near_units.append(combat.lightweight_enemies.spawn(CATALOG.lightweight_pool[0], point, 1, stats))
+	var distant_units: Array[CombatTarget] = []
+	for index in 6:
+		var point := tower + Vector2(-410 + index * 6, 10)
+		distant_units.append(combat.lightweight_enemies.spawn(CATALOG.lightweight_pool[0], point, 1, stats))
+	# Validate the actual scheduled impact centers, not only the selector.
+	for card: int in [Card.METEOR, Card.THUNDERSTRIKE]:
+		var rule := SoulChoices.active_effect(card)
+		_pick(combat, card, Vector2.ZERO)
+		var plays := combat.visuals.card_effects._sprites.filter(
+			func(item: SoulCardVisuals.Playback) -> bool: return item.config == rule.sprite)
+		var count := 8 if card == Card.METEOR else 7
+		_expect(plays.size() == count, "quantidade de impactos programados")
+		if plays.size() != count:
+			continue
+		for item: SoulCardVisuals.Playback in plays:
+			_expect(GroundArea.contains(item.point, tower, 250.0 * 250.0)
+				and arena.combat_bounds.has_point(item.point), "todo impacto permanece perto da torre")
+		var first := plays[0] as SoulCardVisuals.Playback
+		for enemy in near_units:
+			_expect(GroundArea.contains(enemy.global_position, first.point, rule.radius * rule.radius),
+				"primeiro impacto cobre maior grupo atingível")
+		for enemy in distant_units:
+			_expect(not GroundArea.contains(enemy.global_position, first.point, rule.radius * rule.radius),
+				"grupo distante não desloca primeiro impacto")
+		var distinct := false
+		for index in range(1, plays.size()):
+			if plays[index].point != first.point:
+				distinct = true
+		_expect(distinct, "impactos seguintes são sorteados")
+		combat.advance(8.0)
+	_pick(combat, Card.ABYSSAL_RIFT, Vector2.ZERO)
+	_expect(not combat.lightweight_enemies.black_holes.is_empty(), "Black Hole encontra centro permitido")
+	if not combat.lightweight_enemies.black_holes.is_empty():
+		var center := combat.lightweight_enemies.black_holes.back().center
+		var distance := GroundArea.distance_squared(center - tower)
+		_expect(distance >= 180.0 * 180.0 and distance <= 320.0 * 320.0, "cluster e refinamento do Black Hole respeitam anel")
 	arena.free()
 
 
@@ -434,19 +530,22 @@ func _check_expanded_catalog(mastery: MasteryProgress) -> void:
 func _check_new_areas(mastery: MasteryProgress) -> void:
 	var arena := _make_arena(mastery)
 	var combat := arena.combat
-	var rng := RandomNumberGenerator.new()
-	rng.state = combat.soul_choices._casting._rng.state
 	var thunder := SoulChoices.active_effect(Card.THUNDERSTRIKE)
-	var point := SoulCardTargeting.resolve(combat, thunder.target, thunder.radius, rng).center
+	var point := arena.tower.global_position + Vector2(120, 0)
 	var stats := EnemyStats.new()
 	stats.max_hp = 100
 	var inside := combat.lightweight_enemies.spawn(CATALOG.lightweight_pool[0], point, 1, stats)
-	var fringe := combat.lightweight_enemies.spawn(CATALOG.lightweight_pool[0], point + Vector2(65, 0), 1, stats)
+	# Two targets against one: remove the ambiguity of an equal-score tie.
+	var second := combat.lightweight_enemies.spawn(CATALOG.lightweight_pool[0], point + Vector2(32, 0), 1, stats)
+	_expect(second != null, "segundo alvo da concentração do primeiro raio")
+	var fringe := combat.lightweight_enemies.spawn(CATALOG.lightweight_pool[0], arena.tower.global_position + Vector2(-120, 0), 1, stats)
 	_pick(combat, Card.THUNDERSTRIKE, point)
 	combat.advance(thunder.sprite.event_delay() - 0.01)
 	_near(inside.current_hp(), 100.0, "Thunderstrike aguarda o frame de impacto")
 	combat.advance(0.01)
-	_near(inside.current_hp(), 88.0, "Thunderstrike atinge a posição aleatória")
+	_near(inside.current_hp(), 88.0, "Thunderstrike atinge a concentração inicial")
+	if second != null:
+		_near(second.current_hp(), 88.0, "Thunderstrike atinge o segundo inimigo da concentração")
 	_near(fringe.current_hp(), 100.0, "Thunderstrike fora da área")
 	combat.advance(6.0)
 	_expect(combat.skills.persistent_areas.active.is_empty(), "sete raios durante a janela de 7 s")
@@ -562,7 +661,7 @@ func _check_experimental_control(mastery: MasteryProgress) -> void:
 		"fim do Freeze restaura a cor")
 	_near(frozen.take_damage(5.0), 5.0, "fim do Freeze restaura o dano normal")
 	combat.advance(3.0)
-	_near(boss.health.current, boss_hp - 12.0, "Black Hole totaliza 16 pulsos")
+	_near(boss.health.current, boss_hp - 9.0, "Black Hole totaliza 12 pulsos")
 	combat.advance(0.01)
 	_expect(combat.lightweight_enemies.black_holes.is_empty(), "campo termina com a área persistente")
 	arena.free()
@@ -667,6 +766,8 @@ func _check_time_distortion(mastery: MasteryProgress) -> void:
 	fast.max_hp = 100
 	var first := combat.lightweight_enemies.spawn(CATALOG.lightweight_pool[0], tower + Vector2(-285, -75), 1, slow)
 	var clock := SoulChoices.active_effect(Card.TIME_DISTORTION).sprite
+	_near(clock.fps, 18.0, "relógio a 18 FPS")
+	_expect(clock.event_frame == 19 and clock.event_delay() < clock.duration(), "ativação no último quarto do relógio")
 	var ground := arena.get_node(^"Ground") as Node2D
 	var ground_before := ground.modulate
 	_pick(combat, Card.TIME_DISTORTION, Vector2.ZERO)
@@ -680,7 +781,7 @@ func _check_time_distortion(mastery: MasteryProgress) -> void:
 	_expect(combat.time_distortion_remaining == 0.0 and ground.modulate == ground_before,
 		"relógio aparece antes de qualquer alteração de gameplay")
 	combat.advance(0.01)
-	_near(combat.time_distortion_remaining, 7.0, "frame de evento inicia sete segundos completos")
+	_near(combat.time_distortion_remaining, 6.0, "frame de evento inicia seis segundos completos")
 	var newcomer := combat.lightweight_enemies.spawn(CATALOG.lightweight_pool[0], tower + Vector2(290, -120), 1, fast)
 	var boss := combat.add_boss(tower + Vector2(0, -260))
 	var before := first.global_position
@@ -702,12 +803,12 @@ func _check_time_distortion(mastery: MasteryProgress) -> void:
 		"relógio de ataque preservado e matiz seletiva")
 	combat.journey.paused = true
 	combat.advance(2.0)
-	_near(combat.time_distortion_remaining, 6.9, "pausa congela duração")
+	_near(combat.time_distortion_remaining, 5.9, "pausa congela duração")
 	combat.journey.paused = false
 	_pick(combat, Card.TIME_DISTORTION, Vector2.ZERO)
-	_near(combat.time_distortion_remaining, 6.9, "reaplicação aguarda o frame do relógio")
+	_near(combat.time_distortion_remaining, 5.9, "reaplicação aguarda o frame do relógio")
 	combat.advance(clock.event_delay())
-	_near(combat.time_distortion_remaining, 7.0, "reaplicação renova uma única duração")
+	_near(combat.time_distortion_remaining, 6.0, "reaplicação renova uma única duração")
 	var freeze := SoulChoices.active_effect(Card.DIVINE_JUDGMENT)
 	first.freeze(2.0, freeze.freeze_movement, freeze.freeze_damage_received, null)
 	var fixed := first.global_position
@@ -720,7 +821,7 @@ func _check_time_distortion(mastery: MasteryProgress) -> void:
 	_expect(first.global_position == fixed, "Freeze mantém precedência com os três efeitos")
 	_near(newcomer.global_position.distance_to(new_before), 5.6, "atração a 56 px/s")
 	combat.enemy_ai = false
-	combat.advance(6.9)
+	combat.advance(5.9)
 	_expect(combat.time_distortion_remaining == 0.0 and ground.modulate != ground_before
 		and combat.visuals.card_effects._sprites.all(
 			func(item: SoulCardVisuals.Playback) -> bool: return item.config != clock),
@@ -742,7 +843,7 @@ func _check_time_distortion(mastery: MasteryProgress) -> void:
 	combat.enemy_ai = true
 	combat.advance(0.1)
 	_expect(attacker.next_attack_at == 0.0, "comum ao alcance não inicia ataque durante a distorção")
-	combat.advance(6.91)
+	combat.advance(5.91)
 	combat.advance(0.1)
 	_expect(attacker.next_attack_at > 0.0, "comum retoma ataques após a distorção")
 
