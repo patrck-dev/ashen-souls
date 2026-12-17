@@ -8,7 +8,7 @@ enum Locomotion { MOVING, BLOCKED }
 
 const SWAY := deg_to_rad(3.0)
 const BOB := 2.0
-const CADENCE := PI * 2.5
+const CADENCE := PI * 3.0
 const SETTLE_SECONDS := 0.08
 const FLASH_SECONDS := 0.10
 const HIT_COLOR_SECONDS := 0.20
