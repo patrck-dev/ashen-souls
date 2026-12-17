@@ -26,6 +26,7 @@ var _icon: TextureRect
 var _title: Label
 var _specialty: Label
 var _effect: Label
+var _effect_panel: PanelContainer
 var _state: Label
 var _notice: Label
 var _action: Button
@@ -76,17 +77,39 @@ func _ready() -> void:
 	_icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	_icon.size_flags_horizontal = SIZE_SHRINK_CENTER
 	detail.add_child(_icon)
-	_state = _label(detail, "", &"AccentText")
 	_title = _label(detail, "", &"SectionTitle")
+	_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_specialty = _label(detail, "", &"Eyebrow")
-	detail.add_child(HSeparator.new())
-	_effect = _label(detail, "")
+	_specialty.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+
+	_effect_panel = PanelContainer.new()
+	_effect_panel.theme_type_variation = &"Summary"
+	detail.add_child(_effect_panel)
+	var effect_margin := MarginContainer.new()
+	effect_margin.add_theme_constant_override("margin_left", 6)
+	effect_margin.add_theme_constant_override("margin_right", 6)
+	effect_margin.add_theme_constant_override("margin_top", 8)
+	effect_margin.add_theme_constant_override("margin_bottom", 8)
+	_effect_panel.add_child(effect_margin)
+	_effect = Label.new()
+	_effect.theme_type_variation = &"Secondary"
+	_effect.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_effect.add_theme_constant_override("line_spacing", 4)
+	effect_margin.add_child(_effect)
+
+	# Actions remain above Equipped, outside the details scroll.
+	var actions := VBoxContainer.new()
+	actions.add_theme_constant_override("separation", 6)
+	right_column.add_child(actions)
+	right_column.move_child(actions, loadout.get_index())
+	_state = _label(actions, "", &"AccentText")
+	_state.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_notice = _label(actions, "", &"AccentText")
 	_action = Button.new()
 	_action.theme_type_variation = &"Primary"
 	_action.custom_minimum_size.y = 43
 	_action.pressed.connect(_change_equipment)
-	detail.add_child(_action)
-	_notice = _label(detail, "", &"AccentText")
+	actions.add_child(_action)
 	_refresh()
 
 
@@ -173,20 +196,16 @@ func _show_details(owned: Array[StringName], equipped: Array[StringName], capaci
 	_title.text = Catalog.localized(selected, "name") if known else tr("P113_UNKNOWN" if not selected.is_empty() else "P113_SELECT")
 	_specialty.text = _specialty_name(Catalog.ENTRIES[selected].specialty) if known else ""
 	_specialty.visible = known
+	if known:
+		var accent: Color = SPECIALTY_COLORS[Catalog.ENTRIES[selected].specialty]
+		_specialty.add_theme_color_override("font_color", accent.lightened(0.16))
 	_effect.text = Catalog.localized(selected, "description") if known else ""
-	_effect.visible = known
+	_effect_panel.visible = known
 	_action.visible = known
 	_action.text = tr("P113_REMOVE" if is_equipped else "P113_EQUIP")
 	_action.disabled = full
-	var statuses := PackedStringArray()
-	if known:
-		statuses.append(tr("P113_DISCOVERED"))
-		if selected == recent_id:
-			statuses.append(tr(&"CINEMATIC_NEW_DISCOVERY"))
-		if full:
-			statuses.append(tr(&"P113_FULL"))
-	_state.visible = not statuses.is_empty()
-	_state.text = " · ".join(statuses)
+	_state.visible = known and full
+	_state.text = tr("P113_FULL") if _state.visible else ""
 	_notice.visible = not profile.notice.is_empty()
 	_notice.text = tr(profile.notice) if _notice.visible else ""
 
