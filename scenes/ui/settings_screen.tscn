@@ -106,6 +106,14 @@ theme_override_colors/font_color = Color(1, 0.55, 0.48, 1)
 text = "UI_RESET_PROGRESS"
 mouse_default_cursor_shape = 2
 
+[node name="ExitGame" type="Button" parent="Center/Frame/Layout/Pages"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(0, 38)
+theme_type_variation = &"NavButton"
+text = "MENU_EXIT"
+mouse_default_cursor_shape = 2
+
 [node name="Notice" type="Label" parent="Center/Frame/Layout"]
 unique_name_in_owner = true
 visible = false
