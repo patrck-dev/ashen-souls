@@ -1,7 +1,11 @@
 extends "res://scripts/ui/global_mastery_canvas.gd"
 
-const ATLAS_SIZE := Vector2(1280, 1000)
-const SECTOR_ORIGINS := [Vector2(16, 16), Vector2(16, 244), Vector2(820, 16), Vector2(820, 742), Vector2(16, 558), Vector2(820, 866)]
+const COLUMN_WIDTH: float = 872.0
+const GAP: float = 24.0
+const ROW_HEIGHT: float = 104.0
+const HEADER_HEIGHT: float = 72.0
+var atlas_size: Vector2 = Vector2(1752, 1200)
+var sector_rects: Dictionary = {}
 
 func build_layout() -> void:
 	centers.clear()
@@ -9,61 +13,55 @@ func build_layout() -> void:
 	groups.clear()
 	_chain_roots.clear()
 	_row_origins.clear()
-	for sector in SECTORS.size():
+	sector_rects.clear()
+	var column_y: Array[float] = [GAP, GAP]
+	for sector: int in [2, 0, 1, 4, 3, 5]:
+		var column: int = 0 if column_y[0] <= column_y[1] else 1
 		var chains: Array = SECTORS[sector]
+		var origin: Vector2 = Vector2(GAP + column * (COLUMN_WIDTH + GAP), column_y[column])
+		var height: float = HEADER_HEIGHT + float(chains.size()) * ROW_HEIGHT + 20.0
+		sector_rects[sector] = Rect2(origin, Vector2(COLUMN_WIDTH, height))
+		column_y[column] += height + GAP
 		for index in chains.size():
 			var first: StringName = chains[index]
-			var chain := stages(first)
-			var origin: Vector2 = SECTOR_ORIGINS[sector] + Vector2(0, 65 + index * 82)
-			_row_origins[first] = origin
+			var chain: Array[StringName] = stages(first)
+			var row_origin: Vector2 = origin + Vector2(24, HEADER_HEIGHT + 36 + index * ROW_HEIGHT)
+			_row_origins[first] = row_origin
 			for stage_index in chain.size():
 				var id: StringName = chain[stage_index]
-				centers[id] = origin + Vector2(220 + stage_index * 68, 0)
+				centers[id] = row_origin + Vector2(248 + stage_index * 76, 0)
 				groups[id] = sector
 				_chain_roots[id] = first
 				if stage_index > 0:
 					edges.append([chain[stage_index - 1], id])
+	atlas_size = Vector2(2 * COLUMN_WIDTH + 3 * GAP, maxf(column_y[0], column_y[1]))
+	board.size = atlas_size
 
 
 func _make_row(first: StringName) -> void:
-	var origin: Vector2 = _row_origins[first]
-	var sector: int = groups[first]
-	var chain := stages(first)
 	var row := Control.new()
-	row.position = origin
+	row.position = _row_origins[first]
 	row.mouse_filter = MOUSE_FILTER_IGNORE
 	board.add_child(row)
 	_row_controls[first] = row
+	var art := TextureRect.new()
+	art.texture = icon_for(first)
+	art.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	art.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	art.position = Vector2(0, -22)
+	art.size = Vector2(44, 44)
+	art.mouse_filter = MOUSE_FILTER_IGNORE
+	row.add_child(art)
 	var title := Label.new()
-	title.theme_type_variation = &"OfferTitle"
 	title.add_theme_font_override("font", Look.DISPLAY)
-	title.add_theme_font_size_override("font_size", 17 if sector == 2 else 19)
+	title.add_theme_font_size_override("font_size", 19)
 	title.add_theme_color_override("font_color", Look.PARCHMENT)
 	title.text = _chain_title(first)
 	title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	title.position = Vector2(18, -31)
-	title.size = Vector2(182, 64)
+	title.position = Vector2(56, -32)
+	title.size = Vector2(154, 64)
 	title.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	title.mouse_filter = MOUSE_FILTER_IGNORE
-	if false:
-		var seal := TextureRect.new()
-		seal.texture = Look.node_box(Purchase.AVAILABLE, false).texture
-		seal.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		seal.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-		seal.position = Vector2(8, -32)
-		seal.size = Vector2(64, 64)
-		seal.mouse_filter = MOUSE_FILTER_IGNORE
-		row.add_child(seal)
-		var art := TextureRect.new()
-		art.texture = icon_for(first)
-		art.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		art.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-		art.position = Vector2(18, -22)
-		art.size = Vector2(44, 44)
-		art.mouse_filter = MOUSE_FILTER_IGNORE
-		row.add_child(art)
-		title.position.x = 83
-		title.size.x = 148 if sector == 0 else 260
 	row.add_child(title)
 
 
@@ -99,21 +97,26 @@ func _local_center(id: StringName) -> Vector2:
 
 
 func _place_board() -> void:
-	var fit := size.x / ATLAS_SIZE.x
+	var fit: float = maxf(0.78, size.x / atlas_size.x)
 	board.scale = Vector2.ONE * maxf(0.01, fit * zoom)
-	board.position = Vector2((size.x - ATLAS_SIZE.x * board.scale.x) * 0.5, 0) + pan
+	board.position = Vector2(maxf(0.0, (size.x - atlas_size.x * board.scale.x) * 0.5), 0) + pan
 
 
 func _draw_links() -> void:
 	for sector in SECTORS.size():
-		var origin: Vector2 = SECTOR_ORIGINS[sector]
-		var width := 444.0 if sector in [2, 3, 5] else 790.0
-		var height: float = 52.0 + float(SECTORS[sector].size()) * 82.0
-		board.draw_rect(Rect2(origin, Vector2(width, height)), Color(0.07, 0.06, 0.05, 0.88))
-		board.draw_rect(Rect2(origin, Vector2(width, height)), Color(Look.BRONZE, 0.7), false, 1.5)
-		board.draw_string(Look.DISPLAY, origin + Vector2(18, 29), tr("P094_REGION_%d" % sector), HORIZONTAL_ALIGNMENT_LEFT, -1, 22, Look.GOLD)
-		var progress := region_progress(sector)
-		board.draw_string(Look.SERIF, origin + Vector2(width - 80, 29), "%d/%d" % [progress.x, progress.y], HORIZONTAL_ALIGNMENT_LEFT, -1, 19, Look.PARCHMENT)
+		var rect: Rect2 = sector_rects[sector]
+		var origin: Vector2 = rect.position
+		board.draw_rect(rect, Color(0.07, 0.06, 0.05, 0.82))
+		board.draw_rect(rect, Color(Look.BRONZE, 0.7), false, 1.5)
+		board.draw_string(Look.DISPLAY, origin + Vector2(24, 36), tr("P094_REGION_%d" % sector), HORIZONTAL_ALIGNMENT_LEFT, -1, 25, Look.GOLD)
+		var progress: Vector2i = region_progress(sector)
+		board.draw_string(Look.SERIF, origin + Vector2(rect.size.x - 100, 36), "%d/%d" % [progress.x, progress.y], HORIZONTAL_ALIGNMENT_LEFT, -1, 21, Look.PARCHMENT)
+		var ratio: float = float(progress.x) / maxf(1.0, float(progress.y))
+		board.draw_rect(Rect2(origin + Vector2(24, 52), Vector2(rect.size.x - 48, 3)), Color(Look.BRONZE, 0.35))
+		board.draw_rect(Rect2(origin + Vector2(24, 52), Vector2((rect.size.x - 48) * ratio, 3)), Look.GOLD)
+		for index in range(1, SECTORS[sector].size()):
+			var y: float = origin.y + HEADER_HEIGHT + index * ROW_HEIGHT - 12.0
+			board.draw_line(Vector2(origin.x + 24, y), Vector2(rect.end.x - 24, y), Color(Look.BRONZE, 0.22), 1.0)
 	for edge in edges:
 		var segment := endpoints(edge)
 		board.draw_line(segment[0], segment[1], Look.GOLD if purchase_state(edge[0]) == Purchase.COMPLETE else Look.BRONZE, 2.0, true)
@@ -150,7 +153,7 @@ func _gui_input(event: InputEvent) -> void:
 			var anchor: Vector2 = (event.position - board.position) / board.scale
 			zoom = clampf(zoom * (1.16 if event.button_index == MOUSE_BUTTON_WHEEL_UP else 1.0 / 1.16), 0.75, 3.0)
 			_place_board()
-			pan = event.position - Vector2((size.x - ATLAS_SIZE.x * board.scale.x) * 0.5, 0) - anchor * board.scale
+			pan = event.position - Vector2((size.x - atlas_size.x * board.scale.x) * 0.5, 0) - anchor * board.scale
 			_place_board()
 		accept_event()
 	elif event is InputEventMouseMotion:
