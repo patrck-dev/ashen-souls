@@ -124,10 +124,22 @@ func _build_tab_header() -> void:
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 6)
 	_tab_header.add_child(row)
+	var left := HBoxContainer.new()
+	left.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	row.add_child(left)
+	var tabs := HBoxContainer.new()
+	tabs.alignment = BoxContainer.ALIGNMENT_CENTER
+	tabs.add_theme_constant_override("separation", 6)
+	row.add_child(tabs)
+	var right := HBoxContainer.new()
+	right.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	right.alignment = BoxContainer.ALIGNMENT_END
+	right.add_theme_constant_override("separation", 6)
+	row.add_child(right)
 	_tab_title = Label.new()
 	_tab_title.theme_type_variation = &"SectionTitle"
 	_tab_title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	row.add_child(_tab_title)
+	left.add_child(_tab_title)
 	for id: StringName in [&"P094_ROOT", &"P092_TREE", &"P06_HEROES", &"P112_RELIC_TAB", &"P12_BESTIARY"]:
 		var button := Button.new()
 		button.text = &"SANCTUARY_TAB_MASTERY" if id == &"P092_TREE" else id
@@ -135,7 +147,7 @@ func _build_tab_header() -> void:
 		button.toggle_mode = true
 		button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 		button.pressed.connect(_switch_tab.bind(id))
-		row.add_child(button)
+		tabs.add_child(button)
 		_tab_buttons[id] = button
 	var lab := Button.new()
 	lab.text = &"P092_LAB"
@@ -147,9 +159,9 @@ func _build_tab_header() -> void:
 		_switch_tab(&"P094_ROOT", false)
 		_open_lab()
 	)
-	row.add_child(lab)
+	tabs.add_child(lab)
 	_tab_wallet = original.get_node("Wallet").duplicate(0) as HBoxContainer
-	row.add_child(_tab_wallet)
+	right.add_child(_tab_wallet)
 	var settings := Button.new()
 	settings.theme_type_variation = &"HUDButton"
 	settings.icon = _home.actions[&"UI_SETTINGS"].icon
@@ -158,7 +170,7 @@ func _build_tab_header() -> void:
 	settings.accessibility_name = &"UI_SETTINGS"
 	settings.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	settings.pressed.connect(_tab_settings)
-	row.add_child(settings)
+	right.add_child(settings)
 	original.hide()
 	_home.get_node("Margins/Frame/Page/HeaderRule").hide()
 	_home.get_node("Margins").add_theme_constant_override("margin_top", 82)
