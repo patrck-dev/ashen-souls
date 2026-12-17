@@ -187,3 +187,10 @@ func reset_view() -> void:
 	_target_zoom = zoom
 	pan = Vector2.ZERO
 	_place_board()
+
+
+func icon_for(id: StringName) -> Texture2D:
+	var root: StringName = _chain_roots.get(id, id)
+	if root in [&"capacity_1", &"offer_1"]:
+		return preload("res://data/ui/contract_common_cinematic.tres")
+	return super(id)
