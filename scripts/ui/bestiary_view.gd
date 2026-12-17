@@ -24,6 +24,7 @@ var _entries: Array[EnemySpecies] = []
 var _tiles: Array[Tile] = []
 var _portraits: Dictionary[StringName, Texture2D] = {}
 var _stage_sprite := TextureRect.new()
+var _stage_visual_scale: float = 1.0
 
 
 func _ready() -> void:
@@ -147,6 +148,8 @@ func _show(index: int) -> void:
 	selected_id = species.id
 	var id := String(species.id)
 	var known := _totals.has(id)
+	_stage_visual_scale = 1.0 if _bosses else species.visual_scale
+	_stage_sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST if not is_equal_approx(_stage_visual_scale, 1.0) else CanvasItem.TEXTURE_FILTER_PARENT_NODE
 	_stage_sprite.texture = _display_texture(species, known)
 	_stage_sprite.visible = _stage_sprite.texture != null
 	_place_sprite()
@@ -283,7 +286,7 @@ func _place_sprite() -> void:
 	var stage := %Stage as Control
 	var texture_size := _stage_sprite.texture.get_size()
 	var desired_height := final_sprite_height if selected_id == DemonLord.ID else (
-		boss_sprite_height if _bosses else common_sprite_height)
+		boss_sprite_height if _bosses else common_sprite_height * _stage_visual_scale)
 	var fit := minf(minf(desired_height, stage.size.y * 0.72) / texture_size.y,
 		stage.size.x * 0.87 / texture_size.x)
 	_stage_sprite.size = texture_size * fit
