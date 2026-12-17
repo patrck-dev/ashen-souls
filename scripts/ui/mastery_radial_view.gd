@@ -74,7 +74,23 @@ func _mastery_purchase(id: StringName, title: String, cost: int, eligible: bool)
 		var previous: StringName = radial.experimental_previous[id]
 		if not profile.mastery.global_tree.owns(previous):
 			_label(_details, tr("P092_LOCK") % tr("P092_" + previous.to_upper()), 16)
-	super(id, title, cost, eligible and radial.experimental_available(id))
+	var buy: Button = _button(_details, str(cost), _buy_direct.bind(id, cost), not eligible or not radial.experimental_available(id) or profile.ashes < cost)
+	buy.icon = ASH_ICON
+	buy.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	buy.expand_icon = true
+	buy.add_theme_constant_override("icon_max_width", 26)
+	buy.theme_type_variation = &"Primary"
+	MasteryLook.apply_button(buy, "action")
+	buy.custom_minimum_size.y = 56
+	buy.tooltip_text = tr("CINEMATIC_UNLOCK") + " — " + title
+
+
+func _buy_direct(id: StringName, cost: int) -> void:
+	var radial: Radial = _canvas as Radial
+	if profile.mastery.global_tree.owns(id) or not radial.experimental_available(id) or profile.ashes < cost:
+		return
+	_pending = id
+	_commit()
 
 
 func _commit() -> void:
