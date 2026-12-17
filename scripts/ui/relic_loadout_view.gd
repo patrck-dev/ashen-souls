@@ -34,29 +34,40 @@ var _action: Button
 func _ready() -> void:
 	super()
 	%Heading.text = &"P112_RELIC_TAB"
-	%Utility.show()
+	%Utility.hide()
+	tools.hide()
 	_empty_slot_icon = _slot_symbol(false)
 	_locked_slot_icon = _slot_symbol(true)
+
+	# Keep the loadout fixed below the independently scrolling relic details.
+	var right_column := VBoxContainer.new()
+	right_column.add_theme_constant_override("separation", 12)
+	%DetailFrame.add_child(right_column)
+	var detail_scroll: ScrollContainer = %DetailScroll
+	detail_scroll.reparent(right_column)
+	detail_scroll.size_flags_vertical = SIZE_EXPAND_FILL
+
 	var loadout := PanelContainer.new()
 	loadout.theme_type_variation = &"Summary"
-	%Utility.add_child(loadout)
-	var row := HBoxContainer.new()
-	loadout.add_child(row)
+	right_column.add_child(loadout)
+	var loadout_content := VBoxContainer.new()
+	loadout_content.add_theme_constant_override("separation", 6)
+	loadout.add_child(loadout_content)
 	var heading := VBoxContainer.new()
-	heading.alignment = BoxContainer.ALIGNMENT_CENTER
 	heading.theme_type_variation = &"Stack"
-	row.add_child(heading)
+	loadout_content.add_child(heading)
 	_label(heading, &"CINEMATIC_RELIC_LOADOUT", &"OfferTitle").autowrap_mode = TextServer.AUTOWRAP_OFF
 	_capacity = _label(heading, "", &"Eyebrow")
 	_capacity.autowrap_mode = TextServer.AUTOWRAP_OFF
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 6)
+	loadout_content.add_child(row)
 	for index in 4:
 		var slot := _tile(row, _select_slot.bind(index))
 		slot.custom_minimum_size = Vector2(56, 54)
 		slot.toggle_mode = false
 		_slots.append(slot)
 
-	var heading_collection := _label(tools, &"P113_COLLECTION", &"OfferTitle")
-	heading_collection.autowrap_mode = TextServer.AUTOWRAP_OFF
 	_build_collection()
 
 	_icon = TextureRect.new()
