@@ -85,6 +85,10 @@ func refresh(profile: SoulContractProfile, _selected: int) -> void:
 	var stock := profile.shop
 	_real_offer_count = stock.offer_count()
 	%CoinsValue.text = str(stock.coins)
+	var reserves_node := profile.mastery.find(&"capacity_1")
+	if reserves_node != null and reserves_node.icon != null:
+		var coin_icon: TextureRect = %CoinsValue.get_parent().get_parent().get_node("Icon") as TextureRect
+		coin_icon.texture = reserves_node.icon
 	%AshesValue.text = str(profile.ashes)
 	%SoulsValue.text = str(profile.hero_souls)
 	var relics := profile.equipped_relics()
