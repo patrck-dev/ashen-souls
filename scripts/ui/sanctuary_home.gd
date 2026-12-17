@@ -1,6 +1,6 @@
 extends Control
 
-signal offer_selected(index: int)
+signal purchase_requested(index: int)
 signal menu_requested
 
 const OFFER := preload("res://scenes/ui/sanctuary_contract_offer.tscn")
@@ -11,6 +11,7 @@ const CONTRACT_ICONS: Array[Texture2D] = [
 	preload("res://data/ui/contract_rare_cinematic.tres"),
 	preload("res://data/ui/contract_epic_cinematic.tres"),
 ]
+const COIN_ICON := preload("res://data/ui/coins_cinematic.tres")
 const RELIC_VIEW := preload("res://scripts/ui/relic_loadout_view.gd")
 const RELIC_CATALOG := SoulContractProfile.Relics.Catalog
 const Reveal := preload("res://scripts/ui/cinematic_reveal.gd")
@@ -20,11 +21,33 @@ const Reveal := preload("res://scripts/ui/cinematic_reveal.gd")
 @onready var actions: Dictionary[StringName, Button] = {
 	&"P092_TREE": %Mastery, &"P06_HEROES": %Heroes, &"P112_RELIC_TAB": %Relics,
 	&"P12_BESTIARY": %Bestiary, &"P092_LAB": %HeroLab, &"UI_SETTINGS": %Settings,
-	&"UI_ENTER_ARENA": %Arena, &"SANCTUARY_BATTLE": %Battle,
+	&"SANCTUARY_BATTLE": %Battle,
 }
-@onready var acquire: Button = %Acquire
 @onready var offer_scroll: ScrollContainer = %OfferScroll
-@onready var offers: VBoxContainer = %Offers
+@onready var offers: GridContainer = %Offers
+
+var _reserved_style: StyleBoxFlat
+
+
+func _ready() -> void:
+	_reserved_style = StyleBoxFlat.new()
+	_reserved_style.bg_color = Color("#253b32")
+	_reserved_style.border_color = Color("#749b70")
+	_reserved_style.set_border_width_all(1)
+	_reserved_style.border_width_bottom = 2
+	_reserved_style.content_margin_left = 8.0
+	_reserved_style.content_margin_right = 8.0
+	_reserved_style.content_margin_top = 4.0
+	_reserved_style.content_margin_bottom = 4.0
+	offer_scroll.resized.connect(_resize_grid)
+	_resize_grid.call_deferred()
+	for button: Button in actions.values():
+		_animate_button(button)
+	_animate_button(%MainMenu)
+
+
+func _resize_grid() -> void:
+	offers.columns = clampi(int((offer_scroll.size.x - 10.0) / 150.0), 2, 5)
 
 
 func enable_main_menu() -> void:
@@ -38,17 +61,11 @@ func reveal_entry() -> void:
 		%Mastery.grab_focus()
 
 
-func refresh(profile: SoulContractProfile, selected: int) -> void:
+func refresh(profile: SoulContractProfile, _selected: int) -> void:
 	var stock := profile.shop
 	%CoinsValue.text = "%d / %d" % [stock.coins, stock.max_coins]
 	%AshesValue.text = str(profile.ashes)
 	%SoulsValue.text = str(profile.hero_souls)
-	%ContractsCount.text = str(stock.reservation_count())
-	%NoReservations.visible = stock.reservation_count() == 0
-	_clear(%ContractsSlots)
-	for contract in stock.reservations():
-		var caption := tr(&"SANCTUARY_CONTRACT_NAME") % tr(TIER_LABELS[contract.type])
-		_add_slot(%ContractsSlots, caption, CONTRACT_ICONS[contract.type])
 	var relics := profile.equipped_relics()
 	var capacity := profile.relic_capacity()
 	%RelicsCount.text = "%d / %d" % [relics.size(), capacity]
@@ -58,54 +75,107 @@ func refresh(profile: SoulContractProfile, selected: int) -> void:
 	for index in range(relics.size(), capacity):
 		_add_slot(%RelicsSlots, tr(&"SANCTUARY_EMPTY_SLOT"))
 	%Battle.disabled = stock.reservation_count() == 0
-	%Arena.disabled = %Battle.disabled
 	%Battle.tooltip_text = tr(&"SANCTUARY_NO_CONTRACTS") if %Battle.disabled else ""
 
 	var scroll_position := offer_scroll.scroll_vertical
 	%OfferCount.text = tr(&"SANCTUARY_OFFER_COUNT") % stock.offer_count()
-	_clear(offers)
+	if offers.get_child_count() != stock.offer_count():
+		_clear(offers)
+		for index in stock.offer_count():
+			var tile := OFFER.instantiate() as PanelContainer
+			offers.add_child(tile)
+			var button := tile.get_node("%Purchase") as Button
+			button.pressed.connect(purchase_requested.emit.bind(index))
+			_animate_button(button, tile.get_node("%ContractIcon") as TextureRect)
 	for index in stock.offer_count():
-		var definition := stock.offer(index)
-		var state := stock.state(index)
-		var row := OFFER.instantiate() as Button
-		var icon := row.get_node("%ContractIcon") as TextureRect
-		var name_label := row.get_node("%OfferName") as Label
-		var description := row.get_node("%OfferDescription") as Label
-		var price := row.get_node("%Price") as Label
-		icon.texture = CONTRACT_ICONS[definition.type]
-		name_label.text = tr(&"SANCTUARY_CONTRACT_NAME") % tr(TIER_LABELS[definition.type])
-		description.text = tr(&"SANCTUARY_CONTRACT_TIER") % (definition.type + 1)
-		price.text = tr(&"SANCTUARY_COIN_PRICE") % definition.price
-		if state == ShopStock.OfferState.LOCKED and definition.price > stock.max_coins:
-			row.tooltip_text = tr(&"SANCTUARY_CONTRACT_CAPACITY") % definition.price
-		else:
-			row.tooltip_text = tr(&"P04_TIER_INFO") % [definition.type + 1, definition.price]
-		row.disabled = state != ShopStock.OfferState.AVAILABLE
-		row.pressed.connect(offer_selected.emit.bind(index))
-		offers.add_child(row)
+		_refresh_offer(stock, index)
 	offer_scroll.set_deferred(&"scroll_vertical", scroll_position)
 	%Notice.visible = not profile.notice.is_empty()
 	%Notice.text = tr(profile.notice) if %Notice.visible else ""
-	select_offer(stock, selected)
 
 
-func select_offer(stock: ShopStock, selected: int) -> void:
-	for index in offers.get_child_count():
-		var row := offers.get_child(index) as Button
-		var state_label := row.get_node("%State") as Label
-		var is_selected := index == selected and not row.disabled
-		row.set_pressed_no_signal(is_selected)
-		match stock.state(index):
-			ShopStock.OfferState.RESERVED: state_label.text = &"P04_RESERVED"
-			ShopStock.OfferState.UNAFFORDABLE: state_label.text = &"P04_NO_COINS"
-			ShopStock.OfferState.LOCKED: state_label.text = &"P04_LOCKED"
-			_: state_label.text = &"SANCTUARY_SELECTED" if is_selected else &"SANCTUARY_AVAILABLE"
-		state_label.theme_type_variation = &"AccentText" if is_selected else &"Footnote"
-		var name_label := row.get_node("%OfferName") as Label
-		var price := row.get_node("%Price") as Label
-		row.accessibility_name = "%s · %s · %s" % [name_label.text, price.text, tr(state_label.text)]
-	acquire.disabled = stock.state(selected) != ShopStock.OfferState.AVAILABLE
-	acquire.text = tr(&"P04_BUY") if acquire.disabled else tr(&"P04_BUY_SELECTED") % tr(TIER_LABELS[stock.offer(selected).type])
+func purchase_button(index: int) -> Button:
+	return offers.get_child(index).get_node("%Purchase") as Button
+
+
+func _refresh_offer(stock: ShopStock, index: int) -> void:
+	var definition := stock.offer(index)
+	var state := stock.state(index)
+	var tile := offers.get_child(index) as PanelContainer
+	var icon := tile.get_node("%ContractIcon") as TextureRect
+	var name_label := tile.get_node("%OfferName") as Label
+	var state_label := tile.get_node("%State") as Label
+	var button := purchase_button(index)
+	icon.texture = CONTRACT_ICONS[definition.type]
+	name_label.text = tr(&"SANCTUARY_CONTRACT_NAME") % tr(TIER_LABELS[definition.type])
+	button.text = str(definition.price)
+	button.icon = COIN_ICON
+	button.disabled = state != ShopStock.OfferState.AVAILABLE
+	button.remove_theme_stylebox_override(&"disabled")
+	button.remove_theme_color_override(&"font_disabled_color")
+	_tween_tint(button, Color.WHITE, 0.1)
+	var icon_color := Color.WHITE
+	match state:
+		ShopStock.OfferState.RESERVED:
+			state_label.text = &"P04_RESERVED"
+			button.text = "✓"
+			button.icon = null
+			button.add_theme_stylebox_override(&"disabled", _reserved_style)
+			button.add_theme_color_override(&"font_disabled_color", Color("#c1e1a7"))
+		ShopStock.OfferState.UNAFFORDABLE:
+			state_label.text = &"P04_NO_COINS"
+			icon_color = Color(0.75, 0.75, 0.75)
+		ShopStock.OfferState.LOCKED:
+			state_label.text = &"P04_LOCKED"
+			icon_color = Color(0.55, 0.55, 0.55)
+		_:
+			state_label.text = &"SANCTUARY_AVAILABLE"
+	_tween_tint(icon, icon_color, 0.15)
+	state_label.theme_type_variation = &"AccentText" if state == ShopStock.OfferState.RESERVED else &"Footnote"
+	if state == ShopStock.OfferState.LOCKED and definition.price > stock.max_coins:
+		button.tooltip_text = tr(&"SANCTUARY_CONTRACT_CAPACITY") % definition.price
+	else:
+		button.tooltip_text = tr(&"P04_TIER_INFO") % [definition.type + 1, definition.price]
+	tile.tooltip_text = button.tooltip_text
+	button.accessibility_name = "%s · %s · %s" % [name_label.text,
+		tr(&"SANCTUARY_COIN_PRICE") % definition.price, tr(state_label.text)]
+
+
+func _animate_button(button: Button, artwork: TextureRect = null) -> void:
+	var update := func() -> void:
+		if button.disabled:
+			return
+		var target := Color.WHITE
+		if button.is_hovered() or button.has_focus():
+			target = Color(1.16, 1.09, 0.93)
+		_tween_tint(button, target, 0.16)
+		if is_instance_valid(artwork):
+			_tween_tint(artwork, target, 0.19)
+	button.mouse_entered.connect(update)
+	button.mouse_exited.connect(update)
+	button.focus_entered.connect(update)
+	button.focus_exited.connect(update)
+	button.button_down.connect(func() -> void:
+		if not button.disabled:
+			_tween_tint(button, Color(0.78, 0.69, 0.56), 0.07)
+	)
+	button.button_up.connect(update)
+
+
+func _tween_tint(item: CanvasItem, target: Color, duration: float) -> void:
+	if item.has_meta(&"sanctuary_tween"):
+		var previous := item.get_meta(&"sanctuary_tween") as Tween
+		if previous != null and previous.is_valid():
+			previous.kill()
+	var animation := item.create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	item.set_meta(&"sanctuary_tween", animation)
+	animation.tween_property(item, "modulate", target, duration)
+
+
+func confirm_purchase(index: int) -> void:
+	var tile := offers.get_child(index) as PanelContainer
+	tile.modulate = Color(1.25, 1.45, 1.05)
+	_tween_tint(tile, Color.WHITE, 0.32)
 
 
 func focus_action(action: StringName) -> void:
@@ -115,13 +185,10 @@ func focus_action(action: StringName) -> void:
 
 
 func focus_after_purchase(start: int) -> void:
-	if not acquire.disabled:
-		acquire.grab_focus()
-		return
 	for offset in offers.get_child_count():
-		var row := offers.get_child((start + offset) % offers.get_child_count()) as Button
-		if not row.disabled:
-			row.grab_focus()
+		var button := purchase_button((start + offset) % offers.get_child_count())
+		if not button.disabled:
+			button.grab_focus()
 			return
 	focus_action(&"SANCTUARY_BATTLE")
 

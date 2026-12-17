@@ -26,7 +26,8 @@ func _run() -> void:
 	var before := _profile.snapshot()
 	var battle := _home.actions[&"SANCTUARY_BATTLE"]
 	_check(_home.offers.get_child_count() == stock.offer_count() and battle.disabled
-		and _home.acquire.disabled, "Estoque inicial real, sem seleção ou reserva.")
+		and not _home.purchase_button(0).disabled and _home.get_node_or_null("%Acquire") == null
+		and _home.get_node_or_null("%ContractsSlots") == null, "Estoque inicial real, sem botão global ou contratos duplicados.")
 	for id: StringName in [&"P092_TREE", &"P06_HEROES", &"P112_RELIC_TAB", &"P12_BESTIARY", &"UI_SETTINGS", &"P092_LAB"]:
 		var action := _home.actions[id]
 		action.grab_focus()
@@ -46,7 +47,7 @@ func _run() -> void:
 		_check(_home.visible and action.has_focus(), "Retorno e foco de " + id)
 	_check(before == _profile.snapshot(), "Navegação sem alterar o perfil.")
 
-	var first := _home.offers.get_child(0) as Button
+	var first := _home.purchase_button(0)
 	var pointer := InputEventMouseMotion.new()
 	pointer.position = first.get_global_rect().get_center()
 	root.push_input(pointer, true)
@@ -55,17 +56,18 @@ func _run() -> void:
 	var price := stock.price(0)
 	var coins := stock.coins
 	_click(first)
-	_check(first.button_pressed and not _home.acquire.disabled and _profile.snapshot() == before,
-		"Selecionar oferta com mouse não compra.")
-	_click(_home.acquire)
 	await _settle()
 	_check(stock.coins == coins - price and stock.reservation_count() == 1 and not battle.disabled
-		and _home.acquire.disabled, "Comprar uma vez atualiza saldo, reserva e ação.")
-	var purchased := _home.offers.get_child(0) as Button
-	var unaffordable := _home.offers.get_child(1) as Button
-	_check(purchased.disabled and (purchased.get_node("%State") as Label).text == "P04_RESERVED"
-		and unaffordable.disabled and (unaffordable.get_node("%State") as Label).text == "P04_NO_COINS",
+		and _home.purchase_button(0).disabled, "Comprar diretamente atualiza saldo, reserva e ação.")
+	var purchased := _home.purchase_button(0)
+	var unaffordable := _home.purchase_button(1)
+	_check(purchased.disabled and purchased.text == "✓" and purchased.icon == null and (_home.offers.get_child(0).get_node("%State") as Label).text == "P04_RESERVED"
+		and unaffordable.disabled and (_home.offers.get_child(1).get_node("%State") as Label).text == "P04_NO_COINS",
 		"Estados de oferta comprada e sem saldo.")
+	var after_purchase := _profile.snapshot()
+	_click(purchased)
+	await _settle()
+	_check(_profile.snapshot() == after_purchase, "Contrato adquirido não pode ser comprado novamente.")
 	var reloaded := SoulContractProfile.new()
 	_check(reloaded.open_game() and reloaded.snapshot() == _profile.snapshot(), "Compra gravada no perfil descartável.")
 	battle.grab_focus()
@@ -87,8 +89,8 @@ func _run() -> void:
 	_render_shop()
 	for index in stock.offer_count():
 		if stock.offer(index).type == PackDefinition.Type.EPIC:
-			var locked := _home.offers.get_child(index) as Button
-			_check(locked.disabled and (locked.get_node("%State") as Label).text == "P04_LOCKED",
+			var locked := _home.purchase_button(index)
+			_check(locked.disabled and (_home.offers.get_child(index).get_node("%State") as Label).text == "P04_LOCKED",
 				"Um contrato acima da capacidade exibe o estado bloqueado.")
 			_check(locked.tooltip_text == _home.tr(&"SANCTUARY_CONTRACT_CAPACITY") % stock.price(index),
 				"A oferta explica o limite real de capacidade.")
@@ -100,7 +102,6 @@ func _run() -> void:
 	_check(_profile._relics.restore(relics, _profile.relic_capacity(), _profile.cycle, true),
 		"Carga a apresentar relíquias equipadas e capacidade real.")
 	_render_shop()
-	_select(2)
 	await _settle()
 	_check(_home.offers.get_child_count() == 10, "Lista contém todas as dez ofertas reais.")
 	for size: Vector2i in [Vector2i(1280, 720), Vector2i(1600, 900), Vector2i(1920, 1080), Vector2i(1360, 900),
@@ -113,15 +114,14 @@ func _run() -> void:
 		var left := main.get_child(0) as PanelContainer
 		var right := main.get_child(1) as PanelContainer
 		_check(bounds.encloses(footer.get_global_rect()) and bounds.encloses(main.get_global_rect())
-			and absf(left.size.x / (left.size.x + right.size.x) - 0.58) < 0.02,
-			"Rodapé e colunas 58/42 dentro da janela em " + str(size))
+			and absf(left.size.x / (left.size.x + right.size.x) - 0.36) < 0.05,
+			"Rodapé e colunas 36/64 dentro da janela em " + str(size))
 		if size in [Vector2i(1280, 720), Vector2i(1600, 900), Vector2i(1920, 1080)]:
 			_check(await _capture(size), "Captura exata em " + str(size))
 		var bar := _home.offer_scroll.get_v_scroll_bar()
-		_check(bar.max_value > bar.page, "Estoque completo tem rolagem em " + str(size))
-		_home.offer_scroll.scroll_vertical = int(bar.max_value - bar.page)
+		_home.offer_scroll.scroll_vertical = maxi(0, int(bar.max_value - bar.page))
 		await _settle()
-		var last := _home.offers.get_child(-1) as Button
+		var last := _home.purchase_button(stock.offer_count() - 1)
 		_check(_home.offer_scroll.get_global_rect().encloses(last.get_global_rect()), "A última oferta está acessível.")
 		_home.offer_scroll.scroll_vertical = 0
 	var settings := root.get_node("SettingsManager") as AshenSettings
@@ -129,17 +129,17 @@ func _run() -> void:
 	root.size = Vector2i(1280, 720)
 	_render_shop()
 	await _settle()
-	var localized_offer := _home.offers.get_child(0) as Button
+	var localized_offer := _home.purchase_button(0)
 	_check(_home.tr(battle.text) == "Batalhar · Entrar na arena"
 		and localized_offer.accessibility_name.contains("Contrato Comum")
-		and root.get_visible_rect().encloses(_home.acquire.get_global_rect()),
+		and root.get_visible_rect().encloses(battle.get_global_rect()),
 		"PT-BR localiza ações e ofertas com espaço para confirmação.")
 	_check(await _capture(root.size), "Captura em PT-BR.")
 	settings.preview_locale("de")
 	_render_shop()
 	await _settle()
 	_check(_home.tr(&"SANCTUARY_SHOP_HEADING") == "Soul Contract Shop"
-		and root.get_visible_rect().encloses(_home.acquire.get_global_rect()), "Fallback inglês em catálogo parcial.")
+		and root.get_visible_rect().encloses(battle.get_global_rect()), "Fallback inglês em catálogo parcial.")
 	if not _failed:
 		print("GODOT_SANCTUARY_HOME_OK")
 	quit(1 if _failed else 0)

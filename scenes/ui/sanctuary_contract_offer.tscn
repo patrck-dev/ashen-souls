@@ -1,67 +1,45 @@
 [gd_scene format=3]
 
-[node name="ContractOffer" type="Button"]
-mouse_default_cursor_shape = 2
-custom_minimum_size = Vector2(0, 64)
-toggle_mode = true
-
-[node name="Margins" type="MarginContainer" parent="."]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
+[node name="ContractOffer" type="PanelContainer"]
+theme_type_variation = &"ItemSlot"
+custom_minimum_size = Vector2(126, 156)
+size_flags_horizontal = 3
 mouse_filter = 2
-theme_override_constants/margin_left = 12
-theme_override_constants/margin_right = 12
-theme_override_constants/margin_top = 5
-theme_override_constants/margin_bottom = 5
 
-[node name="Row" type="HBoxContainer" parent="Margins"]
+[node name="Body" type="VBoxContainer" parent="."]
 layout_mode = 2
 mouse_filter = 2
+theme_override_constants/separation = 3
 
-[node name="ContractIcon" type="TextureRect" parent="Margins/Row"]
+[node name="ContractIcon" type="TextureRect" parent="Body"]
 unique_name_in_owner = true
 layout_mode = 2
+custom_minimum_size = Vector2(76, 76)
+size_flags_vertical = 3
 mouse_filter = 2
-custom_minimum_size = Vector2(44, 44)
-size_flags_vertical = 4
 expand_mode = 1
 stretch_mode = 5
 
-[node name="Details" type="VBoxContainer" parent="Margins/Row"]
-layout_mode = 2
-theme_type_variation = &"Stack"
-mouse_filter = 2
-size_flags_horizontal = 3
-alignment = 1
-
-[node name="OfferName" type="Label" parent="Margins/Row/Details"]
+[node name="OfferName" type="Label" parent="Body"]
 unique_name_in_owner = true
 layout_mode = 2
 theme_type_variation = &"OfferTitle"
+theme_override_font_sizes/font_size = 16
+horizontal_alignment = 1
+text_overrun_behavior = 3
 
-[node name="OfferDescription" type="Label" parent="Margins/Row/Details"]
-unique_name_in_owner = true
-layout_mode = 2
-theme_type_variation = &"Secondary"
-autowrap_mode = 3
-
-[node name="Value" type="VBoxContainer" parent="Margins/Row"]
-layout_mode = 2
-theme_type_variation = &"Stack"
-mouse_filter = 2
-alignment = 1
-
-[node name="Price" type="Label" parent="Margins/Row/Value"]
-unique_name_in_owner = true
-layout_mode = 2
-horizontal_alignment = 2
-
-[node name="State" type="Label" parent="Margins/Row/Value"]
+[node name="State" type="Label" parent="Body"]
 unique_name_in_owner = true
 layout_mode = 2
 theme_type_variation = &"Footnote"
-horizontal_alignment = 2
+horizontal_alignment = 1
+text_overrun_behavior = 3
+
+[node name="Purchase" type="Button" parent="Body"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(0, 34)
+mouse_default_cursor_shape = 2
+icon_alignment = 2
+expand_icon = true
+theme_override_constants/icon_max_width = 22

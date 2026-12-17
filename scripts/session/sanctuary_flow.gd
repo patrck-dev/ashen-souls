@@ -86,7 +86,7 @@ func _mount_sanctuary(host: Node, home_scene: PackedScene = null) -> void:
 		&"P092_TREE": _open_metaprogression.bind(false), &"P06_HEROES": _open_metaprogression.bind(true),
 		&"P112_RELIC_TAB": _open_relics, &"P12_BESTIARY": _open_bestiary,
 		&"P092_LAB": _open_lab, &"UI_SETTINGS": _open_settings.bind(false),
-		&"UI_ENTER_ARENA": _prepare_team, &"SANCTUARY_BATTLE": _prepare_team,
+		&"SANCTUARY_BATTLE": _prepare_team,
 	}
 	for id in actions:
 		var action := actions[id]
@@ -94,8 +94,7 @@ func _mount_sanctuary(host: Node, home_scene: PackedScene = null) -> void:
 			_shop_focus = id
 			action.call()
 		)
-	_home.offer_selected.connect(_select)
-	_home.acquire.pressed.connect(_buy)
+	_home.purchase_requested.connect(_purchase_offer)
 	_mount_settings(host)
 	_render_shop()
 
@@ -247,15 +246,21 @@ func _open_lab() -> void:
 
 func _select(index: int) -> void:
 	_selected = index
-	_home.select_offer(_profile.shop, index)
+
+
+func _purchase_offer(index: int) -> void:
+	_selected = index
+	_buy()
 
 
 func _buy() -> void:
 	var previous := _selected
-	if _profile.buy(_selected):
-		_selected = -1
+	var purchased := _profile.buy(_selected)
+	_selected = -1
 	_render_shop()
-	_home.focus_after_purchase(maxi(0, previous))
+	if purchased:
+		_home.confirm_purchase(previous)
+		_home.focus_after_purchase(maxi(0, previous))
 
 
 func _prepare_team() -> void:

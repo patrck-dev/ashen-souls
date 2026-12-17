@@ -193,14 +193,6 @@ theme_type_variation = &"NavButton"
 text = "P06_HEROES"
 custom_minimum_size = Vector2(0, 36)
 
-[node name="Arena" type="Button" parent="Margins/Frame/Page/Navigation"]
-mouse_default_cursor_shape = 2
-unique_name_in_owner = true
-layout_mode = 2
-theme_type_variation = &"NavButton"
-text = "UI_ENTER_ARENA"
-custom_minimum_size = Vector2(0, 36)
-
 [node name="Relics" type="Button" parent="Margins/Frame/Page/Navigation"]
 mouse_default_cursor_shape = 2
 unique_name_in_owner = true
@@ -239,30 +231,10 @@ size_flags_vertical = 3
 layout_mode = 2
 theme_type_variation = &"Frame"
 size_flags_horizontal = 3
-size_flags_stretch_ratio = 0.58
+size_flags_stretch_ratio = 0.36
 
 [node name="Body" type="VBoxContainer" parent="Margins/Frame/Page/MainContent/Preparation"]
 layout_mode = 2
-
-[node name="Intro" type="VBoxContainer" parent="Margins/Frame/Page/MainContent/Preparation/Body"]
-layout_mode = 2
-theme_type_variation = &"Stack"
-size_flags_horizontal = 0
-
-[node name="Heading" type="Label" parent="Margins/Frame/Page/MainContent/Preparation/Body/Intro"]
-layout_mode = 2
-theme_type_variation = &"AccentText"
-text = "SANCTUARY_PREP_HEADING"
-
-[node name="SanctuaryTitle" type="Label" parent="Margins/Frame/Page/MainContent/Preparation/Body/Intro"]
-layout_mode = 2
-theme_type_variation = &"Title"
-text = "P094_ROOT"
-
-[node name="Objective" type="Label" parent="Margins/Frame/Page/MainContent/Preparation/Body/Intro"]
-layout_mode = 2
-theme_type_variation = &"Secondary"
-text = "SANCTUARY_OBJECTIVE"
 
 [node name="ArtworkSpace" type="Control" parent="Margins/Frame/Page/MainContent/Preparation/Body"]
 layout_mode = 2
@@ -271,39 +243,6 @@ mouse_filter = 2
 
 [node name="Loadout" type="HBoxContainer" parent="Margins/Frame/Page/MainContent/Preparation/Body"]
 layout_mode = 2
-
-[node name="Contracts" type="PanelContainer" parent="Margins/Frame/Page/MainContent/Preparation/Body/Loadout"]
-layout_mode = 2
-theme_type_variation = &"Summary"
-custom_minimum_size = Vector2(0, 79)
-size_flags_horizontal = 3
-
-[node name="Body" type="VBoxContainer" parent="Margins/Frame/Page/MainContent/Preparation/Body/Loadout/Contracts"]
-layout_mode = 2
-
-[node name="Heading" type="HBoxContainer" parent="Margins/Frame/Page/MainContent/Preparation/Body/Loadout/Contracts/Body"]
-layout_mode = 2
-
-[node name="Label" type="Label" parent="Margins/Frame/Page/MainContent/Preparation/Body/Loadout/Contracts/Body/Heading"]
-layout_mode = 2
-theme_type_variation = &"Secondary"
-text = "SANCTUARY_PREPARED"
-size_flags_horizontal = 3
-
-[node name="ContractsCount" type="Label" parent="Margins/Frame/Page/MainContent/Preparation/Body/Loadout/Contracts/Body/Heading"]
-unique_name_in_owner = true
-layout_mode = 2
-theme_type_variation = &"AccentText"
-
-[node name="ContractsSlots" type="HFlowContainer" parent="Margins/Frame/Page/MainContent/Preparation/Body/Loadout/Contracts/Body"]
-unique_name_in_owner = true
-layout_mode = 2
-
-[node name="NoReservations" type="Label" parent="Margins/Frame/Page/MainContent/Preparation/Body/Loadout/Contracts/Body"]
-unique_name_in_owner = true
-layout_mode = 2
-theme_type_variation = &"Footnote"
-text = "SANCTUARY_NO_CONTRACTS"
 
 [node name="Relics" type="PanelContainer" parent="Margins/Frame/Page/MainContent/Preparation/Body/Loadout"]
 layout_mode = 2
@@ -332,26 +271,11 @@ theme_type_variation = &"AccentText"
 unique_name_in_owner = true
 layout_mode = 2
 
-[node name="Guidance" type="Label" parent="Margins/Frame/Page/MainContent/Preparation/Body"]
-layout_mode = 2
-theme_type_variation = &"Footnote"
-text = "SANCTUARY_PREP_GUIDANCE"
-autowrap_mode = 3
-
-[node name="Battle" type="Button" parent="Margins/Frame/Page/MainContent/Preparation/Body"]
-mouse_default_cursor_shape = 2
-unique_name_in_owner = true
-layout_mode = 2
-theme_type_variation = &"Primary"
-text = "SANCTUARY_BATTLE"
-custom_minimum_size = Vector2(310, 49)
-size_flags_horizontal = 0
-
 [node name="Shop" type="PanelContainer" parent="Margins/Frame/Page/MainContent"]
 layout_mode = 2
 theme_type_variation = &"Surface"
 size_flags_horizontal = 3
-size_flags_stretch_ratio = 0.42
+size_flags_stretch_ratio = 0.64
 
 [node name="Body" type="VBoxContainer" parent="Margins/Frame/Page/MainContent/Shop"]
 layout_mode = 2
@@ -378,23 +302,13 @@ size_flags_vertical = 3
 follow_focus = true
 horizontal_scroll_mode = 0
 
-[node name="Offers" type="VBoxContainer" parent="Margins/Frame/Page/MainContent/Shop/Body/OfferScroll"]
+[node name="Offers" type="GridContainer" parent="Margins/Frame/Page/MainContent/Shop/Body/OfferScroll"]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
-
-[node name="Acquire" type="Button" parent="Margins/Frame/Page/MainContent/Shop/Body"]
-mouse_default_cursor_shape = 2
-unique_name_in_owner = true
-layout_mode = 2
-text = "P04_BUY"
-custom_minimum_size = Vector2(0, 38)
-
-[node name="Help" type="Label" parent="Margins/Frame/Page/MainContent/Shop/Body"]
-layout_mode = 2
-theme_type_variation = &"Secondary"
-text = "SANCTUARY_SHOP_HELP"
-autowrap_mode = 3
+columns = 3
+theme_override_constants/h_separation = 10
+theme_override_constants/v_separation = 10
 
 [node name="Notice" type="Label" parent="Margins/Frame/Page/MainContent/Shop/Body"]
 unique_name_in_owner = true
@@ -402,6 +316,15 @@ layout_mode = 2
 theme_type_variation = &"AccentText"
 visible = false
 autowrap_mode = 3
+
+[node name="Battle" type="Button" parent="Margins/Frame/Page/MainContent/Shop/Body"]
+mouse_default_cursor_shape = 2
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Primary"
+text = "SANCTUARY_BATTLE"
+custom_minimum_size = Vector2(260, 52)
+size_flags_horizontal = 8
 
 [node name="FooterRule" type="HSeparator" parent="Margins/Frame/Page"]
 layout_mode = 2
