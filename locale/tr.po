@@ -2051,121 +2051,121 @@ msgid "RELIC_DEMON_HUNTERS_SIGIL_NAME"
 msgstr "İblis Avcısının Mührü"
 
 msgid "RELIC_DEMON_HUNTERS_SIGIL_DESCRIPTION"
-msgstr "Kahramanların bosslara verdiği hasara +%20."
+msgstr "Kahramanlar bosslara %20 daha fazla hasar verir."
 
 msgid "RELIC_BLADE_OF_THE_FALLEN_NAME"
 msgstr "Düşenlerin Kılıcı"
 
 msgid "RELIC_BLADE_OF_THE_FALLEN_DESCRIPTION"
-msgstr "Yakın dövüş kahramanlarının temel saldırı hasarına +%20."
+msgstr "Yakın dövüş kahramanları temel saldırılarla %20 daha fazla hasar verir."
 
 msgid "RELIC_EYE_OF_THE_HUNT_NAME"
 msgstr "Avın Gözü"
 
 msgid "RELIC_EYE_OF_THE_HUNT_DESCRIPTION"
-msgstr "Menzilli kahramanların temel saldırı sıklığına ve menziline +%15."
+msgstr "Menzilli kahramanların temel saldırı hızı ve menzili %15 artar."
 
 msgid "RELIC_BLOODSTAINED_BANNER_NAME"
 msgstr "Kana Bulanmış Sancak"
 
 msgid "RELIC_BLOODSTAINED_BANNER_DESCRIPTION"
-msgstr "Azami CP’si %40’ın altına düşen kahramanların saldırı gücüne +%35."
+msgstr "Canı %40’ın altındaki kahramanların saldırı gücü %35 artar."
 
 msgid "RELIC_ASHEN_CHALICE_NAME"
 msgstr "Kül Kadehi"
 
 msgid "RELIC_ASHEN_CHALICE_DESCRIPTION"
-msgstr "Kahramanların aldığı iyileştirmeye +%25. Seviye atlamada tam iyileşme hariç."
+msgstr "Kahramanlar seviye atlama dışında %25 daha fazla iyileşir."
 
 msgid "RELIC_HEART_OF_THE_PHOENIX_NAME"
 msgstr "Anka Kuşunun Kalbi"
 
 msgid "RELIC_HEART_OF_THE_PHOENIX_DESCRIPTION"
-msgstr "Her seferde ilk kahraman ölümünü önler ve o kahramanın CP’sini azami değerin %30’una getirir."
+msgstr "Savaşta ilk kahraman ölümünü önler ve canını azami değerinin %30’una getirir."
 
 msgid "RELIC_BLACK_IRON_IDOL_NAME"
 msgstr "Kara Demir Put"
 
 msgid "RELIC_BLACK_IRON_IDOL_DESCRIPTION"
-msgstr "5. seviye kahramanlar için %15 hasar azaltımı."
+msgstr "5. seviye kahramanlar %15 daha az hasar alır."
 
 msgid "RELIC_FORGOTTEN_HOURGLASS_NAME"
 msgstr "Unutulmuş Kum Saati"
 
 msgid "RELIC_FORGOTTEN_HOURGLASS_DESCRIPTION"
-msgstr "Kahramanların ortak konum değiştirme bekleme süresine −%20."
+msgstr "Kahramanların konum değiştirme bekleme süresini %20 azaltır (en az 2 saniye)."
 
 msgid "RELIC_CROWN_OF_THE_FALLEN_NAME"
 msgstr "Düşenlerin Tacı"
 
 msgid "RELIC_CROWN_OF_THE_FALLEN_DESCRIPTION"
-msgstr "Kulenin başlangıçtaki azami CP’sine +%30."
+msgstr "Kule savaşa %30 daha fazla azami canla başlar."
 
 msgid "RELIC_ETERNAL_EMBER_NAME"
 msgstr "Ebedî Kor"
 
 msgid "RELIC_ETERNAL_EMBER_DESCRIPTION"
-msgstr "Kule azami CP’sinin %50’sinin altındayken kule hasarına +%30."
+msgstr "Kule canı %50’nin altındayken %30 daha fazla hasar verir."
 
 msgid "RELIC_SANCTUARY_STONE_NAME"
 msgstr "Sığınak Taşı"
 
 msgid "RELIC_SANCTUARY_STONE_DESCRIPTION"
-msgstr "Boss yenildiğinde, ayaktaki kulenin azami CP’sinin %15’ini yeniler."
+msgstr "Kule her boss yenildiğinde azami canının %15’ini geri kazanır."
 
 msgid "RELIC_LAST_BASTION_NAME"
 msgstr "Son Hisar"
 
 msgid "RELIC_LAST_BASTION_DESCRIPTION"
-msgstr "Alınmış hiçbir kahraman hayatta değilken kulenin saldırı sıklığına +%50."
+msgstr "Alınmış hiçbir kahraman hayatta değilken kule %50 daha hızlı saldırır."
 
 msgid "RELIC_ANCIENT_GRIMOIRE_NAME"
 msgstr "Kadim Büyü Kitabı"
 
 msgid "RELIC_ANCIENT_GRIMOIRE_DESCRIPTION"
-msgstr "Etkin saldırı kartlarının darbe ve darbe dalgası dâhil hasarına +%25."
+msgstr "Etkin saldırı kartları %25 daha fazla hasar verir."
 
 msgid "RELIC_ASTRAL_PRISM_NAME"
 msgstr "Astral Prizma"
 
 msgid "RELIC_ASTRAL_PRISM_DESCRIPTION"
-msgstr "Alanı hedeflenen etkin kartların yarıçapına +%20."
+msgstr "Alan hedefli etkin kartların etki yarıçapını %20 artırır."
 
 msgid "RELIC_RUNIC_TALISMAN_NAME"
 msgstr "Rünlü Tılsım"
 
 msgid "RELIC_RUNIC_TALISMAN_DESCRIPTION"
-msgstr "Kahraman yeteneklerinin bekleme süresi azaltımına +10 yüzde puan."
+msgstr "Kahramanların özel yetenek bekleme süresi azaltımına 10 yüzde puan ekler."
 
 msgid "RELIC_ECHO_OF_ETERNITY_NAME"
 msgstr "Sonsuzluğun Yankısı"
 
 msgid "RELIC_ECHO_OF_ETERNITY_DESCRIPTION"
-msgstr "Etkin kartların kalıcı alanlarının ve geçici güçlendirmelerinin süresine +%25."
+msgstr "Etkin kartların alan etkileri ve geçici bonusları %25 daha uzun sürer."
 
 msgid "RELIC_SOULBOUND_RING_NAME"
 msgstr "Ruha Bağlı Yüzük"
 
 msgid "RELIC_SOULBOUND_RING_DESCRIPTION"
-msgstr "Kahramanların paylaştığı deneyime +%25."
+msgstr "Kahramanlar %25 daha fazla ortak deneyim kazanır."
 
 msgid "RELIC_ASHEN_LANTERN_NAME"
 msgstr "Kül Feneri"
 
 msgid "RELIC_ASHEN_LANTERN_DESCRIPTION"
-msgstr "Ruh çubuğunun her eşiğini %10 azaltır. Kazanılan Kül değişmez."
+msgstr "Ruh çubuğu kart seçenekleri için %10 daha az Kül gerektirir."
 
 msgid "RELIC_PACT_OF_REBIRTH_NAME"
 msgstr "Yeniden Doğuş Paktı"
 
 msgid "RELIC_PACT_OF_REBIRTH_DESCRIPTION"
-msgstr "Kahraman Alımı ve Ruh Sözleşmesi kartlarının seçim ağırlığına +%40."
+msgstr "Kahraman Alımı ve Ruh Sözleşmesi kartlarının seçim ağırlığını %20 artırır."
 
 msgid "RELIC_SOUL_OF_THE_ANCIENTS_NAME"
 msgstr "Kadimlerin Ruhu"
 
 msgid "RELIC_SOUL_OF_THE_ANCIENTS_DESCRIPTION"
-msgstr "Hayattaki 5. seviye kahramanların saldırı gücüne +%15."
+msgstr "5. seviye kahramanların saldırı gücü %15 artar."
 
 msgid "UI_HERO_TIER"
 msgstr "{tier}. kademe"

@@ -2050,121 +2050,121 @@ msgid "RELIC_DEMON_HUNTERS_SIGIL_NAME"
 msgstr "猎魔人印记"
 
 msgid "RELIC_DEMON_HUNTERS_SIGIL_DESCRIPTION"
-msgstr "英雄对首领的伤害 +20%。"
+msgstr "英雄对首领造成的伤害提高20%。"
 
 msgid "RELIC_BLADE_OF_THE_FALLEN_NAME"
 msgstr "陨落者之刃"
 
 msgid "RELIC_BLADE_OF_THE_FALLEN_DESCRIPTION"
-msgstr "近战英雄普通攻击伤害 +20%。"
+msgstr "近战英雄的普通攻击伤害提高20%。"
 
 msgid "RELIC_EYE_OF_THE_HUNT_NAME"
 msgstr "狩猎之眼"
 
 msgid "RELIC_EYE_OF_THE_HUNT_DESCRIPTION"
-msgstr "远程英雄的普通攻击频率与攻击范围均 +15%。"
+msgstr "远程英雄的普通攻击速度和范围均提高15%。"
 
 msgid "RELIC_BLOODSTAINED_BANNER_NAME"
 msgstr "血染战旗"
 
 msgid "RELIC_BLOODSTAINED_BANNER_DESCRIPTION"
-msgstr "英雄生命值低于上限的 40% 时，攻击力 +35%。"
+msgstr "英雄生命值低于40%时，攻击力提高35%。"
 
 msgid "RELIC_ASHEN_CHALICE_NAME"
 msgstr "灰烬圣杯"
 
 msgid "RELIC_ASHEN_CHALICE_DESCRIPTION"
-msgstr "英雄受到的治疗量 +25%，升级时回满生命不受影响。"
+msgstr "英雄受到的治疗量提高25%，升级回血除外。"
 
 msgid "RELIC_HEART_OF_THE_PHOENIX_NAME"
 msgstr "凤凰之心"
 
 msgid "RELIC_HEART_OF_THE_PHOENIX_DESCRIPTION"
-msgstr "每次远征阻止首次英雄阵亡，并将其生命值恢复至上限的 30%。"
+msgstr "每场战斗阻止首次英雄阵亡，并将其生命值恢复至上限的30%。"
 
 msgid "RELIC_BLACK_IRON_IDOL_NAME"
 msgstr "黑铁神像"
 
 msgid "RELIC_BLACK_IRON_IDOL_DESCRIPTION"
-msgstr "5 级英雄受到的伤害降低 15%。"
+msgstr "5级英雄受到的伤害降低15%。"
 
 msgid "RELIC_FORGOTTEN_HOURGLASS_NAME"
 msgstr "遗忘沙漏"
 
 msgid "RELIC_FORGOTTEN_HOURGLASS_DESCRIPTION"
-msgstr "全队英雄重新部署的冷却时间 −20%。"
+msgstr "英雄重新部署的冷却时间缩短20%，最低2秒。"
 
 msgid "RELIC_CROWN_OF_THE_FALLEN_NAME"
 msgstr "陨落者王冠"
 
 msgid "RELIC_CROWN_OF_THE_FALLEN_DESCRIPTION"
-msgstr "防御塔初始生命上限 +30%。"
+msgstr "防御塔初始生命上限提高30%。"
 
 msgid "RELIC_ETERNAL_EMBER_NAME"
 msgstr "永恒余烬"
 
 msgid "RELIC_ETERNAL_EMBER_DESCRIPTION"
-msgstr "防御塔生命值低于上限的 50% 时，伤害 +30%。"
+msgstr "防御塔生命值低于50%时，伤害提高30%。"
 
 msgid "RELIC_SANCTUARY_STONE_NAME"
 msgstr "圣所之石"
 
 msgid "RELIC_SANCTUARY_STONE_DESCRIPTION"
-msgstr "击败首领时，为仍屹立的防御塔恢复 15% 生命上限。"
+msgstr "每击败一个首领，防御塔恢复相当于生命上限15%的生命值。"
 
 msgid "RELIC_LAST_BASTION_NAME"
 msgstr "最后的堡垒"
 
 msgid "RELIC_LAST_BASTION_DESCRIPTION"
-msgstr "没有已招募英雄存活时，防御塔攻击频率 +50%。"
+msgstr "没有已招募英雄存活时，防御塔攻击速度提高50%。"
 
 msgid "RELIC_ANCIENT_GRIMOIRE_NAME"
 msgstr "远古魔典"
 
 msgid "RELIC_ANCIENT_GRIMOIRE_DESCRIPTION"
-msgstr "主动攻击卡牌伤害 +25%，涵盖冲击和脉冲。"
+msgstr "主动攻击卡牌造成的伤害提高25%。"
 
 msgid "RELIC_ASTRAL_PRISM_NAME"
 msgstr "星界棱镜"
 
 msgid "RELIC_ASTRAL_PRISM_DESCRIPTION"
-msgstr "指定区域的主动卡牌作用半径 +20%。"
+msgstr "指定区域的主动卡牌作用半径提高20%。"
 
 msgid "RELIC_RUNIC_TALISMAN_NAME"
 msgstr "符文护符"
 
 msgid "RELIC_RUNIC_TALISMAN_DESCRIPTION"
-msgstr "英雄技能冷却缩减 +10 个百分点。"
+msgstr "英雄特殊技能的冷却缩减增加10个百分点。"
 
 msgid "RELIC_ECHO_OF_ETERNITY_NAME"
 msgstr "永恒回响"
 
 msgid "RELIC_ECHO_OF_ETERNITY_DESCRIPTION"
-msgstr "主动卡牌留下的区域及其临时增益的持续时间 +25%。"
+msgstr "主动卡牌的区域效果和临时增益持续时间延长25%。"
 
 msgid "RELIC_SOULBOUND_RING_NAME"
 msgstr "缚魂之戒"
 
 msgid "RELIC_SOULBOUND_RING_DESCRIPTION"
-msgstr "英雄共享经验 +25%。"
+msgstr "英雄获得的共享经验提高25%。"
 
 msgid "RELIC_ASHEN_LANTERN_NAME"
 msgstr "灰烬提灯"
 
 msgid "RELIC_ASHEN_LANTERN_DESCRIPTION"
-msgstr "灵魂槽各档阈值 −10%，灰烬获取量保持不变。"
+msgstr "灵魂槽解锁卡牌选项所需的灰烬减少10%。"
 
 msgid "RELIC_PACT_OF_REBIRTH_NAME"
 msgstr "重生之契"
 
 msgid "RELIC_PACT_OF_REBIRTH_DESCRIPTION"
-msgstr "英雄招募卡与灵魂契约卡的抽选权重 +40%。"
+msgstr "英雄招募卡与灵魂契约卡的抽选权重提高20%。"
 
 msgid "RELIC_SOUL_OF_THE_ANCIENTS_NAME"
 msgstr "先祖之魂"
 
 msgid "RELIC_SOUL_OF_THE_ANCIENTS_DESCRIPTION"
-msgstr "存活的 5 级英雄攻击力 +15%。"
+msgstr "5级英雄的攻击力提高15%。"
 
 msgid "UI_HERO_TIER"
 msgstr "{tier} 阶"

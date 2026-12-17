@@ -2052,121 +2052,121 @@ msgid "RELIC_DEMON_HUNTERS_SIGIL_NAME"
 msgstr "Печать охотника на демонов"
 
 msgid "RELIC_DEMON_HUNTERS_SIGIL_DESCRIPTION"
-msgstr "+20 % к урону героев по боссам."
+msgstr "Герои наносят боссам на 20 % больше урона."
 
 msgid "RELIC_BLADE_OF_THE_FALLEN_NAME"
 msgstr "Клинок павших"
 
 msgid "RELIC_BLADE_OF_THE_FALLEN_DESCRIPTION"
-msgstr "+20 % к урону обычных атак героев ближнего боя."
+msgstr "Герои ближнего боя наносят на 20 % больше урона обычными атаками."
 
 msgid "RELIC_EYE_OF_THE_HUNT_NAME"
 msgstr "Око охоты"
 
 msgid "RELIC_EYE_OF_THE_HUNT_DESCRIPTION"
-msgstr "+15 % к частоте и дальности обычных атак героев дальнего боя."
+msgstr "Скорость и дальность обычных атак героев дальнего боя увеличены на 15 %."
 
 msgid "RELIC_BLOODSTAINED_BANNER_NAME"
 msgstr "Окровавленное знамя"
 
 msgid "RELIC_BLOODSTAINED_BANNER_DESCRIPTION"
-msgstr "+35 % к АТК героев, у которых меньше 40 % максимальных ОЗ."
+msgstr "Сила атаки героев повышается на 35 %, пока их здоровье ниже 40 %."
 
 msgid "RELIC_ASHEN_CHALICE_NAME"
 msgstr "Пепельная чаша"
 
 msgid "RELIC_ASHEN_CHALICE_DESCRIPTION"
-msgstr "+25 % к получаемому героями лечению, кроме полного исцеления при повышении уровня."
+msgstr "Герои получают на 25 % больше лечения, кроме восстановления при повышении уровня."
 
 msgid "RELIC_HEART_OF_THE_PHOENIX_NAME"
 msgstr "Сердце феникса"
 
 msgid "RELIC_HEART_OF_THE_PHOENIX_DESCRIPTION"
-msgstr "Предотвращает первую гибель героя за забег и восстанавливает ему ОЗ до 30 % от максимума."
+msgstr "Предотвращает первую гибель героя за бой, восстанавливая здоровье до 30 % от максимума."
 
 msgid "RELIC_BLACK_IRON_IDOL_NAME"
 msgstr "Идол из чёрного железа"
 
 msgid "RELIC_BLACK_IRON_IDOL_DESCRIPTION"
-msgstr "Снижение урона на 15 % для героев 5-го уровня."
+msgstr "Герои 5-го уровня получают на 15 % меньше урона."
 
 msgid "RELIC_FORGOTTEN_HOURGLASS_NAME"
 msgstr "Забытые песочные часы"
 
 msgid "RELIC_FORGOTTEN_HOURGLASS_DESCRIPTION"
-msgstr "−20 % к общей перезарядке смены позиции героев."
+msgstr "Сокращает ожидание между перемещениями героев на 20 %, минимум до 2 секунд."
 
 msgid "RELIC_CROWN_OF_THE_FALLEN_NAME"
 msgstr "Корона павших"
 
 msgid "RELIC_CROWN_OF_THE_FALLEN_DESCRIPTION"
-msgstr "+30 % к начальным максимальным ОЗ башни."
+msgstr "Башня начинает бой с запасом максимального здоровья на 30 % больше."
 
 msgid "RELIC_ETERNAL_EMBER_NAME"
 msgstr "Вечный уголёк"
 
 msgid "RELIC_ETERNAL_EMBER_DESCRIPTION"
-msgstr "+30 % к урону башни, пока её ОЗ ниже 50 % от максимума."
+msgstr "Башня наносит на 30 % больше урона, пока её здоровье ниже 50 %."
 
 msgid "RELIC_SANCTUARY_STONE_NAME"
 msgstr "Камень Святилища"
 
 msgid "RELIC_SANCTUARY_STONE_DESCRIPTION"
-msgstr "После победы над боссом восстанавливает уцелевшей башне 15 % её максимальных ОЗ."
+msgstr "Башня восстанавливает 15 % максимального здоровья после победы над каждым боссом."
 
 msgid "RELIC_LAST_BASTION_NAME"
 msgstr "Последний бастион"
 
 msgid "RELIC_LAST_BASTION_DESCRIPTION"
-msgstr "+50 % к частоте атак башни, пока ни один нанятый герой не жив."
+msgstr "Башня атакует на 50 % быстрее, пока нет живых нанятых героев."
 
 msgid "RELIC_ANCIENT_GRIMOIRE_NAME"
 msgstr "Древний гримуар"
 
 msgid "RELIC_ANCIENT_GRIMOIRE_DESCRIPTION"
-msgstr "+25 % к урону активных атакующих карт, включая удары и импульсы."
+msgstr "Активные атакующие карты наносят на 25 % больше урона."
 
 msgid "RELIC_ASTRAL_PRISM_NAME"
 msgstr "Астральная призма"
 
 msgid "RELIC_ASTRAL_PRISM_DESCRIPTION"
-msgstr "+20 % к радиусу активных карт с выбором области."
+msgstr "Увеличивает радиус действия активных карт с выбором области на 20 %."
 
 msgid "RELIC_RUNIC_TALISMAN_NAME"
 msgstr "Рунный талисман"
 
 msgid "RELIC_RUNIC_TALISMAN_DESCRIPTION"
-msgstr "+10 процентных пунктов к сокращению перезарядки умений героев."
+msgstr "Добавляет 10 процентных пунктов к сокращению перезарядки особых умений героев."
 
 msgid "RELIC_ECHO_OF_ETERNITY_NAME"
 msgstr "Эхо вечности"
 
 msgid "RELIC_ECHO_OF_ETERNITY_DESCRIPTION"
-msgstr "+25 % к длительности устойчивых областей и временных усилений активных карт."
+msgstr "Эффекты области и временные усиления активных карт длятся на 25 % дольше."
 
 msgid "RELIC_SOULBOUND_RING_NAME"
 msgstr "Кольцо уз души"
 
 msgid "RELIC_SOULBOUND_RING_DESCRIPTION"
-msgstr "+25 % к общему опыту героев."
+msgstr "Герои получают на 25 % больше общего опыта."
 
 msgid "RELIC_ASHEN_LANTERN_NAME"
 msgstr "Пепельный фонарь"
 
 msgid "RELIC_ASHEN_LANTERN_DESCRIPTION"
-msgstr "−10 % к каждому порогу шкалы души. Количество получаемого праха не меняется."
+msgstr "Для выбора карт шкале души требуется на 10 % меньше праха."
 
 msgid "RELIC_PACT_OF_REBIRTH_NAME"
 msgstr "Договор возрождения"
 
 msgid "RELIC_PACT_OF_REBIRTH_DESCRIPTION"
-msgstr "+40 % к весу карт найма героев и контрактов души при выборе."
+msgstr "Увеличивает вес при выборе карт найма героев и контрактов души на 20 %."
 
 msgid "RELIC_SOUL_OF_THE_ANCIENTS_NAME"
 msgstr "Душа древних"
 
 msgid "RELIC_SOUL_OF_THE_ANCIENTS_DESCRIPTION"
-msgstr "+15 % к АТК живых героев 5-го уровня."
+msgstr "Сила атаки героев 5-го уровня повышается на 15 %."
 
 msgid "UI_HERO_TIER"
 msgstr "Ранг {tier}"

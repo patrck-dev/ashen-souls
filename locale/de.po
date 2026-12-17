@@ -2051,121 +2051,121 @@ msgid "RELIC_DEMON_HUNTERS_SIGIL_NAME"
 msgstr "Siegel des Dämonenjägers"
 
 msgid "RELIC_DEMON_HUNTERS_SIGIL_DESCRIPTION"
-msgstr "+20 % Heldenschaden gegen Bosse."
+msgstr "Helden verursachen 20 % mehr Schaden gegen Bosse."
 
 msgid "RELIC_BLADE_OF_THE_FALLEN_NAME"
 msgstr "Klinge der Gefallenen"
 
 msgid "RELIC_BLADE_OF_THE_FALLEN_DESCRIPTION"
-msgstr "+20 % Schaden mit Standardangriffen für Nahkampfhelden."
+msgstr "Nahkampfhelden verursachen 20 % mehr Schaden mit Standardangriffen."
 
 msgid "RELIC_EYE_OF_THE_HUNT_NAME"
 msgstr "Auge der Jagd"
 
 msgid "RELIC_EYE_OF_THE_HUNT_DESCRIPTION"
-msgstr "+15 % Frequenz und Reichweite der Standardangriffe von Fernkampfhelden."
+msgstr "Fernkampfhelden erhalten 15 % mehr Tempo und Reichweite für Standardangriffe."
 
 msgid "RELIC_BLOODSTAINED_BANNER_NAME"
 msgstr "Blutbeflecktes Banner"
 
 msgid "RELIC_BLOODSTAINED_BANNER_DESCRIPTION"
-msgstr "+35 % Helden-ANG unter 40 % der maximalen LP."
+msgstr "Helden erhalten 35 % mehr Angriffskraft bei weniger als 40 % Lebenspunkten."
 
 msgid "RELIC_ASHEN_CHALICE_NAME"
 msgstr "Aschenkelch"
 
 msgid "RELIC_ASHEN_CHALICE_DESCRIPTION"
-msgstr "+25 % erhaltene Heilung für Helden. Die vollständige Heilung beim Stufenaufstieg ist ausgenommen."
+msgstr "Helden erhalten 25 % mehr Heilung, außer beim Stufenaufstieg."
 
 msgid "RELIC_HEART_OF_THE_PHOENIX_NAME"
 msgstr "Herz des Phönix"
 
 msgid "RELIC_HEART_OF_THE_PHOENIX_DESCRIPTION"
-msgstr "Verhindert den ersten Heldentod je Expedition und heilt den betroffenen Helden auf 30 % seiner maximalen LP."
+msgstr "Verhindert den ersten Heldentod pro Kampf und stellt 30 % seiner maximalen Lebenspunkte wieder her."
 
 msgid "RELIC_BLACK_IRON_IDOL_NAME"
 msgstr "Götzenbild aus Schwarzeisen"
 
 msgid "RELIC_BLACK_IRON_IDOL_DESCRIPTION"
-msgstr "15 % Schadensreduktion für Helden auf Stufe 5."
+msgstr "Helden auf Stufe 5 erleiden 15 % weniger Schaden."
 
 msgid "RELIC_FORGOTTEN_HOURGLASS_NAME"
 msgstr "Vergessene Sanduhr"
 
 msgid "RELIC_FORGOTTEN_HOURGLASS_DESCRIPTION"
-msgstr "−20 % globale Abklingzeit fürs Versetzen von Helden."
+msgstr "Verkürzt die Wartezeit zum Versetzen von Helden um 20 %, auf mindestens 2 Sekunden."
 
 msgid "RELIC_CROWN_OF_THE_FALLEN_NAME"
 msgstr "Krone der Gefallenen"
 
 msgid "RELIC_CROWN_OF_THE_FALLEN_DESCRIPTION"
-msgstr "+30 % anfängliche maximale Turm-LP."
+msgstr "Der Turm startet mit 30 % mehr maximalen Lebenspunkten."
 
 msgid "RELIC_ETERNAL_EMBER_NAME"
 msgstr "Ewige Glut"
 
 msgid "RELIC_ETERNAL_EMBER_DESCRIPTION"
-msgstr "+30 % Turmschaden, solange der Turm unter 50 % seiner maximalen LP liegt."
+msgstr "Der Turm verursacht 30 % mehr Schaden bei weniger als 50 % Lebenspunkten."
 
 msgid "RELIC_SANCTUARY_STONE_NAME"
 msgstr "Stein des Heiligtums"
 
 msgid "RELIC_SANCTUARY_STONE_DESCRIPTION"
-msgstr "Beim Sieg über einen Boss erhält der noch stehende Turm 15 % seiner maximalen LP zurück."
+msgstr "Der Turm erhält nach jedem besiegten Boss 15 % seiner maximalen Lebenspunkte zurück."
 
 msgid "RELIC_LAST_BASTION_NAME"
 msgstr "Letzte Bastion"
 
 msgid "RELIC_LAST_BASTION_DESCRIPTION"
-msgstr "+50 % Turmangriffsfrequenz, solange kein rekrutierter Held lebt."
+msgstr "Der Turm greift 50 % schneller an, solange kein rekrutierter Held lebt."
 
 msgid "RELIC_ANCIENT_GRIMOIRE_NAME"
 msgstr "Uraltes Zauberbuch"
 
 msgid "RELIC_ANCIENT_GRIMOIRE_DESCRIPTION"
-msgstr "+25 % Schaden durch aktive Offensivkarten, einschließlich Einschlägen und Impulsen."
+msgstr "Aktive Offensivkarten verursachen 25 % mehr Schaden."
 
 msgid "RELIC_ASTRAL_PRISM_NAME"
 msgstr "Astralprisma"
 
 msgid "RELIC_ASTRAL_PRISM_DESCRIPTION"
-msgstr "+20 % Radius gezielter aktiver Flächenkarten."
+msgstr "Erhöht den Wirkungsradius gezielter aktiver Karten um 20 %."
 
 msgid "RELIC_RUNIC_TALISMAN_NAME"
 msgstr "Runentalisman"
 
 msgid "RELIC_RUNIC_TALISMAN_DESCRIPTION"
-msgstr "+10 Prozentpunkte Abklingzeitverkürzung für Heldenfähigkeiten."
+msgstr "Erhöht die Abklingzeitverkürzung der Spezialfähigkeiten von Helden um 10 Prozentpunkte."
 
 msgid "RELIC_ECHO_OF_ETERNITY_NAME"
 msgstr "Echo der Ewigkeit"
 
 msgid "RELIC_ECHO_OF_ETERNITY_DESCRIPTION"
-msgstr "+25 % Dauer anhaltender Flächeneffekte und zeitlich begrenzter Verstärkungen durch aktive Karten."
+msgstr "Flächeneffekte und vorübergehende Boni aktiver Karten halten 25 % länger an."
 
 msgid "RELIC_SOULBOUND_RING_NAME"
 msgstr "Seelenbundring"
 
 msgid "RELIC_SOULBOUND_RING_DESCRIPTION"
-msgstr "+25 % gemeinsame Helden-EP."
+msgstr "Helden erhalten 25 % mehr gemeinsame Erfahrung."
 
 msgid "RELIC_ASHEN_LANTERN_NAME"
 msgstr "Aschenlaterne"
 
 msgid "RELIC_ASHEN_LANTERN_DESCRIPTION"
-msgstr "Senkt jeden Schwellenwert der Seelenleiste um 10 %. Der Aschegewinn bleibt unverändert."
+msgstr "Die Seelenleiste benötigt 10 % weniger Asche für eine Kartenauswahl."
 
 msgid "RELIC_PACT_OF_REBIRTH_NAME"
 msgstr "Pakt der Wiedergeburt"
 
 msgid "RELIC_PACT_OF_REBIRTH_DESCRIPTION"
-msgstr "+40 % Ziehungsgewicht für Heldenrekrutierungs- und Seelenvertragskarten."
+msgstr "Erhöht das Ziehungsgewicht von Heldenrekrutierungs- und Seelenvertragskarten um 20 %."
 
 msgid "RELIC_SOUL_OF_THE_ANCIENTS_NAME"
 msgstr "Seele der Uralten"
 
 msgid "RELIC_SOUL_OF_THE_ANCIENTS_DESCRIPTION"
-msgstr "+15 % ANG für lebende Helden auf Stufe 5."
+msgstr "Helden auf Stufe 5 erhalten 15 % mehr Angriffskraft."
 
 msgid "UI_HERO_TIER"
 msgstr "Stufe {tier}"

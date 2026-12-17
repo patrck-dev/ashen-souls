@@ -2059,121 +2059,121 @@ msgid "RELIC_DEMON_HUNTERS_SIGIL_NAME"
 msgstr "Sigilo do Caçador de Demônios"
 
 msgid "RELIC_DEMON_HUNTERS_SIGIL_DESCRIPTION"
-msgstr "+20% dano causado por heróis contra chefes."
+msgstr "Heróis causam 20% a mais de dano contra chefes."
 
 msgid "RELIC_BLADE_OF_THE_FALLEN_NAME"
 msgstr "Lâmina dos Caídos"
 
 msgid "RELIC_BLADE_OF_THE_FALLEN_DESCRIPTION"
-msgstr "+20% dano de ataques básicos de heróis melee."
+msgstr "Heróis corpo a corpo causam 20% a mais de dano em ataques básicos."
 
 msgid "RELIC_EYE_OF_THE_HUNT_NAME"
 msgstr "Olho da Caçada"
 
 msgid "RELIC_EYE_OF_THE_HUNT_DESCRIPTION"
-msgstr "+15% frequência e +15% alcance de ataques básicos de heróis ranged."
+msgstr "Heróis de combate a distância ganham 15% de velocidade e alcance dos ataques básicos."
 
 msgid "RELIC_BLOODSTAINED_BANNER_NAME"
 msgstr "Estandarte Ensanguentado"
 
 msgid "RELIC_BLOODSTAINED_BANNER_DESCRIPTION"
-msgstr "+35% ATK enquanto o herói vivo estiver abaixo de 40% do HP máximo."
+msgstr "Heróis ganham 35% de Ataque enquanto estiverem com menos de 40% de vida."
 
 msgid "RELIC_ASHEN_CHALICE_NAME"
 msgstr "Cálice das Cinzas"
 
 msgid "RELIC_ASHEN_CHALICE_DESCRIPTION"
-msgstr "+25% cura recebida pelos heróis, exceto restauração integral por level up."
+msgstr "Heróis recebem 25% a mais de cura, exceto ao subir de nível."
 
 msgid "RELIC_HEART_OF_THE_PHOENIX_NAME"
 msgstr "Coração da Fênix"
 
 msgid "RELIC_HEART_OF_THE_PHOENIX_DESCRIPTION"
-msgstr "Intercepta a primeira morte de um herói da run e restaura 30% do HP máximo; uma ativação global por partida."
+msgstr "Evita a primeira morte de um herói por batalha, restaurando sua vida para 30% do máximo."
 
 msgid "RELIC_BLACK_IRON_IDOL_NAME"
 msgstr "Ídolo de Ferro Negro"
 
 msgid "RELIC_BLACK_IRON_IDOL_DESCRIPTION"
-msgstr "15% de redução de dano recebido por heróis no nível 5."
+msgstr "Heróis de nível 5 recebem 15% a menos de dano."
 
 msgid "RELIC_FORGOTTEN_HOURGLASS_NAME"
 msgstr "Ampulheta Esquecida"
 
 msgid "RELIC_FORGOTTEN_HOURGLASS_DESCRIPTION"
-msgstr "Reduz em 20% o cooldown global de reposicionamento dos heróis."
+msgstr "Reduz em 20% o tempo de espera entre reposicionamentos, respeitando o mínimo de 2 segundos."
 
 msgid "RELIC_CROWN_OF_THE_FALLEN_NAME"
 msgstr "Coroa dos Caídos"
 
 msgid "RELIC_CROWN_OF_THE_FALLEN_DESCRIPTION"
-msgstr "+30% HP máximo inicial da torre."
+msgstr "A torre inicia a batalha com 30% a mais de vida máxima."
 
 msgid "RELIC_ETERNAL_EMBER_NAME"
 msgstr "Brasa Eterna"
 
 msgid "RELIC_ETERNAL_EMBER_DESCRIPTION"
-msgstr "+30% dano da torre enquanto estiver abaixo de 50% do HP máximo."
+msgstr "A torre causa 30% a mais de dano enquanto estiver com menos de 50% de vida."
 
 msgid "RELIC_SANCTUARY_STONE_NAME"
 msgstr "Pedra do Santuário"
 
 msgid "RELIC_SANCTUARY_STONE_DESCRIPTION"
-msgstr "Ao derrotar um chefe, restaura 15% do HP máximo da torre viva."
+msgstr "A torre recupera 15% da vida máxima a cada chefe derrotado."
 
 msgid "RELIC_LAST_BASTION_NAME"
 msgstr "Último Bastião"
 
 msgid "RELIC_LAST_BASTION_DESCRIPTION"
-msgstr "+50% frequência de ataque da torre enquanto não houver herói recrutado vivo."
+msgstr "A torre ataca 50% mais rápido enquanto não houver heróis recrutados vivos."
 
 msgid "RELIC_ANCIENT_GRIMOIRE_NAME"
 msgstr "Grimório Ancestral"
 
 msgid "RELIC_ANCIENT_GRIMOIRE_DESCRIPTION"
-msgstr "+25% dano de cartas Active Offensive, impactos e pulsos."
+msgstr "Cartas ativas ofensivas causam 25% a mais de dano."
 
 msgid "RELIC_ASTRAL_PRISM_NAME"
 msgstr "Prisma Astral"
 
 msgid "RELIC_ASTRAL_PRISM_DESCRIPTION"
-msgstr "+20% raio de cartas ativas direcionadas por área."
+msgstr "Aumenta em 20% o raio de efeito das cartas ativas direcionadas."
 
 msgid "RELIC_RUNIC_TALISMAN_NAME"
 msgstr "Talismã Rúnico"
 
 msgid "RELIC_RUNIC_TALISMAN_DESCRIPTION"
-msgstr "+10 pontos percentuais de Skill CDR de todos os heróis."
+msgstr "Concede aos heróis 10 pontos percentuais adicionais de redução da recarga das habilidades especiais."
 
 msgid "RELIC_ECHO_OF_ETERNITY_NAME"
 msgstr "Eco da Eternidade"
 
 msgid "RELIC_ECHO_OF_ETERNITY_DESCRIPTION"
-msgstr "+25% duração de áreas persistentes e buffs temporários de cartas ativas."
+msgstr "Efeitos de área e bônus temporários de cartas ativas duram 25% a mais."
 
 msgid "RELIC_SOULBOUND_RING_NAME"
 msgstr "Anel das Almas Vinculadas"
 
 msgid "RELIC_SOULBOUND_RING_DESCRIPTION"
-msgstr "+25% XP coletiva recebida pelos heróis."
+msgstr "Heróis recebem 25% a mais de experiência compartilhada."
 
 msgid "RELIC_ASHEN_LANTERN_NAME"
 msgstr "Lanterna das Cinzas"
 
 msgid "RELIC_ASHEN_LANTERN_DESCRIPTION"
-msgstr "−10% capacidade necessária de cada Soul Bar, sem modificar Ashes obtidas."
+msgstr "A Barra de Almas exige 10% menos Cinzas para liberar escolhas de cartas."
 
 msgid "RELIC_PACT_OF_REBIRTH_NAME"
 msgstr "Pacto do Renascimento"
 
 msgid "RELIC_PACT_OF_REBIRTH_DESCRIPTION"
-msgstr "+40% peso das categorias Hero Recruitment e Soul Contract."
+msgstr "Aumenta em 20% o peso no sorteio de cartas de Recrutamento de Heróis e Contratos de Alma."
 
 msgid "RELIC_SOUL_OF_THE_ANCIENTS_NAME"
 msgstr "Alma dos Ancestrais"
 
 msgid "RELIC_SOUL_OF_THE_ANCIENTS_DESCRIPTION"
-msgstr "+15% ATK adicional dos heróis vivos no nível 5."
+msgstr "Heróis de nível 5 ganham 15% a mais de Ataque."
 
 msgid "UI_HERO_TIER"
 msgstr "Categoria {tier}"

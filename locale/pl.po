@@ -2052,121 +2052,121 @@ msgid "RELIC_DEMON_HUNTERS_SIGIL_NAME"
 msgstr "Pieczęć Łowcy Demonów"
 
 msgid "RELIC_DEMON_HUNTERS_SIGIL_DESCRIPTION"
-msgstr "+20% obrażeń zadawanych bossom przez bohaterów."
+msgstr "Bohaterowie zadają bossom o 20% więcej obrażeń."
 
 msgid "RELIC_BLADE_OF_THE_FALLEN_NAME"
 msgstr "Ostrze Poległych"
 
 msgid "RELIC_BLADE_OF_THE_FALLEN_DESCRIPTION"
-msgstr "+20% obrażeń ataków podstawowych bohaterów walczących wręcz."
+msgstr "Bohaterowie walczący wręcz zadają o 20% więcej obrażeń atakami podstawowymi."
 
 msgid "RELIC_EYE_OF_THE_HUNT_NAME"
 msgstr "Oko Łowów"
 
 msgid "RELIC_EYE_OF_THE_HUNT_DESCRIPTION"
-msgstr "+15% do częstotliwości i zasięgu ataków podstawowych bohaterów dystansowych."
+msgstr "Bohaterowie dystansowi zyskują 15% szybkości i zasięgu ataków podstawowych."
 
 msgid "RELIC_BLOODSTAINED_BANNER_NAME"
 msgstr "Zakrwawiony Sztandar"
 
 msgid "RELIC_BLOODSTAINED_BANNER_DESCRIPTION"
-msgstr "+35% siły ataku bohaterów, gdy mają mniej niż 40% maks. PŻ."
+msgstr "Bohaterowie zyskują 35% siły ataku, gdy mają mniej niż 40% zdrowia."
 
 msgid "RELIC_ASHEN_CHALICE_NAME"
 msgstr "Kielich Popiołów"
 
 msgid "RELIC_ASHEN_CHALICE_DESCRIPTION"
-msgstr "+25% leczenia otrzymywanego przez bohaterów, z wyjątkiem pełnego leczenia po awansie."
+msgstr "Bohaterowie otrzymują o 25% więcej leczenia, z wyjątkiem awansu."
 
 msgid "RELIC_HEART_OF_THE_PHOENIX_NAME"
 msgstr "Serce Feniksa"
 
 msgid "RELIC_HEART_OF_THE_PHOENIX_DESCRIPTION"
-msgstr "Zapobiega pierwszej śmierci bohatera podczas każdej wyprawy i przywraca mu 30% maks. PŻ."
+msgstr "Zapobiega pierwszej śmierci bohatera w bitwie, przywracając mu 30% maksymalnego zdrowia."
 
 msgid "RELIC_BLACK_IRON_IDOL_NAME"
 msgstr "Posążek z Czarnego Żelaza"
 
 msgid "RELIC_BLACK_IRON_IDOL_DESCRIPTION"
-msgstr "15% redukcji obrażeń bohaterów na poziomie 5."
+msgstr "Bohaterowie na poziomie 5 otrzymują o 15% mniej obrażeń."
 
 msgid "RELIC_FORGOTTEN_HOURGLASS_NAME"
 msgstr "Zapomniana Klepsydra"
 
 msgid "RELIC_FORGOTTEN_HOURGLASS_DESCRIPTION"
-msgstr "−20% globalnego czasu odnowienia zmiany pozycji bohaterów."
+msgstr "Skraca czas oczekiwania na zmianę pozycji bohaterów o 20%, do minimum 2 sekund."
 
 msgid "RELIC_CROWN_OF_THE_FALLEN_NAME"
 msgstr "Korona Poległych"
 
 msgid "RELIC_CROWN_OF_THE_FALLEN_DESCRIPTION"
-msgstr "+30% początkowych maks. PŻ wieży."
+msgstr "Wieża zaczyna z o 30% większym maksymalnym zdrowiem."
 
 msgid "RELIC_ETERNAL_EMBER_NAME"
 msgstr "Wieczny Żar"
 
 msgid "RELIC_ETERNAL_EMBER_DESCRIPTION"
-msgstr "+30% obrażeń wieży, gdy ma mniej niż 50% maks. PŻ."
+msgstr "Wieża zadaje o 30% więcej obrażeń, gdy ma mniej niż 50% zdrowia."
 
 msgid "RELIC_SANCTUARY_STONE_NAME"
 msgstr "Kamień Sanktuarium"
 
 msgid "RELIC_SANCTUARY_STONE_DESCRIPTION"
-msgstr "Po pokonaniu bossa przywraca 15% maks. PŻ niezniszczonej wieży."
+msgstr "Wieża odzyskuje 15% maksymalnego zdrowia po pokonaniu każdego bossa."
 
 msgid "RELIC_LAST_BASTION_NAME"
 msgstr "Ostatni Bastion"
 
 msgid "RELIC_LAST_BASTION_DESCRIPTION"
-msgstr "+50% częstotliwości ataków wieży, gdy nie żyje żaden zrekrutowany bohater."
+msgstr "Wieża atakuje o 50% szybciej, gdy nie żyje żaden zrekrutowany bohater."
 
 msgid "RELIC_ANCIENT_GRIMOIRE_NAME"
 msgstr "Pradawny Grymuar"
 
 msgid "RELIC_ANCIENT_GRIMOIRE_DESCRIPTION"
-msgstr "+25% obrażeń z aktywnych kart ofensywnych, w tym z uderzeń i impulsów."
+msgstr "Aktywne karty ofensywne zadają o 25% więcej obrażeń."
 
 msgid "RELIC_ASTRAL_PRISM_NAME"
 msgstr "Astralny Pryzmat"
 
 msgid "RELIC_ASTRAL_PRISM_DESCRIPTION"
-msgstr "+20% promienia aktywnych kart obszarowych z wyborem celu."
+msgstr "Zwiększa promień działania aktywnych kart z wyborem obszaru o 20%."
 
 msgid "RELIC_RUNIC_TALISMAN_NAME"
 msgstr "Runiczny Talizman"
 
 msgid "RELIC_RUNIC_TALISMAN_DESCRIPTION"
-msgstr "+10 pkt proc. do skrócenia czasu odnowienia umiejętności bohaterów."
+msgstr "Dodaje 10 punktów procentowych do skrócenia czasu odnowienia umiejętności specjalnych bohaterów."
 
 msgid "RELIC_ECHO_OF_ETERNITY_NAME"
 msgstr "Echo Wieczności"
 
 msgid "RELIC_ECHO_OF_ETERNITY_DESCRIPTION"
-msgstr "+25% czasu trwania utrzymujących się efektów obszarowych i tymczasowych wzmocnień z aktywnych kart."
+msgstr "Efekty obszarowe i tymczasowe premie aktywnych kart trwają o 25% dłużej."
 
 msgid "RELIC_SOULBOUND_RING_NAME"
 msgstr "Pierścień Związanych Dusz"
 
 msgid "RELIC_SOULBOUND_RING_DESCRIPTION"
-msgstr "+25% do wspólnych PD bohaterów."
+msgstr "Bohaterowie otrzymują o 25% więcej wspólnego doświadczenia."
 
 msgid "RELIC_ASHEN_LANTERN_NAME"
 msgstr "Latarnia Popiołów"
 
 msgid "RELIC_ASHEN_LANTERN_DESCRIPTION"
-msgstr "−10% do każdego progu paska duszy. Ilość zdobywanych popiołów pozostaje bez zmian."
+msgstr "Pasek duszy wymaga o 10% mniej popiołów, by udostępnić wybór kart."
 
 msgid "RELIC_PACT_OF_REBIRTH_NAME"
 msgstr "Pakt Odrodzenia"
 
 msgid "RELIC_PACT_OF_REBIRTH_DESCRIPTION"
-msgstr "+40% do wagi losowania kart rekrutacji bohaterów oraz kart kontraktów duszy."
+msgstr "Zwiększa wagę losowania kart rekrutacji bohaterów i kontraktów duszy o 20%."
 
 msgid "RELIC_SOUL_OF_THE_ANCIENTS_NAME"
 msgstr "Dusza Pradawnych"
 
 msgid "RELIC_SOUL_OF_THE_ANCIENTS_DESCRIPTION"
-msgstr "+15% siły ataku żywych bohaterów na poziomie 5."
+msgstr "Bohaterowie na poziomie 5 zyskują 15% siły ataku."
 
 msgid "UI_HERO_TIER"
 msgstr "Poziom {tier}"

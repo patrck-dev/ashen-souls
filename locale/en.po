@@ -2059,121 +2059,121 @@ msgid "RELIC_DEMON_HUNTERS_SIGIL_NAME"
 msgstr "Demon Hunter's Sigil"
 
 msgid "RELIC_DEMON_HUNTERS_SIGIL_DESCRIPTION"
-msgstr "+20% hero damage against bosses."
+msgstr "Heroes deal 20% more damage to bosses."
 
 msgid "RELIC_BLADE_OF_THE_FALLEN_NAME"
 msgstr "Blade of the Fallen"
 
 msgid "RELIC_BLADE_OF_THE_FALLEN_DESCRIPTION"
-msgstr "+20% melee hero basic attack damage."
+msgstr "Melee heroes deal 20% more basic attack damage."
 
 msgid "RELIC_EYE_OF_THE_HUNT_NAME"
 msgstr "Eye of the Hunt"
 
 msgid "RELIC_EYE_OF_THE_HUNT_DESCRIPTION"
-msgstr "+15% ranged hero basic attack frequency and reach."
+msgstr "Ranged heroes gain 15% basic attack speed and range."
 
 msgid "RELIC_BLOODSTAINED_BANNER_NAME"
 msgstr "Bloodstained Banner"
 
 msgid "RELIC_BLOODSTAINED_BANNER_DESCRIPTION"
-msgstr "+35% hero ATK while below 40% maximum HP."
+msgstr "Heroes gain 35% Attack while below 40% health."
 
 msgid "RELIC_ASHEN_CHALICE_NAME"
 msgstr "Ashen Chalice"
 
 msgid "RELIC_ASHEN_CHALICE_DESCRIPTION"
-msgstr "+25% healing received by heroes, excluding full healing on level up."
+msgstr "Heroes receive 25% more healing, excluding level-up healing."
 
 msgid "RELIC_HEART_OF_THE_PHOENIX_NAME"
 msgstr "Heart of the Phoenix"
 
 msgid "RELIC_HEART_OF_THE_PHOENIX_DESCRIPTION"
-msgstr "Prevent the first hero death each run and restore that hero to 30% maximum HP."
+msgstr "Prevents the first hero death per battle, restoring 30% of their maximum health."
 
 msgid "RELIC_BLACK_IRON_IDOL_NAME"
 msgstr "Black Iron Idol"
 
 msgid "RELIC_BLACK_IRON_IDOL_DESCRIPTION"
-msgstr "15% damage reduction for level 5 heroes."
+msgstr "Level 5 heroes take 15% less damage."
 
 msgid "RELIC_FORGOTTEN_HOURGLASS_NAME"
 msgstr "Forgotten Hourglass"
 
 msgid "RELIC_FORGOTTEN_HOURGLASS_DESCRIPTION"
-msgstr "−20% global hero reposition cooldown."
+msgstr "Reduces hero reposition cooldown by 20%, down to 2 seconds."
 
 msgid "RELIC_CROWN_OF_THE_FALLEN_NAME"
 msgstr "Crown of the Fallen"
 
 msgid "RELIC_CROWN_OF_THE_FALLEN_DESCRIPTION"
-msgstr "+30% initial tower maximum HP."
+msgstr "The tower starts with 30% more maximum health."
 
 msgid "RELIC_ETERNAL_EMBER_NAME"
 msgstr "Eternal Ember"
 
 msgid "RELIC_ETERNAL_EMBER_DESCRIPTION"
-msgstr "+30% tower damage while below 50% maximum HP."
+msgstr "The tower deals 30% more damage while below 50% health."
 
 msgid "RELIC_SANCTUARY_STONE_NAME"
 msgstr "Sanctuary Stone"
 
 msgid "RELIC_SANCTUARY_STONE_DESCRIPTION"
-msgstr "On boss defeat, heal the living tower for 15% maximum HP."
+msgstr "The tower recovers 15% of its maximum health after each boss defeat."
 
 msgid "RELIC_LAST_BASTION_NAME"
 msgstr "Last Bastion"
 
 msgid "RELIC_LAST_BASTION_DESCRIPTION"
-msgstr "+50% tower attack frequency while no recruited hero is alive."
+msgstr "The tower attacks 50% faster while no recruited heroes are alive."
 
 msgid "RELIC_ANCIENT_GRIMOIRE_NAME"
 msgstr "Ancient Grimoire"
 
 msgid "RELIC_ANCIENT_GRIMOIRE_DESCRIPTION"
-msgstr "+25% damage from active offensive cards, including impacts and pulses."
+msgstr "Offensive active cards deal 25% more damage."
 
 msgid "RELIC_ASTRAL_PRISM_NAME"
 msgstr "Astral Prism"
 
 msgid "RELIC_ASTRAL_PRISM_DESCRIPTION"
-msgstr "+20% radius of targeted active area cards."
+msgstr "Increases the effect radius of targeted active cards by 20%."
 
 msgid "RELIC_RUNIC_TALISMAN_NAME"
 msgstr "Runic Talisman"
 
 msgid "RELIC_RUNIC_TALISMAN_DESCRIPTION"
-msgstr "+10 percentage points of hero skill cooldown reduction."
+msgstr "Grants heroes 10 additional percentage points of special ability cooldown reduction."
 
 msgid "RELIC_ECHO_OF_ETERNITY_NAME"
 msgstr "Echo of Eternity"
 
 msgid "RELIC_ECHO_OF_ETERNITY_DESCRIPTION"
-msgstr "+25% duration of persistent areas and temporary buffs from active cards."
+msgstr "Area effects and temporary bonuses from active cards last 25% longer."
 
 msgid "RELIC_SOULBOUND_RING_NAME"
 msgstr "Soulbound Ring"
 
 msgid "RELIC_SOULBOUND_RING_DESCRIPTION"
-msgstr "+25% shared hero XP."
+msgstr "Heroes gain 25% more shared experience."
 
 msgid "RELIC_ASHEN_LANTERN_NAME"
 msgstr "Ashen Lantern"
 
 msgid "RELIC_ASHEN_LANTERN_DESCRIPTION"
-msgstr "−10% of each Soul Bar threshold. Ashes gained remain the same."
+msgstr "The Soul Bar requires 10% fewer Ashes to unlock card choices."
 
 msgid "RELIC_PACT_OF_REBIRTH_NAME"
 msgstr "Pact of Rebirth"
 
 msgid "RELIC_PACT_OF_REBIRTH_DESCRIPTION"
-msgstr "+40% weight for Hero Recruitment and Soul Contract cards."
+msgstr "Increases the draw weight of Hero Recruitment and Soul Contract cards by 20%."
 
 msgid "RELIC_SOUL_OF_THE_ANCIENTS_NAME"
 msgstr "Soul of the Ancients"
 
 msgid "RELIC_SOUL_OF_THE_ANCIENTS_DESCRIPTION"
-msgstr "+15% ATK for living level 5 heroes."
+msgstr "Level 5 heroes gain 15% more Attack."
 
 msgid "UI_HERO_TIER"
 msgstr "Tier {tier}"

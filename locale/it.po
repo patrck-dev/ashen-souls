@@ -2051,121 +2051,121 @@ msgid "RELIC_DEMON_HUNTERS_SIGIL_NAME"
 msgstr "Sigillo del cacciatore di demoni"
 
 msgid "RELIC_DEMON_HUNTERS_SIGIL_DESCRIPTION"
-msgstr "+20% ai danni inflitti dagli eroi ai boss."
+msgstr "Gli eroi infliggono il 20% di danni in più ai boss."
 
 msgid "RELIC_BLADE_OF_THE_FALLEN_NAME"
 msgstr "Lama dei caduti"
 
 msgid "RELIC_BLADE_OF_THE_FALLEN_DESCRIPTION"
-msgstr "+20% ai danni degli attacchi base degli eroi da mischia."
+msgstr "Gli eroi da mischia infliggono il 20% di danni in più con gli attacchi base."
 
 msgid "RELIC_EYE_OF_THE_HUNT_NAME"
 msgstr "Occhio della caccia"
 
 msgid "RELIC_EYE_OF_THE_HUNT_DESCRIPTION"
-msgstr "+15% alla frequenza e alla portata degli attacchi base degli eroi a distanza."
+msgstr "Gli eroi a distanza ottengono il 15% di velocità e portata in più negli attacchi base."
 
 msgid "RELIC_BLOODSTAINED_BANNER_NAME"
 msgstr "Vessillo insanguinato"
 
 msgid "RELIC_BLOODSTAINED_BANNER_DESCRIPTION"
-msgstr "+35% all’ATT degli eroi sotto il 40% dei PV massimi."
+msgstr "Gli eroi ottengono il 35% di attacco in più sotto il 40% di salute."
 
 msgid "RELIC_ASHEN_CHALICE_NAME"
 msgstr "Calice delle ceneri"
 
 msgid "RELIC_ASHEN_CHALICE_DESCRIPTION"
-msgstr "+25% alle cure ricevute dagli eroi, escluso il ripristino completo al passaggio di livello."
+msgstr "Gli eroi ricevono il 25% di cure in più, tranne al passaggio di livello."
 
 msgid "RELIC_HEART_OF_THE_PHOENIX_NAME"
 msgstr "Cuore della fenice"
 
 msgid "RELIC_HEART_OF_THE_PHOENIX_DESCRIPTION"
-msgstr "Impedisce la prima morte di un eroe in ogni spedizione e lo riporta al 30% dei PV massimi."
+msgstr "Evita la prima morte di un eroe per battaglia, riportandolo al 30% della salute massima."
 
 msgid "RELIC_BLACK_IRON_IDOL_NAME"
 msgstr "Idolo di ferro nero"
 
 msgid "RELIC_BLACK_IRON_IDOL_DESCRIPTION"
-msgstr "15% di riduzione dei danni per gli eroi al livello 5."
+msgstr "Gli eroi di livello 5 subiscono il 15% di danni in meno."
 
 msgid "RELIC_FORGOTTEN_HOURGLASS_NAME"
 msgstr "Clessidra dimenticata"
 
 msgid "RELIC_FORGOTTEN_HOURGLASS_DESCRIPTION"
-msgstr "−20% alla ricarica globale del riposizionamento degli eroi."
+msgstr "Riduce del 20% l’attesa per riposizionare gli eroi, fino a un minimo di 2 secondi."
 
 msgid "RELIC_CROWN_OF_THE_FALLEN_NAME"
 msgstr "Corona dei caduti"
 
 msgid "RELIC_CROWN_OF_THE_FALLEN_DESCRIPTION"
-msgstr "+30% ai PV massimi iniziali della torre."
+msgstr "La torre inizia con il 30% di salute massima in più."
 
 msgid "RELIC_ETERNAL_EMBER_NAME"
 msgstr "Brace eterna"
 
 msgid "RELIC_ETERNAL_EMBER_DESCRIPTION"
-msgstr "+30% ai danni della torre quando è sotto il 50% dei PV massimi."
+msgstr "La torre infligge il 30% di danni in più sotto il 50% di salute."
 
 msgid "RELIC_SANCTUARY_STONE_NAME"
 msgstr "Pietra del Santuario"
 
 msgid "RELIC_SANCTUARY_STONE_DESCRIPTION"
-msgstr "Quando sconfiggi un boss, ripristina il 15% dei PV massimi della torre ancora in piedi."
+msgstr "La torre recupera il 15% della salute massima per ogni boss sconfitto."
 
 msgid "RELIC_LAST_BASTION_NAME"
 msgstr "Ultimo bastione"
 
 msgid "RELIC_LAST_BASTION_DESCRIPTION"
-msgstr "+50% alla frequenza degli attacchi della torre finché nessun eroe reclutato è in vita."
+msgstr "La torre attacca il 50% più velocemente finché nessun eroe reclutato è in vita."
 
 msgid "RELIC_ANCIENT_GRIMOIRE_NAME"
 msgstr "Grimorio antico"
 
 msgid "RELIC_ANCIENT_GRIMOIRE_DESCRIPTION"
-msgstr "+25% ai danni delle carte offensive attive, compresi impatti e impulsi."
+msgstr "Le carte offensive attive infliggono il 25% di danni in più."
 
 msgid "RELIC_ASTRAL_PRISM_NAME"
 msgstr "Prisma astrale"
 
 msgid "RELIC_ASTRAL_PRISM_DESCRIPTION"
-msgstr "+20% al raggio delle carte attive ad area mirate."
+msgstr "Aumenta del 20% il raggio d’effetto delle carte attive ad area mirate."
 
 msgid "RELIC_RUNIC_TALISMAN_NAME"
 msgstr "Talismano runico"
 
 msgid "RELIC_RUNIC_TALISMAN_DESCRIPTION"
-msgstr "+10 punti percentuali alla riduzione della ricarica delle abilità degli eroi."
+msgstr "Aggiunge 10 punti percentuali alla riduzione della ricarica delle abilità speciali degli eroi."
 
 msgid "RELIC_ECHO_OF_ETERNITY_NAME"
 msgstr "Eco dell’eternità"
 
 msgid "RELIC_ECHO_OF_ETERNITY_DESCRIPTION"
-msgstr "+25% alla durata delle aree persistenti e dei potenziamenti temporanei delle carte attive."
+msgstr "Gli effetti ad area e i bonus temporanei delle carte attive durano il 25% in più."
 
 msgid "RELIC_SOULBOUND_RING_NAME"
 msgstr "Anello delle anime legate"
 
 msgid "RELIC_SOULBOUND_RING_DESCRIPTION"
-msgstr "+25% all’ESP condivisa degli eroi."
+msgstr "Gli eroi ricevono il 25% di esperienza condivisa in più."
 
 msgid "RELIC_ASHEN_LANTERN_NAME"
 msgstr "Lanterna delle ceneri"
 
 msgid "RELIC_ASHEN_LANTERN_DESCRIPTION"
-msgstr "−10% a ogni soglia della Barra dell’anima. Le ceneri ottenute restano invariate."
+msgstr "La Barra dell’anima richiede il 10% di ceneri in meno per offrire carte."
 
 msgid "RELIC_PACT_OF_REBIRTH_NAME"
 msgstr "Patto della rinascita"
 
 msgid "RELIC_PACT_OF_REBIRTH_DESCRIPTION"
-msgstr "+40% al peso di estrazione delle carte di reclutamento degli eroi e dei contratti dell’anima."
+msgstr "Aumenta del 20% il peso di estrazione delle carte di reclutamento degli eroi e dei contratti dell’anima."
 
 msgid "RELIC_SOUL_OF_THE_ANCIENTS_NAME"
 msgstr "Anima degli antichi"
 
 msgid "RELIC_SOUL_OF_THE_ANCIENTS_DESCRIPTION"
-msgstr "+15% all’ATT degli eroi in vita al livello 5."
+msgstr "Gli eroi di livello 5 ottengono il 15% di attacco in più."
 
 msgid "UI_HERO_TIER"
 msgstr "Grado {tier}"
