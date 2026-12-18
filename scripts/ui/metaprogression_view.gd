@@ -14,7 +14,7 @@ const ROMAN_RANKS := ["I", "II", "III", "IV", "V"]
 @export var heroes_background: Texture2D
 @export var mastery_background: Texture2D
 @export_range(0.2, 0.5, 0.01) var mastery_detail_ratio := 0.28
-@export var hero_roster_width := 238.0
+@export var hero_roster_width := 306.0
 @export var hero_detail_width := 408.0
 
 @onready var _portrait_stage: Portrait = $Portrait
@@ -36,11 +36,9 @@ var _roster: VBoxContainer
 var _hero_chain: VBoxContainer
 var _hero_rank: StringName
 var _rank_buttons: Array[Button] = []
-var _tier := 0
-var _query := ""
 var tree_pan := Vector2.ZERO
 var tree_zoom := 1.0
-var _tier_buttons: Array[Button] = []
+var _roster_buttons: Array[Button] = []
 var _mastery_tabs: Array[Button] = []
 var _selected: StringName
 var _dialog: ConfirmationDialog
@@ -161,24 +159,10 @@ func _refresh_mastery_tabs() -> void:
 
 
 func _build_gallery(split: HBoxContainer) -> void:
-	var left := _panel(split, hero_roster_width)
+	var left := _panel(split, maxi(306, int(hero_roster_width)))
 	_section(left, tr("CINEMATIC_HERO_CLASSES"), &"OfferTitle")
-	var filters := HBoxContainer.new()
-	left.add_child(filters)
-	for tier in 4:
-		var filter := _button(filters, tr("P094_ALL") if tier == 0 else "T%d" % tier, _filter_tier.bind(tier))
-		filter.theme_type_variation = &"NavButton"
-		filter.size_flags_horizontal = SIZE_EXPAND_FILL
-		filter.toggle_mode = true
-		_tier_buttons.append(filter)
-	var search := LineEdit.new()
-	search.placeholder_text = tr("P094_SEARCH")
-	search.text = _query
-	left.add_child(search)
-	search.text_changed.connect(func(value: String) -> void:
-		_query = value
-		_refresh_roster()
-	)
+	texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+	_portrait_stage.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	_roster = _scroll(left)
 	var stage_space := Control.new()
 	stage_space.mouse_filter = MOUSE_FILTER_IGNORE
@@ -192,51 +176,74 @@ func _build_gallery(split: HBoxContainer) -> void:
 	_refresh_roster()
 
 
-func _filter_tier(tier: int) -> void:
-	_tier = tier
-	_refresh_roster()
-
-
 func _refresh_roster() -> void:
 	_clear(_roster)
-	for index in _tier_buttons.size():
-		_tier_buttons[index].set_pressed_no_signal(index == _tier)
-	var entries := 0
-	var search := _query.strip_edges().to_lower()
+	_roster_buttons.clear()
 	for tier in range(1, 4):
-		if _tier != 0 and _tier != tier:
-			continue
-		var heading_added := false
+		_section(_roster, tr("UI_HERO_TIER").format({"tier": tier}), &"AccentText")
+		var grid := GridContainer.new()
+		grid.columns = 3
+		grid.add_theme_constant_override("h_separation", 5)
+		grid.add_theme_constant_override("v_separation", 5)
+		_roster.add_child(grid)
 		for config in SoulRecruitment.CATALOG.classes:
-			var name_label := tr(HeroConfig.name_key(config.id))
-			if config.tier != tier or (not search.is_empty() and not name_label.to_lower().contains(search)):
+			if config.tier != tier:
 				continue
-			if not heading_added:
-				_section(_roster, tr("UI_HERO_TIER").format({"tier": tier}), &"AccentText")
-				heading_added = true
-			var row := _button(_roster, "%s\n%s" % [name_label, _discovery(config.id)], _select_class.bind(config.id))
-			row.icon = _portrait(config)
-			row.icon_alignment = HORIZONTAL_ALIGNMENT_LEFT
-			row.alignment = HORIZONTAL_ALIGNMENT_LEFT
-			row.expand_icon = true
-			row.add_theme_constant_override("icon_max_width", 36)
-			row.custom_minimum_size.y = 54
-			row.set_meta(&"hero_id", config.id)
-			row.theme_type_variation = &"RosterButton"
-			row.toggle_mode = true
-			row.set_pressed_no_signal(config.id == class_id)
-			entries += 1
-	if entries == 0:
-		_label(_roster, tr("P094_EMPTY"))
+			var name_label := tr(HeroConfig.name_key(config.id))
+			var tile := _button(grid, "", _select_class.bind(config.id))
+			tile.custom_minimum_size = Vector2(84, 96)
+			tile.size_flags_horizontal = SIZE_EXPAND_FILL
+			tile.theme_type_variation = &"RosterButton"
+			tile.toggle_mode = true
+			tile.set_pressed_no_signal(config.id == class_id)
+			tile.set_meta(&"hero_id", config.id)
+			tile.tooltip_text = "%s · %s" % [name_label, _discovery(config.id)]
+			tile.accessibility_name = tile.tooltip_text
+			_roster_buttons.append(tile)
+			var content := VBoxContainer.new()
+			content.mouse_filter = MOUSE_FILTER_IGNORE
+			tile.add_child(content)
+			content.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+			content.offset_top = 4
+			content.offset_bottom = -4
+			content.add_theme_constant_override("separation", 2)
+			var art := Control.new()
+			art.custom_minimum_size.y = 60
+			art.size_flags_vertical = SIZE_EXPAND_FILL
+			art.mouse_filter = MOUSE_FILTER_IGNORE
+			content.add_child(art)
+			var portrait := TextureRect.new()
+			portrait.texture = _portrait(config)
+			portrait.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+			portrait.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+			portrait.mouse_filter = MOUSE_FILTER_IGNORE
+			art.add_child(portrait)
+			portrait.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+			var emblem := TextureRect.new()
+			emblem.texture = AWAKENED_EMBLEM if config.id in profile.awakened_classes else DORMANT_EMBLEM
+			emblem.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+			emblem.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+			emblem.mouse_filter = MOUSE_FILTER_IGNORE
+			art.add_child(emblem)
+			emblem.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT)
+			emblem.offset_left = -20
+			emblem.offset_right = -3
+			emblem.offset_bottom = 17
+			if config.id not in profile.awakened_classes:
+				emblem.modulate = Color(0.65, 0.65, 0.65)
+			var caption := _label(content, name_label, 12)
+			caption.mouse_filter = MOUSE_FILTER_IGNORE
+			caption.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+			caption.autowrap_mode = TextServer.AUTOWRAP_OFF
+			caption.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 
 
 func _select_class(id: StringName) -> void:
 	if id != class_id:
 		_hero_rank = &""
 	class_id = id
-	for child in _roster.get_children():
-		if child is Button:
-			child.set_pressed_no_signal(child.get_meta(&"hero_id", &"") == id)
+	for tile in _roster_buttons:
+		tile.set_pressed_no_signal(tile.get_meta(&"hero_id", &"") == id)
 	_update_details()
 
 
