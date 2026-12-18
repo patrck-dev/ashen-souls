@@ -14,7 +14,7 @@ const ROMAN_RANKS := ["I", "II", "III", "IV", "V"]
 @export var heroes_background: Texture2D
 @export var mastery_background: Texture2D
 @export_range(0.2, 0.5, 0.01) var mastery_detail_ratio := 0.28
-@export var hero_roster_width := 400.0
+@export var hero_roster_width := 456.0
 @export var hero_detail_width := 408.0
 
 @onready var _portrait_stage: Portrait = $Portrait
@@ -159,7 +159,7 @@ func _refresh_mastery_tabs() -> void:
 
 
 func _build_gallery(split: HBoxContainer) -> void:
-	var left := _panel(split, maxi(400, int(hero_roster_width)))
+	var left := _panel(split, maxi(456, int(hero_roster_width)))
 	_section(left, tr("CINEMATIC_HERO_CLASSES"), &"OfferTitle")
 	texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 	_portrait_stage.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
@@ -192,7 +192,7 @@ func _refresh_roster() -> void:
 	for config in classes:
 		var name_label := tr(HeroConfig.name_key(config.id))
 		var tile := _button(grid, "", _select_class.bind(config.id))
-		tile.custom_minimum_size = Vector2(84, 96)
+		tile.custom_minimum_size = Vector2(98, 112)
 		tile.size_flags_horizontal = SIZE_EXPAND_FILL
 		tile.theme_type_variation = &"RosterButton"
 		_apply_roster_tier_style(tile, config.tier)
@@ -211,7 +211,7 @@ func _refresh_roster() -> void:
 		content.offset_bottom = -4
 		content.add_theme_constant_override("separation", 2)
 		var art := Control.new()
-		art.custom_minimum_size.y = 60
+		art.custom_minimum_size.y = 76
 		art.size_flags_vertical = SIZE_EXPAND_FILL
 		art.mouse_filter = MOUSE_FILTER_IGNORE
 		content.add_child(art)
@@ -228,10 +228,11 @@ func _refresh_roster() -> void:
 		emblem.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 		emblem.mouse_filter = MOUSE_FILTER_IGNORE
 		art.add_child(emblem)
-		emblem.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT)
-		emblem.offset_left = -33
-		emblem.offset_right = -3
-		emblem.offset_bottom = 30
+		emblem.set_anchors_and_offsets_preset(Control.PRESET_TOP_LEFT)
+		emblem.offset_left = 0
+		emblem.offset_right = 30
+		emblem.offset_top = -4
+		emblem.offset_bottom = 26
 		if config.id not in profile.awakened_classes:
 			emblem.modulate = Color(0.8, 0.8, 0.8)
 		var caption := _label(content, name_label, 12)
