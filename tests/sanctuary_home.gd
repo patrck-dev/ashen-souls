@@ -16,6 +16,8 @@ func _run() -> void:
 	while not is_instance_valid(_home) or _launching:
 		await process_frame
 	var battle: Button = _home.actions[&"SANCTUARY_BATTLE"]
+	await _settle()
+	_check((_home.offers.get_child(0) as Control).size.x <= 154.0, "Card compacto mesmo com estoque inicial reduzido")
 	_check(battle.disabled and _home.offers.get_child_count() == 2, "Loja inicial real e equipe vazia")
 	for index in range(1, 9):
 		_check(_profile.buy_upgrade(StringName("offer_%d" % index)), "Desbloqueio de oferta")

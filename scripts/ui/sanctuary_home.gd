@@ -97,8 +97,7 @@ func _ready() -> void:
 
 
 func _card_width() -> float:
-	var columns := mini(OFFERS_PER_PAGE, maxi(1, _profile.shop.offer_count())) if _profile != null else OFFERS_PER_PAGE
-	return maxf(70.0, floorf((offers.size.x - CARD_GAP * (columns - 1)) / columns))
+	return minf(154.0, maxf(100.0, floorf((offers.size.x - CARD_GAP * (OFFERS_PER_PAGE - 1)) / OFFERS_PER_PAGE)))
 
 
 func _size_cards() -> void:
