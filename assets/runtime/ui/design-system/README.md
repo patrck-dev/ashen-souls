@@ -1,1 +1,0 @@
-Initial raster crops from approved atlas. Original alpha retained; edge cleanup, matching state dimensions, independent ability slot extraction and Godot nine-slice validation pending. Hero card crops use empty square frames; no baked badges. Do not replace runtime until validated.
