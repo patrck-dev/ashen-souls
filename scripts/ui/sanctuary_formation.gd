@@ -52,6 +52,7 @@ class Recruit extends Node2D:
 
 	func appear(contract_icon: Texture2D, contract_tier: int) -> void:
 		puppet.hide()
+		puppet.z_index = 2
 		caption.hide()
 		level.hide()
 		contract = Sprite2D.new()
@@ -62,7 +63,7 @@ class Recruit extends Node2D:
 		add_child(contract)
 		summon_fx = _effect(SUMMON_SHEETS[contract_tier], 8, 3, 3.0, 1)
 		summon_fx.position.y = -38.0
-		poof_fx = _effect(POOF, 8, 2, 5.0, 2)
+		poof_fx = _effect(POOF, 8, 2, 5.0, 3)
 		poof_fx.hide()
 		invoking = true
 
@@ -109,6 +110,7 @@ class Recruit extends Node2D:
 		if summon_frame >= 24 and puff_time >= 9.0 / POOF_FPS:
 			summon_fx.queue_free()
 			poof_fx.queue_free()
+			puppet.z_index = 0
 			invoking = false
 
 	func _draw() -> void:
