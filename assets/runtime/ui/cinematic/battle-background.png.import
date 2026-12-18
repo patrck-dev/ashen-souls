@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cgissg4g368sr"
-path="res://.godot/imported/candlelight.png-ec63c80719dcc426199310cafe8b9157.ctex"
+uid="uid://cr44heh0yry4s"
+path="res://.godot/imported/battle-background.png-36674d53f61decb552c884a767ecb333.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/runtime/ui/cinematic/candlelight.png"
-dest_files=["res://.godot/imported/candlelight.png-ec63c80719dcc426199310cafe8b9157.ctex"]
+source_file="res://assets/runtime/ui/cinematic/battle-background.png"
+dest_files=["res://.godot/imported/battle-background.png-36674d53f61decb552c884a767ecb333.ctex"]
 
 [params]
 

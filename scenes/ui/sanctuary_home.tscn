@@ -3,7 +3,7 @@
 [ext_resource type="Theme" path="res://data/ui/sanctuary_home_theme.tres" id="theme"]
 [ext_resource type="Script" path="res://scripts/ui/sanctuary_home.gd" id="script"]
 [ext_resource type="PackedScene" path="res://scenes/ui/cinematic_backdrop.tscn" id="backdrop"]
-[ext_resource type="Texture2D" path="res://assets/runtime/ui/cinematic/candlelight.png" id="candlelight"]
+[ext_resource type="Texture2D" path="res://assets/runtime/ui/cinematic/battle-background.png" id="battle-background"]
 [ext_resource type="Texture2D" path="res://data/ui/coins_cinematic.tres" id="coins"]
 [ext_resource type="Texture2D" path="res://data/ui/ashes_cinematic.tres" id="ashes"]
 [ext_resource type="Texture2D" path="res://data/ui/souls_cinematic.tres" id="souls"]
@@ -33,7 +33,7 @@ color = Color(0.0627, 0.0667, 0.0745, 1)
 layout_mode = 1
 
 [node name="Art" parent="Backdrop" index="0"]
-texture = ExtResource("candlelight")
+texture = ExtResource("battle-background")
 
 [node name="EdgeShade" parent="Backdrop" index="1"]
 self_modulate = Color(1, 1, 1, 0.28)
