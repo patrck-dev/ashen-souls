@@ -28,8 +28,6 @@ var _relic_selection: StringName
 var _bestiary_before: Dictionary
 var _bestiary_bosses := false
 var _bestiary_selection: StringName
-var _heroes_tier := 0
-var _heroes_query := ""
 var _shop_focus: StringName
 var _near_greater := false
 var _near_demon_lord := false
@@ -336,8 +334,6 @@ func _build_meta(scene: PackedScene, heroes: bool, radial: Script = null) -> voi
 	view.profile = _profile
 	view.show_heroes = heroes
 	view.class_id = _hero_class
-	view._tier = _heroes_tier
-	view._query = _heroes_query
 	_present_tab(&"P06_HEROES" if heroes else &"P092_TREE", view)
 	if heroes:
 		view.progress_changed.connect(_update_tab_wallet)
@@ -354,8 +350,6 @@ func _refresh_after_mastery() -> void:
 func _unmount_lobby() -> void:
 	var heroes = _tabs[&"P06_HEROES"]
 	_hero_class = heroes.class_id
-	_heroes_tier = heroes._tier
-	_heroes_query = heroes._query
 	var relics = _tabs[&"P112_RELIC_TAB"]
 	_relic_selection = relics.selected
 	var bestiary = _tabs[&"P12_BESTIARY"]
