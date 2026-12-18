@@ -1,338 +1,314 @@
-[
-  {
-    "file": "panels/ornate.svg",
-    "width": 160,
-    "height": 160,
-    "nine_slice": 20,
-    "state": "normal"
+{
+  "panels/ornate": {
+    "size": [
+      503,
+      280
+    ],
+    "source_rect": [
+      12,
+      12,
+      515,
+      292
+    ]
   },
-  {
-    "file": "panels/section.svg",
-    "width": 160,
-    "height": 48,
-    "nine_slice": 20,
-    "state": "normal"
+  "panels/section": {
+    "size": [
+      301,
+      71
+    ],
+    "source_rect": [
+      529,
+      10,
+      830,
+      81
+    ]
   },
-  {
-    "file": "buttons/primary-normal.svg",
-    "width": 180,
-    "height": 52,
-    "nine_slice": 20,
-    "state": "normal"
+  "buttons/primary-normal": {
+    "size": [
+      214,
+      57
+    ],
+    "source_rect": [
+      858,
+      351,
+      1072,
+      408
+    ]
   },
-  {
-    "file": "buttons/primary-hover.svg",
-    "width": 180,
-    "height": 52,
-    "nine_slice": 20,
-    "state": "hover"
+  "buttons/primary-hover": {
+    "size": [
+      212,
+      60
+    ],
+    "source_rect": [
+      1086,
+      350,
+      1298,
+      410
+    ]
   },
-  {
-    "file": "buttons/primary-pressed.svg",
-    "width": 180,
-    "height": 52,
-    "nine_slice": 20,
-    "state": "pressed"
+  "buttons/primary-disabled": {
+    "size": [
+      214,
+      60
+    ],
+    "source_rect": [
+      1315,
+      350,
+      1529,
+      410
+    ]
   },
-  {
-    "file": "buttons/primary-disabled.svg",
-    "width": 180,
-    "height": 52,
-    "nine_slice": 20,
-    "state": "disabled"
+  "navigation/tab-normal": {
+    "size": [
+      100,
+      44
+    ],
+    "source_rect": [
+      862,
+      427,
+      962,
+      471
+    ]
   },
-  {
-    "file": "navigation/tab-normal.svg",
-    "width": 140,
-    "height": 52,
-    "nine_slice": 20,
-    "state": "normal"
+  "navigation/tab-selected": {
+    "size": [
+      101,
+      44
+    ],
+    "source_rect": [
+      968,
+      427,
+      1069,
+      471
+    ]
   },
-  {
-    "file": "hero-cards/t1-normal.svg",
-    "width": 100,
-    "height": 120,
-    "nine_slice": 20,
-    "state": "normal"
+  "hero-cards/t1-normal": {
+    "size": [
+      155,
+      158
+    ],
+    "source_rect": [
+      850,
+      13,
+      1005,
+      171
+    ]
   },
-  {
-    "file": "hero-cards/t2-normal.svg",
-    "width": 100,
-    "height": 120,
-    "nine_slice": 20,
-    "state": "normal"
+  "hero-cards/t2-normal": {
+    "size": [
+      161,
+      158
+    ],
+    "source_rect": [
+      1017,
+      13,
+      1178,
+      171
+    ]
   },
-  {
-    "file": "hero-cards/t3-normal.svg",
-    "width": 100,
-    "height": 120,
-    "nine_slice": 20,
-    "state": "normal"
+  "hero-cards/t3-normal": {
+    "size": [
+      162,
+      158
+    ],
+    "source_rect": [
+      1192,
+      13,
+      1354,
+      171
+    ]
   },
-  {
-    "file": "ability-cards/card-normal.svg",
-    "width": 180,
-    "height": 70,
-    "nine_slice": 20,
-    "state": "normal"
+  "hero-cards/selected": {
+    "size": [
+      162,
+      159
+    ],
+    "source_rect": [
+      1368,
+      12,
+      1530,
+      171
+    ]
   },
-  {
-    "file": "ability-cards/slot-normal.svg",
-    "width": 64,
-    "height": 64,
-    "nine_slice": 20,
-    "state": "normal"
+  "ability-cards/card-normal": {
+    "size": [
+      456,
+      86
+    ],
+    "source_rect": [
+      28,
+      838,
+      484,
+      924
+    ]
   },
-  {
-    "file": "navigation/tab-hover.svg",
-    "width": 140,
-    "height": 52,
-    "nine_slice": 20,
-    "state": "hover"
+  "ability-cards/card-hover": {
+    "size": [
+      456,
+      86
+    ],
+    "source_rect": [
+      28,
+      926,
+      484,
+      1012
+    ]
   },
-  {
-    "file": "hero-cards/t1-hover.svg",
-    "width": 100,
-    "height": 120,
-    "nine_slice": 20,
-    "state": "hover"
+  "mastery-nodes/t1-available": {
+    "size": [
+      111,
+      112
+    ],
+    "source_rect": [
+      805,
+      495,
+      916,
+      607
+    ]
   },
-  {
-    "file": "hero-cards/t2-hover.svg",
-    "width": 100,
-    "height": 120,
-    "nine_slice": 20,
-    "state": "hover"
+  "mastery-nodes/t2-available": {
+    "size": [
+      110,
+      112
+    ],
+    "source_rect": [
+      914,
+      495,
+      1024,
+      607
+    ]
   },
-  {
-    "file": "hero-cards/t3-hover.svg",
-    "width": 100,
-    "height": 120,
-    "nine_slice": 20,
-    "state": "hover"
+  "mastery-nodes/t3-available": {
+    "size": [
+      109,
+      112
+    ],
+    "source_rect": [
+      1023,
+      495,
+      1132,
+      607
+    ]
   },
-  {
-    "file": "ability-cards/card-hover.svg",
-    "width": 180,
-    "height": 70,
-    "nine_slice": 20,
-    "state": "hover"
+  "mastery-nodes/locked": {
+    "size": [
+      110,
+      111
+    ],
+    "source_rect": [
+      1132,
+      620,
+      1242,
+      731
+    ]
   },
-  {
-    "file": "ability-cards/slot-hover.svg",
-    "width": 64,
-    "height": 64,
-    "nine_slice": 20,
-    "state": "hover"
+  "mastery-nodes/t1-hover": {
+    "size": [
+      111,
+      111
+    ],
+    "source_rect": [
+      805,
+      620,
+      916,
+      731
+    ]
   },
-  {
-    "file": "navigation/tab-pressed.svg",
-    "width": 140,
-    "height": 52,
-    "nine_slice": 20,
-    "state": "pressed"
+  "mastery-nodes/t2-hover": {
+    "size": [
+      110,
+      111
+    ],
+    "source_rect": [
+      914,
+      620,
+      1024,
+      731
+    ]
   },
-  {
-    "file": "hero-cards/t1-pressed.svg",
-    "width": 100,
-    "height": 120,
-    "nine_slice": 20,
-    "state": "pressed"
+  "mastery-nodes/t3-hover": {
+    "size": [
+      109,
+      111
+    ],
+    "source_rect": [
+      1023,
+      620,
+      1132,
+      731
+    ]
   },
-  {
-    "file": "hero-cards/t2-pressed.svg",
-    "width": 100,
-    "height": 120,
-    "nine_slice": 20,
-    "state": "pressed"
+  "mastery-connections/active": {
+    "size": [
+      268,
+      61
+    ],
+    "source_rect": [
+      1260,
+      507,
+      1528,
+      568
+    ]
   },
-  {
-    "file": "hero-cards/t3-pressed.svg",
-    "width": 100,
-    "height": 120,
-    "nine_slice": 20,
-    "state": "pressed"
+  "mastery-connections/inactive": {
+    "size": [
+      268,
+      50
+    ],
+    "source_rect": [
+      1260,
+      570,
+      1528,
+      620
+    ]
   },
-  {
-    "file": "ability-cards/card-pressed.svg",
-    "width": 180,
-    "height": 70,
-    "nine_slice": 20,
-    "state": "pressed"
+  "progress-bars/track": {
+    "size": [
+      443,
+      35
+    ],
+    "source_rect": [
+      517,
+      970,
+      960,
+      1005
+    ]
   },
-  {
-    "file": "ability-cards/slot-pressed.svg",
-    "width": 64,
-    "height": 64,
-    "nine_slice": 20,
-    "state": "pressed"
+  "progress-bars/fill": {
+    "size": [
+      93,
+      12
+    ],
+    "source_rect": [
+      540,
+      854,
+      633,
+      866
+    ]
   },
-  {
-    "file": "navigation/tab-selected.svg",
-    "width": 140,
-    "height": 52,
-    "nine_slice": 20,
-    "state": "selected"
+  "ornaments/divider": {
+    "size": [
+      311,
+      30
+    ],
+    "source_rect": [
+      989,
+      821,
+      1300,
+      851
+    ]
   },
-  {
-    "file": "hero-cards/t1-selected.svg",
-    "width": 100,
-    "height": 120,
-    "nine_slice": 20,
-    "state": "selected"
-  },
-  {
-    "file": "hero-cards/t2-selected.svg",
-    "width": 100,
-    "height": 120,
-    "nine_slice": 20,
-    "state": "selected"
-  },
-  {
-    "file": "hero-cards/t3-selected.svg",
-    "width": 100,
-    "height": 120,
-    "nine_slice": 20,
-    "state": "selected"
-  },
-  {
-    "file": "ability-cards/card-selected.svg",
-    "width": 180,
-    "height": 70,
-    "nine_slice": 20,
-    "state": "selected"
-  },
-  {
-    "file": "ability-cards/slot-selected.svg",
-    "width": 64,
-    "height": 64,
-    "nine_slice": 20,
-    "state": "selected"
-  },
-  {
-    "file": "mastery-nodes/t1-locked.svg",
-    "width": 80,
-    "height": 80,
-    "nine_slice": null,
-    "state": "locked"
-  },
-  {
-    "file": "mastery-nodes/t1-available.svg",
-    "width": 80,
-    "height": 80,
-    "nine_slice": null,
-    "state": "available"
-  },
-  {
-    "file": "mastery-nodes/t1-hover.svg",
-    "width": 80,
-    "height": 80,
-    "nine_slice": null,
-    "state": "hover"
-  },
-  {
-    "file": "mastery-nodes/t1-pressed.svg",
-    "width": 80,
-    "height": 80,
-    "nine_slice": null,
-    "state": "pressed"
-  },
-  {
-    "file": "mastery-nodes/t1-purchased.svg",
-    "width": 80,
-    "height": 80,
-    "nine_slice": null,
-    "state": "purchased"
-  },
-  {
-    "file": "mastery-nodes/t1-selected.svg",
-    "width": 80,
-    "height": 80,
-    "nine_slice": null,
-    "state": "selected"
-  },
-  {
-    "file": "mastery-nodes/t2-locked.svg",
-    "width": 80,
-    "height": 80,
-    "nine_slice": null,
-    "state": "locked"
-  },
-  {
-    "file": "mastery-nodes/t2-available.svg",
-    "width": 80,
-    "height": 80,
-    "nine_slice": null,
-    "state": "available"
-  },
-  {
-    "file": "mastery-nodes/t2-hover.svg",
-    "width": 80,
-    "height": 80,
-    "nine_slice": null,
-    "state": "hover"
-  },
-  {
-    "file": "mastery-nodes/t2-pressed.svg",
-    "width": 80,
-    "height": 80,
-    "nine_slice": null,
-    "state": "pressed"
-  },
-  {
-    "file": "mastery-nodes/t2-purchased.svg",
-    "width": 80,
-    "height": 80,
-    "nine_slice": null,
-    "state": "purchased"
-  },
-  {
-    "file": "mastery-nodes/t2-selected.svg",
-    "width": 80,
-    "height": 80,
-    "nine_slice": null,
-    "state": "selected"
-  },
-  {
-    "file": "mastery-nodes/t3-locked.svg",
-    "width": 80,
-    "height": 80,
-    "nine_slice": null,
-    "state": "locked"
-  },
-  {
-    "file": "mastery-nodes/t3-available.svg",
-    "width": 80,
-    "height": 80,
-    "nine_slice": null,
-    "state": "available"
-  },
-  {
-    "file": "mastery-nodes/t3-hover.svg",
-    "width": 80,
-    "height": 80,
-    "nine_slice": null,
-    "state": "hover"
-  },
-  {
-    "file": "mastery-nodes/t3-pressed.svg",
-    "width": 80,
-    "height": 80,
-    "nine_slice": null,
-    "state": "pressed"
-  },
-  {
-    "file": "mastery-nodes/t3-purchased.svg",
-    "width": 80,
-    "height": 80,
-    "nine_slice": null,
-    "state": "purchased"
-  },
-  {
-    "file": "mastery-nodes/t3-selected.svg",
-    "width": 80,
-    "height": 80,
-    "nine_slice": null,
-    "state": "selected"
+  "ornaments/corner": {
+    "size": [
+      85,
+      87
+    ],
+    "source_rect": [
+      1344,
+      805,
+      1429,
+      892
+    ]
   }
-]
+}
