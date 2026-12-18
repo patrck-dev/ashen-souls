@@ -390,8 +390,8 @@ func begin_recruit_invocation() -> void:
 
 
 func advance_recruit_invocation(delta: float) -> bool:
-	var revealed := recruit_invocation.advance(delta)
-	var activate := _recruit_hidden and revealed
+	var revealed = recruit_invocation.advance(delta)
+	var activate = _recruit_hidden and revealed
 	if activate:
 		_recruit_hidden = false
 		set_action_hidden(false)
