@@ -25,12 +25,16 @@ const Reveal := preload("res://scripts/ui/cinematic_reveal.gd")
 	&"P12_BESTIARY": %Bestiary, &"P092_LAB": %HeroLab, &"UI_SETTINGS": %Settings,
 	&"SANCTUARY_BATTLE": %Battle,
 }
-@onready var offers: HBoxContainer = %Offers
+@onready var offers: Control = %Offers
 
 var _reserved_style: StyleBoxFlat
 var _offer_styles: Array[StyleBoxFlat] = []
 var _profile: SoulContractProfile
 var _page := 0
+var _consuming := false
+var _shop_animation: Tween
+const CARD_GAP := 8.0
+const SLIDE_DURATION := 0.28
 
 @export_range(0.05, 0.5, 0.01) var hover_duration := 0.18
 @export_range(0.1, 0.8, 0.01) var purchase_duration := 0.36
@@ -92,11 +96,18 @@ func _ready() -> void:
 	%Settings.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
 
 
+func _card_width() -> float:
+	var columns := mini(OFFERS_PER_PAGE, maxi(1, _profile.shop.offer_count())) if _profile != null else OFFERS_PER_PAGE
+	return maxf(70.0, floorf((offers.size.x - CARD_GAP * (columns - 1)) / columns))
+
+
 func _size_cards() -> void:
-	var separation := offers.get_theme_constant(&"separation")
-	var width := floorf((offers.size.x - separation * (OFFERS_PER_PAGE - 1)) / OFFERS_PER_PAGE)
-	for tile: Control in offers.get_children():
-		tile.custom_minimum_size.x = maxf(70.0, width)
+	if _consuming:
+		return
+	for i in offers.get_child_count():
+		var tile := offers.get_child(i) as Control
+		tile.size = Vector2(_card_width(), offers.size.y)
+		tile.position = Vector2(i * (_card_width() + CARD_GAP), 0)
 
 
 func enable_main_menu() -> void:
@@ -127,7 +138,8 @@ func refresh(profile: SoulContractProfile, _selected: int, animate_recruit := fa
 	%Reroll.disabled = not profile.can_reroll()
 	%Notice.visible = not profile.notice.is_empty()
 	%Notice.text = tr(profile.notice) if %Notice.visible else ""
-	_refresh_page()
+	if not animate_recruit and not _consuming:
+		_refresh_page()
 
 
 func refresh_relics(profile: SoulContractProfile) -> void:
@@ -145,43 +157,80 @@ func refresh_relics(profile: SoulContractProfile) -> void:
 
 
 func _change_page(direction: int) -> void:
+	if _consuming:
+		return
 	_page += direction
 	_refresh_page()
 
 
-func _refresh_page() -> void:
-	var total := _profile.shop.offer_count()
-	var pages := maxi(1, ceili(float(total) / OFFERS_PER_PAGE))
+func _remaining_slots() -> Array[int]:
+	var slots: Array[int] = []
+	var sold := _profile.shop.purchased_slots()
+	for index in _profile.shop.offer_count():
+		if index not in sold:
+			slots.append(index)
+	return slots
+
+
+func _refresh_page(animate := false) -> void:
+	var remaining := _remaining_slots()
+	var pages := maxi(1, ceili(float(remaining.size()) / OFFERS_PER_PAGE))
 	_page = clampi(_page, 0, pages - 1)
 	%Paging.visible = pages > 1
-	%Previous.disabled = _page == 0
-	%Next.disabled = _page == pages - 1
+	%Previous.disabled = _page == 0 or _consuming
+	%Next.disabled = _page == pages - 1 or _consuming
 	%PageNumber.text = "%d / %d" % [_page + 1, pages]
 	var first := _page * OFFERS_PER_PAGE
-	var count := mini(OFFERS_PER_PAGE, total - first)
-	while offers.get_child_count() > count:
-		var tile := offers.get_child(offers.get_child_count() - 1)
-		offers.remove_child(tile)
-		tile.queue_free()
-	for index in range(offers.get_child_count(), count):
-		var tile := OFFER.instantiate() as PanelContainer
-		offers.add_child(tile)
-		var button := tile.get_node("%Purchase") as Button
-		button.pressed.connect(func() -> void: purchase_requested.emit(_page * OFFERS_PER_PAGE + index))
-		_animate_button(button, tile.get_node("%ContractIcon") as TextureRect)
-	_size_cards()
-	for index in range(first, first + count):
-		_refresh_offer(_profile.shop, index)
+	var visible_slots := remaining.slice(first, first + OFFERS_PER_PAGE)
+	var existing := {}
+	for tile in offers.get_children():
+		var slot: int = tile.get_meta(&"stock_slot")
+		if slot in visible_slots:
+			existing[slot] = tile
+		else:
+			offers.remove_child(tile)
+			tile.queue_free()
+	for i in visible_slots.size():
+		var slot: int = visible_slots[i]
+		var tile := existing.get(slot) as PanelContainer
+		var fresh := tile == null
+		if fresh:
+			tile = OFFER.instantiate() as PanelContainer
+			tile.set_meta(&"stock_slot", slot)
+			offers.add_child(tile)
+			var button := tile.get_node("%Purchase") as Button
+			button.pressed.connect(_request_purchase.bind(slot))
+			_animate_button(button, tile.get_node("%ContractIcon") as TextureRect)
+		offers.move_child(tile, i)
+		tile.size = Vector2(_card_width(), offers.size.y)
+		var target := Vector2(i * (_card_width() + CARD_GAP), 0)
+		_refresh_offer(_profile.shop, slot)
+		if animate:
+			if fresh:
+				tile.position = target + Vector2(20, 0)
+				tile.modulate.a = 0.0
+				_shop_animation.parallel().tween_property(tile, "modulate:a", 1.0, SLIDE_DURATION)
+			_shop_animation.parallel().tween_property(tile, "position", target, SLIDE_DURATION)
+		else:
+			tile.position = target
+
+
+func _request_purchase(slot: int) -> void:
+	if not _consuming:
+		purchase_requested.emit(slot)
 
 
 func purchase_button(index: int) -> Button:
-	return offers.get_child(index - _page * OFFERS_PER_PAGE).get_node("%Purchase") as Button
+	for tile in offers.get_children():
+		if tile.get_meta(&"stock_slot") == index:
+			return tile.get_node("%Purchase") as Button
+	return null
 
 
 func _refresh_offer(stock: ShopStock, index: int) -> void:
 	var definition := stock.offer(index)
 	var state := stock.state(index)
-	var tile := offers.get_child(index - _page * OFFERS_PER_PAGE) as PanelContainer
+	var tile := purchase_button(index).get_parent().get_parent() as PanelContainer
 	var icon := tile.get_node("%ContractIcon") as TextureRect
 	var name_label := tile.get_node("%OfferName") as Label
 	var state_label := tile.get_node("%State") as Label
@@ -190,7 +239,7 @@ func _refresh_offer(stock: ShopStock, index: int) -> void:
 	icon.texture = CONTRACT_ICONS[definition.type]
 	var tier := tr(TIER_LABELS[definition.type])
 	name_label.text = tr(&"SANCTUARY_CONTRACT_CARD") % tier
-	button.disabled = state != ShopStock.OfferState.AVAILABLE or not _profile.can_recruit()
+	button.disabled = state != ShopStock.OfferState.AVAILABLE or not _profile.can_recruit() or _consuming
 	button.remove_theme_stylebox_override(&"disabled")
 	button.remove_theme_color_override(&"font_disabled_color")
 	_show_price(button, definition.price)
@@ -286,13 +335,39 @@ func _tween_scale(item: Control, target: Vector2, duration: float) -> void:
 
 
 func confirm_purchase(index: int) -> void:
-	var tile := offers.get_child(index - _page * OFFERS_PER_PAGE) as PanelContainer
-	tile.modulate = Color(1.25, 1.45, 1.05)
-	_tween_tint(tile, Color.WHITE, purchase_duration)
 	var button := purchase_button(index)
-	button.pivot_offset = button.size * 0.5
-	button.scale = Vector2(1.08, 1.08)
-	_tween_scale(button, Vector2.ONE, purchase_duration)
+	if button == null:
+		_refresh_page()
+		return
+	_consuming = true
+	%Reroll.disabled = true
+	%Previous.disabled = true
+	%Next.disabled = true
+	for child in offers.get_children():
+		(child.get_node("%Purchase") as Button).disabled = true
+	var tile := button.get_parent().get_parent() as PanelContainer
+	tile.pivot_offset = tile.size * 0.5
+	# Brief amber flash, then the entire purchased offer dissolves and contracts.
+	_shop_animation = create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	_shop_animation.tween_property(tile, "modulate", Color(1.7, 1.25, 0.65), 0.10)
+	_shop_animation.tween_property(tile, "modulate", Color(1.3, 0.75, 0.25, 0.0), purchase_duration)
+	_shop_animation.parallel().tween_property(tile, "scale", Vector2(0.86, 0.86), purchase_duration)
+	_shop_animation.tween_callback(_slide_after_purchase.bind(index))
+
+
+func _slide_after_purchase(index: int) -> void:
+	_shop_animation = create_tween().set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	# Seed a parallel group even when the last offer has been consumed.
+	_shop_animation.tween_interval(SLIDE_DURATION)
+	_refresh_page(true)
+	_shop_animation.tween_callback(_finish_purchase.bind(index))
+
+
+func _finish_purchase(index: int) -> void:
+	_consuming = false
+	%Reroll.disabled = not _profile.can_reroll()
+	_refresh_page()
+	focus_after_purchase(index)
 
 
 func focus_action(action: StringName) -> void:
@@ -302,14 +377,22 @@ func focus_action(action: StringName) -> void:
 
 
 func focus_after_purchase(start: int) -> void:
-	var first := _page * OFFERS_PER_PAGE
-	var count := offers.get_child_count()
-	for offset in count:
-		var button := purchase_button(first + posmod(start - first + offset, count))
-		if not button.disabled:
+	if _consuming:
+		return
+	var fallback: Button
+	for tile in offers.get_children():
+		var button := tile.get_node("%Purchase") as Button
+		if button.disabled:
+			continue
+		if fallback == null:
+			fallback = button
+		if int(tile.get_meta(&"stock_slot")) >= start:
 			button.grab_focus()
 			return
-	focus_action(&"SANCTUARY_BATTLE")
+	if fallback != null:
+		fallback.grab_focus()
+	else:
+		focus_action(&"SANCTUARY_BATTLE")
 
 
 func _clear(container: Container) -> void:

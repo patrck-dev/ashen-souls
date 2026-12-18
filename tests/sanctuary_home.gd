@@ -32,7 +32,7 @@ func _run() -> void:
 		for candidate in SoulRecruitment.CATALOG.classes:
 			_profile.recruitment.class_weights[candidate.id] = 1.0 if candidate.id == hero_id else 0.0
 		var slot := _find_available(config.tier)
-		if not _check(slot >= 0 and slot < 8, "Oferta da classe na primeira página"):
+		if not _check(slot >= 0 and is_instance_valid(_home.purchase_button(slot)), "Oferta da classe na primeira página"):
 			quit(1)
 			return
 		_home.purchase_button(slot).pressed.emit()
@@ -43,6 +43,9 @@ func _run() -> void:
 			return
 		var formation: Control = _home.get_node("%Formation")
 		_check(formation.get_child_count() == lineup.size(), "Formação reflete cada compra")
+		await create_timer(0.85).timeout
+		_check(_home.purchase_button(slot) == null, "Oferta comprada desaparece")
+		_check(_home.offers.get_child_count() == mini(8, _profile.shop.offer_count() - lineup.size()), "Estoque restante compactado")
 	_check(not battle.disabled and not _profile.buy(7), "Equipe válida e limite de cinco")
 	var puppet: HeroAnimationPlayer = _home.get_node("%Formation").get_child(0).puppet
 	var idle_frame := puppet.frame_index
@@ -61,10 +64,7 @@ func _run() -> void:
 		_check(_profile.shop.offer(bought[index]).type == types[index], "Tipo do contrato comprado preservado")
 	var reloaded := SoulContractProfile.new()
 	_check(reloaded.open("stock") and reloaded.snapshot() == _profile.snapshot(), "Reroll e equipe persistem")
-	_check(_home.offers.get_child_count() == 8, "Oito ofertas na primeira página")
-	_home.get_node("%Next").pressed.emit()
-	_check(_home.offers.get_child_count() == 2 and is_instance_valid(_home.purchase_button(9)), "Ofertas excedentes continuam acessíveis")
-	_home.get_node("%Previous").pressed.emit()
+	_check(_home.offers.get_child_count() == 5 and not _home.get_node("%Paging").visible, "Cinco ofertas restantes sem paginação")
 
 	var relics := {"version": 1, "owned": [&"ashen_chalice"],
 		"equipped": [&"ashen_chalice"], "misses": 0, "receipt": {}}
@@ -89,7 +89,7 @@ func _run() -> void:
 		var footer := _home.get_node("Footer") as Control
 		_check(root.get_visible_rect().encloses(shop.get_global_rect())
 			and root.get_visible_rect().encloses(footer.get_global_rect())
-			and shop.get_global_rect().encloses(_home.purchase_button(7).get_global_rect()), "Limites em " + str(resolution))
+			and shop.get_global_rect().encloses((_home.offers.get_child(0) as Control).get_global_rect()), "Limites em " + str(resolution))
 		_check(await _capture(resolution), "Captura real em " + str(resolution))
 
 	var manager := root.get_node("SettingsManager") as AshenSettings
