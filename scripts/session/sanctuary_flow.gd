@@ -119,6 +119,8 @@ func _build_tab_header() -> void:
 	var original := _home.get_node("Margins/Frame/Page/Header") as HBoxContainer
 	_tab_header = PanelContainer.new()
 	_tab_header.theme = HUD_THEME
+	# UI text must not inherit the global nearest-neighbor pixel-art filter.
+	_tab_header.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 	_tab_header.theme_type_variation = &"Surface"
 	_tab_header.set_anchors_and_offsets_preset(Control.PRESET_TOP_WIDE)
 	_tab_header.offset_left = 0
