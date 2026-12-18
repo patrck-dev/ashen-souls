@@ -14,7 +14,7 @@ const ROMAN_RANKS := ["I", "II", "III", "IV", "V"]
 @export var heroes_background: Texture2D
 @export var mastery_background: Texture2D
 @export_range(0.2, 0.5, 0.01) var mastery_detail_ratio := 0.28
-@export var hero_roster_width := 306.0
+@export var hero_roster_width := 400.0
 @export var hero_detail_width := 408.0
 
 @onready var _portrait_stage: Portrait = $Portrait
@@ -159,11 +159,11 @@ func _refresh_mastery_tabs() -> void:
 
 
 func _build_gallery(split: HBoxContainer) -> void:
-	var left := _panel(split, maxi(306, int(hero_roster_width)))
+	var left := _panel(split, maxi(400, int(hero_roster_width)))
 	_section(left, tr("CINEMATIC_HERO_CLASSES"), &"OfferTitle")
 	texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 	_portrait_stage.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	_roster = _scroll(left)
+	_roster = _scroll(left, 10)
 	var stage_space := Control.new()
 	stage_space.mouse_filter = MOUSE_FILTER_IGNORE
 	stage_space.size_flags_horizontal = SIZE_EXPAND_FILL
@@ -182,7 +182,7 @@ func _refresh_roster() -> void:
 	for tier in range(1, 4):
 		_section(_roster, tr("UI_HERO_TIER").format({"tier": tier}), &"AccentText")
 		var grid := GridContainer.new()
-		grid.columns = 3
+		grid.columns = 4
 		grid.add_theme_constant_override("h_separation", 5)
 		grid.add_theme_constant_override("v_separation", 5)
 		_roster.add_child(grid)
@@ -631,7 +631,7 @@ func _panel(parent: Control, width: int) -> VBoxContainer:
 	return box
 
 
-func _scroll(parent: Control) -> VBoxContainer:
+func _scroll(parent: Control, scrollbar_gap := 0) -> VBoxContainer:
 	var scroll := ScrollContainer.new()
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	scroll.follow_focus = true
@@ -640,7 +640,14 @@ func _scroll(parent: Control) -> VBoxContainer:
 	var list := VBoxContainer.new()
 	list.add_theme_constant_override("separation", 8)
 	list.size_flags_horizontal = SIZE_EXPAND_FILL
-	scroll.add_child(list)
+	if scrollbar_gap > 0:
+		var margin := MarginContainer.new()
+		margin.size_flags_horizontal = SIZE_EXPAND_FILL
+		margin.add_theme_constant_override("margin_right", scrollbar_gap)
+		scroll.add_child(margin)
+		margin.add_child(list)
+	else:
+		scroll.add_child(list)
 	return list
 
 
