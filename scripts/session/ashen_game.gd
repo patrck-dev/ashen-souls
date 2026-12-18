@@ -159,8 +159,6 @@ func _reset_game_progress() -> void:
 	_selected = -1
 	_shop_focus = &""
 	_hero_class = &"knight"
-	_heroes_tier = 0
-	_heroes_query = ""
 	_relic_selection = &""
 	_bestiary_selection = &""
 	_bestiary_bosses = false
