@@ -199,6 +199,15 @@ border_width_bottom = 2
 border_color = Color(0.8745, 0.5294, 0.2824, 1)
 anti_aliasing = false
 
+[sub_resource type="StyleBoxFlat" id="progress_track"]
+bg_color = Color(0.1, 0.096, 0.087, 1)
+border_width_top = 1
+border_width_bottom = 1
+border_color = Color(0.475, 0.392, 0.282, 1)
+
+[sub_resource type="StyleBoxFlat" id="progress_fill"]
+bg_color = Color(0.875, 0.529, 0.282, 1)
+
 [sub_resource type="StyleBoxFlat" id="battle_hover"]
 content_margin_left = 16.0
 content_margin_top = 7.0
@@ -212,8 +221,8 @@ border_width_bottom = 2
 border_color = Color(0.9569, 0.7059, 0.4902, 1)
 corner_radius_top_left = 7
 corner_radius_top_right = 7
-corner_radius_bottom_left = 7
 corner_radius_bottom_right = 7
+corner_radius_bottom_left = 7
 shadow_color = Color(0.82, 0.31, 0.08, 0.43)
 shadow_size = 5
 
@@ -230,8 +239,8 @@ border_width_bottom = 2
 border_color = Color(0.8745, 0.5294, 0.2824, 1)
 corner_radius_top_left = 7
 corner_radius_top_right = 7
-corner_radius_bottom_left = 7
 corner_radius_bottom_right = 7
+corner_radius_bottom_left = 7
 shadow_color = Color(0.82, 0.31, 0.08, 0.43)
 shadow_size = 5
 
@@ -248,19 +257,10 @@ border_width_bottom = 2
 border_color = Color(0.8745, 0.5294, 0.2824, 1)
 corner_radius_top_left = 7
 corner_radius_top_right = 7
-corner_radius_bottom_left = 7
 corner_radius_bottom_right = 7
+corner_radius_bottom_left = 7
 shadow_color = Color(0.82, 0.31, 0.08, 0.43)
 shadow_size = 5
-
-[sub_resource type="StyleBoxFlat" id="progress_track"]
-bg_color = Color(0.1, 0.096, 0.087, 1)
-border_width_top = 1
-border_width_bottom = 1
-border_color = Color(0.475, 0.392, 0.282, 1)
-
-[sub_resource type="StyleBoxFlat" id="progress_fill"]
-bg_color = Color(0.875, 0.529, 0.282, 1)
 
 [sub_resource type="StyleBoxFlat" id="soul_fill"]
 bg_color = Color(0.87, 0.53, 0.28, 1)
@@ -421,6 +421,13 @@ RosterButton/styles/hover = SubResource("nav_hover")
 RosterButton/styles/hover_pressed = SubResource("nav_active")
 RosterButton/styles/normal = SubResource("nav")
 RosterButton/styles/pressed = SubResource("nav_active")
+SanctuaryBattle/base_type = &"Primary"
+SanctuaryBattle/colors/font_color = Color(1, 0.87, 0.61, 1)
+SanctuaryBattle/font_sizes/font_size = 22
+SanctuaryBattle/styles/hover = SubResource("battle_hover")
+SanctuaryBattle/styles/hover_pressed = SubResource("battle_pressed")
+SanctuaryBattle/styles/normal = SubResource("battle")
+SanctuaryBattle/styles/pressed = SubResource("battle_pressed")
 Secondary/base_type = &"Label"
 Secondary/colors/font_color = Color(0.8706, 0.8314, 0.749, 1)
 Secondary/font_sizes/font_size = 15
@@ -432,13 +439,6 @@ SoulMeter/base_type = &"ProgressBar"
 SoulMeter/styles/fill = SubResource("soul_fill")
 Stack/base_type = &"VBoxContainer"
 Stack/constants/separation = 2
-SanctuaryBattle/base_type = &"Primary"
-SanctuaryBattle/colors/font_color = Color(1, 0.87, 0.61, 1)
-SanctuaryBattle/font_sizes/font_size = 22
-SanctuaryBattle/styles/hover = SubResource("battle_hover")
-SanctuaryBattle/styles/hover_pressed = SubResource("battle_pressed")
-SanctuaryBattle/styles/normal = SubResource("battle")
-SanctuaryBattle/styles/pressed = SubResource("battle_pressed")
 Summary/base_type = &"PanelContainer"
 Summary/styles/panel = SubResource("loadout")
 Surface/base_type = &"PanelContainer"
