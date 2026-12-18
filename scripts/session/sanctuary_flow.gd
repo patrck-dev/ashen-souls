@@ -271,8 +271,8 @@ func _render_shop() -> void:
 	_home.focus_action(_shop_focus)
 
 
-func _refresh_home(animate_recruit := false) -> void:
-	_home.refresh(_profile, _selected, animate_recruit)
+func _refresh_home(animate_recruit := false, contract_tier := -1) -> void:
+	_home.refresh(_profile, _selected, animate_recruit, contract_tier)
 	_update_tab_header()
 
 
@@ -407,7 +407,7 @@ func _buy() -> void:
 	var previous := _selected
 	var purchased := _profile.buy(_selected)
 	_selected = -1
-	_refresh_home(purchased)
+	_refresh_home(purchased, _profile.shop.offer(previous).type if purchased else -1)
 	if purchased:
 		_tabs[&"P06_HEROES"].call(&"refresh_locale")
 		_home.confirm_purchase(previous)

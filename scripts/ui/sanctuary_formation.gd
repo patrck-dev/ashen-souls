@@ -2,16 +2,27 @@ extends Control
 
 const TIER_COLORS: Array[Color] = [Color("#f7d898"), Color("#97c9ff"), Color("#dba6ff")]
 
+const SUMMON_SHEETS: Array[Texture2D] = [
+	preload("res://assets/runtime/effects/summon-hero-common.png"),
+	preload("res://assets/runtime/effects/summon-hero-rare.png"),
+	preload("res://assets/runtime/effects/summon-hero-epic.png"),
+]
+const POOF := preload("res://assets/runtime/effects/summon-poof.png")
+const SUMMON_FPS := 12.0
+const POOF_FPS := 12.0
+const TRIGGER_FRAME := 3 # Frame 4, zero-based.
+
 class Recruit extends Node2D:
 	var id: StringName
 	var puppet := HeroAnimationPlayer.new()
 	var caption := Label.new()
 	var level := Label.new()
 	var motion: Tween
-	var summon := 0.0:
-		set(value):
-			summon = value
-			queue_redraw()
+	var contract: Sprite2D
+	var summon_fx: Sprite2D
+	var poof_fx: Sprite2D
+	var elapsed := 0.0
+	var invoking := false
 
 	func present(config: HeroConfig, lobby_theme: Theme) -> void:
 		id = config.id
@@ -39,24 +50,69 @@ class Recruit extends Node2D:
 		label.add_theme_color_override(&"font_outline_color", Color("#110c0d"))
 		add_child(label)
 
-	func appear() -> void:
-		modulate.a = 0.0
-		puppet.position.y = 12.0
-		summon = 1.0
-		var effect := create_tween().set_parallel().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
-		effect.tween_property(self, "modulate:a", 1.0, 0.26)
-		effect.tween_property(puppet, "position:y", 0.0, 0.34)
-		effect.tween_property(self, "summon", 0.0, 0.46)
+	func appear(contract_icon: Texture2D, contract_tier: int) -> void:
+		puppet.hide()
+		caption.hide()
+		level.hide()
+		contract = Sprite2D.new()
+		contract.texture = contract_icon
+		contract.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		contract.position = Vector2(0, -58)
+		contract.scale = Vector2.ONE * (64.0 / maxf(1.0, contract_icon.get_height()))
+		add_child(contract)
+		summon_fx = _effect(SUMMON_SHEETS[contract_tier], 8, 3, 2.0, 1)
+		poof_fx = _effect(POOF, 8, 2, 3.0, 2)
+		poof_fx.hide()
+		invoking = true
+
+	func _effect(sheet: Texture2D, columns: int, rows: int, zoom: float, layer: int) -> Sprite2D:
+		var sprite := Sprite2D.new()
+		sprite.texture = sheet
+		sprite.hframes = columns
+		sprite.vframes = rows
+		sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		sprite.scale = Vector2.ONE * zoom
+		sprite.position = Vector2(0, -58)
+		sprite.z_index = layer
+		add_child(sprite)
+		return sprite
 
 	func _process(delta: float) -> void:
-		puppet.tick(delta, false)
+		if invoking:
+			_advance_invocation(delta)
+		if puppet.visible:
+			puppet.tick(delta, false)
+
+	func _advance_invocation(delta: float) -> void:
+		elapsed += delta
+		var summon_frame := floori(elapsed * SUMMON_FPS)
+		var puff_time := elapsed - float(TRIGGER_FRAME) / SUMMON_FPS
+		if summon_frame >= TRIGGER_FRAME:
+			if is_instance_valid(contract):
+				contract.queue_free()
+				contract = null
+			var puff_frame := maxi(0, floori(puff_time * POOF_FPS))
+			if puff_frame >= TRIGGER_FRAME:
+				puppet.show()
+				caption.show()
+				level.show()
+			if puff_frame < 9:
+				poof_fx.show()
+				poof_fx.frame = puff_frame
+			else:
+				poof_fx.hide()
+		if summon_frame < 24:
+			summon_fx.frame = summon_frame
+		else:
+			summon_fx.hide()
+		if summon_frame >= 24 and puff_time >= 9.0 / POOF_FPS:
+			summon_fx.queue_free()
+			poof_fx.queue_free()
+			invoking = false
 
 	func _draw() -> void:
 		draw_set_transform(Vector2.ZERO, 0.0, Vector2(1.0, 0.24))
 		draw_circle(Vector2.ZERO, 41.0, Color(0.05, 0.025, 0.02, 0.54), true, -1.0, true)
-		if summon > 0.0:
-			draw_arc(Vector2.ZERO, lerpf(67.0, 33.0, summon), 0.0, TAU, 48,
-				Color(1.0, 0.73, 0.33, summon), 3.0, true)
 
 
 var _recruits: Array[Recruit] = []
@@ -66,7 +122,7 @@ func _ready() -> void:
 	resized.connect(_place.bind(false))
 
 
-func present(lineup: Array[HeroLoadout], animate: bool) -> void:
+func present(lineup: Array[HeroLoadout], animate: bool, contract_icon: Texture2D = null, contract_tier := -1) -> void:
 	var count := mini(lineup.size(), SoulContractProfile.TEAM_LIMIT)
 	while _recruits.size() > count:
 		var removed: Recruit = _recruits.pop_back()
@@ -87,8 +143,8 @@ func present(lineup: Array[HeroLoadout], animate: bool) -> void:
 		else:
 			_recruits[index] = recruit
 		recruit.position = _target(index, count)
-		if animate:
-			recruit.appear()
+		if animate and contract_icon != null and contract_tier >= 0 and contract_tier < SUMMON_SHEETS.size():
+			recruit.appear(contract_icon, contract_tier)
 	_place(animate)
 
 

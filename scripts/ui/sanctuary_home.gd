@@ -119,7 +119,7 @@ func reveal_entry() -> void:
 		%Mastery.grab_focus()
 
 
-func refresh(profile: SoulContractProfile, _selected: int, animate_recruit := false) -> void:
+func refresh(profile: SoulContractProfile, _selected: int, animate_recruit := false, contract_tier := -1) -> void:
 	_profile = profile
 	%CoinsValue.text = str(profile.shop.coins)
 	var reserves_node := profile.mastery.find(&"capacity_1")
@@ -130,7 +130,8 @@ func refresh(profile: SoulContractProfile, _selected: int, animate_recruit := fa
 	%SoulsValue.text = str(profile.hero_souls)
 	refresh_relics(profile)
 	var lineup := profile.team()
-	%Formation.present(lineup, animate_recruit)
+	var contract_icon: Texture2D = CONTRACT_ICONS[contract_tier] if contract_tier >= 0 and contract_tier < CONTRACT_ICONS.size() else null
+	%Formation.present(lineup, animate_recruit, contract_icon, contract_tier)
 	%Battle.disabled = not profile.has_valid_team(lineup)
 	%Battle.tooltip_text = tr(&"SANCTUARY_NO_CONTRACTS") if lineup.is_empty() else ""
 	%Reroll.text = tr(&"SANCTUARY_REROLL") % [profile.rerolls_remaining(), profile.reroll_limit()]
