@@ -437,8 +437,7 @@ func _prepare_team() -> void:
 	_set_tab_active(_home, false)
 	if is_instance_valid(_tab_header):
 		_tab_header.hide()
-	_screen.process_mode = Node.PROCESS_MODE_INHERIT
-	_screen.present(_profile.team(), _prepared_relics, 4 if _relic_override else _profile.relic_capacity())
+	_battle()
 
 func _layout_diagnostics() -> void:
 	var speed := _arena.get_node("CombatFeedback/RunSpeed") as HBoxContainer
@@ -467,7 +466,8 @@ func _battle() -> void:
 	if not is_instance_valid(_arena) or _arena.combat.running:
 		return
 	if not _profile.configure_arena(_arena):
-		_screen.show_invalid_team()
+		push_warning("Arena configuration rejected; returning to Sanctuary.")
+		_return_to_shop()
 		return
 	_unmount_lobby()
 	_terminal_cycle = _profile.cycle
