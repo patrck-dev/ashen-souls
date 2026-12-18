@@ -179,64 +179,82 @@ func _build_gallery(split: HBoxContainer) -> void:
 func _refresh_roster() -> void:
 	_clear(_roster)
 	_roster_buttons.clear()
+	var grid := GridContainer.new()
+	grid.columns = 4
+	grid.add_theme_constant_override("h_separation", 5)
+	grid.add_theme_constant_override("v_separation", 5)
+	_roster.add_child(grid)
+	var classes: Array = []
 	for tier in range(1, 4):
-		_section(_roster, tr("UI_HERO_TIER").format({"tier": tier}), &"AccentText")
-		var grid := GridContainer.new()
-		grid.columns = 4
-		grid.add_theme_constant_override("h_separation", 5)
-		grid.add_theme_constant_override("v_separation", 5)
-		_roster.add_child(grid)
 		for config in SoulRecruitment.CATALOG.classes:
-			if config.tier != tier:
-				continue
-			var name_label := tr(HeroConfig.name_key(config.id))
-			var tile := _button(grid, "", _select_class.bind(config.id))
-			tile.custom_minimum_size = Vector2(84, 96)
-			tile.size_flags_horizontal = SIZE_EXPAND_FILL
-			tile.theme_type_variation = &"RosterButton"
-			tile.toggle_mode = true
-			tile.set_pressed_no_signal(config.id == class_id)
-			tile.set_meta(&"hero_id", config.id)
-			tile.tooltip_text = "%s · %s" % [name_label, _discovery(config.id)]
-			tile.accessibility_name = tile.tooltip_text
-			_roster_buttons.append(tile)
-			tile.focus_entered.connect(_focus_class.bind(config.id))
-			var content := VBoxContainer.new()
-			content.mouse_filter = MOUSE_FILTER_IGNORE
-			tile.add_child(content)
-			content.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-			content.offset_top = 4
-			content.offset_bottom = -4
-			content.add_theme_constant_override("separation", 2)
-			var art := Control.new()
-			art.custom_minimum_size.y = 60
-			art.size_flags_vertical = SIZE_EXPAND_FILL
-			art.mouse_filter = MOUSE_FILTER_IGNORE
-			content.add_child(art)
-			var portrait := TextureRect.new()
-			portrait.texture = _portrait(config)
-			portrait.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-			portrait.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-			portrait.mouse_filter = MOUSE_FILTER_IGNORE
-			art.add_child(portrait)
-			portrait.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-			var emblem := TextureRect.new()
-			emblem.texture = AWAKENED_EMBLEM if config.id in profile.awakened_classes else DORMANT_EMBLEM
-			emblem.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-			emblem.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-			emblem.mouse_filter = MOUSE_FILTER_IGNORE
-			art.add_child(emblem)
-			emblem.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT)
-			emblem.offset_left = -33
-			emblem.offset_right = -3
-			emblem.offset_bottom = 30
-			if config.id not in profile.awakened_classes:
-				emblem.modulate = Color(0.8, 0.8, 0.8)
-			var caption := _label(content, name_label, 12)
-			caption.mouse_filter = MOUSE_FILTER_IGNORE
-			caption.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-			caption.autowrap_mode = TextServer.AUTOWRAP_OFF
-			caption.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+			if config.tier == tier:
+				classes.append(config)
+	for config in classes:
+		var name_label := tr(HeroConfig.name_key(config.id))
+		var tile := _button(grid, "", _select_class.bind(config.id))
+		tile.custom_minimum_size = Vector2(84, 96)
+		tile.size_flags_horizontal = SIZE_EXPAND_FILL
+		tile.theme_type_variation = &"RosterButton"
+		_apply_roster_tier_style(tile, config.tier)
+		tile.toggle_mode = true
+		tile.set_pressed_no_signal(config.id == class_id)
+		tile.set_meta(&"hero_id", config.id)
+		tile.tooltip_text = "%s · %s" % [name_label, _discovery(config.id)]
+		tile.accessibility_name = tile.tooltip_text
+		_roster_buttons.append(tile)
+		tile.focus_entered.connect(_focus_class.bind(config.id))
+		var content := VBoxContainer.new()
+		content.mouse_filter = MOUSE_FILTER_IGNORE
+		tile.add_child(content)
+		content.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		content.offset_top = 4
+		content.offset_bottom = -4
+		content.add_theme_constant_override("separation", 2)
+		var art := Control.new()
+		art.custom_minimum_size.y = 60
+		art.size_flags_vertical = SIZE_EXPAND_FILL
+		art.mouse_filter = MOUSE_FILTER_IGNORE
+		content.add_child(art)
+		var portrait := TextureRect.new()
+		portrait.texture = _portrait(config)
+		portrait.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		portrait.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		portrait.mouse_filter = MOUSE_FILTER_IGNORE
+		art.add_child(portrait)
+		portrait.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		var emblem := TextureRect.new()
+		emblem.texture = AWAKENED_EMBLEM if config.id in profile.awakened_classes else DORMANT_EMBLEM
+		emblem.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		emblem.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		emblem.mouse_filter = MOUSE_FILTER_IGNORE
+		art.add_child(emblem)
+		emblem.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT)
+		emblem.offset_left = -33
+		emblem.offset_right = -3
+		emblem.offset_bottom = 30
+		if config.id not in profile.awakened_classes:
+			emblem.modulate = Color(0.8, 0.8, 0.8)
+		var caption := _label(content, name_label, 12)
+		caption.mouse_filter = MOUSE_FILTER_IGNORE
+		caption.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		caption.autowrap_mode = TextServer.AUTOWRAP_OFF
+		caption.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+
+
+func _apply_roster_tier_style(tile: Button, tier: int) -> void:
+	var tint: Color = [Color(0.65, 0.67, 0.70), Color(0.28, 0.50, 0.82), Color(0.65, 0.43, 0.82)][clampi(tier - 1, 0, 2)]
+	for state in ["normal", "hover", "pressed", "hover_pressed"]:
+		var original := tile.get_theme_stylebox(state)
+		var style := original.duplicate() as StyleBoxFlat
+		if style == null:
+			style = StyleBoxFlat.new()
+		var selected: bool = state == "pressed" or state == "hover_pressed"
+		tint.a = 0.15 if selected else (0.11 if state == "hover" else 0.07)
+		style.bg_color = tint
+		if selected:
+			style.border_color = Color(0.85, 0.57, 0.30)
+			style.border_width_bottom = 2
+		tile.add_theme_stylebox_override(state, style)
 
 
 func _focus_class(id: StringName) -> void:
