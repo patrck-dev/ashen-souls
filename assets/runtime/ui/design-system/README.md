@@ -1,0 +1,3 @@
+# UI Design System 2.0 — initial vector production
+
+Independent SVG frames, no baked text or icons. Transparent outside silhouettes. Initial procedural reconstruction of approved reference, not pixel-identical extraction. Visual review and Godot import pending. Use manifest dimensions and nine-slice margins as initial values; diamond nodes use TextureRect without stretching. Map normal/hover/pressed/disabled to native button theme states; selected persists separately. Reuse existing icons and fonts with linear filtering. No runtime changes. Compare assembled Heroes screen to approved screenshot before accepting; refine metallic texture, ornament and glow as needed. Progress bars require meaningful fixed scales. Mastery chain remains linear.
