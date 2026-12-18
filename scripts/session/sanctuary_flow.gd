@@ -101,6 +101,7 @@ func _mount_sanctuary(host: Node, resources: Array[Resource] = []) -> void:
 			action.call()
 		)
 	_home.purchase_requested.connect(_purchase_offer)
+	_home.reroll_requested.connect(_reroll)
 	_mount_settings(host)
 	_build_tab_header()
 	_tabs[&"P094_ROOT"] = _home
@@ -270,8 +271,8 @@ func _render_shop() -> void:
 	_home.focus_action(_shop_focus)
 
 
-func _refresh_home() -> void:
-	_home.refresh(_profile, _selected)
+func _refresh_home(animate_recruit := false) -> void:
+	_home.refresh(_profile, _selected, animate_recruit)
 	_update_tab_header()
 
 
@@ -406,10 +407,16 @@ func _buy() -> void:
 	var previous := _selected
 	var purchased := _profile.buy(_selected)
 	_selected = -1
-	_render_shop()
+	_refresh_home(purchased)
 	if purchased:
+		_tabs[&"P06_HEROES"].call(&"refresh_locale")
 		_home.confirm_purchase(previous)
 		_home.focus_after_purchase(maxi(0, previous))
+
+
+func _reroll() -> void:
+	_profile.reroll()
+	_refresh_home()
 
 
 func _prepare_team() -> void:

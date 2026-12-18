@@ -17,6 +17,7 @@ var _unlocked: Array[PackDefinition.Type] = []
 var _sold: Array[int] = []
 var _reserved: Array[PackDefinition] = []
 var _base_capacity: int
+var _rerolled: Dictionary[int, int] = {}
 
 
 func _init(capacity: int = 5) -> void:
@@ -59,7 +60,7 @@ func offer_count() -> int:
 
 
 func offer(slot: int) -> PackDefinition:
-	return _offers[slot]
+	return PACK_DEFINITIONS[_rerolled[slot]] if _rerolled.has(slot) else _offers[slot]
 
 
 func price(slot: int) -> int:
@@ -74,6 +75,42 @@ func state(slot: int) -> OfferState:
 	if coins < price(slot):
 		return OfferState.UNAFFORDABLE
 	return OfferState.AVAILABLE
+
+
+func reroll(rng: RandomNumberGenerator) -> bool:
+	var refreshed: Dictionary[int, int] = {}
+	for slot in offer_count():
+		if slot in _sold or state(slot) == OfferState.LOCKED:
+			continue
+		var candidates: Array[PackDefinition.Type] = []
+		for kind in _unlocked:
+			if kind != offer(slot).type and PACK_DEFINITIONS[kind].price <= max_coins:
+				candidates.append(kind)
+		refreshed[slot] = offer(slot).type if candidates.is_empty() else candidates[rng.randi_range(0, candidates.size() - 1)]
+	if refreshed.is_empty():
+		return false
+	_rerolled.merge(refreshed, true)
+	return true
+
+
+func rerolled_offers() -> Dictionary:
+	var serialized := {}
+	for slot in _rerolled:
+		serialized[str(slot)] = _rerolled[slot]
+	return serialized
+
+
+func restore_rerolled_offers(saved: Dictionary) -> bool:
+	for key in saved:
+		if not key is String or not key.is_valid_int():
+			return false
+		var slot := int(key)
+		var kind := ProgressSave.number(saved[key], PACK_DEFINITIONS.size() - 1)
+		if str(slot) != key or slot < 0 or slot >= offer_count() or kind < 0 \
+				or kind not in _unlocked or PACK_DEFINITIONS[kind].price > max_coins:
+			return false
+		_rerolled[slot] = kind
+	return true
 
 
 func reservation_count() -> int:
@@ -107,3 +144,4 @@ func refill_coins() -> void:
 
 func renew_offers() -> void:
 	_sold.clear()
+	_rerolled.clear()

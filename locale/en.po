@@ -2774,3 +2774,21 @@ msgstr "First impact: largest group near the tower; others: random"
 
 msgid "CARD_STAT_ACTIVATION_REGION"
 msgstr "Activation distance: {minimum}–{maximum} px"
+
+msgid "SANCTUARY_REROLL"
+msgstr "⟳  Reroll (%d/%d)"
+
+msgid "SANCTUARY_RECRUIT_LEVEL"
+msgstr "Lv. 1"
+
+msgid "SANCTUARY_PREVIOUS_OFFERS"
+msgstr "Previous offers"
+
+msgid "SANCTUARY_NEXT_OFFERS"
+msgstr "Next offers"
+
+msgid "SANCTUARY_TEAM_FULL"
+msgstr "Your recruitment lineup is full."
+
+msgid "SANCTUARY_CONTRACT_CARD"
+msgstr "%s\nContract"

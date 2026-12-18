@@ -1,6 +1,8 @@
 class_name SoulContractProfile
 extends RefCounted
 
+const TEAM_LIMIT := 5
+const BASE_REROLL_LIMIT := 1
 const SCHEMA := "p04-contracts-1"
 const DIRECTORY := "user://p04-contract-fixtures"
 const GAME_DIRECTORY := "user://ashen-souls-journey"
@@ -30,6 +32,8 @@ var _opened: bool
 var _writer: Callable
 var _seed: int
 var _draw_state := ""
+var _rerolls_used := 0
+var _reroll_seed := 0
 var _prepared: Array[StringName] = []
 var _history: Dictionary = {}
 var _primary: Dictionary = {}
@@ -65,7 +69,12 @@ func open(fixture: String, writer := Callable()) -> bool:
 
 
 func open_game() -> bool:
-	return _open_at(GAME_PATH, "", Callable())
+	if not _open_at(GAME_PATH, "", Callable()):
+		return false
+	if not _reveal_existing_reservations():
+		_opened = false
+		return false
+	return true
 
 
 ## Reset only the current game profile. Archives are never read automatically.
@@ -243,11 +252,65 @@ func cancel_relic_fixture_chest(chest_id: int) -> void:
 		_relic_run.cancel(chest_id)
 
 
+func can_recruit() -> bool:
+	return shop.reservation_count() < TEAM_LIMIT
+
+
 func buy(slot: int) -> bool:
-	if not _opened or in_combat or _writing:
+	if not _opened or in_combat or _writing or not can_recruit():
 		return false
 	var previous := snapshot()
-	return shop.buy(slot) and _commit(previous)
+	if not shop.buy(slot):
+		return false
+	var seed_value := _reroll_seed if _rerolls_used > 0 and _prepared.is_empty() else randi()
+	if not _stage_contracts(seed_value):
+		_restore(previous)
+		notice = "P04_INVALID_PROFILE"
+		return false
+	return _commit(previous)
+
+
+func reroll_limit() -> int:
+	return BASE_REROLL_LIMIT
+
+
+func rerolls_remaining() -> int:
+	return reroll_limit() - _rerolls_used
+
+
+func can_reroll() -> bool:
+	if rerolls_remaining() <= 0:
+		return false
+	for slot in shop.offer_count():
+		if shop.state(slot) in [ShopStock.OfferState.AVAILABLE, ShopStock.OfferState.UNAFFORDABLE]:
+			return true
+	return false
+
+
+func reroll() -> bool:
+	if not _opened or in_combat or _writing or not can_reroll():
+		return false
+	var previous := snapshot()
+	var rng := RandomNumberGenerator.new()
+	rng.randomize()
+	if not shop.reroll(rng):
+		return false
+	_rerolls_used += 1
+	_reroll_seed = rng.randi()
+	if not _prepared.is_empty():
+		rng.seed = _reroll_seed
+		_draw_state = str(rng.state)
+	return _commit(previous)
+
+
+func _reveal_existing_reservations() -> bool:
+	if _prepared.size() == shop.reservation_count():
+		return true
+	var previous := snapshot()
+	if not _stage_contracts(randi()):
+		notice = "P04_INVALID_PROFILE"
+		return false
+	return _commit(previous)
 
 
 func buy_upgrade(id: StringName) -> bool:
@@ -302,15 +365,20 @@ func prepare(seed_value: int) -> bool:
 
 
 func _prepare_contracts(seed_value: int) -> bool:
+	var previous := snapshot()
+	if not _stage_contracts(seed_value):
+		return false
+	if _prepared.size() != previous.prepared.size() or _legacy_revealed != previous.legacy_revealed:
+		return _commit(previous)
+	return true
+
+
+func _stage_contracts(seed_value: int) -> bool:
 	if _prepared.size() == shop.reservation_count():
-		if _legacy_remaining_slots > 0 and not _legacy_revealed:
-			var before_reveal := snapshot()
-			_legacy_revealed = true
-			return _commit(before_reveal)
+		_legacy_revealed = _legacy_remaining_slots > 0
 		return true
 	if ProgressSave.number(seed_value, 4294967295) < 0:
 		return false
-	var previous := snapshot()
 	var rng := RandomNumberGenerator.new()
 	rng.seed = seed_value if _prepared.is_empty() else _seed
 	if not _draw_state.is_empty():
@@ -352,7 +420,7 @@ func _prepare_contracts(seed_value: int) -> bool:
 		_legacy_rarities.append(int(setup.rarity))
 	_prepared.append_array(staged)
 	_legacy_revealed = _legacy_remaining_slots > 0
-	return _commit(previous)
+	return true
 
 
 func team() -> Array[HeroLoadout]:
@@ -367,18 +435,23 @@ func team() -> Array[HeroLoadout]:
 	return lineup
 
 
+func has_valid_team(lineup: Array[HeroLoadout]) -> bool:
+	if lineup.is_empty() or lineup.size() > TEAM_LIMIT:
+		return false
+	for setup in lineup:
+		if setup.resolved_profile() == null:
+			return false
+	return true
+
+
 func prepared_monster_masteries() -> Array[String]:
 	return _prepared_masteries.duplicate()
 
 
 func configure_arena(arena: AshenArena) -> bool:
 	var lineup := team()
-	# A arena legada tem cinco marcadores e a loja atual só financia até cinco reservas.
-	if lineup.is_empty() or lineup.size() > arena.get_hero_spawn_points().size():
+	if not has_valid_team(lineup) or lineup.size() > arena.get_hero_spawn_points().size():
 		return false
-	for setup in lineup:
-		if setup.resolved_profile() == null:
-			return false
 	var reposition := mastery.resolve_reposition(ArenaCombat.REPOSITION_INTERVAL)
 	if not reposition.errors.is_empty() or not mastery.apply_tower(arena.tower, true):
 		return false
@@ -425,6 +498,8 @@ func finish(completed_cycle: int, journey: CombatJourney, choices: SoulChoices =
 	_legacy_packs.clear()
 	_seed = 0
 	_draw_state = ""
+	_rerolls_used = 0
+	_reroll_seed = 0
 	cycle += 1
 	var committed := _commit(previous)
 	if committed:
@@ -436,6 +511,7 @@ func snapshot() -> Dictionary:
 	return {
 		"version": ProgressSave.VERSION, "schema": SCHEMA, "cycle": cycle,
 		"coins": shop.coins, "bought": shop.purchased_slots(),
+		"rerolls_used": _rerolls_used, "reroll_seed": _reroll_seed, "rerolled_offers": shop.rerolled_offers(),
 		"mastery": mastery_crystals, "acquired": mastery.global_tree.legacy.duplicate(),
 		"global_purchases": mastery.global_tree.purchases.duplicate(),
 		"hero_purchases": mastery.hero_purchases.duplicate(),
@@ -520,6 +596,13 @@ func _restore(payload: Dictionary, apply := true) -> bool:
 		learned.hero_purchases.append(id)
 	var stock := ShopStock.new()
 	stock.apply_mastery(learned)
+	var rerolls := ProgressSave.number(payload.get("rerolls_used", 0), reroll_limit())
+	var reroll_seed := ProgressSave.number(payload.get("reroll_seed", 0), 4294967295)
+	var rerolled: Variant = payload.get("rerolled_offers", {})
+	if rerolls < 0 or reroll_seed < 0 or not rerolled is Dictionary \
+			or (rerolls == 0 and (not rerolled.is_empty() or reroll_seed != 0)) \
+			or (rerolls > 0 and rerolled.is_empty()) or not stock.restore_rerolled_offers(rerolled):
+		return false
 	for value in payload.bought:
 		if not stock.buy(ProgressSave.number(value)):
 			return false
@@ -614,6 +697,8 @@ func _restore(payload: Dictionary, apply := true) -> bool:
 		cycle = new_cycle
 		_seed = seed_value
 		_draw_state = state
+		_rerolls_used = rerolls
+		_reroll_seed = reroll_seed
 		_prepared = prepared
 		_history = restored_history
 		migration = receipt.duplicate(true)

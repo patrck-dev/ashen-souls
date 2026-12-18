@@ -2,7 +2,7 @@
 
 [node name="ContractOffer" type="PanelContainer"]
 theme_type_variation = &"ItemSlot"
-custom_minimum_size = Vector2(126, 156)
+custom_minimum_size = Vector2(100, 124)
 size_flags_horizontal = 3
 mouse_filter = 2
 
@@ -14,7 +14,7 @@ theme_override_constants/separation = 3
 [node name="ContractIcon" type="TextureRect" parent="Body"]
 unique_name_in_owner = true
 layout_mode = 2
-custom_minimum_size = Vector2(76, 76)
+custom_minimum_size = Vector2(47, 47)
 size_flags_vertical = 3
 mouse_filter = 2
 expand_mode = 1
@@ -24,7 +24,7 @@ stretch_mode = 5
 unique_name_in_owner = true
 layout_mode = 2
 theme_type_variation = &"OfferTitle"
-theme_override_font_sizes/font_size = 16
+theme_override_font_sizes/font_size = 14
 horizontal_alignment = 1
 text_overrun_behavior = 3
 
@@ -32,13 +32,14 @@ text_overrun_behavior = 3
 unique_name_in_owner = true
 layout_mode = 2
 theme_type_variation = &"Footnote"
+theme_override_font_sizes/font_size = 12
 horizontal_alignment = 1
 text_overrun_behavior = 3
 
 [node name="Purchase" type="Button" parent="Body"]
 unique_name_in_owner = true
 layout_mode = 2
-custom_minimum_size = Vector2(0, 34)
+custom_minimum_size = Vector2(0, 29)
 mouse_default_cursor_shape = 2
 alignment = 1
 
@@ -57,7 +58,7 @@ mouse_filter = 2
 theme_override_constants/separation = 5
 
 [node name="Coin" type="TextureRect" parent="Body/Purchase/PriceContent/Row"]
-custom_minimum_size = Vector2(22, 22)
+custom_minimum_size = Vector2(18, 18)
 layout_mode = 2
 size_flags_vertical = 4
 mouse_filter = 2

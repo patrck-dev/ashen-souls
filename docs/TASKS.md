@@ -1,5 +1,9 @@
 # Roadmap do protótipo
 
+## Sanctuary Lobby Redesign · aguardando aceite
+
+A loja compacta, as relíquias, a formação animada e o acesso à Arena estão disponíveis pelo F5. O teste dirigido do Lobby usa perfis isolados para cobrir a compra, o reroll, a reabertura, a navegação e a igualdade entre a formação exibida e a equipe da Arena. A próxima tarefa é o aceite visual das capturas em 1280 × 720 e 1920 × 1080. [Decisão](DECISIONS.md#17122026--lobby-de-recrutamento-do-sanctuary)
+
 ## Ciclo de vida do Lobby e da Arena · aguardando aceite
 
 Implementados o fluxo da Splash Screen ao Sanctuary, o carregamento prévio das cinco abas, o fade de 0,24 s e a liberação das interfaces na confirmação da batalha. O retorno reconstrói o Lobby a partir da sessão preservada. A entrega passou por verificação estática de GDScript e do diff. Próxima tarefa do desenvolvedor no F5: conferir abertura, troca de abas, cancelamento da preparação e ciclos sucessivos de combate e retorno, incluindo progressão e memória. [Decisão](DECISIONS.md#17122026--ciclo-de-vida-do-lobby-e-da-arena)

@@ -2729,3 +2729,21 @@ msgstr "Primeiro impacto: maior grupo perto da torre; demais: aleatórios"
 
 msgid "CARD_STAT_ACTIVATION_REGION"
 msgstr "Distância de ativação: {minimum}–{maximum} px"
+
+msgid "SANCTUARY_REROLL"
+msgstr "⟳  Renovar (%d/%d)"
+
+msgid "SANCTUARY_RECRUIT_LEVEL"
+msgstr "Nv. 1"
+
+msgid "SANCTUARY_PREVIOUS_OFFERS"
+msgstr "Ofertas anteriores"
+
+msgid "SANCTUARY_NEXT_OFFERS"
+msgstr "Próximas ofertas"
+
+msgid "SANCTUARY_TEAM_FULL"
+msgstr "Sua formação de recrutamento está completa."
+
+msgid "SANCTUARY_CONTRACT_CARD"
+msgstr "Contrato\n%s"

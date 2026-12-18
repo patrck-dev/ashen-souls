@@ -23,8 +23,10 @@ func _test() -> void:
 	_check_tiers(profile.recruitment)
 	_expect(profile.shop.coins == 5 and profile.shop.offer_count() == 2
 		and not profile.prepare(704) and not profile.buy(2), "loja inicial, bloqueio e zero heróis")
+	_force_knight(profile.recruitment)
 	_reject_write = true
-	_expect(not profile.buy(1) and profile.shop.coins == 5 and profile.shop.reservation_count() == 0,
+	var before_rejected := profile.snapshot()
+	_expect(not profile.buy(1) and profile.shop.coins == 5 and profile.shop.reservation_count() == 0 and profile.snapshot() == before_rejected,
 		"compra reverte se a escrita falhar")
 	_reject_write = false
 	_ambiguous_write = true
@@ -49,20 +51,17 @@ func _test() -> void:
 		"estoque 4/4/2 sem renovação")
 	_expect(profile.buy_upgrade(&"heroes_atk") and not profile.buy_upgrade(&"common_tier_5"),
 		"maestria compatível e bônus de chance não comercializado na fixture")
-	_force_knight(profile.recruitment)
-	_reject_write = true
-	_expect(not profile.prepare(704) and profile.snapshot().prepared.is_empty()
-		and profile.snapshot().history.is_empty(), "preparação reverte sem registrar histórico")
-	_reject_write = false
-	_expect(profile.prepare(704), "preparação automática")
 	var prepared := profile.snapshot()
+	_expect(prepared.prepared == [&"knight"] and prepared.history.get("knight") == 1,
+		"compra registra imediatamente a classe e o histórico")
+	_expect(profile.prepare(704) and profile.snapshot() == prepared, "preparação mantém equipe revelada")
 	_expect(profile.prepare(1) and profile.snapshot() == prepared, "retomar não sorteia novamente")
 	_expect(profile.buy(0) and profile.buy(2) and profile.buy(5), "anexa contratos após retornar à loja")
 
 	var resumed := SoulContractProfile.new()
 	_expect(resumed.open("stock", _write), "recarga da reserva paga")
-	_expect(resumed.shop.purchased_slots() == [1, 0, 2, 5] and resumed.team().is_empty()
-		and resumed.snapshot().draw_state == prepared.draw_state, "preserva ordem, saldo, RNG e resultado parcial")
+	_expect(resumed.shop.purchased_slots() == [1, 0, 2, 5] and resumed.team().size() == 4
+		and resumed.snapshot() == profile.snapshot(), "preserva ordem, saldo, RNG e toda a equipe")
 	_force_knight(resumed.recruitment)
 	var expected_rng := RandomNumberGenerator.new()
 	expected_rng.seed = int(prepared.seed)
@@ -76,7 +75,7 @@ func _test() -> void:
 		quit(1)
 		return
 
-	var arena: AshenArena = JOURNEY.ARENA.instantiate()
+	var arena: AshenArena = (load(JOURNEY.ARENA_PATH) as PackedScene).instantiate()
 	var journey := JOURNEY.prepare(arena)
 	root.add_child(arena)
 	_expect(not arena.combat.running and resumed.configure_arena(arena), "preparação aguarda Batalhar")
@@ -182,14 +181,15 @@ func _check_legacy() -> void:
 
 func _check_backup() -> void:
 	var profile := SoulContractProfile.new()
-	_expect(profile.open("test") and profile.buy(0) and profile.prepare(9), "grava backup do contrato pago")
+	_expect(profile.open("test") and profile.buy(0) and profile.reroll(), "grava backup do contrato pago")
 	var path := SoulContractProfile.DIRECTORY.path_join("test/profile.json")
 	var file := FileAccess.open(path, FileAccess.WRITE)
 	file.store_string("{")
 	file.close()
 	var resumed := SoulContractProfile.new()
 	_expect(resumed.open("test") and resumed.shop.purchased_slots() == [0] and resumed.shop.coins == 2
-		and resumed.snapshot().prepared.is_empty(), "recupera reserva persistida no backup válido")
+		and resumed.snapshot().prepared.size() == 1 and resumed.rerolls_remaining() == 1,
+		"recupera reserva revelada no backup válido")
 
 
 func _write(path: String, payload: Dictionary, validate: Callable) -> Error:

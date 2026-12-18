@@ -1,10 +1,12 @@
 # Contexto de continuidade
 
+O Sanctuary usa a loja superior de oito ofertas por página e a formação Idle no salão. A compra revela e persiste o herói na hora. O reroll gratuito preserva contratos comprados e a Arena recebe a mesma formação exibida no Lobby. [Decisão do redesign](DECISIONS.md#17122026--lobby-de-recrutamento-do-sanctuary)
+
 O F5 abre a Splash Screen oficial e segue para o Sanctuary, com loading quando a preparação do Lobby ainda está em andamento. As cinco abas ficam preparadas durante a navegação. Batalhar encerra o Lobby e o retorno da Arena monta as abas com a progressão atualizada. A alteração aguarda aceite manual pelo F5. [Decisão do ciclo de vida](DECISIONS.md#17122026--ciclo-de-vida-do-lobby-e-da-arena)
 
 As áreas circulares de combate no chão têm projeção elíptica compartilhada pela partida e pelo Hero Lab. O Inspector de `res://data/ground_area_settings.tres` controla `ground_area_y_ratio`, com padrão 0,5. A próxima tarefa é o aceite manual pelo F5 com os contornos do F6. [Roteiro do laboratório](HERO_LAB.md#áreas-elípticas)
 
-**Atualizado em 11/12/2026.** Ashen Souls combina defesa de torre, auto battler, abertura de pacotes e reposicionamento tático em pixel art. O Santuário reúne a loja e a navegação de progressão antes da arena. O recrutamento e o combate compartilham a mesma instância da arena. As 14 classes executam um ataque básico e uma habilidade especial periódica, ambos automáticos, tanto nas runs quanto no Hero Lab. [Catálogo técnico](HERO_SKILLS.md) · [Guia do Hero Lab](HERO_LAB.md)
+**Atualizado em 11/12/2026.** Ashen Souls combina defesa de torre, auto battler, abertura de pacotes e reposicionamento tático em pixel art. O Santuário reúne a loja e a navegação de progressão antes da arena. A confirmação da equipe e o combate compartilham a mesma instância da arena. As 14 classes executam um ataque básico e uma habilidade especial periódica, ambos automáticos, tanto nas runs quanto no Hero Lab. [Catálogo técnico](HERO_SKILLS.md) · [Guia do Hero Lab](HERO_LAB.md)
 
 O Lightweight Enemy System atende todos os inimigos comuns da partida e do Hero Lab. Colisão mútua, Congestion-Aware Movement e caminhada Original são o padrão em **Batalhar** e no Survival. [Consolidação E11](TASKS.md#enemy-system-20--e11)
 

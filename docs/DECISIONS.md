@@ -1,5 +1,13 @@
 # Decisões
 
+## 17/12/2026 — Lobby de recrutamento do Sanctuary
+
+A loja exibe até oito contratos por página sob a navegação. A formação usa os sprites Idle oficiais sem simulação de combate. As relíquias equipadas ficam no rodapé esquerdo e o acesso à Arena mantém a confirmação de preparação no rodapé direito.
+
+Comprar desconta Coins, revela o herói e persiste a formação na mesma gravação. A Arena consome exatamente essa formação, limitada aos cinco marcadores existentes. Ao abrir um save anterior, apenas as reservas ainda sem herói são reveladas e gravadas.
+
+A renovação gratuita tem um uso por ciclo. O save guarda a tentativa e os novos tipos de oferta, preservando slots já comprados. Um tier único conserva o tipo visível e renova a sequência dos sorteios futuros. Ofertas acima da capacidade permanecem bloqueadas. O estoque e a tentativa são restaurados conforme a renovação de ciclo já existente.
+
 ## 17/12/2026 — Ciclo de vida do Lobby e da Arena
 
 A Splash Screen oficial cobre a entrada direta no Sanctuary. O loading existente aparece quando o carregamento assíncrono ainda está em andamento, informa o progresso dos recursos e da preparação e fica visível por pelo menos 1,5 s. O menu anterior serve de recuperação em caso de erro ao abrir o perfil ou carregar o Lobby.

@@ -199,6 +199,60 @@ border_width_bottom = 2
 border_color = Color(0.8745, 0.5294, 0.2824, 1)
 anti_aliasing = false
 
+[sub_resource type="StyleBoxFlat" id="battle_hover"]
+content_margin_left = 16.0
+content_margin_top = 7.0
+content_margin_right = 16.0
+content_margin_bottom = 7.0
+bg_color = Color(0.43, 0.12, 0.085, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.9569, 0.7059, 0.4902, 1)
+corner_radius_top_left = 7
+corner_radius_top_right = 7
+corner_radius_bottom_left = 7
+corner_radius_bottom_right = 7
+shadow_color = Color(0.82, 0.31, 0.08, 0.43)
+shadow_size = 5
+
+[sub_resource type="StyleBoxFlat" id="battle_pressed"]
+content_margin_left = 16.0
+content_margin_top = 7.0
+content_margin_right = 16.0
+content_margin_bottom = 7.0
+bg_color = Color(0.22, 0.053, 0.045, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.8745, 0.5294, 0.2824, 1)
+corner_radius_top_left = 7
+corner_radius_top_right = 7
+corner_radius_bottom_left = 7
+corner_radius_bottom_right = 7
+shadow_color = Color(0.82, 0.31, 0.08, 0.43)
+shadow_size = 5
+
+[sub_resource type="StyleBoxFlat" id="battle"]
+content_margin_left = 16.0
+content_margin_top = 7.0
+content_margin_right = 16.0
+content_margin_bottom = 7.0
+bg_color = Color(0.34, 0.083, 0.06, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.8745, 0.5294, 0.2824, 1)
+corner_radius_top_left = 7
+corner_radius_top_right = 7
+corner_radius_bottom_left = 7
+corner_radius_bottom_right = 7
+shadow_color = Color(0.82, 0.31, 0.08, 0.43)
+shadow_size = 5
+
 [sub_resource type="StyleBoxFlat" id="progress_track"]
 bg_color = Color(0.1, 0.096, 0.087, 1)
 border_width_top = 1
@@ -378,6 +432,13 @@ SoulMeter/base_type = &"ProgressBar"
 SoulMeter/styles/fill = SubResource("soul_fill")
 Stack/base_type = &"VBoxContainer"
 Stack/constants/separation = 2
+SanctuaryBattle/base_type = &"Primary"
+SanctuaryBattle/colors/font_color = Color(1, 0.87, 0.61, 1)
+SanctuaryBattle/font_sizes/font_size = 22
+SanctuaryBattle/styles/hover = SubResource("battle_hover")
+SanctuaryBattle/styles/hover_pressed = SubResource("battle_pressed")
+SanctuaryBattle/styles/normal = SubResource("battle")
+SanctuaryBattle/styles/pressed = SubResource("battle_pressed")
 Summary/base_type = &"PanelContainer"
 Summary/styles/panel = SubResource("loadout")
 Surface/base_type = &"PanelContainer"
