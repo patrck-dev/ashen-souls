@@ -51,4 +51,4 @@ func spawn_loadout(combat: ArenaCombat, setup: HeroLoadout, position: Vector2,
 		mastery: MasteryProgress) -> CombatHero:
 	if combat.session_context() == ArenaCombat.Context.INACTIVE or setup == null or not position.is_finite():
 		return null
-	return combat.add_hero(mastery.effective_hero(setup), position, 0, true)
+	return combat.add_hero(mastery.effective_hero(setup), position, 0, true, combat.session_context() == ArenaCombat.Context.RUN)

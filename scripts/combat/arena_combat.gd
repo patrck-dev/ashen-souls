@@ -25,6 +25,8 @@ const REPOSITION_INTERVAL: float = 5.0
 @export var boss_config: EnemyConfig
 @export var boss_scene: PackedScene
 @export var starting_team: Array[HeroLoadout]
+@export var recruit_spawn_offset := 50.0
+@export var recruit_spawn_spacing := 76.0
 @export_range(120.0, 2000.0) var max_distance_from_tower: float = 700.0
 @export_range(1.0, 600.0, 1.0) var hero_defense_radius_x := 420.0
 @export_range(1.0, 600.0, 1.0) var hero_defense_radius_y := 250.0
@@ -295,6 +297,9 @@ func advance(delta: float) -> void:
 		run_passives.advance_regeneration(tower.health, delta)
 	var footprint: Rect2 = tower.get_footprint()
 	for hero: CombatHero in _heroes.duplicate():
+		if hero.recruit_invocation != null:
+			if hero.advance_recruit_invocation(delta):
+				lightweight_enemies.register_target(_lightweight_allies[hero])
 		if hero.is_held():
 			skills.advance_unit(hero, delta)
 			continue
@@ -536,6 +541,13 @@ func find_recruit_position(setup: HeroLoadout, reserved: Array[Rect2] = []) -> V
 	var probe: CombatHero = HERO_SCENE.instantiate()
 	probe.loadout = setup
 	var points := arena.get_hero_spawn_points()
+	if _session_context == Context.RUN:
+		points.clear()
+		var origin := recruit_spawn_origin()
+		for row in 4:
+			for column in 9:
+				var offset := 0 if column == 0 else ceili(column / 2.0) * (1 if column % 2 == 1 else -1)
+				points.append(origin + Vector2(offset * recruit_spawn_spacing, row * recruit_spawn_spacing))
 	var bounds := arena.combat_bounds
 	# Procura também fora dos marcadores iniciais; a geometria continua sendo a do combate.
 	for y in range(32, int(bounds.size.y), 48):
@@ -667,7 +679,21 @@ func _fire_projectile(source: Node2D, origin: Vector2, target: CombatTarget,
 	return projectile
 
 
+func recruit_spawn_origin() -> Vector2:
+	var tower := arena.tower
+	return Vector2(tower.global_position.x, maxf(tower.global_position.y + recruit_spawn_offset, tower.get_footprint().end.y + 24.0))
+
+
 func _spawn_initial_team() -> void:
+	if _session_context == Context.RUN:
+		var team: Array[HeroLoadout] = []
+		for setup in starting_team:
+			if setup != null and setup.hero_class != null and setup.max_hp > 0.0:
+				team.append(setup)
+		for index in team.size():
+			var point := recruit_spawn_origin() + Vector2((index - (team.size() - 1) * 0.5) * recruit_spawn_spacing, 0)
+			add_hero(team[index], point, 0, false, true)
+		return
 	var points: PackedVector2Array = arena.get_hero_spawn_points()
 	var placement_rng: RandomNumberGenerator = RandomNumberGenerator.new()
 	placement_rng.seed = spawn_seed
@@ -716,7 +742,7 @@ func find_skeleton_ring(setup: HeroLoadout, preferred_radius: float) -> PackedVe
 
 
 func add_hero(setup: HeroLoadout, position: Vector2, owner_id: int = 0,
-		require_clear := false) -> CombatHero:
+		require_clear := false, invoke := false) -> CombatHero:
 	if setup == null or setup.resolved_profile() == null or setup.max_hp <= 0.0:
 		push_warning("Spawn de herói rejeitado por ficha inválida.")
 		return null
@@ -747,7 +773,10 @@ func add_hero(setup: HeroLoadout, position: Vector2, owner_id: int = 0,
 	var target := LightweightEnemyTarget.new(hero.global_position, hero._body_radius(), ceili(hero.health.maximum), false)
 	target.receiver = hero.health
 	_lightweight_allies[hero] = target
-	lightweight_enemies.register_target(target)
+	if invoke and owner_id == 0 and visuals.enabled(&"vfx") and visuals.enabled(&"sprites"):
+		hero.begin_recruit_invocation()
+	else:
+		lightweight_enemies.register_target(target)
 	hero.health.resolved.connect(_on_hero_health_resolved.bind(hero))
 	unit_added.emit(hero)
 	return hero

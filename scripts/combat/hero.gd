@@ -377,8 +377,32 @@ func can_start_action() -> bool:
 	return is_targetable() and hit_remaining <= 0.0 and action_execution == null
 
 
+var recruit_invocation: Node2D
+var _recruit_hidden := false
+
+
+func begin_recruit_invocation() -> void:
+	recruit_invocation = preload("res://scripts/combat/recruit_invocation.gd").new()
+	add_child(recruit_invocation)
+	recruit_invocation.setup(loadout.hero_class.tier, sprite)
+	_recruit_hidden = true
+	set_action_hidden(true)
+
+
+func advance_recruit_invocation(delta: float) -> bool:
+	var revealed := recruit_invocation.advance(delta)
+	var activate := _recruit_hidden and revealed
+	if activate:
+		_recruit_hidden = false
+		set_action_hidden(false)
+	if recruit_invocation.finished:
+		recruit_invocation.queue_free()
+		recruit_invocation = null
+	return activate
+
+
 func is_targetable() -> bool:
-	return not _held and super()
+	return not _held and not _recruit_hidden and super()
 
 
 func is_held() -> bool:
@@ -425,6 +449,8 @@ func time_to_action_hit() -> float:
 
 
 func locks_reposition() -> bool:
+	if _recruit_hidden:
+		return true
 	return action_execution != null and action_execution.skill != null \
 		and action_execution.skill.execution_duration > 0.0
 
@@ -653,6 +679,10 @@ func _bounded_position(point: Vector2, tower_position: Vector2, field: Rect2,
 
 
 func _on_depleted() -> void:
+	if is_instance_valid(recruit_invocation):
+		recruit_invocation.queue_free()
+		recruit_invocation = null
+	_recruit_hidden = false
 	_target = null
 	cancel_action()
 	movement_recovery_remaining = 0.0
