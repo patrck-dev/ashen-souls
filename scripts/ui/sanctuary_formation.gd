@@ -60,8 +60,9 @@ class Recruit extends Node2D:
 		contract.position = Vector2(0, -58)
 		contract.scale = Vector2.ONE * (64.0 / maxf(1.0, contract_icon.get_height()))
 		add_child(contract)
-		summon_fx = _effect(SUMMON_SHEETS[contract_tier], 8, 3, 2.0, 1)
-		poof_fx = _effect(POOF, 8, 2, 3.0, 2)
+		summon_fx = _effect(SUMMON_SHEETS[contract_tier], 8, 3, 3.0, 1)
+		summon_fx.position.y = -24.0
+		poof_fx = _effect(POOF, 8, 2, 3.25, 2)
 		poof_fx.hide()
 		invoking = true
 
