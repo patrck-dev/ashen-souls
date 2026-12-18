@@ -200,6 +200,7 @@ func _refresh_roster() -> void:
 			tile.tooltip_text = "%s · %s" % [name_label, _discovery(config.id)]
 			tile.accessibility_name = tile.tooltip_text
 			_roster_buttons.append(tile)
+			tile.focus_entered.connect(_focus_class.bind(config.id))
 			var content := VBoxContainer.new()
 			content.mouse_filter = MOUSE_FILTER_IGNORE
 			tile.add_child(content)
@@ -226,16 +227,21 @@ func _refresh_roster() -> void:
 			emblem.mouse_filter = MOUSE_FILTER_IGNORE
 			art.add_child(emblem)
 			emblem.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT)
-			emblem.offset_left = -20
+			emblem.offset_left = -33
 			emblem.offset_right = -3
-			emblem.offset_bottom = 17
+			emblem.offset_bottom = 30
 			if config.id not in profile.awakened_classes:
-				emblem.modulate = Color(0.65, 0.65, 0.65)
+				emblem.modulate = Color(0.8, 0.8, 0.8)
 			var caption := _label(content, name_label, 12)
 			caption.mouse_filter = MOUSE_FILTER_IGNORE
 			caption.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 			caption.autowrap_mode = TextServer.AUTOWRAP_OFF
 			caption.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+
+
+func _focus_class(id: StringName) -> void:
+	if id != class_id:
+		_select_class(id)
 
 
 func _select_class(id: StringName) -> void:
