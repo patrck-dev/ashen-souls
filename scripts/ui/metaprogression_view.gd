@@ -242,7 +242,19 @@ func _refresh_roster() -> void:
 		caption.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 
 
+	# Keep directional navigation inside the roster, including row boundaries.
+	for index in _roster_buttons.size():
+		var tile := _roster_buttons[index]
+		var last := _roster_buttons.size() - 1
+		tile.focus_neighbor_left = tile.get_path_to(_roster_buttons[maxi(0, index - 1)])
+		tile.focus_neighbor_right = tile.get_path_to(_roster_buttons[mini(last, index + 1)])
+		tile.focus_neighbor_top = tile.get_path_to(_roster_buttons[index - 4 if index >= 4 else index])
+		tile.focus_neighbor_bottom = tile.get_path_to(_roster_buttons[index + 4 if index + 4 <= last else index])
+
+
 func _apply_roster_tier_style(tile: Button, tier: int) -> void:
+	# Selection styling is shared by mouse and keyboard; hide only the focus outline.
+	tile.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
 	var tint: Color = [Color(0.65, 0.67, 0.70), Color(0.28, 0.50, 0.82), Color(0.65, 0.43, 0.82)][clampi(tier - 1, 0, 2)]
 	for state in ["normal", "hover", "pressed", "hover_pressed"]:
 		var original := tile.get_theme_stylebox(state)
